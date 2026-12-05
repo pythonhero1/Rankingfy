@@ -1,0 +1,86 @@
+---
+import Base from '@/layouts/Base.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import CitationMonitor from '@/components/graphics/CitationMonitor.astro';
+import { PRIMARY_CTA } from '@/data/site';
+
+const pillars = [
+  { t: 'Attributable source material', d: 'Claims tied to a named author or organisation, with dates and references a model, or a reader, can check.' },
+  { t: 'Original evidence', d: 'Data, examples and first-hand findings that don’t exist elsewhere, so there is a reason to cite you rather than a summary of others.' },
+  { t: 'Entity consistency', d: 'The same facts about your business, services and people across your site, profiles and third-party sources.' },
+  { t: 'Transparent measurement', d: 'Sampled monitoring with recorded prompts, platforms, locales and dates, reported as samples rather than market share.' },
+];
+const faqs = [
+  { q: 'Can you guarantee our brand appears in ChatGPT or Google AI answers?', a: 'No. Generated answers vary by prompt, user, location and time, and platforms change often. We improve citation readiness and measure sampled appearances honestly.' },
+  { q: 'Is there a technical shortcut for AI answers?', a: 'Google’s guidance says its AI features rely on standard SEO foundations and require no special markup or files. We focus on crawlable, useful, well-sourced content.' },
+  { q: 'Which platforms do you monitor?', a: 'We agree a prompt set and platforms with you, typically including Google’s AI features and leading assistants available in your market, and record the method for every sample.' },
+];
+---
+<Base title="Generative engine optimisation (GEO) services" description="GEO from Rankingfy improves citation readiness in generated answers through attributable sources, original evidence and entity consistency, with sampled citation monitoring."
+  breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }, { label: 'GEO', href: '/ai-search/geo/' }]}>
+  <section class="surface-dark relative overflow-hidden">
+    <div class="absolute inset-0 data-grid-bg opacity-70" aria-hidden="true"></div>
+    <div class="wrap relative py-14 md:py-20">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Generative engine optimisation</p>
+        <h1 class="display-l mt-5">Become a source generated answers can cite</h1>
+        <p class="lede mt-5">GEO prepares your content and wider presence to be selected and attributed when AI systems compose an answer, and measures where that happens through transparent sampling.</p>
+        <div class="flex flex-wrap gap-3 mt-8"><a href={PRIMARY_CTA.href} class="btn btn-primary">{PRIMARY_CTA.label}</a><a href="/ai-search/ai-visibility-audit/" class="btn btn-ghost">See the AI visibility audit</a></div>
+      </div>
+      <div class="mt-12"><CitationMonitor /></div>
+    </div>
+  </section>
+
+  <section class="surface-white section" aria-labelledby="geo-def">
+    <div class="wrap grid-12 gap-y-8">
+      <h2 id="geo-def" class="col-span-4 md:col-span-8 lg:col-span-5 display-m">What GEO is, and what it isn’t</h2>
+      <div class="col-span-4 md:col-span-8 lg:col-span-7 prose-r">
+        <p class="text-[length:var(--text-step-1)]"><strong>Generative engine optimisation is the practice of making your brand and content easy for AI systems to find, trust and attribute when they compose answers.</strong></p>
+        <p>Where AEO focuses on answering a specific question on your page, GEO looks wider: whether your evidence is original enough to cite, whether facts about your business agree across the web, and whether independent sources reference you.</p>
+        <p>It is not a set of hidden tricks. Search engines publish the same advice for AI features as for search generally: create helpful, reliable content that is technically accessible. Our work applies that advice rigorously and measures the result.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-deep section" aria-labelledby="geo-pillars">
+    <div class="wrap">
+      <h2 id="geo-pillars" class="display-m max-w-2xl">Four things that make a source citable</h2>
+      <ol class="mt-10 grid md:grid-cols-2 gap-px bg-[var(--color-line-dark)] rounded-3xl overflow-hidden border border-[var(--color-line-dark)]">
+        {pillars.map((p, i) => (
+          <li class="bg-[var(--color-deep)] p-7 sm:p-9">
+            <span class="font-display text-4xl text-[var(--color-electric)]">0{i + 1}</span>
+            <h3 class="text-2xl mt-3">{p.t}</h3>
+            <p class="text-[var(--color-mist)] mt-2">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="surface-paper section" aria-labelledby="geo-measure">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-8 lg:col-span-5">
+        <p class="eyebrow">Measurement</p>
+        <h2 id="geo-measure" class="display-m mt-4">What every sample records</h2>
+        <p class="mt-4 muted">Generated answers are volatile. We record enough context for each observation to be repeated and compared, and we never present a sample as all-platform market share.</p>
+        <a href="/insights/ai-search-measurement/" class="link font-semibold inline-block mt-5">Read our measurement method →</a>
+      </div>
+      <dl class="col-span-4 md:col-span-8 lg:col-span-7 grid sm:grid-cols-2 gap-4">
+        {[['Prompt', 'Exact wording, grouped by intent'], ['Platform', 'Assistant or search feature and mode'], ['Locale', 'Country and language settings'], ['Date', 'When the sample was taken'], ['Mention or citation', 'Brand named, linked or absent'], ['Referral traffic', 'Visible visits from AI platforms where analytics reports them']].map(([k, v]) => (
+          <div class="card p-5"><dt class="font-semibold">{k}</dt><dd class="muted text-sm mt-1">{v}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="surface-white section-tight">
+    <div class="wrap grid md:grid-cols-3 gap-4">
+      <a href="/ai-search/aeo/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Related</span><span class="block text-xl font-semibold mt-2">AEO: answer readiness</span></a>
+      <a href="/services/digital-pr/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Related</span><span class="block text-xl font-semibold mt-2">Digital PR for mentions and evidence</span></a>
+      <a href="/tools/ai-visibility-checklist/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Tool</span><span class="block text-xl font-semibold mt-2">AI visibility self-check</span></a>
+    </div>
+  </section>
+  <FaqList faqs={faqs} heading="GEO questions" />
+  <CtaBand heading="See where you appear in AI answers today" />
+</Base>

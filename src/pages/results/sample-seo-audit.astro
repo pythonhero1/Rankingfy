@@ -1,0 +1,112 @@
+---
+import Base from '@/layouts/Base.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import BarChart from '@/components/graphics/BarChart.astro';
+
+const findings = [
+  { id: '01', area: 'Crawl efficiency', title: 'Filter parameters create 40% of crawlable URLs', impact: 'High', effort: 'Medium',
+    evidence: '7,300 of 18,400 crawled URLs were parameter variations of category pages. Server logs (14 days) showed a similar share of crawler requests going to parameter URLs.',
+    action: 'Keep useful filters (colour, material) as clean, linked category paths. Remove links to other combinations and canonicalise them to the parent category.' },
+  { id: '02', area: 'Indexing', title: '1,700 product pages carry a leftover noindex', impact: 'High', effort: 'Low',
+    evidence: 'A theme setting applied noindex to products in a hidden collection used for a past promotion. 312 of those products are still in stock.',
+    action: 'Remove the directive from in-stock products and request recrawl via an updated sitemap.' },
+  { id: '03', area: 'Content', title: 'Category pages have no buying guidance', impact: 'Medium', effort: 'Medium',
+    evidence: 'Top 20 categories average 38 words of copy. Competing category pages answer sizing, material and care questions.',
+    action: 'Add 150–300 words of genuinely useful guidance and an FAQ to the 20 highest-revenue categories.' },
+  { id: '04', area: 'Structured data', title: 'Two apps output conflicting product markup', impact: 'Medium', effort: 'Low',
+    evidence: 'Product pages contain two Product entities with different prices for 9% of sampled pages.',
+    action: 'Disable markup in the review app and keep the theme’s product markup, extended with review data.' },
+  { id: '05', area: 'AI answers', title: 'Brand absent from sampled care and sizing answers', impact: 'Low', effort: 'Medium',
+    evidence: 'In 30 sampled prompts about rug care and sizing, the brand was cited once. Cited sources were guides with direct answers.',
+    action: 'Publish an HTML care and sizing guide with direct answers, linked from relevant categories.' },
+];
+const roadmap = [
+  { w: 'Weeks 1–2', items: ['Remove leftover noindex (F02)', 'Fix duplicate product markup (F04)'] },
+  { w: 'Weeks 3–6', items: ['Faceted navigation rules (F01)', 'Sitemap clean-up'] },
+  { w: 'Weeks 5–10', items: ['Category guidance for top 20 (F03)', 'Care and sizing guide (F05)'] },
+  { w: 'Weeks 8–12', items: ['Measure index coverage and category clicks', 'Second AI answer sample'] },
+];
+---
+<Base title="Sample SEO audit (illustrative)" description="An illustrative Rankingfy SEO audit of a fictional homewares retailer, showing findings, evidence, prioritisation, methodology and a 90-day roadmap."
+  breadcrumbs={[{ label: 'Results', href: '/results/' }, { label: 'Sample SEO audit', href: '/results/sample-seo-audit/' }]}>
+  <section class="surface-dark section-tight">
+    <div class="wrap max-w-4xl">
+      <span class="tag-illustrative">Illustrative sample · fictional company</span>
+      <h1 class="display-l mt-5">Sample SEO audit: a fictional homewares retailer</h1>
+      <p class="lede mt-5">This sample shows the structure, evidence and prioritisation of a Rankingfy audit. The company and all figures are invented for illustration. It is not a client result.</p>
+      <dl class="mt-8 grid sm:grid-cols-4 gap-3 text-sm">
+        {[['Site', 'Fictional UK homewares store'], ['Platform', 'Hosted e-commerce'], ['Scope', 'Technical, content, AI answers'], ['Data window', '12 months (fictional)']].map(([k, v]) => <div class="rounded-2xl border border-[var(--color-line-dark)] p-4"><dt class="text-[var(--color-mist)]">{k}</dt><dd class="font-semibold mt-1">{v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="surface-white section-tight" aria-labelledby="sum-h">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-8 lg:col-span-5">
+        <h2 id="sum-h" class="display-s">Executive summary</h2>
+        <p class="mt-4 muted">The site has a healthy core but wastes crawl attention on filter URLs and accidentally hides 1,700 products. Fixing two low-effort issues first should restore products to the index quickly; the bigger gains come from category content and filter rules over the following quarter.</p>
+      </div>
+      <div class="col-span-4 md:col-span-8 lg:col-span-7 card p-6 sm:p-8">
+        <BarChart title="Crawled URLs by status" rows={[
+          { label: 'Parameter duplicates', value: 7300, highlight: true },
+          { label: 'Indexable canonical', value: 6100 },
+          { label: 'Redirected', value: 2100 },
+          { label: 'Noindexed', value: 1700 },
+          { label: 'Errors (4xx/5xx)', value: 1200 },
+        ]} caption="Fictional crawl of 18,400 URLs." />
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-paper section" aria-labelledby="find-h">
+    <div class="wrap">
+      <h2 id="find-h" class="display-m">Findings</h2>
+      <ol class="mt-10 space-y-5">
+        {findings.map((f) => (
+          <li class="card p-6 sm:p-8 grid lg:grid-cols-[14rem_1fr] gap-6">
+            <div>
+              <span class="font-display text-4xl text-[var(--color-electric-ink)]">{f.id}</span>
+              <p class="text-sm font-semibold mt-2">{f.area}</p>
+              <dl class="mt-3 flex gap-2 text-xs">
+                <div class="chip"><dt class="sr-only">Impact</dt><dd>Impact: <strong>{f.impact}</strong></dd></div>
+                <div class="chip"><dt class="sr-only">Effort</dt><dd>Effort: <strong>{f.effort}</strong></dd></div>
+              </dl>
+            </div>
+            <div>
+              <h3 class="text-2xl">{f.title}</h3>
+              <p class="mt-3"><strong>Evidence:</strong> <span class="muted">{f.evidence}</span></p>
+              <p class="mt-2"><strong>Recommendation:</strong> <span class="muted">{f.action}</span></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="surface-deep section" aria-labelledby="road-h">
+    <div class="wrap">
+      <h2 id="road-h" class="display-m">90-day roadmap</h2>
+      <ol class="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {roadmap.map((r) => <li class="rounded-2xl border border-[var(--color-line-dark)] p-5"><p class="text-[var(--color-mint)] font-semibold">{r.w}</p><ul class="mt-3 space-y-1.5 text-[var(--color-mist)] text-[0.95rem]">{r.items.map((i) => <li>{i}</li>)}</ul></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="surface-white section-tight" aria-labelledby="meth-h">
+    <div class="wrap grid-12 gap-y-6">
+      <h2 id="meth-h" class="col-span-4 md:col-span-8 lg:col-span-4 display-s">Methodology</h2>
+      <div class="col-span-4 md:col-span-8 lg:col-span-8 prose-r">
+        <ul>
+          <li><strong>Crawl:</strong> full crawl with JavaScript rendering plus a non-rendered comparison crawl.</li>
+          <li><strong>Search data:</strong> Search Console performance and page indexing reports, 12 months.</li>
+          <li><strong>Logs:</strong> 14 days of server logs filtered to verified search engine crawlers.</li>
+          <li><strong>Content:</strong> manual review of the top 20 categories by revenue against competing pages.</li>
+          <li><strong>AI answers:</strong> 30 prompts on two assistants, UK English, one week, results recorded as cited, mentioned or absent.</li>
+          <li><strong>Prioritisation:</strong> impact (revenue of affected pages × severity) against effort (developer days and dependencies).</li>
+        </ul>
+        <p class="text-sm muted">Sample prepared December 2026. All company details and figures are fictional.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand heading="Want this for your site?" body="Send us your website and goal. We’ll reply with an initial view and the scope we’d suggest for a full audit." />
+</Base>

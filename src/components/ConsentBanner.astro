@@ -1,0 +1,30 @@
+---
+---
+<section class="consent on-light fixed bottom-3 left-3 right-3 md:left-auto md:right-5 md:bottom-5 md:max-w-md z-[60] rounded-2xl bg-white text-[var(--color-ink)] shadow-2xl shadow-black/30 border border-[var(--color-line-light)] p-5"
+  aria-labelledby="consent-title" data-consent hidden>
+  <h2 id="consent-title" class="text-lg">Measurement choices</h2>
+  <p class="text-sm mt-2 text-[var(--color-ink-soft)]">
+    Essential storage keeps forms working. With your permission we would also measure visits and campaign sources
+    to see which pages help. Personal details you type into forms are never sent to analytics.
+  </p>
+  <div class="flex gap-2 mt-4">
+    <button type="button" class="btn btn-primary btn-sm" data-consent-choice="granted">Allow measurement</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-consent-choice="denied">Essential only</button>
+  </div>
+</section>
+<script>
+  import { getConsent, setConsent } from '@/lib/consent';
+  const el = document.querySelector<HTMLElement>('[data-consent]');
+  if (el) {
+    if (getConsent() === 'unset') el.hidden = false;
+    el.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((b) =>
+      b.addEventListener('click', () => {
+        setConsent(b.dataset.consentChoice as 'granted' | 'denied');
+        el.hidden = true;
+      }),
+    );
+    document.querySelectorAll('[data-consent-reopen]').forEach((b) =>
+      b.addEventListener('click', () => { el.hidden = false; el.querySelector<HTMLButtonElement>('button')?.focus(); }),
+    );
+  }
+</script>

@@ -1,0 +1,39 @@
+{
+  "name": "rankingfy-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "verify:routes": "node scripts/verify-build.mjs",
+    "test:e2e": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs",
+    "verify": "npm run check && npm run build && npm run verify:routes && npm run test:e2e",
+    "start": "node dist/server/entry.mjs",
+    "scan:overflow": "node scripts/overflow-scan.mjs",
+    "scan:a11y": "node scripts/a11y-scan.mjs",
+    "perf:lab": "node scripts/perf-lab.mjs",
+    "og-image": "node scripts/og-image.mjs",
+    "states": "node scripts/state-shots.mjs"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.15",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.65.2",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,34 @@
+---
+interface Props { id?: string; source: string }
+const { id = 'newsletter-form', source } = Astro.props;
+const f = (k: string) => `${id}-${k}`;
+---
+<form id={id} action="/api/lead/" method="post" data-lead-form data-form-type="newsletter" data-source={source}
+  class="lead-form on-light rounded-3xl p-6 sm:p-8 bg-white text-[var(--color-ink)] border border-[var(--color-line-light)] shadow-xl shadow-black/10 space-y-5" aria-labelledby={f('title')}>
+  <h2 id={f('title')} class="text-[length:var(--text-step-2)]">Subscribe</h2>
+  <div data-error-summary role="alert" class="rounded-xl border border-[#b42318] bg-[#fef3f2] text-[#7a271a] p-3 text-sm" hidden></div>
+  <input type="hidden" name="formType" value="newsletter" />
+  <input type="hidden" name="source" value={source} />
+  <input type="hidden" name="leadId" value="" />
+  <input type="hidden" name="startedAt" value="" />
+  <input type="hidden" name="attribution" value="" />
+  <div class="visually-hidden" aria-hidden="true"><label for={f('fax')}>Leave this field empty</label><input id={f('fax')} name="fax" type="text" tabindex="-1" autocomplete="off" /></div>
+  <div class="field">
+    <label for={f('email')}>Email</label>
+    <input id={f('email')} name="email" type="email" autocomplete="email" required class="input" aria-describedby={f('email-err')} />
+    <p id={f('email-err')} class="field-error" data-error-for="email" hidden></p>
+  </div>
+  <div class="field">
+    <div class="flex gap-3 items-start">
+      <input id={f('consent')} name="consent" value="yes" type="checkbox" required class="mt-1 size-5 shrink-0 accent-[var(--color-electric-ink)]" aria-describedby={f('consent-err')} />
+      <label for={f('consent')} class="!font-normal text-[0.92rem] !mb-0">Send me the Rankingfy newsletter. I can unsubscribe from any issue.</label>
+    </div>
+    <p id={f('consent-err')} class="field-error" data-error-for="consent" hidden></p>
+  </div>
+  <button type="submit" class="btn btn-primary" data-submit>Subscribe</button>
+  <div data-form-status role="status" aria-live="polite" class="text-sm"></div>
+</form>
+<script>
+  import { initLeadForms } from '@/lib/form-controller';
+  initLeadForms();
+</script>

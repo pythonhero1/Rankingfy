@@ -1,0 +1,83 @@
+path	template	status	primary_intent	primary_action
+/	home	launch	Rankingfy SEO and AI search agency	Request an SEO audit
+/services/	hub	launch	services	Request an SEO audit
+/ai-search/	hub	launch	ai search	Request an SEO audit
+/industries/	hub	launch	industries	Request an SEO audit
+/platforms/	hub	launch	platforms	Request an SEO audit
+/locations/	hub	launch	locations	Request an SEO audit
+/results/	hub	launch	Browse approved work and the sample audit	Request an SEO audit
+/insights/	hub	launch	insights	Request an SEO audit
+/services/seo/	service	launch	seo	Request an SEO audit
+/services/technical-seo/	service	launch	technical seo	Request an SEO audit
+/services/seo-audit/	service	launch	Understand scope and deliverables of an SEO audit	Request an SEO audit
+/services/local-seo/	service	launch	Maps and organic visibility for local businesses	Request an SEO audit
+/services/ecommerce-seo/	service	launch	ecommerce seo	Request an SEO audit
+/services/international-seo/	service	launch	international seo	Request an SEO audit
+/services/enterprise-seo/	service	launch	enterprise seo	Request an SEO audit
+/services/seo-consulting/	service	launch	seo consulting	Request an SEO audit
+/services/seo-migrations/	service	launch	seo migrations	Request an SEO audit
+/services/content-seo/	service	launch	content seo	Request an SEO audit
+/services/link-building/	service	launch	link building	Request an SEO audit
+/services/digital-pr/	service	launch	digital pr	Request an SEO audit
+/services/white-label-seo/	service	launch	white label seo	Request an SEO audit
+/services/google-ads/	service	launch	google ads	Request an SEO audit
+/services/ecommerce-ppc/	service	launch	ecommerce ppc	Request an SEO audit
+/services/conversion-rate-optimisation/	service	launch	conversion rate optimisation	Request an SEO audit
+/services/seo-reporting/	service	launch	seo reporting	Request an SEO audit
+/ai-search/aeo/	ai-search	launch	Improve answer readiness and direct question coverage	Request an SEO audit
+/ai-search/geo/	ai-search	launch	Improve citation readiness in generated answers	Request an SEO audit
+/ai-search/ai-visibility-audit/	ai-search	launch	Baseline sampled brand mentions and citations	Request an SEO audit
+/industries/ecommerce/	industry	launch	ecommerce	Request an SEO audit
+/industries/b2b/	industry	launch	b2b	Request an SEO audit
+/industries/saas/	industry	launch	saas	Request an SEO audit
+/industries/professional-services/	industry	launch	professional services	Request an SEO audit
+/industries/legal/	industry	launch	legal	Request an SEO audit
+/industries/healthcare/	industry	launch	healthcare	Request an SEO audit
+/industries/property/	industry	launch	property	Request an SEO audit
+/industries/fashion/	industry	launch	fashion	Request an SEO audit
+/industries/home-and-garden/	industry	launch	home and garden	Request an SEO audit
+/industries/trades/	industry	launch	trades	Request an SEO audit
+/platforms/shopify/	platform	launch	shopify	Request an SEO audit
+/platforms/woocommerce/	platform	launch	woocommerce	Request an SEO audit
+/platforms/wordpress/	platform	launch	wordpress	Request an SEO audit
+/platforms/wix/	platform	launch	wix	Request an SEO audit
+/platforms/magento/	platform	launch	magento	Request an SEO audit
+/platforms/bigcommerce/	platform	launch	bigcommerce	Request an SEO audit
+/locations/london/	location	launch	SEO agency serving London businesses	Request an SEO audit
+/locations/uk/	location	launch	UK-wide SEO partner and multi-location planning	Request an SEO audit
+/results/sample-seo-audit/	proof	launch	See an illustrative deliverable with methodology	Request an SEO audit
+/insights/london-seo-agency-selection/	insight	launch	london seo agency selection	Request an SEO audit
+/insights/technical-seo-audit-checklist/	insight	launch	technical seo audit checklist	Request an SEO audit
+/insights/seo-vs-aeo-vs-geo/	insight	launch	seo vs aeo vs geo	Request an SEO audit
+/insights/seo-migration-checklist/	insight	launch	seo migration checklist	Request an SEO audit
+/insights/shopify-seo-checklist/	insight	launch	shopify seo checklist	Request an SEO audit
+/insights/local-seo-checklist/	insight	launch	local seo checklist	Request an SEO audit
+/insights/ai-search-measurement/	insight	launch	ai search measurement	Request an SEO audit
+/insights/newsletter/	insight	launch	Subscribe to practical search guidance	Subscribe
+/tools/seo-roi-calculator/	tool	launch	Estimate scenario-based return using user inputs	Request an SEO audit
+/tools/ai-visibility-checklist/	tool	launch	Run a self-guided discovery readiness check	Request an SEO audit
+/about/	company	launch	about	Request an SEO audit
+/approach/	company	launch	approach	Request an SEO audit
+/pricing/	company	launch	pricing	Request an SEO audit
+/faq/	company	launch	faq	Request an SEO audit
+/contact/	company	launch	contact	Send enquiry
+/seo-audit/	company	launch	Submit an audit request	Submit audit request
+/campaigns/london-seo-audit/	campaign	campaign	london seo audit	Submit audit request
+/campaigns/ecommerce-seo-audit/	campaign	campaign	ecommerce seo audit	Submit audit request
+/campaigns/b2b-search-growth/	campaign	campaign	b2b search growth	Submit audit request
+/campaigns/ai-visibility-audit/	campaign	campaign	ai visibility audit	Submit audit request
+/campaigns/local-visibility-review/	campaign	campaign	local visibility review	Submit audit request
+/thank-you/	utility	utility	thank you	Return to homepage
+/404/	utility	utility	404	Return to homepage
+/privacy/	draft	draft	privacy	Request an SEO audit
+/cookies/	draft	draft	cookies	Request an SEO audit
+/terms/	draft	draft	terms	Request an SEO audit
+/careers/	draft	draft	careers	Request an SEO audit
+/podcasts/	draft	draft	podcasts	Request an SEO audit
+/events/	draft	draft	events	Request an SEO audit
+/shopify-web-design/	draft	draft	shopify web design	Request an SEO audit
+/ecommerce-email-marketing/	draft	draft	ecommerce email marketing	Request an SEO audit
+/paid-social/	draft	draft	paid social	Request an SEO audit
+/microsoft-ads/	draft	draft	microsoft ads	Request an SEO audit
+/reddit-visibility/	draft	draft	reddit visibility	Request an SEO audit
+/chatgpt-ads/	draft	draft	chatgpt ads	Request an SEO audit

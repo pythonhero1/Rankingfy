@@ -1,0 +1,26 @@
+---
+/**
+ * Draft-only routes. Generated ONLY when ENABLE_DRAFTS=true (owner review builds) and always noindex.
+ * They hold structure and the owner inputs required, never invented legal text or offers.
+ */
+import Base from '@/layouts/Base.astro';
+import { DRAFTS } from '@/data/drafts';
+
+
+export function getStaticPaths() {
+  if (process.env.ENABLE_DRAFTS !== 'true') return [];
+  return Object.keys(DRAFTS).map((draft) => ({ params: { draft } }));
+}
+const { draft } = Astro.params;
+const d = DRAFTS[draft!];
+---
+<Base title={`${d.title} (draft)`} description={`Draft placeholder for ${d.title}. Not for publication.`} noindex draft>
+  <section class="surface-paper section">
+    <div class="wrap max-w-3xl">
+      <h1 class="display-l">{d.title}</h1>
+      <p class="lede mt-4">This route is held as a draft until the owner supplies and approves the content below.</p>
+      <h2 class="display-s mt-10">Owner inputs required</h2>
+      <ul class="mt-4 space-y-2">{d.needs.map((n) => <li class="flex gap-3"><span aria-hidden="true">☐</span>{n}</li>)}</ul>
+    </div>
+  </section>
+</Base>

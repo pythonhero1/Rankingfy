@@ -1,0 +1,47 @@
+---
+/** AEO: question → extractable answer → source attribution. Plays once when visible; replay on demand. */
+---
+<figure class="ad on-light rounded-3xl bg-white text-[var(--color-ink)] p-5 sm:p-7 shadow-2xl shadow-black/30" data-ad aria-labelledby="ad-cap">
+  <div class="flex items-center justify-between gap-3">
+    <figcaption id="ad-cap" class="text-sm font-semibold">Anatomy of an answer-ready page</figcaption>
+    <span class="tag-illustrative">Illustrative</span>
+  </div>
+  <ol class="mt-5 space-y-4">
+    <li class="ad-step ad-q" style="--d:0s">
+      <span class="ad-label">1 · Question</span>
+      <p class="mt-1.5 rounded-2xl bg-[var(--color-paper-2)] px-4 py-3 font-semibold">How long does an SEO migration take?</p>
+    </li>
+    <li class="ad-step ad-a" style="--d:.5s">
+      <span class="ad-label">2 · Extractable answer</span>
+      <div class="mt-1.5 rounded-2xl border-2 border-[var(--color-electric)] px-4 py-3">
+        <p class="ad-direct"><mark>Most SEO migrations need six to twelve weeks of preparation before launch, then four to eight weeks of monitoring afterwards.</mark></p>
+        <p class="text-sm muted mt-2">Definition, then steps: benchmark, map redirects, QA staging, launch checks, monitor.</p>
+      </div>
+    </li>
+    <li class="ad-step ad-s" style="--d:1s">
+      <span class="ad-label">3 · Source attribution</span>
+      <div class="mt-1.5 flex items-center gap-3 rounded-2xl bg-[var(--color-midnight)] text-white px-4 py-3">
+        <span class="grid place-items-center size-7 rounded-md bg-[var(--color-mint)] text-[var(--color-midnight)] text-xs font-bold shrink-0">1</span>
+        <span class="text-sm min-w-0"><span class="block font-semibold truncate">yourcompany.co.uk/guides/seo-migration</span><span class="block text-[var(--color-mist)] text-xs">Author, reviewed date and sources visible on page</span></span>
+      </div>
+    </li>
+  </ol>
+  <button type="button" class="link text-sm mt-4" data-ad-replay>Replay sequence</button>
+</figure>
+<style>
+  .ad-label { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-electric-ink); }
+  .ad mark { background: linear-gradient(transparent 55%, rgb(97 227 186 / .55) 55%); background-size: 100% 100%; background-repeat: no-repeat; color: inherit; }
+  .ad.is-playing .ad-step { animation: ad-in .6s var(--ease-out-soft) both; animation-delay: var(--d); }
+  .ad.is-playing mark { animation: ad-mark 1s var(--ease-out-soft) .9s both; }
+  @keyframes ad-in { from { transform: translateX(-8px); } to { transform: none; } }
+  @keyframes ad-mark { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+  @media (prefers-reduced-motion: reduce) { [data-ad-replay] { display: none; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ad]').forEach((el) => {
+    const play = () => { el.classList.remove('is-playing'); void el.offsetWidth; el.classList.add('is-playing'); };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { play(); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(el);
+    el.querySelector('[data-ad-replay]')?.addEventListener('click', play);
+  });
+</script>

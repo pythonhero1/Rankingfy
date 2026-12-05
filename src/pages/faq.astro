@@ -1,0 +1,29 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+const sections = [
+  { h: 'Working with us', id: 'working', faqs: [
+    { q: 'Where is Rankingfy based?', a: 'We serve businesses across London, the rest of the UK and internationally. We publish office details only once they are verified. Most work runs remotely.' },
+    { q: 'What happens after I request an audit?', a: 'A person reviews your website and goal, then replies with an initial view and either questions, a suggested scope or a recommendation for a short call.' },
+    { q: 'Do you need access to our accounts?', a: 'Read access to Search Console and analytics helps us give accurate advice. You stay the owner of every account.' },
+    { q: 'What do we own at the end?', a: 'Everything we produce for you: reports, content, documentation and data exports.' },
+  ] },
+  { h: 'Results and expectations', id: 'results', faqs: [
+    { q: 'Do you guarantee rankings?', a: 'No. No one can guarantee rankings or AI citations. We commit to a transparent method, agreed KPIs and honest reporting.' },
+    { q: 'How long does SEO take?', a: 'Technical fixes can show effects within weeks; competitive rankings usually take months. We give expectations per page group after the baseline.' },
+    { q: 'Can you show case studies?', a: 'We publish results only with written client approval, a baseline, dates and the work done. Our sample audit shows our method in the meantime.' },
+  ] },
+  { h: 'AI search', id: 'ai', faqs: [
+    { q: 'Can you get us mentioned in ChatGPT or Google AI answers?', a: 'We improve the factors that make content citable and measure sampled appearances. We can’t control or guarantee what any AI system says.' },
+    { q: 'Is AI search replacing SEO?', a: 'AI features rely on the same foundations as search: crawlable, helpful, reliable content. Good SEO remains the starting point.' },
+  ] },
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sections.flatMap((s) => s.faqs).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="FAQ: working with Rankingfy" description="Answers to common questions about working with Rankingfy: process, access, timelines, results, pricing and AI search." breadcrumbs={[{ label: 'FAQ', href: '/faq/' }]} schema={schema}>
+  <PageHero eyebrow="FAQ" title="Straight answers to common questions" lede="If your question isn’t here, send it with your audit request or through the contact form." cta={null} secondary={{ label: 'Contact us', href: '/contact/' }} />
+  {sections.map((s) => <FaqList faqs={s.faqs} heading={s.h} id={s.id} />)}
+  <CtaBand />
+</Base>

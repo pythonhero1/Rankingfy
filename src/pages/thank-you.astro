@@ -1,0 +1,44 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+<Base title="Thank you" description="Thank you for contacting Rankingfy. Your request has been received and a person will review it and reply by email." noindex>
+  <section class="surface-paper section">
+    <div class="wrap max-w-2xl text-center">
+      <svg class="mx-auto" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#61E3BA" fill-opacity=".2"/><path d="M20 33l8 8 16-17" fill="none" stroke="#0F7A5A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1 class="display-l mt-6" data-ty-title>Thank you. We’ve received your request.</h1>
+      <p class="lede mt-5 mx-auto" data-ty-body>A person will review it and reply by email. If anything is urgent, mention it when we reply.</p>
+      <p class="mt-4 text-sm muted" data-ty-ref hidden>Reference: <code></code></p>
+      <div class="flex flex-wrap justify-center gap-3 mt-8">
+        <a href="/" class="btn btn-primary">Return to homepage</a>
+        <a href="/results/sample-seo-audit/" class="btn btn-ghost">Read the sample audit</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { track } from '@/lib/analytics';
+  const params = new URLSearchParams(location.search);
+  const type = params.get('type');
+  const ref = params.get('ref');
+  if (type === 'newsletter') {
+    document.querySelector('[data-ty-title]')!.textContent = 'You’re subscribed.';
+    document.querySelector('[data-ty-body]')!.textContent = 'The next issue will arrive in your inbox. You can unsubscribe from any issue.';
+  } else if (type === 'contact') {
+    document.querySelector('[data-ty-title]')!.textContent = 'Thanks, your message is with us.';
+  }
+  if (ref && /^[a-zA-Z0-9-]{8,64}$/.test(ref)) {
+    const el = document.querySelector<HTMLElement>('[data-ty-ref]')!;
+    el.querySelector('code')!.textContent = ref.slice(0, 8);
+    el.hidden = false;
+  }
+  // Conversion fires once per lead ID, only after a confirmed server success recorded by the form.
+  try {
+    const last = JSON.parse(sessionStorage.getItem('rf_last_lead') || 'null');
+    const fired: string[] = JSON.parse(sessionStorage.getItem('rf_fired') || '[]');
+    if (last && last.leadId === ref && !fired.includes(ref!)) {
+      if (track('lead_submitted', { lead_id: ref!, form_type: last.formType, source: last.source, stage: 'received' })) {
+        sessionStorage.setItem('rf_fired', JSON.stringify([...fired, ref]));
+      }
+    }
+  } catch { /* noop */ }
+</script>

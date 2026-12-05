@@ -1,0 +1,40 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+const stages = [
+  { s: 'Discover', w: 'Weeks 1–2', d: 'Goals, markets, competitors and data access. We record the baseline before changing anything.', out: ['Agreed brief and KPIs', 'Baseline snapshot', 'Access checklist'] },
+  { s: 'Diagnose', w: 'Weeks 2–4', d: 'Technical, content, local and AI-answer analysis against real search demand.', out: ['Findings with evidence', 'Opportunity sizing', 'Risks and constraints'] },
+  { s: 'Plan', w: 'Week 4', d: 'Findings scored by impact and effort and sequenced into a plan your team can deliver.', out: ['90-day roadmap', 'Ticket-ready requirements', 'Content briefs'] },
+  { s: 'Implement', w: 'Ongoing', d: 'We ship changes with you or for you: fixes, content, outreach and QA.', out: ['Shipped changes log', 'Release QA notes', 'Published content'] },
+  { s: 'Measure', w: 'Monthly', d: 'Organic, local and sampled AI visibility reported against enquiries and pipeline.', out: ['Monthly report', 'Review call', 'Quarterly strategy review'] },
+];
+---
+<Base title="Our approach to SEO and AI search" description="How Rankingfy runs SEO and AI search campaigns: discover, diagnose, plan, implement and measure, with clear outputs at every stage."
+  breadcrumbs={[{ label: 'Approach', href: '/approach/' }]}>
+  <PageHero eyebrow="Our approach" title="A clear process with outputs you keep"
+    lede="Five stages, each ending in something concrete. You always know what we’re working on, why it matters and how we’ll know if it worked." />
+  <section class="surface-white section" aria-labelledby="st-h">
+    <div class="wrap">
+      <h2 id="st-h" class="visually-hidden">Stages</h2>
+      <ol class="space-y-4">
+        {stages.map((st, i) => (
+          <li class="grid lg:grid-cols-[5rem_1fr_1fr] gap-4 lg:gap-8 card p-6 sm:p-8">
+            <span class="font-display text-5xl text-[var(--color-electric-ink)]">{i + 1}</span>
+            <div><h3 class="text-2xl">{st.s} <span class="text-sm font-medium muted ml-2">{st.w}</span></h3><p class="muted mt-2">{st.d}</p></div>
+            <div class="rounded-2xl bg-[var(--color-paper)] p-5"><p class="text-sm font-semibold">You receive</p><ul class="mt-2 space-y-1 text-[0.95rem]">{st.out.map((o) => <li class="flex gap-2"><span class="text-[var(--color-mint-ink)]" aria-hidden="true">✓</span>{o}</li>)}</ul></div>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-6 text-sm muted">Timings are typical for a mid-sized site and vary with scope, access and your team’s capacity.</p>
+    </div>
+  </section>
+  <section class="surface-deep section-tight" aria-labelledby="rep-h">
+    <div class="wrap grid md:grid-cols-3 gap-6">
+      <div><h2 id="rep-h" class="display-s">Reporting</h2><p class="text-[var(--color-mist)] mt-3">Every report answers three questions: what changed, why, and what we’re doing next.</p></div>
+      <div class="rounded-2xl border border-[var(--color-line-dark)] p-6"><h3 class="text-lg">Stage names we use</h3><p class="text-[var(--color-mist)] text-sm mt-2">Leads move through <strong class="text-white">received → qualified → booked → proposal → won</strong>, so search performance links to real pipeline.</p></div>
+      <div class="rounded-2xl border border-[var(--color-line-dark)] p-6"><h3 class="text-lg">Handover</h3><p class="text-[var(--color-mist)] text-sm mt-2">If we part ways, you get documentation, data exports and access returned, with a handover call.</p></div>
+    </div>
+  </section>
+  <CtaBand secondary={{ label: 'See pricing models', href: '/pricing/' }} />
+</Base>

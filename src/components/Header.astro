@@ -1,0 +1,173 @@
+---
+import Logo from './Logo.astro';
+import { NAV, PRIMARY_CTA } from '@/data/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => href !== '/' && path.startsWith(href);
+---
+<header class="surface-dark sticky top-0 z-50 border-b border-[var(--color-line-dark)]" data-site-header>
+  <div class="wrap flex items-center justify-between gap-6 h-[4.25rem]">
+    <a href="/" class="shrink-0 text-white" aria-label="Rankingfy home"><Logo /></a>
+
+    <nav aria-label="Main" class="hidden xl:block" data-desktop-nav>
+      <ul class="flex items-center gap-1">
+        {NAV.map((item, i) => (
+          <li class="relative" data-dd>
+            <div class="flex items-center rounded-full hover:bg-white/5">
+              <a href={item.href}
+                 class={`pl-3.5 pr-1 py-2 text-[0.94rem] font-medium ${isActive(item.href) ? 'text-white' : 'text-[var(--color-mist)] hover:text-white'}`}
+                 aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+              <button type="button" class="dd-toggle grid place-items-center w-8 h-8 rounded-full text-[var(--color-mist)] hover:text-white"
+                aria-expanded="false" aria-controls={`dd-${i}`} aria-label={`${item.label} menu`}>
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <div id={`dd-${i}`} class={`dd-panel absolute top-full pt-3 ${i === 0 ? 'left-0' : i >= NAV.length - 2 ? 'right-0' : 'left-1/2 -translate-x-1/2'}`} hidden>
+              <div class="rounded-2xl border border-[var(--color-line-dark)] bg-[var(--color-deep)] shadow-2xl shadow-black/40 p-6 flex gap-8">
+                {item.groups.map((g) => (
+                  <div class="min-w-[12.5rem]">
+                    <p class="text-xs uppercase tracking-[0.08em] text-[var(--color-mint)] font-semibold mb-3 min-h-[1rem]">{g.heading}</p>
+                    <ul class="space-y-0.5">
+                      {g.links.map((l) => (
+                        <li>
+                          <a href={l.href} class="block rounded-lg px-2.5 py-1.5 -mx-2.5 text-[0.93rem] text-white/90 hover:bg-white/6 hover:text-white">
+                            {l.label}
+                            {l.note && <span class="block text-xs text-[var(--color-mist)] mt-0.5">{l.note}</span>}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={PRIMARY_CTA.href} class="btn btn-primary btn-sm hidden sm:inline-flex">{PRIMARY_CTA.label}</a>
+      <a href="#footer-nav" class="xl:hidden btn btn-ghost btn-sm" data-menu-open aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Menu
+      </a>
+    </div>
+  </div>
+
+  <dialog class="menu-sheet surface-dark" aria-label="Site menu" data-menu-sheet>
+    <div class="flex items-center justify-between h-[4.25rem] px-5 border-b border-[var(--color-line-dark)] sticky top-0 bg-[var(--color-midnight)] z-10">
+      <Logo />
+      <button type="button" class="btn btn-ghost btn-sm" data-menu-close>Close <span aria-hidden="true">✕</span></button>
+    </div>
+    <nav aria-label="Main (mobile)" class="px-5 pb-28 pt-2">
+      {NAV.map((item) => (
+        <details class="border-b border-[var(--color-line-dark)] group">
+          <summary class="flex items-center justify-between py-4 text-lg font-semibold cursor-pointer list-none">
+            {item.label}
+            <svg class="transition-transform group-open:rotate-180" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </summary>
+          <div class="pb-4 space-y-4">
+            <a href={item.href} class="block text-[var(--color-mint)] font-medium">{item.label} overview →</a>
+            {item.groups.map((g) => (
+              <div>
+                {g.heading && <p class="text-xs uppercase tracking-[0.08em] text-[var(--color-mist)] font-semibold mb-1.5">{g.heading}</p>}
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+                  {g.links.map((l) => <li><a href={l.href} class="block py-2 text-white/90">{l.label}</a></li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+      <ul class="py-4 space-y-1 text-white/90">
+        <li><a class="block py-2" href="/approach/">Our approach</a></li>
+        <li><a class="block py-2" href="/pricing/">Pricing</a></li>
+        <li><a class="block py-2" href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="fixed bottom-0 inset-x-0 p-4 bg-[var(--color-midnight)] border-t border-[var(--color-line-dark)]">
+      <a href={PRIMARY_CTA.href} class="btn btn-primary w-full">{PRIMARY_CTA.label}</a>
+    </div>
+  </dialog>
+</header>
+
+<style>
+  .menu-sheet { position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; overflow-y: auto; }
+  .menu-sheet::backdrop { background: rgb(10 19 36 / 0.6); }
+  .menu-sheet[open] { animation: sheet-in 0.28s var(--ease-out-soft); }
+  @keyframes sheet-in { from { transform: translateY(12px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+  .dd-panel:not([hidden]) > div { animation: fade-up 0.18s var(--ease-out-soft); }
+  summary::-webkit-details-marker { display: none; }
+</style>
+
+<script>
+  // Desktop disclosure dropdowns: click/Enter/Space toggle, ArrowDown opens and focuses first link,
+  // Escape closes and returns focus to the toggle, focus leaving or outside click closes.
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-desktop-nav] [data-dd]'));
+  const closeAll = (except?: HTMLElement) => {
+    items.forEach((li) => {
+      if (li === except) return;
+      li.querySelector('.dd-toggle')?.setAttribute('aria-expanded', 'false');
+      li.querySelector<HTMLElement>('.dd-panel')?.setAttribute('hidden', '');
+    });
+  };
+  items.forEach((li) => {
+    const btn = li.querySelector<HTMLButtonElement>('.dd-toggle')!;
+    const panel = li.querySelector<HTMLElement>('.dd-panel')!;
+    const links = () => Array.from(panel.querySelectorAll<HTMLAnchorElement>('a'));
+    const open = (focusFirst = false) => {
+      closeAll(li);
+      btn.setAttribute('aria-expanded', 'true');
+      panel.removeAttribute('hidden');
+      if (focusFirst) links()[0]?.focus();
+    };
+    const close = (restore = false) => {
+      btn.setAttribute('aria-expanded', 'false');
+      panel.setAttribute('hidden', '');
+      if (restore) btn.focus();
+    };
+    btn.addEventListener('click', () => (btn.getAttribute('aria-expanded') === 'true' ? close() : open()));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); open(true); }
+    });
+    panel.addEventListener('keydown', (e) => {
+      const list = links();
+      const idx = list.indexOf(document.activeElement as HTMLAnchorElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); list[(idx + 1) % list.length]?.focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); list[(idx - 1 + list.length) % list.length]?.focus(); }
+      if (e.key === 'Home') { e.preventDefault(); list[0]?.focus(); }
+      if (e.key === 'End') { e.preventDefault(); list[list.length - 1]?.focus(); }
+    });
+    li.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { e.preventDefault(); close(true); }
+    });
+    li.addEventListener('focusout', (e) => {
+      if (!li.contains(e.relatedTarget as Node | null)) close();
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-desktop-nav] [data-dd]')) closeAll();
+  });
+
+  // Mobile sheet: native <dialog> gives a focus-contained modal and Escape handling; restore focus on close.
+  const opener = document.querySelector<HTMLAnchorElement>('[data-menu-open]');
+  const sheet = document.querySelector<HTMLDialogElement>('[data-menu-sheet]');
+  const closer = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+  if (opener && sheet && typeof sheet.showModal === 'function') {
+    opener.setAttribute('role', 'button');
+    opener.setAttribute('aria-expanded', 'false');
+    opener.addEventListener('click', (e) => {
+      e.preventDefault();
+      sheet.showModal();
+      opener.setAttribute('aria-expanded', 'true');
+      closer?.focus();
+    });
+    opener.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); opener.click(); } });
+    closer?.addEventListener('click', () => sheet.close());
+    sheet.addEventListener('close', () => { opener.setAttribute('aria-expanded', 'false'); opener.focus(); });
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+    // Close the sheet when navigating to an in-page anchor
+    sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => sheet.close()));
+    window.matchMedia('(min-width: 1280px)').addEventListener('change', (m) => { if (m.matches && sheet.open) sheet.close(); });
+  }
+</script>

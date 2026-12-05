@@ -1,0 +1,127 @@
+---
+import { GOALS, MARKETS } from '@/lib/lead';
+interface Props {
+  id?: string;
+  source: string;
+  heading?: string;
+  intro?: string;
+  defaultGoal?: string;
+  defaultMarket?: string;
+  submitLabel?: string;
+  websiteHint?: string;
+  detailsLabel?: string;
+  detailsHint?: string;
+  tone?: 'light' | 'dark';
+}
+const {
+  id = 'audit-form', source, heading = 'Request an SEO audit',
+  intro = 'Two short steps. A person reviews every request and replies with next steps or questions.',
+  defaultGoal = '', defaultMarket = '', submitLabel = 'Submit audit request',
+  websiteHint = 'The site or section you want reviewed.', detailsLabel = 'Anything we should know? (optional)',
+  detailsHint = 'Recent changes, priority pages, competitors you watch, or the question you want answered.', tone = 'light',
+} = Astro.props;
+const f = (k: string) => `${id}-${k}`;
+---
+<form id={id} action="/api/lead/" method="post" data-lead-form data-form-type="audit" data-source={source}
+  class={`lead-form on-light rounded-3xl p-6 sm:p-8 ${tone === 'dark' ? 'bg-white text-[var(--color-ink)] shadow-2xl shadow-black/30' : 'bg-white border border-[var(--color-line-light)] shadow-xl shadow-[#19253a]/5'}`}
+  aria-labelledby={f('title')}>
+  <div class="flex items-start justify-between gap-4">
+    <h2 id={f('title')} class="text-[length:var(--text-step-2)]">{heading}</h2>
+    <div class="progress shrink-0 text-right" aria-live="polite">
+      <span data-progress class="text-sm font-semibold text-[var(--color-ink-soft)]">Two steps</span>
+      <span class="block mt-1.5 h-1.5 w-24 rounded-full bg-[var(--color-paper-2)] overflow-hidden"><span class="block h-full bg-[var(--color-electric)] rounded-full transition-[width] duration-300" style="width: var(--progress, 100%)"></span></span>
+    </div>
+  </div>
+  <p class="mt-2 text-[0.95rem] text-[var(--color-ink-soft)]">{intro}</p>
+
+  <div data-error-summary role="alert" class="mt-4 rounded-xl border border-[#b42318] bg-[#fef3f2] text-[#7a271a] p-3 text-sm" hidden></div>
+
+  <input type="hidden" name="formType" value="audit" />
+  <input type="hidden" name="source" value={source} />
+  <input type="hidden" name="leadId" value="" />
+  <input type="hidden" name="startedAt" value="" />
+  <input type="hidden" name="attribution" value="" />
+  <div class="visually-hidden" aria-hidden="true">
+    <label for={f('fax')}>Leave this field empty</label>
+    <input id={f('fax')} name="fax" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <fieldset data-step="1" class="mt-6 space-y-5">
+    <legend class="text-sm font-semibold uppercase tracking-[0.08em] text-[var(--color-electric-ink)] mb-1 outline-none">1 · Website and goal</legend>
+    <div class="field">
+      <label for={f('website')}>Website</label>
+      <p class="hint" id={f('website-hint')}>{websiteHint}</p>
+      <input id={f('website')} name="website" type="text" inputmode="url" autocomplete="url" required class="input"
+        placeholder="yourcompany.co.uk" aria-describedby={`${f('website-hint')} ${f('website-err')}`} />
+      <p id={f('website-err')} class="field-error" data-error-for="website" hidden></p>
+    </div>
+    <div class="field">
+      <label for={f('goal')}>Main goal</label>
+      <select id={f('goal')} name="goal" required class="input" aria-describedby={f('goal-err')}>
+        <option value="" selected={!defaultGoal}>Choose one</option>
+        {GOALS.map(([k, l]) => <option value={k} selected={k === defaultGoal}>{l}</option>)}
+      </select>
+      <p id={f('goal-err')} class="field-error" data-error-for="goal" hidden></p>
+    </div>
+    <div class="field">
+      <label for={f('details')}>{detailsLabel}</label>
+      <p class="hint" id={f('details-hint')}>{detailsHint}</p>
+      <textarea id={f('details')} name="details" rows="3" maxlength="1500" class="input" aria-describedby={`${f('details-hint')} ${f('details-err')}`}></textarea>
+      <p id={f('details-err')} class="field-error" data-error-for="details" hidden></p>
+    </div>
+    <div data-only-step="1" hidden>
+      <button type="button" class="btn btn-primary w-full sm:w-auto" data-next>Continue to contact details <span aria-hidden="true">→</span></button>
+    </div>
+  </fieldset>
+
+  <fieldset data-step="2" class="mt-6 space-y-5">
+    <legend class="text-sm font-semibold uppercase tracking-[0.08em] text-[var(--color-electric-ink)] mb-1 outline-none">2 · Contact and market</legend>
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div class="field">
+        <label for={f('name')}>Your name</label>
+        <input id={f('name')} name="name" type="text" autocomplete="name" required class="input" aria-describedby={f('name-err')} />
+        <p id={f('name-err')} class="field-error" data-error-for="name" hidden></p>
+      </div>
+      <div class="field">
+        <label for={f('email')}>Work email</label>
+        <input id={f('email')} name="email" type="email" autocomplete="email" required class="input" aria-describedby={f('email-err')} />
+        <p id={f('email-err')} class="field-error" data-error-for="email" hidden></p>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div class="field">
+        <label for={f('company')}>Company <span class="font-normal text-[var(--color-ink-soft)]">(optional)</span></label>
+        <input id={f('company')} name="company" type="text" autocomplete="organization" class="input" />
+      </div>
+      <div class="field">
+        <label for={f('market')}>Main market</label>
+        <select id={f('market')} name="market" required class="input" aria-describedby={f('market-err')}>
+          <option value="" selected={!defaultMarket}>Choose one</option>
+          {MARKETS.map(([k, l]) => <option value={k} selected={k === defaultMarket}>{l}</option>)}
+        </select>
+        <p id={f('market-err')} class="field-error" data-error-for="market" hidden></p>
+      </div>
+    </div>
+    <div class="field">
+      <div class="flex gap-3 items-start">
+        <input id={f('consent')} name="consent" value="yes" type="checkbox" required class="mt-1 size-5 shrink-0 accent-[var(--color-electric-ink)]" aria-describedby={f('consent-err')} />
+        <label for={f('consent')} class="!font-normal text-[0.92rem] !mb-0">Rankingfy may contact me about this request. My details are used only to respond and are never sent to analytics.</label>
+      </div>
+      <p id={f('consent-err')} class="field-error" data-error-for="consent" hidden></p>
+    </div>
+    <div class="flex flex-wrap gap-3 items-center">
+      <button type="button" class="btn btn-ghost" data-back data-only-step="2" hidden><span aria-hidden="true">←</span> Back</button>
+      <button type="submit" class="btn btn-primary" data-submit>{submitLabel}</button>
+    </div>
+  </fieldset>
+  <div data-form-status role="status" aria-live="polite" class="mt-4 text-sm"></div>
+</form>
+
+<style>
+  .lead-form fieldset[hidden] { display: none; }
+</style>
+
+<script>
+  import { initLeadForms } from '@/lib/form-controller';
+  initLeadForms();
+</script>

@@ -1,0 +1,34 @@
+---
+const FLOWS: Record<string, { title: string; nodes: [string, string][] }> = {
+  pipeline: { title: 'From demand to enquiry', nodes: [['Demand', 'What people search'], ['Pages', 'The right page per intent'], ['Authority', 'Reasons to trust it'], ['Enquiries', 'Measured outcome']] },
+  content: { title: 'From question to cited page', nodes: [['Question', 'Real search demand'], ['Brief', 'Angle, sources, structure'], ['Page', 'Expert, extractable answer'], ['Citation', 'Clicks and mentions']] },
+  authority: { title: 'How authority is earned', nodes: [['Asset', 'Data, tool or expertise'], ['Outreach', 'Relevant publications'], ['Coverage', 'Editorial links and mentions'], ['Trust', 'Stronger priority pages']] },
+  commerce: { title: 'Catalogue to revenue', nodes: [['Categories', 'Demand-led structure'], ['Filters', 'Index only what helps'], ['Products', 'Clean data and variants'], ['Revenue', 'Tracked by category']] },
+  international: { title: 'One market at a time', nodes: [['Market', 'Demand and fit'], ['Locale', 'Language and terms'], ['URLs', 'Structure per market'], ['Hreflang', 'Right version shown']] },
+  report: { title: 'From data to decision', nodes: [['Data', 'Search, analytics, CRM'], ['Insight', 'What changed and why'], ['Decision', 'What we do next'], ['Action', 'Shipped and tracked']] },
+  migration: { title: 'Migration without the drop', nodes: [['Benchmark', 'Snapshot before'], ['Map', 'Every URL redirected'], ['Launch', 'Live QA'], ['Monitor', 'Against benchmark']] },
+  paid: { title: 'Paid search that informs SEO', nodes: [['Query', 'Buying intent'], ['Ad', 'Message tested'], ['Landing page', 'Matched promise'], ['Qualified lead', 'Measured at outcome']] },
+  cro: { title: 'Evidence before change', nodes: [['Visit', 'Where people arrive'], ['Friction', 'Where they stall'], ['Test', 'Controlled change'], ['Conversion', 'Proven uplift or lesson']] },
+  audit: { title: 'What an audit produces', nodes: [['Crawl', 'Every reachable URL'], ['Findings', 'Issues with evidence'], ['Priority', 'Impact × effort'], ['Roadmap', 'Owners and order']] },
+};
+interface Props { type: string }
+const flow = FLOWS[Astro.props.type] ?? FLOWS.pipeline;
+---
+<figure class="rounded-3xl surface-dark border border-[var(--color-line-dark)] p-6 sm:p-8 data-grid-bg" aria-labelledby="fg-cap">
+  <figcaption id="fg-cap" class="font-semibold text-white">{flow.title}</figcaption>
+  <ol class="fg mt-8 grid gap-3 sm:grid-cols-4">
+    {flow.nodes.map(([n, d], i) => (
+      <li class="fg-node relative rounded-2xl p-4 border" style={`--i:${i}`}>
+        <span class="block text-[0.7rem] text-[var(--color-mist)]">0{i + 1}</span>
+        <span class="block font-semibold text-white mt-0.5">{n}</span>
+        <span class="block text-[0.8rem] text-[var(--color-mist)] mt-1">{d}</span>
+      </li>
+    ))}
+  </ol>
+</figure>
+<style>
+  .fg-node { border-color: rgb(255 255 255 / .12); background: rgb(255 255 255 / .04); }
+  .fg-node:last-child { border-color: rgb(97 227 186 / .5); background: rgb(97 227 186 / .1); }
+  .fg-node:not(:last-child)::after { content: '→'; position: absolute; color: var(--color-electric); right: -0.75rem; top: 50%; transform: translate(50%, -50%); font-weight: 700; z-index: 1; }
+  @media (max-width: 639px) { .fg-node:not(:last-child)::after { content: '↓'; right: 50%; top: auto; bottom: -0.75rem; transform: translate(50%, 50%); } }
+</style>

@@ -1,0 +1,761 @@
+- id: seo
+  title: SEO services built around the pages that earn revenue
+  navLabel: SEO
+  group: organic
+  metaTitle: SEO services for London, UK and international businesses
+  metaDescription: Rankingfy plans and delivers SEO campaigns that combine technical fixes, useful content and earned authority, measured against qualified enquiries and sales.
+  outcome: More of the right people finding you in organic search, landing on pages that answer their question and convert.
+  definition: Search engine optimisation is the practice of making a website easier to crawl, understand and trust, so it can appear for searches that matter to the business. It covers technical health, content relevance and the signals of authority that come from other sites.
+  graphic: pipeline
+  whoNeeds:
+    - Businesses whose best enquiries already come from search but plateaued
+    - Teams that publish regularly yet see little organic growth
+    - Companies entering a new service line, region or market
+    - Marketing leads who need one prioritised plan instead of scattered fixes
+  deliverables:
+    - title: Search demand map
+      detail: Queries grouped by intent and commercial value, mapped to existing or missing pages.
+    - title: Technical baseline
+      detail: Crawl, index and rendering checks with each issue tied to the pages it affects.
+    - title: Content plan
+      detail: Briefs for new and improved pages, written for the question behind the query.
+    - title: Authority plan
+      detail: Where links and mentions would genuinely help, and the assets that could earn them.
+    - title: Monthly report
+      detail: Visibility, traffic and conversions by page group, with what we did and what comes next.
+  process:
+    - title: Baseline
+      detail: Agree goals and KPIs, gain read access to analytics and Search Console, and record the starting point.
+    - title: Prioritise
+      detail: Score opportunities by likely impact, effort and dependency, then agree a 90-day plan.
+    - title: Ship
+      detail: Deliver fixes, content and outreach in sprints, working through your CMS or developers.
+    - title: Review
+      detail: Monthly review of what moved, what didn’t and why, then adjust the next sprint.
+  clientProvides:
+    - Read access to Google Search Console and analytics
+    - A named contact who can approve changes
+    - CMS or developer access, or time from your developers
+    - Knowledge of your customers, margins and priority services
+  measures:
+    - Non-brand organic clicks to priority page groups
+    - Organic conversions and qualified enquiries
+    - Index coverage of pages that should rank
+    - Share of priority queries with a top-ten result (tracked sample)
+  limits: Organic results respond over months, not days, and depend on competition and on how quickly changes are implemented. We forecast in ranges and explain the assumptions.
+  adjacent: [technical-seo, content-seo, link-building, seo-reporting]
+  resources: [/insights/technical-seo-audit-checklist/, /insights/seo-vs-aeo-vs-geo/, /tools/seo-roi-calculator/]
+  faqs:
+    - q: How long before SEO shows results?
+      a: Technical fixes can change crawling and indexing within weeks. Ranking and traffic changes for competitive queries usually take several months. We set expectations per page group after the baseline.
+    - q: Do you guarantee first-page rankings?
+      a: No. Nobody controls search engine rankings. We commit to the work, the method and transparent reporting.
+
+- id: technical-seo
+  title: Technical SEO that makes every important page eligible to rank
+  navLabel: Technical SEO
+  group: organic
+  metaTitle: Technical SEO services and audits
+  metaDescription: Technical SEO from Rankingfy covers crawling, rendering, indexing and eligibility, with fixes prioritised by the revenue of the pages they affect.
+  outcome: Search engines can find, render and keep the pages you care about, and waste less effort on the ones you don’t.
+  definition: Technical SEO is the work that lets search engines discover, render, index and correctly interpret a website. It includes site architecture, internal linking, status codes, canonicalisation, structured data, performance and JavaScript rendering.
+  graphic: technical
+  whoNeeds:
+    - Large or fast-changing sites where new pages are slow to appear in search
+    - JavaScript-heavy sites built on modern frameworks
+    - E-commerce sites with faceted navigation and many URL parameters
+    - Teams that have just migrated, redesigned or changed platform
+  deliverables:
+    - title: Crawl and render analysis
+      detail: Full crawl with and without JavaScript rendering, compared with what search engines report.
+    - title: Index coverage review
+      detail: Which pages are indexed, excluded or duplicated, and why.
+    - title: Prioritised fix list
+      detail: Each issue with affected URLs, impact, effort and acceptance criteria for developers.
+    - title: Structured data review
+      detail: Validation of existing markup and recommendations backed by visible page content.
+    - title: Developer support
+      detail: Ticket reviews, staging checks and release QA for SEO-sensitive changes.
+  process:
+    - title: Discover
+      detail: Crawl the site, review Search Console, sitemaps and, where available, server logs.
+    - title: Render
+      detail: Compare raw HTML with rendered output for key templates.
+    - title: Index
+      detail: Explain coverage gaps and duplicate clusters by template.
+    - title: Eligibility
+      detail: Check structured data, page experience and snippet controls that affect how results display.
+  clientProvides:
+    - Search Console access and, ideally, server log samples
+    - Access to a staging environment
+    - A developer or ticketing contact
+  measures:
+    - Share of priority URLs indexed
+    - Crawl requests to low-value URLs over time
+    - Template-level Core Web Vitals in field data where available
+    - Time from publication to indexing for new pages
+  limits: Some fixes depend on platform constraints or developer capacity. We flag these early and suggest workable alternatives.
+  adjacent: [seo-audit, seo-migrations, enterprise-seo, ecommerce-seo]
+  resources: [/insights/technical-seo-audit-checklist/, /results/sample-seo-audit/, /insights/seo-migration-checklist/]
+  faqs:
+    - q: Do you need developer access?
+      a: Not always. We can write tickets for your team, but read access to a staging site makes QA much faster.
+    - q: Do you work with JavaScript frameworks?
+      a: Yes. We test rendered output template by template and recommend server or static rendering where it matters for discovery.
+
+- id: seo-audit
+  title: An SEO audit that tells you what to fix first
+  navLabel: SEO audit
+  group: organic
+  metaTitle: SEO audit service, scope and deliverables
+  metaDescription: What a Rankingfy SEO audit covers, what you receive, what we need from you and how findings are prioritised.
+  outcome: A clear, prioritised view of what is holding your search visibility back, and the order to fix it in.
+  definition: An SEO audit is a structured review of a website’s technical health, content and authority against the searches its customers make. A useful audit ends with a prioritised plan, not a long list of warnings.
+  graphic: audit
+  whoNeeds:
+    - Teams preparing a new SEO budget or agency brief
+    - Businesses that saw traffic fall and want to know why
+    - Sites planning a redesign or migration
+    - Owners who want an independent second opinion
+  deliverables:
+    - title: Executive summary
+      detail: The five to ten findings that matter most, in plain English.
+    - title: Technical findings
+      detail: Crawl, index, rendering and performance issues with affected URLs.
+    - title: Content and intent review
+      detail: Gaps and overlaps between your pages and what people search for.
+    - title: Authority snapshot
+      detail: How your link profile compares with the sites you compete with.
+    - title: Prioritised roadmap
+      detail: Impact, effort and owner for each recommendation.
+  process:
+    - title: Brief
+      detail: Agree scope, goals and markets, and get read access to data sources.
+    - title: Investigate
+      detail: Crawl, analyse data and review templates and priority pages.
+    - title: Prioritise
+      detail: Score findings by likely impact and effort.
+    - title: Walk-through
+      detail: Present findings and answer questions so your team can act.
+  clientProvides:
+    - Website address and any priority sections
+    - Read access to Search Console and analytics
+    - Context on recent changes, campaigns or migrations
+  measures:
+    - Findings accepted into your backlog
+    - Fixes shipped within the agreed period
+    - Change in index coverage and organic clicks for affected page groups
+  limits: An audit identifies and prioritises. Results come from implementing the changes, which we can help with or hand over.
+  adjacent: [technical-seo, seo-consulting, seo-migrations, seo-reporting]
+  resources: [/results/sample-seo-audit/, /insights/technical-seo-audit-checklist/, /seo-audit/]
+  faqs:
+    - q: Is the initial audit request free?
+      a: We review every request and reply with an initial view and the scope we’d suggest. Commercial terms for a full audit are agreed before any paid work starts.
+    - q: What does an audit look like?
+      a: See our illustrative sample audit. It uses a fictional site but shows the structure and depth of the real deliverable.
+
+- id: local-seo
+  title: Local SEO for Maps and organic visibility near your customers
+  navLabel: Local SEO
+  group: local-international
+  metaTitle: Local SEO services for Maps and local organic results
+  metaDescription: Local SEO from Rankingfy improves Maps and local organic visibility through accurate profiles, useful location pages, reviews practice and local relevance.
+  outcome: Nearby customers find an accurate, credible listing and a useful page, then call, visit or book.
+  definition: Local SEO improves how a business appears for searches with local intent, in both the Maps results and the standard organic results. Google says local results are mainly based on relevance, distance and prominence.
+  graphic: local
+  whoNeeds:
+    - Businesses that serve customers at a location or within a service area
+    - Multi-location brands with inconsistent listings
+    - Service businesses competing in dense urban areas such as London
+    - Firms whose Maps visibility doesn’t match their reputation
+  deliverables:
+    - title: Listing review
+      detail: Business profile accuracy, categories, services, hours and eligibility checks.
+    - title: Location page plan
+      detail: Pages with genuine local detail, not swapped place names.
+    - title: Citation clean-up
+      detail: Consistent business facts across important directories and data sources.
+    - title: Reviews practice
+      detail: A compliant process for asking for and responding to reviews.
+    - title: Local reporting
+      detail: Calls, direction requests and website clicks where the platform reports them.
+  process:
+    - title: Verify
+      detail: Confirm eligibility, address or service-area set-up and ownership of listings.
+    - title: Align
+      detail: Make business facts consistent across profile, site and directories.
+    - title: Build relevance
+      detail: Improve location and service pages with useful local content.
+    - title: Measure
+      detail: Track local actions and a sampled grid of local rankings.
+  clientProvides:
+    - Ownership or manager access to your business profiles
+    - Verified business facts, locations and opening hours
+    - Permission to contact customers for reviews, if you choose to
+  measures:
+    - Calls, direction requests and website visits from listings
+    - Sampled local ranking grid for priority searches
+    - Organic clicks to location pages
+  limits: Distance from the searcher is outside anyone’s control. We never create addresses or listings a business is not eligible for.
+  adjacent: [seo, content-seo, seo-reporting]
+  resources: [/insights/local-seo-checklist/, /locations/london/, /locations/uk/]
+  faqs:
+    - q: Can you get us into the Maps results without an address?
+      a: Service-area businesses can be listed without showing an address if they meet the platform’s guidelines. We never create virtual offices or false addresses.
+    - q: What’s the difference between Maps and organic results?
+      a: Maps results draw on business profile data and proximity. Organic results rank web pages. Both matter, and they need different work.
+
+- id: ecommerce-seo
+  title: E-commerce SEO for categories, products and the long tail
+  navLabel: E-commerce SEO
+  group: local-international
+  metaTitle: E-commerce SEO services for online retailers
+  metaDescription: Rankingfy’s e-commerce SEO improves category and product visibility with clean faceted navigation, product data and content that helps buyers compare.
+  outcome: More category and product pages found for buying searches, without crawl waste from filters and variants.
+  definition: E-commerce SEO adapts search optimisation to catalogue sites, where templates, filters, variants, stock changes and product data decide what search engines can find and how results display.
+  graphic: commerce
+  whoNeeds:
+    - Online retailers with large or changing catalogues
+    - Brands moving between e-commerce platforms
+    - Stores relying heavily on paid search and marketplaces
+    - Teams launching in new countries or currencies
+  deliverables:
+    - title: Category architecture
+      detail: Which category and filter combinations deserve indexable pages.
+    - title: Product template review
+      detail: Titles, descriptions, structured data, variants and out-of-stock handling.
+    - title: Merchant data alignment
+      detail: Consistency between product feeds, on-page data and structured data.
+    - title: Category content briefs
+      detail: Buying guidance that helps shoppers choose, placed where it helps.
+    - title: Commercial reporting
+      detail: Organic revenue and conversions by category, not just traffic.
+  process:
+    - title: Map the catalogue
+      detail: Group templates, filters and URL patterns.
+    - title: Decide indexability
+      detail: Agree rules for filters, sorting, pagination and variants.
+    - title: Improve templates
+      detail: Fix data and content at template level for scale.
+    - title: Grow categories
+      detail: Create or strengthen categories where demand justifies it.
+  clientProvides:
+    - Platform admin or developer access
+    - Product feed and analytics e-commerce data
+    - Margin or priority guidance by category
+  measures:
+    - Organic revenue and transactions by category
+    - Indexed product and category pages versus target
+    - Non-brand organic clicks to category pages
+  adjacent: [technical-seo, ecommerce-ppc, conversion-rate-optimisation, content-seo]
+  resources: [/insights/shopify-seo-checklist/, /platforms/, /industries/ecommerce/]
+  faqs:
+    - q: Which platforms do you work with?
+      a: Our platform guides cover Shopify, WooCommerce, WordPress, Wix, Magento (Adobe Commerce) and BigCommerce. We confirm specific integrations during scoping.
+
+- id: international-seo
+  title: International SEO that works market by market
+  navLabel: International SEO
+  group: local-international
+  metaTitle: International SEO, localisation and hreflang
+  metaDescription: International SEO from Rankingfy covers market selection, localisation, URL strategy, hreflang QA and per-market measurement.
+  outcome: Each target market sees a page written for it, in the right language, and search engines know which version to show.
+  definition: International SEO helps search engines serve the right language or regional version of a site to the right audience. It combines market research, URL structure, localisation and hreflang annotations.
+  graphic: international
+  whoNeeds:
+    - UK businesses expanding into Europe, North America or other markets
+    - International brands entering the UK
+    - Sites with several language versions that compete with each other
+  deliverables:
+    - title: Market selection
+      detail: Demand, competition and commercial fit by country and language.
+    - title: URL strategy
+      detail: Country domains, subdomains or subfolders, with trade-offs explained.
+    - title: Localisation briefs
+      detail: Local terminology and search behaviour, not just translation.
+    - title: Hreflang QA
+      detail: Validation of return links, language-region codes and canonicals.
+    - title: Per-market reporting
+      detail: Visibility, traffic and conversions per market and locale.
+  process:
+    - title: Select markets
+      detail: Prioritise by demand, competition and your ability to serve customers there.
+    - title: Structure
+      detail: Choose URL structure and a localisation workflow.
+    - title: Localise
+      detail: Adapt content and metadata with native-language review.
+    - title: Validate
+      detail: QA hreflang and canonicals before and after launch.
+  clientProvides:
+    - Target markets and commercial priorities
+    - Native-speaking reviewers or a translation partner
+    - Developer support for URL and hreflang changes
+  measures:
+    - Correct locale version shown in each market (sampled)
+    - Organic clicks and conversions per market
+    - Hreflang errors over time
+  limits: We only add hreflang where genuine alternate versions exist, and we recommend native review of all localised content.
+  adjacent: [technical-seo, content-seo, enterprise-seo, seo-reporting]
+  resources: [/locations/uk/, /insights/technical-seo-audit-checklist/]
+
+- id: enterprise-seo
+  title: Enterprise SEO that fits your governance and release cycles
+  navLabel: Enterprise SEO
+  group: organic
+  metaTitle: Enterprise SEO for large and complex websites
+  metaDescription: Enterprise SEO from Rankingfy for large sites, with template-level fixes, release QA, stakeholder reporting and governance that survives team changes.
+  outcome: Search requirements built into how large teams plan, build and release, so improvements stick.
+  definition: Enterprise SEO is SEO for organisations whose sites span many templates, teams, brands or markets. The work is as much about process and governance as about individual fixes.
+  graphic: pipeline
+  whoNeeds:
+    - Organisations with several product, content and engineering teams
+    - Sites with hundreds of thousands of URLs
+    - Groups managing multiple brands or country sites
+  deliverables:
+    - title: Template audit
+      detail: Issues analysed at template level so fixes scale.
+    - title: SEO requirements
+      detail: Acceptance criteria your product and engineering teams can work to.
+    - title: Release QA
+      detail: Pre-release checks for SEO-critical changes.
+    - title: Governance guide
+      detail: Who owns what, from redirects to structured data.
+    - title: Stakeholder reporting
+      detail: Dashboards and summaries for leadership and delivery teams.
+  process:
+    - title: Map
+      detail: Understand teams, systems and release processes.
+    - title: Prioritise
+      detail: Agree a backlog that fits roadmaps and capacity.
+    - title: Embed
+      detail: Add SEO checks to definition-of-done and QA.
+    - title: Report
+      detail: Share progress against agreed KPIs.
+  clientProvides:
+    - Access to backlog and release tooling
+    - Product and engineering points of contact
+    - Data access including server logs where possible
+  measures:
+    - SEO tickets shipped per quarter
+    - Regressions caught before release
+    - Organic performance by template and market
+  adjacent: [technical-seo, international-seo, seo-migrations, seo-reporting]
+  resources: [/insights/seo-migration-checklist/, /insights/technical-seo-audit-checklist/]
+
+- id: seo-consulting
+  title: SEO consulting for teams that want to do it in-house
+  navLabel: SEO consulting
+  group: organic
+  metaTitle: SEO consulting and advisory
+  metaDescription: Rankingfy SEO consulting gives in-house teams strategy, reviews and second opinions, without handing the work to an agency.
+  outcome: Your team makes better SEO decisions faster, with expert review when it matters.
+  definition: SEO consulting is advisory support. We help your team set strategy, review plans and changes and solve specific problems, while your team does the implementation.
+  graphic: report
+  whoNeeds:
+    - In-house marketers who want senior input
+    - Product teams planning changes with search impact
+    - Leaders who want an independent view of agency work
+  deliverables:
+    - title: Strategy sessions
+      detail: Structured working sessions on priorities and trade-offs.
+    - title: Reviews
+      detail: Written review of briefs, templates, migrations or reports.
+    - title: Training
+      detail: Practical sessions tailored to your site and team.
+    - title: On-call advice
+      detail: Answers to specific questions within the agreed scope.
+  process:
+    - title: Scope
+      detail: Agree the questions, cadence and format.
+    - title: Advise
+      detail: Hold sessions and write reviews.
+    - title: Equip
+      detail: Leave checklists and templates your team keeps.
+  clientProvides:
+    - A clear owner on your side
+    - Relevant data and context before sessions
+  measures:
+    - Decisions made and acted on
+    - Team confidence and capability (self-assessed)
+    - Outcomes of the changes reviewed
+  adjacent: [seo-audit, seo-reporting, technical-seo]
+  resources: [/insights/london-seo-agency-selection/, /approach/]
+
+- id: seo-migrations
+  title: SEO migrations planned so rankings move with you
+  navLabel: SEO migrations
+  group: organic
+  metaTitle: SEO migration planning and QA
+  metaDescription: Rankingfy plans and checks website migrations, from URL mapping and redirects to launch-day QA and post-launch monitoring.
+  outcome: A redesign, re-platform or domain change that keeps the search visibility you have earned.
+  definition: An SEO migration is any significant change to URLs, platform, domain, structure or templates. Without planning, search engines can lose track of pages and visibility can fall.
+  graphic: migration
+  whoNeeds:
+    - Teams changing e-commerce platform or CMS
+    - Brands merging sites or changing domain
+    - Redesigns that change navigation or URL structure
+  deliverables:
+    - title: Benchmark
+      detail: Pre-migration snapshot of rankings, traffic and indexed pages.
+    - title: URL map and redirects
+      detail: One-to-one redirect mapping with priority URLs checked manually.
+    - title: Staging QA
+      detail: Template, metadata, canonical and structured data checks before launch.
+    - title: Launch-day checks
+      detail: Live redirect testing, robots and sitemap verification.
+    - title: Post-launch monitoring
+      detail: Daily then weekly checks against the benchmark.
+  process:
+    - title: Plan
+      detail: Agree scope, timings and rollback criteria.
+    - title: Map
+      detail: Build and review redirect maps.
+    - title: Test
+      detail: QA staging and the launch itself.
+    - title: Monitor
+      detail: Track recovery and fix issues quickly.
+  clientProvides:
+    - Migration timeline and staging access
+    - Exports of current URLs and analytics
+    - A developer contact on launch day
+  measures:
+    - Redirect accuracy for priority URLs
+    - Organic clicks versus pre-migration benchmark
+    - Index coverage after launch
+  limits: Some short-term fluctuation is normal after a migration. Planning reduces risk but cannot remove it.
+  adjacent: [technical-seo, enterprise-seo, ecommerce-seo]
+  resources: [/insights/seo-migration-checklist/, /insights/technical-seo-audit-checklist/]
+
+- id: content-seo
+  title: Content SEO that answers what your customers ask
+  navLabel: Content SEO
+  group: organic
+  metaTitle: Content SEO strategy, briefs and optimisation
+  metaDescription: Content SEO from Rankingfy covers topic research, briefs, page improvements and editorial standards that help pages earn rankings and citations.
+  outcome: Pages that match search intent, show real expertise and give people a reason to choose you.
+  definition: Content SEO is planning, writing and improving pages so they answer real questions better than the alternatives. It connects keyword research with editorial quality and your actual expertise.
+  graphic: content
+  whoNeeds:
+    - Teams publishing without a clear search strategy
+    - Sites with many thin or overlapping pages
+    - Experts who struggle to turn knowledge into pages that rank
+  deliverables:
+    - title: Topic map
+      detail: Topics and questions grouped by intent and funnel stage.
+    - title: Content audit
+      detail: Keep, improve, merge or remove decisions for existing pages.
+    - title: Briefs
+      detail: Detailed briefs with angle, structure, sources and internal links.
+    - title: Optimisation
+      detail: Improvements to existing pages with measurable goals.
+    - title: Editorial standards
+      detail: Guidelines for expertise, sourcing and review.
+  process:
+    - title: Research
+      detail: Analyse demand, competitors and your existing content.
+    - title: Plan
+      detail: Prioritise topics by value and feasibility.
+    - title: Create
+      detail: Brief, write or edit with your subject experts.
+    - title: Refresh
+      detail: Review performance and update pages on a schedule.
+  clientProvides:
+    - Access to subject-matter experts for interviews or review
+    - Brand and compliance guidelines
+    - CMS access or a publishing contact
+  measures:
+    - Organic clicks and conversions to new or refreshed pages
+    - Queries per page and coverage of priority topics
+    - Citations in sampled AI answers for target questions
+  adjacent: [seo, link-building, digital-pr]
+  resources: [/insights/seo-vs-aeo-vs-geo/, /ai-search/aeo/]
+
+- id: link-building
+  title: Link building that earns references worth having
+  navLabel: Link building
+  group: authority
+  metaTitle: Link building services that follow search guidelines
+  metaDescription: Rankingfy link building earns relevant, editorial links through useful assets and outreach, following search engine spam policies.
+  outcome: Relevant sites reference you because you have something worth citing.
+  definition: Link building is the work of earning links from other websites. Search engines treat editorial links as signals of trust, and their spam policies prohibit buying links or schemes designed to manipulate rankings.
+  graphic: authority
+  whoNeeds:
+    - Sites with strong content but weak authority compared with competitors
+    - New sites entering established markets
+    - Brands with assets (data, tools, expertise) nobody has heard of
+  deliverables:
+    - title: Link gap analysis
+      detail: Where competitors earn links that you could reasonably earn too.
+    - title: Linkable assets
+      detail: Ideas and briefs for genuinely useful resources.
+    - title: Outreach
+      detail: Personalised outreach to relevant publications and sites.
+    - title: Reporting
+      detail: Every link earned, with relevance and the page it supports.
+  process:
+    - title: Analyse
+      detail: Review your link profile and competitors’.
+    - title: Create
+      detail: Develop or improve assets worth linking to.
+    - title: Reach out
+      detail: Contact relevant sites with a clear reason to care.
+    - title: Report
+      detail: Share results transparently, including what didn’t land.
+  clientProvides:
+    - Approval of assets and outreach messaging
+    - Access to experts, data or stories
+  measures:
+    - Relevant editorial links earned
+    - Referral traffic from earned links
+    - Ranking movement for pages supported
+  limits: We don’t buy links, use private networks or promise a fixed number of links.
+  adjacent: [digital-pr, content-seo, seo]
+  resources: [/insights/seo-vs-aeo-vs-geo/]
+
+- id: digital-pr
+  title: Digital PR that builds authority and brand demand
+  navLabel: Digital PR
+  group: authority
+  metaTitle: Digital PR for SEO and brand visibility
+  metaDescription: Digital PR from Rankingfy creates stories, data and expert commentary that earn coverage, links and mentions that AI answers can cite.
+  outcome: Coverage in publications your customers read, earning links and mentions that support search and AI visibility.
+  definition: Digital PR earns online coverage through newsworthy stories, original data and expert commentary. For search, its value comes from relevant links, brand mentions and growing brand search.
+  graphic: authority
+  whoNeeds:
+    - Brands with expertise or data journalists would value
+    - Businesses entering a market where they lack recognition
+    - Sites that need authority to compete for competitive terms
+  deliverables:
+    - title: Story ideation
+      detail: Angles tied to your expertise and audience.
+    - title: Data campaigns
+      detail: Original analysis with transparent methodology.
+    - title: Expert commentary
+      detail: Reactive comment opportunities matched to your spokespeople.
+    - title: Coverage report
+      detail: Coverage, links and mentions with context.
+  process:
+    - title: Ideate
+      detail: Shortlist stories with you.
+    - title: Produce
+      detail: Research, write and design assets.
+    - title: Pitch
+      detail: Targeted outreach to relevant journalists.
+    - title: Report
+      detail: Share results and learnings.
+  clientProvides:
+    - Spokespeople and sign-off on comment
+    - Access to data you’re able to share
+  measures:
+    - Relevant coverage and links
+    - Brand search demand over time
+    - Mentions in sampled AI answers
+  limits: Journalists decide what they cover. We set expectations campaign by campaign.
+  adjacent: [link-building, content-seo, geo]
+  resources: [/ai-search/geo/]
+
+- id: white-label-seo
+  title: White label SEO delivery for agencies
+  navLabel: White label SEO
+  group: growth
+  metaTitle: White label SEO for agencies
+  metaDescription: Rankingfy provides white label SEO delivery for agencies, with clear scopes, your branding on deliverables and transparent processes.
+  outcome: Your agency offers dependable SEO to clients without building a full in-house team.
+  definition: White label SEO is SEO work delivered by one agency under another agency’s brand. Your agency owns the client relationship and we deliver agreed work behind the scenes.
+  graphic: report
+  whoNeeds:
+    - Web design and branding agencies whose clients ask for SEO
+    - Marketing agencies with overflow or specialist needs
+  deliverables:
+    - title: Audits and roadmaps
+      detail: Delivered under your brand.
+    - title: Ongoing delivery
+      detail: Technical, content and reporting work to an agreed scope.
+    - title: Reporting templates
+      detail: Branded reports you can send to clients.
+    - title: Partner support
+      detail: Help with scoping and pre-sales questions.
+  process:
+    - title: Agree terms
+      detail: Scope, responsibilities and communication rules.
+    - title: Onboard
+      detail: Access, briefs and branding.
+    - title: Deliver
+      detail: Work to agreed timelines.
+    - title: Review
+      detail: Regular partner check-ins.
+  clientProvides:
+    - Client briefs and access
+    - Brand templates
+    - A partner contact
+  measures:
+    - Delivery against agreed scope and deadlines
+    - Client outcomes per agreed KPIs
+  adjacent: [seo-audit, seo-reporting, technical-seo]
+  resources: [/approach/, /pricing/]
+
+- id: google-ads
+  title: Google Ads management that works with your SEO
+  navLabel: Google Ads
+  group: growth
+  metaTitle: Google Ads management alongside SEO
+  metaDescription: Rankingfy manages Google Ads with SEO in mind, using paid data to test messages and cover queries organic search cannot yet reach.
+  outcome: Paid search that captures demand now, informs SEO priorities and avoids paying for clicks you already win organically.
+  definition: Google Ads is Google’s paid advertising platform. Managed alongside SEO, it fills gaps while organic visibility grows and gives fast data on what messages convert.
+  graphic: paid
+  whoNeeds:
+    - Businesses that need enquiries while SEO builds
+    - Teams that want to test landing pages and offers quickly
+    - Advertisers unsure whether paid and organic overlap
+  deliverables:
+    - title: Account review
+      detail: Structure, tracking, search terms and wasted spend.
+    - title: Campaign build
+      detail: Campaigns, keywords and ads matched to landing pages.
+    - title: Conversion tracking
+      detail: Measured at qualified outcome where possible.
+    - title: Paid and organic overlap
+      detail: Where paid and organic should support each other.
+  process:
+    - title: Audit
+      detail: Review current account and tracking.
+    - title: Build
+      detail: Set up or restructure campaigns.
+    - title: Optimise
+      detail: Test bids, queries and ads.
+    - title: Report
+      detail: Cost per qualified lead and pipeline.
+  clientProvides:
+    - Account access and billing ownership
+    - Approved budgets and targeting
+    - Lead quality feedback
+  measures:
+    - Cost per qualified lead
+    - Conversion rate by campaign
+    - Share of paid queries also won organically
+  limits: Budgets and targeting are always approved by you. Ad spend is billed directly to your account.
+  adjacent: [ecommerce-ppc, conversion-rate-optimisation, seo-reporting]
+  resources: [/tools/seo-roi-calculator/]
+
+- id: ecommerce-ppc
+  title: E-commerce PPC for profitable product search
+  navLabel: E-commerce PPC
+  group: growth
+  metaTitle: E-commerce PPC and shopping campaign management
+  metaDescription: Rankingfy manages e-commerce PPC with feed quality, margin-aware bidding and reporting tied to revenue, working alongside your SEO.
+  outcome: Paid product visibility that pays for itself, informed by margins and organic coverage.
+  definition: E-commerce PPC covers paid search and shopping campaigns for online stores. Results depend on product feed quality, bidding strategy and landing page experience.
+  graphic: paid
+  whoNeeds:
+    - Online retailers running shopping campaigns
+    - Stores with complex catalogues and margins
+  deliverables:
+    - title: Feed optimisation
+      detail: Titles, attributes and categorisation in your product feed.
+    - title: Campaign structure
+      detail: Segmented by margin, stock or performance.
+    - title: Bidding strategy
+      detail: Targets based on contribution, not just revenue.
+    - title: Reporting
+      detail: Revenue, profit and new customer metrics.
+  process:
+    - title: Review
+      detail: Account, feed and tracking.
+    - title: Restructure
+      detail: Campaigns by commercial priority.
+    - title: Optimise
+      detail: Feed and bidding improvements.
+    - title: Report
+      detail: Commercial reporting monthly.
+  clientProvides:
+    - Merchant and ads account access
+    - Margin data by category
+    - Approved budgets
+  measures:
+    - Return on ad spend and contribution margin
+    - New versus returning customer revenue
+  adjacent: [google-ads, ecommerce-seo, conversion-rate-optimisation]
+  resources: [/industries/ecommerce/, /insights/shopify-seo-checklist/]
+
+- id: conversion-rate-optimisation
+  title: Conversion rate optimisation for the traffic you already have
+  navLabel: Conversion rate optimisation
+  group: growth
+  metaTitle: Conversion rate optimisation (CRO) services
+  metaDescription: Rankingfy CRO uses research and testing to turn more search visitors into enquiries and sales, without hurting SEO.
+  outcome: More enquiries and sales from the same visitors, with changes proven before rollout.
+  definition: Conversion rate optimisation is the practice of increasing the share of visitors who take a valuable action, through research, design changes and controlled tests.
+  graphic: cro
+  whoNeeds:
+    - Sites with steady traffic but disappointing enquiries
+    - Stores with high basket abandonment
+    - Landing pages for paid and organic campaigns
+  deliverables:
+    - title: Research
+      detail: Analytics, recordings, surveys and usability findings.
+    - title: Hypotheses
+      detail: Prioritised test ideas with expected impact.
+    - title: Tests
+      detail: Designed, built and analysed with sound statistics.
+    - title: Rollout
+      detail: SEO-safe implementation of winning changes.
+  process:
+    - title: Research
+      detail: Find where and why visitors drop off.
+    - title: Prioritise
+      detail: Rank ideas by evidence and effort.
+    - title: Test
+      detail: Run controlled experiments where traffic allows.
+    - title: Learn
+      detail: Share results, including tests that lose.
+  clientProvides:
+    - Analytics and testing tool access
+    - Developer or CMS support for tests
+  measures:
+    - Conversion rate on tested pages
+    - Qualified lead rate
+    - Revenue per visitor
+  limits: Low-traffic pages may not support statistically reliable tests. We recommend research-led changes instead where that’s the case.
+  adjacent: [google-ads, ecommerce-seo, seo-reporting]
+  resources: [/tools/seo-roi-calculator/]
+
+- id: seo-reporting
+  title: SEO reporting that shows what changed and why
+  navLabel: SEO reporting
+  group: growth
+  metaTitle: SEO reporting and dashboards
+  metaDescription: Rankingfy builds SEO reporting that connects organic, local and sampled AI visibility to enquiries and pipeline, with honest commentary.
+  outcome: A report you can read in five minutes that explains performance, the work done and the next decision.
+  definition: SEO reporting turns search and business data into decisions. Good reports separate signal from noise and explain context such as seasonality, algorithm updates and tracking changes.
+  graphic: report
+  whoNeeds:
+    - Teams with dashboards nobody reads
+    - Leaders who need to justify search investment
+    - Businesses unsure whether organic leads are tracked correctly
+  deliverables:
+    - title: Measurement plan
+      detail: KPIs, definitions and data sources agreed upfront.
+    - title: Dashboard
+      detail: Organic, local and AI visibility in one place.
+    - title: Monthly commentary
+      detail: What changed, why, and what we’re doing next.
+    - title: Tracking QA
+      detail: Checks that conversions and attribution are recorded correctly.
+  process:
+    - title: Define
+      detail: Agree the questions reports must answer.
+    - title: Connect
+      detail: Link data sources and check accuracy.
+    - title: Report
+      detail: Monthly reports with commentary.
+    - title: Review
+      detail: Quarterly review of KPIs.
+  clientProvides:
+    - Access to analytics, Search Console and CRM stages
+    - Agreed definitions of a qualified lead
+  measures:
+    - Reports delivered on schedule
+    - Decisions taken from reporting
+    - Data accuracy issues found and fixed
+  adjacent: [seo, seo-consulting, ai-visibility-audit]
+  resources: [/insights/ai-search-measurement/, /results/sample-seo-audit/]

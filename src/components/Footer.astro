@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+import { FOOTER, SITE, PRIMARY_CTA, ENV } from '@/data/site';
+interface Props { variant?: 'default' | 'campaign' }
+const { variant = 'default' } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="surface-dark border-t border-[var(--color-line-dark)]" id="site-footer">
+  {variant === 'default' && (
+    <div class="wrap grid-12 gap-y-12 pt-16 pb-12">
+      <div class="col-span-4 md:col-span-8 lg:col-span-4">
+        <Logo />
+        <p class="mt-5 text-[var(--color-mist)] max-w-sm">{SITE.support}</p>
+        <p class="mt-3 text-sm text-[var(--color-mist)]">Service area: {SITE.serviceArea}.</p>
+        <a href={PRIMARY_CTA.href} class="btn btn-primary mt-6">{PRIMARY_CTA.label}</a>
+      </div>
+      <nav id="footer-nav" aria-label="Footer" class="col-span-4 md:col-span-8 lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+        {FOOTER.map((g) => (
+          <div>
+            <p class="text-xs uppercase tracking-[0.08em] text-[var(--color-mint)] font-semibold mb-3">{g.heading}</p>
+            <ul class="space-y-2 text-[0.95rem]">
+              {g.links.map((l) => <li><a class="text-white/85 hover:text-white" href={l.href}>{l.label}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+  )}
+  <div class="wrap flex flex-col md:flex-row gap-3 justify-between py-6 border-t border-[var(--color-line-dark)] text-sm text-[var(--color-mist)]">
+    <p>© {year} Rankingfy. Search outcomes depend on your market, competition and how recommendations are implemented. We never guarantee rankings or AI citations.</p>
+    <ul class="flex gap-4 shrink-0">
+      {ENV.enableDrafts && <li><a href="/privacy/" class="hover:text-white">Privacy (draft)</a></li>}
+      {ENV.enableDrafts && <li><a href="/cookies/" class="hover:text-white">Cookies (draft)</a></li>}
+      <li><button type="button" class="hover:text-white underline-offset-2 hover:underline" data-consent-reopen>Cookie choices</button></li>
+    </ul>
+  </div>
+</footer>

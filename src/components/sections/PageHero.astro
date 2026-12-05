@@ -1,0 +1,24 @@
+---
+import { PRIMARY_CTA } from '@/data/site';
+interface Props { eyebrow: string; title: string; lede: string; cta?: { label: string; href: string } | null; secondary?: { label: string; href: string } | null; wide?: boolean }
+const { eyebrow, title, lede, cta = PRIMARY_CTA, secondary = null, wide = false } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+<section class="surface-dark relative overflow-hidden">
+  <div class="absolute inset-0 data-grid-bg opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true"></div>
+  <div class="wrap relative grid-12 gap-y-10 py-14 md:py-20 items-center">
+    <div class={`col-span-4 md:col-span-8 ${hasAside ? 'lg:col-span-6' : wide ? 'lg:col-span-10' : 'lg:col-span-8'}`}>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 class="display-l mt-5">{title}</h1>
+      <p class="lede mt-5">{lede}</p>
+      <slot name="below-lede" />
+      {(cta || secondary) && (
+        <div class="flex flex-wrap gap-3 mt-8">
+          {cta && <a href={cta.href} class="btn btn-primary">{cta.label}</a>}
+          {secondary && <a href={secondary.href} class="btn btn-ghost">{secondary.label}</a>}
+        </div>
+      )}
+    </div>
+    {hasAside && <div class="col-span-4 md:col-span-8 lg:col-span-6"><slot name="aside" /></div>}
+  </div>
+</section>

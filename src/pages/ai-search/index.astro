@@ -1,0 +1,42 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+const cols = [
+  { k: 'SEO', t: 'Search engine optimisation', goal: 'Rank and earn the click', unit: 'Pages and queries', measure: 'Clicks, rankings, conversions', href: '/services/seo/' },
+  { k: 'AEO', t: 'Answer engine optimisation', goal: 'Be the extracted answer', unit: 'Questions and passages', measure: 'Snippets, answer appearances', href: '/ai-search/aeo/' },
+  { k: 'GEO', t: 'Generative engine optimisation', goal: 'Be cited in generated answers', unit: 'Sources and entities', measure: 'Sampled mentions and citations', href: '/ai-search/geo/' },
+];
+---
+<Base title="AI search optimisation: AEO, GEO and AI visibility" description="Rankingfy helps brands appear in AI-generated answers through answer engine optimisation, generative engine optimisation and sampled AI visibility audits."
+  breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }]}>
+  <PageHero eyebrow="AI search" title="Search now answers back. Make sure it quotes you."
+    lede="AI features summarise, compare and recommend. We help your pages be the clearest answer and the most citable source, built on the SEO foundations those systems still rely on." />
+  <section class="surface-white section" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <h2 id="cmp-h" class="display-m">Three disciplines, one foundation</h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-4">
+        {cols.map((c, i) => (
+          <a href={c.href} class={`group rounded-3xl p-7 border ${i === 2 ? 'surface-dark border-transparent' : i === 1 ? 'bg-[var(--color-paper)] border-[var(--color-line-light)]' : 'bg-white border-[var(--color-line-light)]'}`}>
+            <span class={`font-display text-5xl font-semibold ${i === 2 ? 'text-[var(--color-mint)]' : 'text-[var(--color-electric-ink)]'}`}>{c.k}</span>
+            <span class="block text-lg font-semibold mt-3">{c.t}</span>
+            <dl class="mt-5 space-y-3 text-sm">
+              <div><dt class="muted">Goal</dt><dd class="font-medium">{c.goal}</dd></div>
+              <div><dt class="muted">Unit of work</dt><dd class="font-medium">{c.unit}</dd></div>
+              <div><dt class="muted">Measured by</dt><dd class="font-medium">{c.measure}</dd></div>
+            </dl>
+            <span class={`block mt-6 font-semibold ${i === 2 ? 'text-[var(--color-mint)]' : 'text-[var(--color-electric-ink)]'}`}>Explore {c.k} →</span>
+          </a>
+        ))}
+      </div>
+      <p class="mt-8 muted max-w-3xl">Google’s guidance is that its AI features use the same foundations as search: crawlable, helpful, reliable content. There is no separate technical shortcut, so we treat AEO and GEO as extensions of good SEO.</p>
+    </div>
+  </section>
+  <section class="surface-paper section-tight">
+    <div class="wrap grid md:grid-cols-2 gap-4">
+      <a href="/ai-search/ai-visibility-audit/" class="card p-7 hover:border-[var(--color-electric)]"><span class="eyebrow">Start here</span><span class="block text-2xl font-semibold mt-2">AI visibility audit</span><span class="block muted mt-2">A sampled baseline of mentions and citations across agreed prompts and platforms.</span></a>
+      <a href="/tools/ai-visibility-checklist/" class="card p-7 hover:border-[var(--color-electric)]"><span class="eyebrow">Free tool</span><span class="block text-2xl font-semibold mt-2">AI visibility self-check</span><span class="block muted mt-2">Twelve questions to gauge how ready your site is for AI answers.</span></a>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

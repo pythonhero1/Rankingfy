@@ -1,0 +1,99 @@
+---
+import Base from '@/layouts/Base.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+const groups = [
+  { g: 'Foundations', items: [
+    ['crawl', 'Important pages are crawlable and indexed in search engines.'],
+    ['render', 'Main content appears in the HTML without needing clicks or scripts.'],
+    ['robots', 'You have reviewed which AI crawlers your robots.txt allows, and why.'],
+  ] },
+  { g: 'Answer readiness', items: [
+    ['direct', 'Key pages answer their main question in the first one or two sentences.'],
+    ['questions', 'You have a list of the questions customers ask, mapped to pages.'],
+    ['structure', 'Steps, comparisons and definitions use lists, tables and clear headings.'],
+  ] },
+  { g: 'Evidence and attribution', items: [
+    ['authors', 'Pages show who wrote or reviewed them and when.'],
+    ['original', 'You publish original data, examples or findings others could cite.'],
+    ['sources', 'Claims link to credible sources.'],
+  ] },
+  { g: 'Entity consistency and measurement', items: [
+    ['facts', 'Business name, services and contact details match across your site and profiles.'],
+    ['third', 'Independent sites mention or review your business.'],
+    ['measure', 'You sample AI answers for a fixed prompt set and record the results.'],
+  ] },
+];
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+---
+<Base title="AI visibility checklist: a self-guided readiness check" description="Twelve questions to check how ready your website is to be found, quoted and cited in AI search answers, with practical next steps."
+  breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }, { label: 'AI visibility checklist', href: '/tools/ai-visibility-checklist/' }]}>
+  <section class="surface-dark section-tight">
+    <div class="wrap max-w-4xl">
+      <p class="eyebrow">Self-check</p>
+      <h1 class="display-l mt-5">AI visibility checklist</h1>
+      <p class="lede mt-5">Twelve questions about the foundations AI search relies on. Tick what’s true today. Your answers stay in your browser and are never sent to us.</p>
+    </div>
+  </section>
+  <section class="surface-paper section-tight">
+    <div class="wrap grid-12 gap-y-8 items-start">
+      <form class="col-span-4 md:col-span-8 lg:col-span-7 space-y-6" data-avc>
+        {groups.map((g) => (
+          <fieldset class="card p-6">
+            <legend class="sr-only">{g.g}</legend>
+            <p class="font-semibold text-lg" aria-hidden="true">{g.g}</p>
+            <ul class="mt-3 space-y-3">
+              {g.items.map(([id, t]) => (
+                <li class="flex gap-3 items-start"><input id={`avc-${id}`} type="checkbox" name={id} class="mt-1 size-5 shrink-0 accent-[var(--color-electric-ink)]" /><label for={`avc-${id}`}>{t}</label></li>
+              ))}
+            </ul>
+          </fieldset>
+        ))}
+      </form>
+      <aside class="col-span-4 md:col-span-8 lg:col-span-5 lg:sticky lg:top-24">
+        <div class="rounded-3xl surface-dark p-7" aria-live="polite">
+          <p class="text-sm text-[var(--color-mist)]">Your readiness</p>
+          <p class="font-display text-5xl mt-1"><span data-score>0</span><span class="text-2xl text-[var(--color-mist)]"> / {total}</span></p>
+          <div class="mt-4 h-2 rounded-full bg-white/10 overflow-hidden"><span class="block h-full bg-[var(--color-mint)] transition-[width] duration-500" data-bar style="width:0%"></span></div>
+          <p class="mt-5 font-semibold" data-verdict>Tick the statements that are true for your site.</p>
+          <p class="mt-2 text-sm text-[var(--color-mist)]" data-next></p>
+          <a href="/ai-search/ai-visibility-audit/" class="btn btn-primary mt-6 w-full">Get a sampled AI visibility baseline</a>
+        </div>
+        <p class="mt-4 text-sm muted">This is a self-assessment of readiness, not a measurement of actual visibility.</p>
+      </aside>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-avc]');
+  const KEY = 'rf_avc_v1';
+  const advice: Record<string, string> = {
+    crawl: 'Start with indexing: pages that are not indexed cannot be cited.',
+    render: 'Make sure main content is in the HTML on load.',
+    direct: 'Rewrite key pages so the first sentences answer the question.',
+    questions: 'Build a question list from sales calls and search data.',
+    authors: 'Add authors and review dates to guidance pages.',
+    original: 'Publish one piece of original evidence, such as a survey, dataset or worked example.',
+    facts: 'Align business facts across your site and profiles.',
+    measure: 'Start sampling a fixed prompt set monthly.',
+  };
+  function update() {
+    if (!form) return;
+    const boxes = Array.from(form.querySelectorAll<HTMLInputElement>('input[type=checkbox]'));
+    const checked = boxes.filter((b) => b.checked);
+    const score = checked.length;
+    document.querySelector('[data-score]')!.textContent = String(score);
+    (document.querySelector('[data-bar]') as HTMLElement).style.width = `${(score / boxes.length) * 100}%`;
+    const verdict = score >= 10 ? 'Strong foundations. Focus on measurement and evidence.' : score >= 6 ? 'Solid start, with clear gaps to close.' : score > 0 ? 'Early stage: foundations first.' : 'Tick the statements that are true for your site.';
+    document.querySelector('[data-verdict]')!.textContent = verdict;
+    const firstGap = boxes.find((b) => !b.checked && advice[b.name]);
+    document.querySelector('[data-next]')!.textContent = firstGap ? `Suggested next step: ${advice[firstGap.name]}` : score === boxes.length ? 'Next: compare your readiness with a sampled baseline.' : '';
+    try { localStorage.setItem(KEY, JSON.stringify(checked.map((b) => b.name))); } catch { /* noop */ }
+  }
+  try {
+    const saved: string[] = JSON.parse(localStorage.getItem(KEY) || '[]');
+    saved.forEach((n) => { const el = form?.querySelector<HTMLInputElement>(`[name="${n}"]`); if (el) el.checked = true; });
+  } catch { /* noop */ }
+  form?.addEventListener('change', update);
+  update();
+</script>

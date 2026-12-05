@@ -1,0 +1,30 @@
+// Viewport screenshots of interactive states: menu open, hero modes, form errors and retry.
+import { chromium, devices } from '@playwright/test';
+const base = process.argv[2] || 'http://localhost:4321';
+const out = process.argv[3] || 'handoff/screenshots/states';
+import { mkdirSync } from 'node:fs'; mkdirSync(out, { recursive: true });
+const b = await chromium.launch({ channel: 'chrome' });
+const init = (ctx) => ctx.addInitScript(() => localStorage.setItem('rf_consent_v1', 'denied'));
+let ctx = await b.newContext({ ...devices['iPhone 13'] }); await init(ctx);
+let p = await ctx.newPage();
+await p.goto(base + '/'); await p.locator('[data-menu-open]').click(); await p.getByText('Search Services', { exact: true }).last().click(); await p.waitForTimeout(400);
+await p.screenshot({ path: `${out}/mobile-menu-open@390.png` });
+await p.keyboard.press('Escape');
+await p.goto(base + '/seo-audit/'); await p.getByRole('button', { name: /Continue/ }).click(); await p.waitForTimeout(200);
+await p.locator('#audit-form').screenshot({ path: `${out}/audit-step1-errors@390.png` });
+await ctx.close();
+ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); await init(ctx);
+p = await ctx.newPage();
+await p.goto(base + '/'); 
+for (const t of ['Maps', 'AI Answers']) { await p.getByRole('tab', { name: t }).click(); await p.waitForTimeout(1400); await p.screenshot({ path: `${out}/hero-${t.toLowerCase().replace(' ', '-')}@1440.png` }); }
+await p.getByRole('button', { name: 'Search Services menu' }).click(); await p.waitForTimeout(250);
+await p.screenshot({ path: `${out}/desktop-dropdown@1440.png` });
+await p.goto(base + '/seo-audit/');
+await p.route('**/api/lead/', (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false,"error":"delivery_failed","retryable":true}' }));
+await p.getByLabel('Website').fill('example.co.uk'); await p.getByLabel('Main goal').selectOption('enquiries');
+await p.getByRole('button', { name: /Continue/ }).click();
+await p.getByLabel('Your name').fill('Sample Person'); await p.getByLabel('Work email').fill('sample@example.com');
+await p.getByLabel('Main market').selectOption('london'); await p.getByLabel(/may contact me/).check();
+await p.waitForTimeout(1600); await p.getByRole('button', { name: 'Submit audit request' }).click(); await p.waitForTimeout(500);
+await p.locator('#audit-form').screenshot({ path: `${out}/audit-server-failure-retry@1440.png` });
+await b.close(); console.log('state screenshots written');

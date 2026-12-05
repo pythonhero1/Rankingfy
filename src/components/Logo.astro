@@ -1,0 +1,24 @@
+---
+/**
+ * Rankingfy logo: an R whose bowl is a search lens and whose leg is the lens
+ * handle; the mint dot is the result being found. Source geometry and the
+ * outlined wordmark files live in tools/brand/build_logo.py → public/brand/.
+ * tone="dark" (default) is for midnight/deep surfaces, "light" for paper.
+ */
+interface Props { class?: string; tone?: 'dark' | 'light'; markOnly?: boolean }
+const { class: cls = '', tone = 'dark', markOnly = false } = Astro.props;
+const lens = tone === 'light' ? '#2556CC' : '#568AFF';
+---
+<span class={`inline-flex items-center gap-2 ${cls}`}>
+  <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true" focusable="false" class="-ml-1.5 shrink-0">
+    <g fill="none" stroke={lens} stroke-linecap="round" stroke-width="5.5">
+      <path d="M13.5 11V37" />
+      <circle cx="23.5" cy="19" r="8" />
+      <path d="M28.1 25.55L35 37" />
+    </g>
+    <circle cx="23.5" cy="19" r="2.75" fill="#61E3BA" />
+  </svg>
+  {!markOnly && (
+    <span class="font-display text-[1.35rem] font-semibold tracking-[-0.03em] leading-none" style="font-variation-settings: 'opsz' 48;">Rankingfy</span>
+  )}
+</span>

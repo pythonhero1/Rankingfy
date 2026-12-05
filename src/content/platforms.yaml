@@ -1,0 +1,177 @@
+- id: shopify
+  title: Shopify SEO
+  navLabel: Shopify
+  metaTitle: Shopify SEO services and fixes
+  metaDescription: Shopify SEO from Rankingfy covers fixed URL structures, collection-product paths, duplicate content, apps and structured data, with tested recommendations.
+  lead: Shopify is quick to launch and reliable to run, but its fixed URL patterns and app ecosystem create predictable SEO problems.
+  architecture: Shopify uses fixed path prefixes such as /products/, /collections/, /pages/ and /blogs/. Products can also be reached through collection-scoped URLs (/collections/x/products/y), with a canonical pointing back to the main product URL. Themes control much of the on-page output, and apps can inject scripts and markup.
+  problems:
+    - title: Collection-scoped product links
+      detail: Themes often link products through collection paths, creating many URLs for one product.
+      check: Confirm internal links use the canonical /products/ URL.
+    - title: Tag and filter pages
+      detail: Tag-filtered collections and filter parameters can create thin, near-duplicate pages.
+      check: Review which filter combinations are indexable and linked.
+    - title: App bloat
+      detail: Uninstalled apps can leave scripts behind, and some apps add duplicate structured data.
+      check: Audit theme code and rendered markup for leftover or conflicting output.
+    - title: Markets and international URLs
+      detail: Multi-market set-ups need correct hreflang and locale subfolders.
+      check: Validate hreflang output and canonicals for each market.
+  examples:
+    - title: Product variants
+      detail: Decide whether variants stay on one URL or deserve their own pages based on search demand.
+    - title: Collection content
+      detail: Add buying guidance to collections without pushing products below the fold.
+  limits:
+    - The /products/ and /collections/ path prefixes can’t be removed.
+    - robots.txt can be edited through a theme template, but changes should be made carefully.
+    - Some checkout pages are outside theme control.
+  deliveryNote: We work in your theme code or alongside your Shopify developer. We confirm app and theme specifics during scoping.
+
+- id: woocommerce
+  title: WooCommerce SEO
+  navLabel: WooCommerce
+  metaTitle: WooCommerce SEO services
+  metaDescription: WooCommerce SEO from Rankingfy covers WordPress foundations, product taxonomies, layered navigation, plugin conflicts and performance.
+  lead: WooCommerce gives full control of a WordPress store, and with it full responsibility for performance, plugins and indexing rules.
+  architecture: WooCommerce runs on WordPress, using product post types, product categories and tags, and attributes. URL bases (/product/, /product-category/) are configurable. Plugins add filtering, SEO metadata and structured data, sometimes in conflict.
+  problems:
+    - title: Layered navigation URLs
+      detail: Filter plugins can generate crawlable parameter combinations.
+      check: Map filter URL patterns and decide which should be indexable.
+    - title: Plugin overlap
+      detail: Several plugins may output titles, canonicals or schema.
+      check: Inspect rendered head output for duplicates.
+    - title: Hosting performance
+      detail: Shared hosting and heavy themes slow product pages.
+      check: Review field performance data by template.
+    - title: Tag archives
+      detail: Product tags often create thin archive pages.
+      check: Review tag usage and indexability.
+  examples:
+    - title: Category bases
+      detail: Changing URL bases on an established store needs a redirect plan.
+    - title: Attribute pages
+      detail: Some attributes, like material or brand, can deserve their own landing pages.
+  limits:
+    - Performance depends on hosting and plugin choices.
+    - Plugin updates can change SEO output without warning, so release checks matter.
+  deliveryNote: We review plugin stacks and work with your developer or host on changes.
+
+- id: wordpress
+  title: WordPress SEO
+  navLabel: WordPress
+  metaTitle: WordPress SEO services
+  metaDescription: WordPress SEO from Rankingfy covers themes, plugins, archives, page builders and performance for business and content sites.
+  lead: WordPress powers many business sites. Its flexibility is a strength, but default archives, page builders and plugins need attention.
+  architecture: WordPress organises content as posts, pages and custom post types, with category, tag, author and date archives. Permalink settings set URL structure. SEO plugins manage metadata, sitemaps and canonicals.
+  problems:
+    - title: Archive bloat
+      detail: Tag, author and date archives create thin duplicate listing pages.
+      check: Review which archives are linked and indexable.
+    - title: Page builder output
+      detail: Builders can produce heavy markup and hidden content.
+      check: Compare rendered content and performance on key templates.
+    - title: Attachment pages
+      detail: Media attachment URLs can be indexed as thin pages.
+      check: Confirm attachment URLs redirect or are excluded.
+    - title: Staging leaks
+      detail: Staging copies get indexed when protection is missing.
+      check: Search for indexed staging hostnames.
+  examples:
+    - title: Category structure
+      detail: Turning blog categories into useful topic hubs.
+    - title: Custom post types
+      detail: Services, locations and case studies as structured content.
+  limits:
+    - Plugin and theme quality varies; we recommend changes only after testing.
+  deliveryNote: We work in WordPress directly or brief your developer.
+
+- id: wix
+  title: Wix SEO
+  navLabel: Wix
+  metaTitle: Wix SEO services
+  metaDescription: Wix SEO from Rankingfy works within the platform’s tools to improve structure, content, local visibility and performance for small businesses.
+  lead: Wix suits many small businesses. Good SEO on Wix means using its built-in settings well and knowing where its limits are.
+  architecture: Wix generates pages, blog posts and store products with platform-managed URLs and sitemaps. SEO settings allow custom titles, descriptions, URL slugs, structured data and robots directives per page or by page type.
+  problems:
+    - title: Default metadata
+      detail: Pages often keep generic titles and descriptions.
+      check: Review SEO settings per page type.
+    - title: Thin service pages
+      detail: Single pages listing every service.
+      check: Plan separate pages for distinct services.
+    - title: Blog and store URL prefixes
+      detail: Fixed prefixes for blog and product URLs.
+      check: Plan structure within the prefixes available.
+    - title: Duplicate local pages
+      detail: Copied location pages with swapped names.
+      check: Consolidate or add genuine local content.
+  examples:
+    - title: Local business set-up
+      detail: Profile, location page and structured data aligned.
+    - title: Service structure
+      detail: One page per service with clear internal links.
+  limits:
+    - Less control over server configuration and some template output than self-hosted platforms.
+    - Large catalogues may outgrow the platform; we will say so if that’s the case.
+  deliveryNote: We work inside your Wix editor with your permission.
+
+- id: magento
+  title: Magento (Adobe Commerce) SEO
+  navLabel: Magento
+  metaTitle: Magento and Adobe Commerce SEO services
+  metaDescription: Magento SEO from Rankingfy covers layered navigation, store views, multi-store hreflang, indexing rules and performance for large catalogues.
+  lead: Magento handles large, complex catalogues. That complexity creates crawl and duplication issues that need firm rules.
+  architecture: Magento (Adobe Commerce) supports multiple websites, stores and store views, layered navigation, configurable products and URL rewrites. Category paths in product URLs and layered navigation parameters are configurable.
+  problems:
+    - title: Layered navigation
+      detail: Filter parameters create very large URL spaces.
+      check: Map parameters and define indexable combinations.
+    - title: Category paths in product URLs
+      detail: Products reachable under several category paths.
+      check: Confirm canonical settings and internal linking.
+    - title: Store views and hreflang
+      detail: Multi-language stores need correct alternates.
+      check: Validate hreflang across store views.
+    - title: URL rewrite tables
+      detail: Rewrite tables grow and cause redirect chains.
+      check: Audit redirects for chains and loops.
+  examples:
+    - title: Configurable products
+      detail: Child products handled consistently.
+    - title: Search results pages
+      detail: Internal search URLs kept out of the index.
+  limits:
+    - Changes usually need developer time and release cycles.
+  deliveryNote: We work with your Magento developers or agency and provide ticket-ready requirements.
+
+- id: bigcommerce
+  title: BigCommerce SEO
+  navLabel: BigCommerce
+  metaTitle: BigCommerce SEO services
+  metaDescription: BigCommerce SEO from Rankingfy covers URL settings, faceted search, multi-storefront set-ups and product data for growing retailers.
+  lead: BigCommerce combines hosted reliability with flexible URL settings. SEO work focuses on faceted search, product data and storefront structure.
+  architecture: BigCommerce lets you choose URL structures for products and categories, supports faceted search, and offers multi-storefront and headless set-ups. Themes control templates and structured data output.
+  problems:
+    - title: Faceted search URLs
+      detail: Filter combinations can be crawled at scale.
+      check: Review faceted search settings and indexing.
+    - title: Headless front ends
+      detail: Headless builds move SEO responsibility to the front-end code.
+      check: Test rendering and metadata on headless templates.
+    - title: Multi-storefront duplication
+      detail: Similar storefronts compete with each other.
+      check: Check canonicals and hreflang between storefronts.
+    - title: Theme schema
+      detail: Themes may output incomplete product markup.
+      check: Validate product structured data.
+  examples:
+    - title: URL structure choice
+      detail: Choosing a structure before launch avoids migrations later.
+    - title: Product data
+      detail: Aligning feeds, page content and structured data.
+  limits:
+    - Some platform behaviour is fixed; headless builds trade that for more responsibility.
+  deliveryNote: We work in your BigCommerce theme or with your developers.

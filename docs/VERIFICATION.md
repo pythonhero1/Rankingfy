@@ -1,0 +1,7 @@
+# Verification
+
+1. Run installation, type checks and production build. Compare generated launch and campaign routes to the manifest. Validate status, internal links, redirects, headings, titles, canonicals, sitemap inclusion, mobile image sizes and preview robots behaviour.
+2. Test the menu, hero channel switcher and forms with pointer, keyboard and touch, including Escape, focus restoration, reduced motion and no JavaScript fallbacks. Review key templates at 375, 768 and 1440 CSS pixels and fix overflows. Ensure meaningful copy is visible without waiting on animation.
+3. Test consent and lead capture with fixtures and staging integrations. Validate field errors, pending, success, server failure, retry and duplicate submit. Test actual receipt only with authorised credentials and recipient. Trace campaign attribution and verify personal field values stay out of analytics.
+4. Check representative pages for accessible names, focus, colour contrast and layout stability. Profile a mobile Lighthouse run and record test conditions. Aim for LCP ≤2.5s, INP ≤200ms and CLS ≤0.1 in field data when available. Lab tests are proxies.
+5. Before launch verify domain and company facts, approved service claims, policies and verified contacts. Confirm noindex is removed only from intended production URLs and that actual enquiries are delivered. List owner inputs and unfinished or unverified checks in handoff.

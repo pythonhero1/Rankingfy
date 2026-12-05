@@ -1,0 +1,186 @@
+---
+/**
+ * "How customers find you" hero visual. Three discovery modes share one stage; selecting a mode
+ * changes the illustration and the explanatory copy together and plays one data pulse.
+ * No automatic rotation. Without JavaScript all three panels render stacked.
+ */
+const modes = [
+  {
+    id: 'search', label: 'Google Search',
+    heading: 'Search: earn the click on high-intent queries',
+    body: 'People compare options in organic results. We make the right page crawlable, relevant and convincing for the queries that lead to enquiries, then track demand alongside your rankings.',
+    link: { label: 'How we approach SEO', href: '/services/seo/' },
+  },
+  {
+    id: 'maps', label: 'Maps',
+    heading: 'Maps: be a credible nearby choice',
+    body: 'Local results weigh relevance, distance and prominence. We tighten profile accuracy, location pages and review practice so nearby searchers can call, visit or book with confidence.',
+    link: { label: 'Local SEO', href: '/services/local-seo/' },
+  },
+  {
+    id: 'ai', label: 'AI Answers',
+    heading: 'AI answers: be the source that gets cited',
+    body: 'Generated answers summarise and attribute. Clear, well-sourced pages with consistent entity facts are easier to quote. We sample citations so you can see where you appear.',
+    link: { label: 'AI search services', href: '/ai-search/' },
+  },
+];
+---
+<div class="dv" data-dv>
+  <div role="tablist" aria-label="How customers find you" class="dv-tabs flex gap-1 p-1 rounded-full bg-white/5 border border-[var(--color-line-dark)] w-full sm:w-fit">
+    {modes.map((m, i) => (
+      <button role="tab" type="button" id={`dv-tab-${m.id}`} aria-controls={`dv-panel-${m.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-mode={m.id}
+        class="dv-tab flex-1 sm:flex-none rounded-full px-3 sm:px-4 py-2 text-sm font-semibold text-[var(--color-mist)] whitespace-nowrap">
+        {m.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="dv-stage mt-4">
+    {modes.map((m, i) => (
+      <div role="tabpanel" id={`dv-panel-${m.id}`} aria-labelledby={`dv-tab-${m.id}`} class={`dv-panel ${i === 0 ? 'is-active' : ''}`} data-panel={m.id} tabindex="0">
+        <div class="dv-card relative rounded-3xl border border-[var(--color-line-dark)] bg-[var(--color-deep)] p-4 sm:p-5 overflow-hidden">
+          <span class="absolute top-3 right-3 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-[#ffe08a] bg-[#ffe08a]/10 border border-[#ffe08a]/30 rounded-full px-2 py-0.5">Illustrative</span>
+
+          {m.id === 'search' && (
+            <div class="space-y-3">
+              <div class="flex items-center gap-2 rounded-full bg-white/8 border border-white/10 px-4 py-2.5 text-sm text-white max-w-[85%] mt-6 sm:mt-0">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#B9C6DC" stroke-width="1.6"/><path d="m11 11 3.5 3.5" stroke="#B9C6DC" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>technical seo agency london</span><span class="dv-caret w-px h-4 bg-[var(--color-mint)]" aria-hidden="true"></span>
+              </div>
+              <ol class="space-y-2" aria-label="Example results">
+                <li class="rounded-xl bg-white/[0.03] border border-white/6 p-3"><span class="block text-[0.7rem] text-[var(--color-mist)]">example-agency.co.uk</span><span class="block h-2.5 w-3/4 rounded bg-white/15 mt-1.5"></span><span class="block h-2 w-11/12 rounded bg-white/8 mt-1.5"></span></li>
+                <li class="dv-hit relative rounded-xl border p-3">
+                  <span class="flex items-center justify-between text-[0.7rem] text-[var(--color-mist)]">yourcompany.co.uk › technical-seo <span class="text-[var(--color-mint)] font-semibold">Your page</span></span>
+                  <span class="block text-[0.95rem] font-semibold text-[#9dbbff] mt-1">Technical SEO audits for London teams</span>
+                  <span class="block h-2 w-11/12 rounded bg-white/12 mt-1.5"></span><span class="block h-2 w-2/3 rounded bg-white/12 mt-1.5"></span>
+                </li>
+                <li class="rounded-xl bg-white/[0.03] border border-white/6 p-3"><span class="block text-[0.7rem] text-[var(--color-mist)]">directory-example.com</span><span class="block h-2.5 w-2/3 rounded bg-white/15 mt-1.5"></span><span class="block h-2 w-10/12 rounded bg-white/8 mt-1.5"></span></li>
+              </ol>
+              <div class="rounded-xl border border-white/6 p-3">
+                <div class="flex justify-between text-[0.72rem] text-[var(--color-mist)]"><span>Search demand · 12 months</span><span class="text-[var(--color-mint)]">trend rising</span></div>
+                <svg viewBox="0 0 300 56" class="w-full h-12 mt-1" aria-hidden="true">
+                  <path d="M0 44 L27 42 L55 45 L82 38 L109 40 L136 33 L164 35 L191 27 L218 29 L245 20 L273 22 L300 14" fill="none" stroke="#568AFF" stroke-width="2" stroke-linejoin="round"/>
+                  <path class="dv-pulse" pathLength="100" d="M0 44 L27 42 L55 45 L82 38 L109 40 L136 33 L164 35 L191 27 L218 29 L245 20 L273 22 L300 14" fill="none" stroke="#61E3BA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="300" cy="14" r="3.5" fill="#61E3BA"/>
+                </svg>
+              </div>
+            </div>
+          )}
+
+          {m.id === 'maps' && (
+            <div class="grid grid-cols-5 gap-3">
+              <div class="col-span-5 sm:col-span-3 relative rounded-xl overflow-hidden border border-white/6 aspect-[4/3] bg-[#0d1a2f]">
+                <svg viewBox="0 0 240 180" class="absolute inset-0 w-full h-full" aria-hidden="true">
+                  <g stroke="#ffffff" stroke-opacity=".07" stroke-width="6"><path d="M0 60h240M0 128h240M70 0v180M168 0v180"/></g>
+                  <g stroke="#ffffff" stroke-opacity=".04" stroke-width="2"><path d="M0 22h240M0 96h240M0 158h240M28 0v180M118 0v180M206 0v180"/></g>
+                  <path d="M0 150 C 60 120, 90 160, 140 118 S 220 90, 240 70" stroke="#568AFF" stroke-opacity=".25" stroke-width="10" fill="none"/>
+                  <circle cx="132" cy="92" r="44" fill="#61E3BA" fill-opacity=".06" stroke="#61E3BA" stroke-opacity=".3" stroke-dasharray="3 4"/>
+                  <path class="dv-pulse" pathLength="100" d="M40 150 L70 128 L118 128 L132 96" fill="none" stroke="#61E3BA" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+                  <circle cx="40" cy="150" r="5" fill="#fff"/><circle cx="40" cy="150" r="10" fill="#fff" fill-opacity=".15"/>
+                  <g fill="#B9C6DC"><circle cx="190" cy="40" r="4"/><circle cx="96" cy="34" r="4"/><circle cx="210" cy="140" r="4"/></g>
+                  <path d="M132 76c-7 0-12 5-12 11 0 9 12 19 12 19s12-10 12-19c0-6-5-11-12-11z" fill="#61E3BA"/>
+                  <circle cx="132" cy="87" r="4" fill="#0A1324"/>
+                </svg>
+                <span class="absolute left-2 bottom-2 text-[0.68rem] text-[var(--color-mist)] bg-black/30 rounded px-1.5 py-0.5">Searcher → nearby options</span>
+              </div>
+              <ol class="col-span-5 sm:col-span-2 space-y-2 text-[0.78rem]" aria-label="Example local results">
+                <li class="dv-hit rounded-xl border p-2.5"><span class="font-semibold text-white block">Your business</span><span class="text-[var(--color-mist)]">Open · 0.4 mi · Call · Directions</span></li>
+                <li class="rounded-xl bg-white/[0.03] border border-white/6 p-2.5"><span class="text-white/80 block">Competitor A</span><span class="text-[var(--color-mist)]">1.1 mi · Website</span></li>
+                <li class="rounded-xl bg-white/[0.03] border border-white/6 p-2.5"><span class="text-white/80 block">Competitor B</span><span class="text-[var(--color-mist)]">1.6 mi · Call</span></li>
+              </ol>
+              <ol class="col-span-5 flex flex-wrap gap-1.5 text-[0.72rem] text-[var(--color-mist)]" aria-label="Local discovery path">
+                <li class="chip">“near me” search</li><li aria-hidden="true">→</li><li class="chip">Compare listings</li><li aria-hidden="true">→</li><li class="chip !text-[var(--color-mint)] !border-[var(--color-mint)]/40">Call, visit or book</li>
+              </ol>
+            </div>
+          )}
+
+          {m.id === 'ai' && (
+            <div class="space-y-3 text-[0.85rem]">
+              <p class="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-[var(--color-electric)]/20 border border-[var(--color-electric)]/30 px-3.5 py-2 text-white">How should a UK retailer prepare product pages for AI search?</p>
+              <div class="rounded-2xl rounded-bl-md bg-white/[0.04] border border-white/8 p-3.5 text-white/85 space-y-1.5">
+                <p>Start with accurate structured product data, clear specifications and answers to buying questions <span class="dv-cite inline-grid place-items-center rounded px-1 text-[0.7rem] font-bold align-middle">1</span>, then keep facts consistent across marketplaces <span class="inline-grid place-items-center rounded px-1 text-[0.7rem] font-bold align-middle bg-white/10 text-[var(--color-mist)]">2</span>.</p>
+              </div>
+              <div class="dv-hit rounded-xl border p-3 flex items-center gap-3">
+                <span class="grid place-items-center size-7 rounded-md bg-[var(--color-mint)] text-[var(--color-midnight)] font-bold text-xs shrink-0">1</span>
+                <span class="min-w-0"><span class="block text-white font-semibold truncate">yourcompany.co.uk/guides/product-data</span><span class="block text-[var(--color-mist)] text-[0.72rem]">Cited passage · answers the question directly</span></span>
+              </div>
+              <svg viewBox="0 0 300 20" class="w-full h-4" aria-hidden="true"><path class="dv-pulse" pathLength="100" d="M10 10 H290" stroke="#61E3BA" stroke-width="2.5" stroke-linecap="round"/><circle cx="290" cy="10" r="4" fill="#61E3BA"/></svg>
+              <p class="text-[0.75rem] text-[var(--color-mist)] -mt-1">Next step: the reader opens the source and enquires</p>
+            </div>
+          )}
+        </div>
+        <div class="dv-copy mt-4">
+          <h2 class="text-lg text-white">{m.heading}</h2>
+          <p class="text-[var(--color-mist)] mt-1.5 text-[0.95rem]">{m.body}</p>
+          <a href={m.link.href} class="link text-sm font-semibold inline-block mt-2">{m.link.label} →</a>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .dv-tab[aria-selected='true'] { background: var(--color-electric); color: #06102a; }
+  .dv-tab:not([aria-selected='true']):hover { color: #fff; background: rgb(255 255 255 / 0.06); }
+  .dv-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .dv-panel { min-width: 0; }
+  :global(.js) .dv-stage { gap: 0; }
+  :global(.js) .dv-panel { grid-area: 1 / 1; }
+  :global(.js) .dv-panel:not(.is-active) { visibility: hidden; }
+  .dv-panel:focus-visible { outline-offset: 6px; border-radius: 1.5rem; }
+  .dv-hit { border-color: rgb(97 227 186 / 0.45); background: linear-gradient(90deg, rgb(97 227 186 / 0.1), rgb(86 138 255 / 0.06)); }
+  .dv-cite { background: var(--color-mint); color: var(--color-midnight); }
+  .dv-pulse { stroke-dasharray: 100; stroke-dashoffset: 0; }
+  .dv-caret { animation: blink-caret 1s steps(1) 3; }
+  .dv-panel.is-playing .dv-pulse { animation: dv-draw 1.3s var(--ease-out-soft) both; }
+  .dv-panel.is-playing .dv-hit { animation: dv-glow 1.6s var(--ease-out-soft) 0.5s both; }
+  @keyframes dv-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes dv-glow { 0% { box-shadow: 0 0 0 0 rgb(97 227 186 / 0.45); } 100% { box-shadow: 0 0 0 14px rgb(97 227 186 / 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .dv-panel.is-playing .dv-pulse, .dv-panel.is-playing .dv-hit, .dv-caret { animation: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dv]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const play = (panel: HTMLElement) => {
+      panel.classList.remove('is-playing');
+      void panel.offsetWidth; // restart the one-off pulse
+      panel.classList.add('is-playing');
+    };
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p) => {
+        const on = p.id === tab.getAttribute('aria-controls');
+        p.classList.toggle('is-active', on);
+        p.toggleAttribute('inert', !on);
+        if (on) play(p);
+      });
+      if (focus) tab.focus();
+    };
+    panels.forEach((p) => { if (!p.classList.contains('is-active')) p.setAttribute('inert', ''); });
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const map: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+        if (!(e.key in map)) return;
+        e.preventDefault();
+        select(tabs[(map[e.key] + tabs.length) % tabs.length], true);
+      });
+    });
+    // Play the initial pulse once the visual is on screen; never loops or auto-rotates.
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { const active = panels.find((p) => p.classList.contains('is-active')); if (active) play(active); io.disconnect(); }
+      });
+    }, { threshold: 0.4 });
+    io.observe(root);
+  });
+</script>

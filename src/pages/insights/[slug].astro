@@ -1,0 +1,74 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('insights')).map((e) => ({ params: { slug: e.id }, props: { entry: e } }));
+}
+interface Props { entry: CollectionEntry<'insights'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const all = await getCollection('insights');
+const related = d.related.map((id) => all.find((x) => x.id === id)).filter(Boolean) as CollectionEntry<'insights'>[];
+const reviewed = d.reviewed.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const kindLabel = { guide: 'Guide', checklist: 'Checklist', comparison: 'Comparison', method: 'Method' }[d.kind];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description,
+  dateModified: d.reviewed.toISOString().slice(0, 10), inLanguage: 'en-GB',
+  author: { '@id': `${Astro.site!.origin}/#organization` }, publisher: { '@id': `${Astro.site!.origin}/#organization` },
+  mainEntityOfPage: new URL(`/insights/${entry.id}/`, Astro.site).href,
+}];
+---
+<Base title={d.metaTitle} description={d.description} ogType="article" schema={schema}
+  breadcrumbs={[{ label: 'Insights', href: '/insights/' }, { label: d.title, href: `/insights/${entry.id}/` }]}>
+  <article>
+    <header class="surface-dark">
+      <div class="wrap py-14 md:py-20 max-w-4xl">
+        <p class="eyebrow">{kindLabel} · {d.readingMinutes} min read</p>
+        <h1 class="display-l mt-5">{d.title}</h1>
+        <p class="mt-5 text-sm text-[var(--color-mist)]">Reviewed <time datetime={d.reviewed.toISOString().slice(0, 10)}>{reviewed}</time> · Rankingfy editorial team</p>
+      </div>
+    </header>
+    <div class="surface-white">
+      <div class="wrap grid-12 gap-y-10 py-12 md:py-16">
+        <aside class="col-span-4 md:col-span-8 lg:col-span-3 lg:order-2">
+          {headings.filter((h) => h.depth === 2).length > 2 && (
+            <nav aria-label="On this page" class="lg:sticky lg:top-24 rounded-2xl bg-[var(--color-paper)] p-5">
+              <p class="text-sm font-semibold">On this page</p>
+              <ol class="mt-3 space-y-2 text-sm">{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`} class="link">{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+        </aside>
+        <div class="col-span-4 md:col-span-8 lg:col-span-8 lg:order-1">
+          <section aria-label="Short answer" class="rounded-3xl border-l-4 border-[var(--color-electric)] bg-[var(--color-paper)] p-6 sm:p-7 max-w-[44rem]">
+            <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-electric-ink)]">Short answer</p>
+            <p class="mt-2 text-[length:var(--text-step-1)] leading-relaxed">{d.answer}</p>
+          </section>
+          <div class="prose-r mt-10"><Content /></div>
+          {d.sources.length > 0 && (
+            <section class="mt-12 max-w-[44rem] border-t border-[var(--color-line-light)] pt-6" aria-labelledby="src-h">
+              <h2 id="src-h" class="text-xl">Sources</h2>
+              <ul class="mt-3 space-y-1.5 text-sm">{d.sources.map((s) => <li><a href={s.url} class="link" rel="noopener">{s.label}</a></li>)}</ul>
+              <p class="mt-4 text-sm muted">Method: written from Rankingfy’s working checklists and checked against the sources above. Reviewed on {reviewed}. Platform guidance changes; check the sources for the latest version.</p>
+            </section>
+          )}
+          <div class="mt-10 rounded-3xl surface-dark p-7 max-w-[44rem] flex flex-wrap items-center justify-between gap-4">
+            <p class="font-semibold text-lg">Next step</p>
+            <a href={d.nextAction.href} class="btn btn-primary">{d.nextAction.label}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="surface-paper section-tight" aria-labelledby="rel-h">
+      <div class="wrap">
+        <h2 id="rel-h" class="display-s">Related guides</h2>
+        <ul class="mt-6 grid md:grid-cols-2 gap-4">{related.map((r) => <li><a href={`/insights/${r.id}/`} class="card block p-6 hover:border-[var(--color-electric)]"><span class="block text-xl font-semibold">{r.data.title}</span><span class="block muted mt-1 text-sm">{r.data.description}</span></a></li>)}</ul>
+      </div>
+    </section>
+  )}
+  <CtaBand />
+</Base>

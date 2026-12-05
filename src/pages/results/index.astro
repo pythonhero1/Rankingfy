@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+// Only case studies with verified client approval and published: true are shown.
+const cases = (await getCollection('caseStudies')).filter((c) => c.data.published && c.data.clientApproval?.approvedBy);
+---
+<Base title="Results and proof of process" description="Rankingfy publishes client results only with written approval, a baseline, dates, the work done and the outcome. Explore our illustrative sample audit and methods."
+  breadcrumbs={[{ label: 'Results', href: '/results/' }]}>
+  <PageHero eyebrow="Results" title="Evidence you can check"
+    lede="We publish client results only with written approval and with the baseline, dates, work and outcome shown. Until our approved library is live, this page shows our process openly." />
+  <section class="surface-white section">
+    <div class="wrap grid-12 gap-y-10">
+      <div class="col-span-4 md:col-span-8 lg:col-span-7">
+        <a href="/results/sample-seo-audit/" class="group block rounded-3xl surface-dark p-8 sm:p-10 data-grid-bg">
+          <span class="tag-illustrative">Illustrative</span>
+          <span class="block display-s mt-5">Sample SEO audit: fictional homewares retailer</span>
+          <span class="block text-[var(--color-mist)] mt-3">Five findings, the evidence behind them, our prioritisation and the 90-day plan. It shows exactly how we document a real audit.</span>
+          <span class="inline-block mt-6 font-semibold text-[var(--color-mint)] group-hover:translate-x-1 transition-transform">Read the sample audit →</span>
+        </a>
+      </div>
+      <div class="col-span-4 md:col-span-8 lg:col-span-5">
+        <h2 class="display-s">Our publication standard</h2>
+        <p class="muted mt-3">Every published case study will show:</p>
+        <ul class="mt-4 space-y-2.5">
+          {['Written client approval', 'The starting baseline and how it was measured', 'Dates the work ran', 'What we actually did', 'The outcome, including context such as seasonality'].map((s) => <li class="flex gap-3"><span class="text-[var(--color-mint-ink)] font-bold" aria-hidden="true">✓</span>{s}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+  {cases.length > 0 && (
+    <section class="surface-paper section"><div class="wrap"><h2 class="display-s">Approved case studies</h2>
+      <ul class="mt-6 grid md:grid-cols-2 gap-4">{cases.map((c) => <li class="card p-6"><span class="block text-xl font-semibold">{c.data.title}</span><span class="block muted mt-2">{c.data.outcome}</span></li>)}</ul>
+    </div></section>
+  )}
+  <section class="surface-paper section-tight">
+    <div class="wrap grid md:grid-cols-3 gap-4">
+      <a href="/approach/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Method</span><span class="block text-xl font-semibold mt-2">Our approach</span></a>
+      <a href="/insights/technical-seo-audit-checklist/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Checklist</span><span class="block text-xl font-semibold mt-2">Technical SEO audit checklist</span></a>
+      <a href="/insights/ai-search-measurement/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Method</span><span class="block text-xl font-semibold mt-2">How we measure AI visibility</span></a>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

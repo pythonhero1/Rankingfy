@@ -1,0 +1,18 @@
+---
+interface Item { title: string; href: string; body?: string; meta?: string }
+interface Props { items: Item[]; cols?: 2 | 3 | 4 }
+const { items, cols = 3 } = Astro.props;
+const colClass = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[cols];
+---
+<ul class={`grid gap-4 ${colClass}`}>
+  {items.map((it) => (
+    <li>
+      <a href={it.href} class="card group flex flex-col h-full p-6 hover:border-[var(--color-electric)] transition-colors">
+        {it.meta && <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-electric-ink)]">{it.meta}</span>}
+        <span class="font-display text-xl font-semibold mt-1 leading-snug">{it.title}</span>
+        {it.body && <span class="mt-2 text-[0.95rem] muted">{it.body}</span>}
+        <span class="mt-auto pt-4 text-sm font-semibold text-[var(--color-electric-ink)] group-hover:translate-x-0.5 transition-transform" aria-hidden="true">Read more →</span>
+      </a>
+    </li>
+  ))}
+</ul>

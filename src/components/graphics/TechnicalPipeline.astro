@@ -1,0 +1,66 @@
+---
+/**
+ * Crawler discovery → rendering → indexing → eligibility. URLs (packets) travel through
+ * labelled stages; some drop out with a reason. Loops gently, pauses offscreen and under reduced motion.
+ */
+const stages = [
+  { n: '01', name: 'Discovery', q: 'Can a crawler find the URL?', checks: ['Internal links', 'XML sitemaps', 'robots.txt rules'], drop: 'Orphaned or blocked' },
+  { n: '02', name: 'Rendering', q: 'Does the content appear once rendered?', checks: ['Server HTML vs rendered DOM', 'JS errors', 'Lazy-loaded content'], drop: 'Content only after interaction' },
+  { n: '03', name: 'Indexing', q: 'Is this the version that should be kept?', checks: ['Canonicals', 'Duplicates', 'noindex and status codes'], drop: 'Duplicate of another URL' },
+  { n: '04', name: 'Eligibility', q: 'Can it display well in results?', checks: ['Titles and snippets', 'Structured data', 'Page experience'], drop: '' },
+];
+---
+<figure class="tp surface-dark rounded-3xl border border-[var(--color-line-dark)] p-5 sm:p-8 relative overflow-hidden" data-tp aria-labelledby="tp-cap">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <figcaption id="tp-cap" class="font-semibold text-white">How a URL reaches search results</figcaption>
+    <button type="button" class="btn btn-ghost btn-sm" data-tp-toggle aria-pressed="false">Pause animation</button>
+  </div>
+  <div class="tp-track relative mt-8" aria-hidden="true">
+    <div class="tp-rail"></div>
+    {[0, 1, 2, 3, 4].map((i) => <span class={`tp-packet tp-p${i}`}></span>)}
+  </div>
+  <ol class="grid gap-4 md:grid-cols-4 mt-6 relative">
+    {stages.map((s, i) => (
+      <li class="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+        <span class="text-xs font-semibold text-[var(--color-mint)]">{s.n}</span>
+        <h3 class="text-lg text-white mt-1">{s.name}</h3>
+        <p class="text-sm text-[var(--color-mist)] mt-1">{s.q}</p>
+        <ul class="mt-3 space-y-1 text-[0.8rem] text-white/80">
+          {s.checks.map((c) => <li class="flex gap-2"><span class="text-[var(--color-mint)]" aria-hidden="true">✓</span>{c}</li>)}
+        </ul>
+        {s.drop && <p class="mt-3 text-[0.75rem] text-[#ffb4a8]"><span aria-hidden="true">↳ </span>Drops out if: {s.drop}</p>}
+        {i === 3 && <p class="mt-3 text-[0.75rem] text-[var(--color-mint)]">↳ Ready to compete on relevance and quality</p>}
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .tp-track { height: 1.5rem; }
+  .tp-rail { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: linear-gradient(90deg, rgb(86 138 255 / .2), var(--color-electric), var(--color-mint)); }
+  .tp-packet { position: absolute; top: 50%; left: 0; width: 0.7rem; height: 0.7rem; margin-top: -0.35rem; border-radius: 3px; background: var(--color-electric); box-shadow: 0 0 12px var(--color-electric); animation: tp-move 7s linear infinite; }
+  .tp-p1 { animation-delay: -1.4s; animation-name: tp-drop1; }
+  .tp-p2 { animation-delay: -2.8s; }
+  .tp-p3 { animation-delay: -4.2s; animation-name: tp-drop3; }
+  .tp-p4 { animation-delay: -5.6s; }
+  @keyframes tp-move { 0% { left: 0%; opacity: 0; } 5% { opacity: 1; } 75% { background: var(--color-electric); } 90% { background: var(--color-mint); box-shadow: 0 0 14px var(--color-mint); opacity: 1; } 100% { left: calc(100% - 0.7rem); opacity: 0; background: var(--color-mint); } }
+  @keyframes tp-drop1 { 0% { left: 0%; opacity: 0; } 5% { opacity: 1; } 30% { left: 28%; transform: translateY(0); background: var(--color-electric); } 45% { left: 30%; transform: translateY(14px); opacity: 0; background: #ff8a76; } 100% { opacity: 0; left: 30%; } }
+  @keyframes tp-drop3 { 0% { left: 0%; opacity: 0; } 5% { opacity: 1; } 55% { left: 62%; transform: translateY(0); background: var(--color-electric); } 70% { left: 64%; transform: translateY(14px); opacity: 0; background: #ff8a76; } 100% { opacity: 0; left: 64%; } }
+  .tp.is-paused .tp-packet, .tp.is-offscreen .tp-packet { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-packet { animation: none !important; opacity: 1; }
+    .tp-p0 { left: 10%; } .tp-p1 { left: 30%; } .tp-p2 { left: 52%; } .tp-p3 { left: 74%; } .tp-p4 { left: calc(100% - 0.7rem); background: var(--color-mint); }
+    [data-tp-toggle] { display: none; }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tp]').forEach((el) => {
+    const btn = el.querySelector<HTMLButtonElement>('[data-tp-toggle]')!;
+    btn.addEventListener('click', () => {
+      const paused = el.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.textContent = paused ? 'Play animation' : 'Pause animation';
+    });
+    new IntersectionObserver(([e]) => el.classList.toggle('is-offscreen', !e.isIntersecting)).observe(el);
+  });
+</script>

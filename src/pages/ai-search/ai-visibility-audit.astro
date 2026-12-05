@@ -1,0 +1,66 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+
+const sample = [
+  { group: 'Category questions', prompts: 20, mentioned: 6, cited: 2 },
+  { group: 'Comparison questions', prompts: 15, mentioned: 4, cited: 1 },
+  { group: 'How-to questions', prompts: 25, mentioned: 9, cited: 7 },
+  { group: 'Brand questions', prompts: 10, mentioned: 10, cited: 6 },
+];
+---
+<Base title="AI visibility audit: baseline your AI citations" description="Rankingfy’s AI visibility audit records how often your brand is mentioned or cited across a defined prompt set, platforms and locales, then recommends what to improve."
+  breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }, { label: 'AI visibility audit', href: '/ai-search/ai-visibility-audit/' }]}>
+  <PageHero eyebrow="AI visibility audit" title="Know where your brand appears in AI answers today"
+    lede="A documented baseline: a fixed set of prompts, run on agreed platforms and locales, recording where you are mentioned, cited or absent. Then the content and evidence gaps behind it." />
+
+  <section class="surface-paper section" aria-labelledby="base-h">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-8 lg:col-span-4">
+        <p class="eyebrow">Deliverable</p>
+        <h2 id="base-h" class="display-m mt-4">The baseline summary</h2>
+        <p class="mt-4 muted">Every figure comes with its sample size, dates and method, so later samples can be compared like for like.</p>
+      </div>
+      <div class="col-span-4 md:col-span-8 lg:col-span-8 card p-6 sm:p-8 overflow-x-auto relative">
+        <div class="flex justify-between items-center gap-3"><p class="font-semibold">Sampled appearances by question group</p><span class="tag-illustrative">Illustrative</span></div>
+        <table class="w-full mt-5 text-left min-w-[32rem]">
+          <caption class="visually-hidden">Illustrative AI visibility baseline</caption>
+          <thead><tr class="text-sm muted"><th scope="col" class="pb-3 font-medium">Question group</th><th scope="col" class="pb-3 font-medium">Prompts</th><th scope="col" class="pb-3 font-medium">Mentioned</th><th scope="col" class="pb-3 font-medium">Cited with link</th></tr></thead>
+          <tbody>
+            {sample.map((r) => (
+              <tr class="border-t border-[var(--color-line-light)]">
+                <th scope="row" class="py-3 font-semibold">{r.group}</th>
+                <td class="py-3 tabular-nums">{r.prompts}</td>
+                <td class="py-3"><span class="flex items-center gap-2"><span class="h-2 rounded-full bg-[var(--color-electric)]" style={`width:${(r.mentioned / r.prompts) * 5}rem`}></span><span class="tabular-nums text-sm">{r.mentioned} of {r.prompts}</span></span></td>
+                <td class="py-3"><span class="flex items-center gap-2"><span class="h-2 rounded-full bg-[var(--color-mint-ink)]" style={`width:${(r.cited / r.prompts) * 5}rem`}></span><span class="tabular-nums text-sm">{r.cited} of {r.prompts}</span></span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="mt-4 text-sm muted">Fictional example: 70 prompts, one run each on two assistants, UK English locale, single week. Real audits state the actual prompt set, platforms, dates and repetitions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-white section" aria-labelledby="inc-h">
+    <div class="wrap">
+      <h2 id="inc-h" class="display-m">What’s included</h2>
+      <ol class="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          ['Prompt set', 'Agreed with you, covering category, comparison, how-to and brand questions.'],
+          ['Sampling run', 'Recorded prompt, platform, locale, date and result for each observation.'],
+          ['Source analysis', 'Which sources are cited instead of you, and why they are chosen.'],
+          ['Recommendations', 'Content, evidence and entity fixes, prioritised by effort and value.'],
+        ].map(([t, d], i) => <li class="border-t-2 border-[var(--color-mint-ink)] pt-4"><span class="text-sm font-semibold text-[var(--color-mint-ink)]">0{i + 1}</span><h3 class="text-xl mt-1">{t}</h3><p class="muted mt-1.5">{d}</p></li>)}
+      </ol>
+      <p class="mt-10 max-w-3xl muted border-l-2 border-[var(--color-electric)] pl-4">AI answers change between runs, users and weeks. A baseline shows where you stand in a defined sample, not your share of every answer ever given. We say that in every report.</p>
+    </div>
+  </section>
+  <FaqList faqs={[
+    { q: 'How is this different from an SEO audit?', a: 'An SEO audit looks at how your site performs in search results. The AI visibility audit samples generated answers and analyses which sources they rely on. Many fixes overlap, so we often run them together.' },
+    { q: 'Can we repeat the baseline later?', a: 'Yes. Because the method is recorded, we can rerun the same prompt set to compare like for like.' },
+  ]} heading="Questions about the AI visibility audit" />
+  <CtaBand heading="Request your AI visibility baseline" secondary={{ label: 'Try the self-check first', href: '/tools/ai-visibility-checklist/' }} />
+</Base>

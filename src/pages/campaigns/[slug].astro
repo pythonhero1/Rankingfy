@@ -1,0 +1,86 @@
+---
+import Base from '@/layouts/Base.astro';
+import AuditForm from '@/components/forms/AuditForm.astro';
+import LocalPathway from '@/components/graphics/LocalPathway.astro';
+import CitationMonitor from '@/components/graphics/CitationMonitor.astro';
+import BarChart from '@/components/graphics/BarChart.astro';
+import FlowGraphic from '@/components/graphics/FlowGraphic.astro';
+import { CAMPAIGNS, type Campaign } from '@/data/campaigns';
+
+export function getStaticPaths() {
+  return CAMPAIGNS.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+interface Props { c: Campaign }
+const { c } = Astro.props;
+---
+<Base title={c.title} description={c.metaDescription} variant="campaign" noindex>
+  <section class="surface-dark relative overflow-hidden">
+    <div class="absolute inset-0 data-grid-bg opacity-60" aria-hidden="true"></div>
+    <div class="wrap relative grid-12 gap-y-10 py-10 md:py-16 items-start">
+      <div class="col-span-4 md:col-span-8 lg:col-span-6">
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1 class="display-l mt-5">{c.promise}</h1>
+        <p class="lede mt-5">{c.lede}</p>
+        <ul class="mt-6 space-y-2.5">
+          {c.bullets.map((b) => <li class="flex gap-3"><span class="text-[var(--color-mint)] font-bold" aria-hidden="true">✓</span>{b}</li>)}
+        </ul>
+        <p class="mt-6 text-sm text-[var(--color-mist)]">Free initial review. No obligation. We never guarantee rankings.</p>
+      </div>
+      <div class="col-span-4 md:col-span-8 lg:col-span-6" id="start">
+        <AuditForm id="audit-form" source={`campaign:${c.slug}`} tone="dark" heading={c.form.heading} defaultGoal={c.form.defaultGoal}
+          defaultMarket={c.form.defaultMarket} submitLabel={c.form.submitLabel} websiteHint={c.form.websiteHint}
+          detailsLabel={c.form.detailsLabel} detailsHint={c.form.detailsHint} />
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="surface-white section-tight" aria-labelledby="hiw-h">
+    <div class="wrap">
+      <h2 id="hiw-h" class="display-m">How it works</h2>
+      <ol class="mt-8 grid md:grid-cols-3 gap-6">
+        {c.steps.map(([t, d], i) => <li class="border-t-2 border-[var(--color-electric)] pt-4"><span class="text-sm font-semibold text-[var(--color-electric-ink)]">Step {i + 1}</span><h3 class="text-xl mt-1">{t}</h3><p class="muted mt-1.5">{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="surface-paper section-tight" aria-labelledby="rcv-h">
+    <div class="wrap grid-12 gap-y-8 items-center">
+      <div class="col-span-4 md:col-span-8 lg:col-span-5">
+        <h2 id="rcv-h" class="display-s">What you’ll receive</h2>
+        <ul class="mt-5 space-y-3">{c.receive.map((r) => <li class="flex gap-3"><span class="mt-2 size-2 rounded-sm bg-[var(--color-electric)] shrink-0"></span>{r}</li>)}</ul>
+      </div>
+      <div class="col-span-4 md:col-span-8 lg:col-span-7">
+        {c.visual === 'local' && <LocalPathway area="your area" />}
+        {c.visual === 'search' && <LocalPathway area="London" />}
+        {c.visual === 'ai' && <div class="surface-dark rounded-3xl p-4"><CitationMonitor /></div>}
+        {c.visual === 'b2b' && <FlowGraphic type="pipeline" />}
+        {c.visual === 'commerce' && (
+          <div class="card p-6 sm:p-8">
+            <BarChart title="Where crawl attention goes · fictional store" rows={[
+              { label: 'Filter combinations', value: 62, highlight: true, display: '62%' },
+              { label: 'Products', value: 24, display: '24%' },
+              { label: 'Categories', value: 9, display: '9%' },
+              { label: 'Content and other', value: 5, display: '5%' },
+            ]} caption="Illustrative share of crawler requests from server logs for a fictional store. The diagnostic checks your own data." />
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="surface-white section-tight" aria-labelledby="cfaq-h">
+    <div class="wrap grid-12 gap-y-6">
+      <h2 id="cfaq-h" class="col-span-4 md:col-span-8 lg:col-span-4 display-s">Questions</h2>
+      <dl class="col-span-4 md:col-span-8 lg:col-span-8 space-y-6">
+        {c.faqs.map((f) => <div><dt class="font-semibold text-lg">{f.q}</dt><dd class="muted mt-1">{f.a}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="surface-dark section-tight">
+    <div class="wrap flex flex-wrap items-center justify-between gap-6">
+      <p class="display-s max-w-xl font-display font-semibold leading-tight">{c.promise}</p>
+      <a href="#audit-form" class="btn btn-primary">{c.form.submitLabel}</a>
+    </div>
+  </section>
+</Base>

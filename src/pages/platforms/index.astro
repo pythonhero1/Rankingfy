@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CardLinks from '@/components/sections/CardLinks.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+const items = (await getCollection('platforms')).map((p) => ({ title: p.data.title, href: `/platforms/${p.id}/`, body: p.data.lead }));
+---
+<Base title="Platform SEO: Shopify, WooCommerce, WordPress and more" description="Platform-specific SEO guidance from Rankingfy for Shopify, WooCommerce, WordPress, Wix, Magento and BigCommerce."
+  breadcrumbs={[{ label: 'Platforms', href: '/platforms/' }]}>
+  <PageHero eyebrow="Platforms" title="SEO that respects how your platform works"
+    lede="Every platform has fixed rules, quirks and limits. Our guides name the common crawl and indexing problems and what we check, so recommendations are practical from day one." />
+  <section class="surface-paper section">
+    <div class="wrap">
+      <CardLinks items={items} cols={3} />
+      <p class="mt-10 muted max-w-2xl">Using another platform or a custom build? Technical SEO principles carry across, and we confirm platform specifics during scoping.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

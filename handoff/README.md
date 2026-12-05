@@ -1,0 +1,108 @@
+# Handoff: Rankingfy website (local build)
+
+Status: **local implementation complete and verified. Nothing has been pushed or deployed.**
+Date: 2026-12-05 · Stack: Astro 7 (static output + Node adapter for the lead endpoint), TypeScript, Tailwind CSS 4.
+
+## Git target
+
+| Item | Value |
+|---|---|
+| Repository | https://github.com/pythonhero1/Rankingfy.git |
+| Remote | `origin` (added 2026-12-05; was free) |
+| Branch | `main` (remote had no branches at setup, confirmed with `git ls-remote`) |
+| Pushed | **No.** Each push needs explicit owner approval. |
+| Local commits | Pending: Git author name and email not configured on this machine |
+
+## Run it locally
+
+Requires Node ≥ 22.23.4 (this machine: `~/.local/node/bin`, Node 22.23.5).
+
+```bash
+export PATH="$HOME/.local/node/bin:$PATH"
+npm install
+npm run build
+PORT=4321 npm start            # http://localhost:4321
+# or: npm run dev              # hot-reload dev server
+npm run verify                 # type check + build + route verification + browser tests
+```
+
+Lead submissions in local mode are written to `.data/leads.jsonl` (git-ignored). Set `LEAD_WEBHOOK_URL` to deliver to a CRM instead.
+
+## Route coverage (docs/ROUTES.tsv)
+
+| Status | Manifest | Built | Notes |
+|---|---|---|---|
+| launch | 63 | 63 | Indexable in production; all in sitemap |
+| campaign | 5 | 5 | `noindex, follow` in production, excluded from sitemap, short nav, one form |
+| utility | 2 | 2 | `/thank-you/`, `/404/` noindex |
+| draft | 12 | 0 by default | Generated only with `ENABLE_DRAFTS=true`, always noindex, never in sitemap, red DRAFT banner listing owner inputs |
+
+`scripts/verify-build.mjs` checks every manifest route exists, that drafts are not generated, unique titles, descriptions, exactly one H1, self-referencing canonicals, robots rules per mode, valid JSON-LD, every internal link resolves (4,240 checked), sitemap contents and robots.txt. Passed in preview, production and drafts-enabled builds.
+
+## Verification evidence (2026-12-05)
+
+| Check | Result |
+|---|---|
+| `astro check` | 0 errors, 0 warnings, 0 hints |
+| Production build | passes (preview, production and `ENABLE_DRAFTS` modes) |
+| Route/metadata/link verifier | all passed, 70 pages |
+| Playwright (installed Chrome) | 20/20 passed: 18 desktop, 2 mobile (Pixel 7) |
+| Overflow scan | no horizontal overflow, console errors or bad statuses on 70 routes at 375, 768 and 1440 px |
+| Accessibility scan | names for links/buttons/fields, alt text, duplicate IDs, heading order, aria-controls: no issues on 70 routes |
+| Contrast | every token text/background pair used meets WCAG AA (lowest 5.31:1) |
+| External sources in guides | all 13 URLs return 200 |
+| Lab performance proxy | see below |
+
+**Browser tests cover:** dropdowns (keyboard, ArrowDown/Up, Escape focus return, outside click), mobile sheet (dialog, Escape, touch close, focus restore), hero switcher (graphic and copy change together, arrow keys, Home, no auto-rotation), reduced motion (static diagrams), pause control, local pathway focus reveal, no-JS rendering of hero and both form steps, audit funnel step validation and Back, field errors and summary, success → thank-you, server record with UTM and click-ID attribution, campaign source and first-touch persistence, consent denied (no click IDs, no events), consent banner, server failure → retry with the same lead ID (one record), double-click → one request, real 503 fixture path, API 422 contract, duplicate lead ID dedupe, honeypot and too-fast filtering, native no-JS POST → thank-you. They also check that no personal values (email, name, website) reach `dataLayer` and that the conversion fires once per lead ID.
+
+**Lab performance proxy** (`npm run perf:lab`): Pixel 7 emulation, 4× CPU slowdown, ~1.6 Mbps / 150 ms RTT, installed Chrome, local server.
+
+| Page | LCP | CLS | Transfer |
+|---|---|---|---|
+| / | 1.72 s | 0.029 | 239 KB |
+| /locations/london/ | 1.28 s | 0.000 | 221 KB |
+| /services/technical-seo/ | 1.34 s | 0.000 | 221 KB |
+| /ai-search/aeo/ | 1.22 s | 0.028 | 215 KB |
+| /ai-search/geo/ | 1.30 s | 0.001 | 222 KB |
+| /seo-audit/ | 1.11 s | 0.002 | 218 KB |
+| /campaigns/london-seo-audit/ | 1.18 s | 0.040 | 185 KB |
+
+These are lab proxies, not field data. **Lighthouse was not run.** Downloading it through `npx` was blocked in this session, so run `npx lighthouse` yourself or check PageSpeed Insights once the site is deployed. INP needs field data.
+
+## Screenshots
+
+`handoff/screenshots/`: home, London, Technical SEO, AEO, GEO, audit funnel and London campaign at 375, 768 and 1440 px (full page).
+`handoff/screenshots/states/`: mobile menu open, desktop dropdown, hero Maps and AI Answers modes, audit step-1 errors, server-failure retry state.
+
+## What was built
+
+- **Design system:** midnight/deep/paper/ink/electric/mint tokens, Bricolage Grotesque and Inter (self-hosted), fluid rem type, 4/8/12-column grid, light reading and dark interactive sections. The logo is the "lens R" mark in `public/brand/` (generated by `tools/brand/build_logo.py`).
+- **Original motion graphics:** hero "How customers find you" (Search, Maps and AI Answers; one data pulse per selection, no rotation), technical crawl→render→index→eligibility pipeline (pausable, pauses offscreen), local search pathway with focus/tap intent reveal, AEO question→answer→source sequence, GEO sourced answer and sampled citation-monitoring grid, data-driven flow diagrams per service. All are SVG/CSS with HTML labels, reduced-motion static states and no-JS fallbacks. Lottie was not needed: no sequence was complex enough to justify it.
+- **Content collections:** services (17), industries (10), platforms (6), insights (7 Markdown guides with short answer, sources, reviewed date, next action), and case studies. A case study is gated by its schema: it needs client approval, baseline, dates, work and outcome, plus `published: true`. None exist yet.
+- **Lead backend:** one contract (`src/lib/lead.ts`) shared by the audit funnel, 5 campaigns, contact and newsletter, served by `POST /api/lead/`. It validates on client and server, uses a honeypot and minimum fill time, rate-limits per IP, dedupes by lead ID (idempotency key also sent to the webhook), stores to the fixture or webhook, and returns 422/503 JSON or HTML for no-JS. It starts each lead at stage `received`.
+- **Attribution and consent:** UTMs and landing/referrer kept in session storage. Click IDs and cross-session persistence happen only after consent. `dataLayer` events are emitted only with consent and strip personal fields. No analytics vendor is loaded.
+- **SEO:** canonicals, Organization (areaServed only, no address), BreadcrumbList, Service, Article and FAQPage JSON-LD, sitemap (production only, launch URLs only), and robots.txt. Preview blocks all crawling with no sitemap; production blocks `/api/`, `/thank-you/` and `/campaigns/`.
+
+## Owner inputs required before production
+
+1. **Production domain** → set `SITE_URL`, then build with `PUBLIC_SITE_ENV=production`.
+2. **Company facts:** legal entity name and number, registered address, contact email/phone. No address or office is published; London is described only as a service area.
+3. **Approve operating-model statements** on About, Approach, Pricing, London and FAQ: named lead per client, monthly report and review call, quarterly review, remote delivery, typical stage timings, the "free initial review" offer and "a person reviews every request".
+4. **Lead delivery:** CRM or webhook URL and token (`LEAD_WEBHOOK_URL`, `LEAD_WEBHOOK_TOKEN`), recipient, retention. Real receipt was **not** tested: no credentials were supplied.
+5. **Bot protection:** decide whether to add a CAPTCHA or Turnstile-type service on top of the honeypot, timing and rate limit. The in-memory rate limit and dedupe reset on restart; use a shared store if running several instances.
+6. **Analytics vendor** and consent copy (cookie notice draft), Search Console and Bing Webmaster Tools verification on the final domain.
+7. **Legal drafts:** privacy, cookies and terms (currently draft-gated). The forms link to no privacy notice until these exist, and the site **should not launch without a privacy notice**.
+8. **AI crawler policy:** which training-only crawlers to allow or block (placeholder comment in `src/pages/robots.txt.ts`).
+9. **Proof:** approved case studies (client approval, baseline, dates, work, outcome), any team bios and credentials, any reviews. None are published or invented.
+10. **Pricing:** approved fees, or confirmation that scope-first wording stays.
+11. **Newsletter:** confirm monthly frequency and the email platform.
+12. **Platform claims:** confirm delivery scope per platform page (Shopify, WooCommerce, WordPress, Wix, Magento, BigCommerce) and for Google Ads and e-commerce PPC.
+13. **Google Business Profile:** only if eligibility and real in-person customer contact are verified.
+14. **Campaigns:** budgets, targeting, ads and outreach recipients need separate approval. No spend or messages were sent.
+
+## Unfinished or unverified
+
+- Lighthouse and field Core Web Vitals (see above).
+- Actual CRM/email receipt and the staging integration.
+- Screen-reader walkthrough (VoiceOver/NVDA) beyond automated name and role checks.
+- Hosting and deployment target; the build runs anywhere Node 22 runs.

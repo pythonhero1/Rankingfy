@@ -1,0 +1,60 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+const models = [
+  { t: 'National, no locations', d: 'Online businesses and B2B firms selling UK-wide. One strong page per service, no city pages needed.', pages: 'Service pages · guides', e: 'SaaS, e-commerce, B2B' },
+  { t: 'National with regional demand', d: 'Searches that include a place even though you serve everywhere. City pages only where you have distinct content and proof.', pages: 'Service pages · selected region pages', e: 'Professional services, training' },
+  { t: 'Multi-location', d: 'Several physical sites or teams. Each location gets an accurate profile and a genuinely useful page.', pages: 'Location pages · profiles per site', e: 'Clinics, franchises, trades' },
+];
+---
+<Base title="UK SEO agency: nationwide and multi-location search" description="Rankingfy plans UK-wide SEO for businesses capturing national organic demand and managing multiple locations, without thin city pages."
+  breadcrumbs={[{ label: 'Locations', href: '/locations/' }, { label: 'United Kingdom', href: '/locations/uk/' }]}>
+  <PageHero eyebrow="United Kingdom" title="UK-wide SEO, planned around how your customers search"
+    lede="Whether you sell nationally from one site or run teams across the country, we match your page structure to real demand: national where demand is national, local where location changes the answer." />
+  <section class="surface-white section" aria-labelledby="m-h">
+    <div class="wrap">
+      <h2 id="m-h" class="display-m max-w-2xl">Three UK search models</h2>
+      <p class="lede mt-4">Picking the right model is the first decision in a UK campaign. It determines which pages you need and which you should avoid.</p>
+      <ol class="mt-10 grid lg:grid-cols-3 gap-4">
+        {models.map((m, i) => (
+          <li class="card p-7 flex flex-col">
+            <span class="text-sm font-semibold text-[var(--color-electric-ink)]">Model {i + 1}</span>
+            <h3 class="text-2xl mt-1">{m.t}</h3>
+            <p class="muted mt-2">{m.d}</p>
+            <dl class="mt-auto pt-5 text-sm space-y-1"><div><dt class="inline font-semibold">Pages: </dt><dd class="inline muted">{m.pages}</dd></div><div><dt class="inline font-semibold">Often fits: </dt><dd class="inline muted">{m.e}</dd></div></dl>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="surface-deep section" aria-labelledby="ml-h">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-8 lg:col-span-5">
+        <h2 id="ml-h" class="display-m">Multi-location planning</h2>
+        <p class="mt-4 text-[var(--color-mist)]">For businesses with several sites, consistency is everything. One wrong phone number or duplicated profile can undo months of work.</p>
+      </div>
+      <ol class="col-span-4 md:col-span-8 lg:col-span-7 space-y-4">
+        {[
+          ['Location inventory', 'Every site, its verified details and who owns its profile.'],
+          ['Page template', 'A location page with unique local information: team, services, access, reviews.'],
+          ['Profile governance', 'Who updates hours, photos and responses, and how often.'],
+          ['Roll-up reporting', 'Performance per location and across the estate.'],
+        ].map(([t, d], i) => <li class="flex gap-4 rounded-2xl border border-[var(--color-line-dark)] p-5"><span class="font-display text-2xl text-[var(--color-mint)]">{i + 1}</span><span><span class="block font-semibold text-lg">{t}</span><span class="block text-[var(--color-mist)] mt-1">{d}</span></span></li>)}
+      </ol>
+    </div>
+  </section>
+  <section class="surface-paper section-tight">
+    <div class="wrap grid md:grid-cols-3 gap-4">
+      <a href="/locations/london/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">City</span><span class="block text-xl font-semibold mt-2">SEO for London businesses</span></a>
+      <a href="/services/local-seo/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Service</span><span class="block text-xl font-semibold mt-2">Local SEO</span></a>
+      <a href="/services/international-seo/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Beyond the UK</span><span class="block text-xl font-semibold mt-2">International SEO</span></a>
+    </div>
+  </section>
+  <FaqList faqs={[
+    { q: 'Will you create pages for every UK city?', a: 'Only where there is distinct demand, something genuinely useful to say and, ideally, local proof. Bulk city pages with swapped names are a spam risk and rarely help.' },
+    { q: 'Do you work with businesses outside London?', a: 'Yes. We work with businesses across the UK and internationally. Most delivery is remote.' },
+  ]} heading="UK SEO questions" />
+  <CtaBand />
+</Base>

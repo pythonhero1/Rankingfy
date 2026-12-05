@@ -1,0 +1,99 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import AnswerDiagram from '@/components/graphics/AnswerDiagram.astro';
+
+const coverage = [
+  { q: 'What does an SEO audit include?', page: '/services/seo-audit/', state: 'Covered', note: 'Direct answer in first paragraph' },
+  { q: 'How much does an SEO audit cost?', page: '/pricing/', state: 'Partial', note: 'Answer buried under the fold' },
+  { q: 'How long does an SEO audit take?', page: '—', state: 'Missing', note: 'No page answers it' },
+  { q: 'SEO audit vs technical audit', page: '/services/technical-seo/', state: 'Partial', note: 'Definitions differ between pages' },
+  { q: 'Can I do an SEO audit myself?', page: '/insights/…checklist/', state: 'Covered', note: 'Steps in a numbered list' },
+];
+const faqs = [
+  { q: 'Is AEO different from SEO?', a: 'AEO builds on SEO. The same crawlable, trustworthy pages are needed; AEO adds a focus on answering specific questions directly and clearly enough to be extracted into featured snippets, voice and AI answers.' },
+  { q: 'Do I need special markup for AI answers?', a: 'Google states there are no special technical requirements for its AI features beyond standard SEO best practice. Structured data helps where it describes visible content accurately.' },
+  { q: 'How do you measure AEO?', a: 'We track question coverage, featured snippet and People Also Ask appearances for a tracked set of queries, and sampled appearances in AI answers, alongside clicks and conversions.' },
+];
+---
+<Base title="Answer engine optimisation (AEO) services" description="AEO from Rankingfy improves answer readiness: direct question coverage, extractable answers and clear source attribution for search features and AI answers."
+  breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }, { label: 'AEO', href: '/ai-search/aeo/' }]}>
+  <PageHero eyebrow="Answer engine optimisation" title="Answer the question before anyone else does"
+    lede="AEO makes your pages the clearest available answer to the questions your customers ask: a direct answer first, then definitions, steps, examples and sources.">
+    <AnswerDiagram slot="aside" />
+  </PageHero>
+
+  <section class="surface-white section" aria-labelledby="aeo-what">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-8 lg:col-span-5">
+        <p class="eyebrow">Short answer</p>
+        <h2 id="aeo-what" class="display-m mt-4">What is answer engine optimisation?</h2>
+      </div>
+      <div class="col-span-4 md:col-span-8 lg:col-span-7 prose-r">
+        <p class="text-[length:var(--text-step-1)]"><strong>Answer engine optimisation (AEO) is the work of structuring content so search engines and assistants can lift a clear, accurate answer from your page and attribute it to you.</strong></p>
+        <p>It matters wherever a result shows an answer rather than a list of links: featured snippets, “People also ask”, voice responses and AI-generated summaries. The foundations are the same as good SEO. AEO adds discipline about how each answer is written and where it sits on the page.</p>
+        <ul>
+          <li><strong>Direct answer first:</strong> one or two sentences that answer the question as asked.</li>
+          <li><strong>Then depth:</strong> definitions, steps, examples and caveats.</li>
+          <li><strong>Visible sources:</strong> author, review date and references that support the claim.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-paper section" aria-labelledby="cov-h">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div><p class="eyebrow">Deliverable</p><h2 id="cov-h" class="display-m mt-4">Question coverage map</h2></div>
+        <span class="tag-illustrative">Illustrative example</span>
+      </div>
+      <p class="lede mt-4">We list the questions buyers ask at each stage and check which page answers each one, and how well.</p>
+      <div class="mt-8 overflow-x-auto relative card">
+        <table class="w-full text-left text-[0.95rem] min-w-[40rem]">
+          <caption class="visually-hidden">Example question coverage for an SEO agency</caption>
+          <thead class="bg-[var(--color-paper-2)]"><tr><th scope="col" class="p-4">Question</th><th scope="col" class="p-4">Answering page</th><th scope="col" class="p-4">Coverage</th><th scope="col" class="p-4">Note</th></tr></thead>
+          <tbody>
+            {coverage.map((c) => (
+              <tr class="border-t border-[var(--color-line-light)]">
+                <th scope="row" class="p-4 font-semibold">{c.q}</th>
+                <td class="p-4 muted"><code class="text-sm">{c.page}</code></td>
+                <td class="p-4"><span class={`inline-flex items-center gap-1.5 text-sm font-semibold ${c.state === 'Covered' ? 'text-[var(--color-mint-ink)]' : c.state === 'Partial' ? 'text-[#8a5a00]' : 'text-[#b42318]'}`}><span aria-hidden="true">{c.state === 'Covered' ? '●' : c.state === 'Partial' ? '◐' : '○'}</span>{c.state}</span></td>
+                <td class="p-4 muted text-sm">{c.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-white section" aria-labelledby="aeo-del">
+    <div class="wrap grid-12 gap-y-10">
+      <h2 id="aeo-del" class="col-span-4 md:col-span-8 lg:col-span-4 display-m">What AEO work includes</h2>
+      <ol class="col-span-4 md:col-span-8 lg:col-span-8 grid sm:grid-cols-2 gap-x-8 gap-y-8">
+        {[
+          ['Question research', 'Questions from search data, sales calls, support tickets and forums, grouped by intent.'],
+          ['Answer drafting standards', 'A house style for direct answers, definitions, steps and examples.'],
+          ['Page restructuring', 'Moving answers above the fold and splitting pages that try to answer everything.'],
+          ['Structured data review', 'Markup that matches visible content, validated before release.'],
+          ['Authorship and review', 'Visible authors, credentials where verified and review dates.'],
+          ['Measurement', 'Snippet and answer appearances for a tracked question set, with clicks and conversions.'],
+        ].map(([t, d], i) => (
+          <li><span class="text-sm font-semibold text-[var(--color-electric-ink)]">0{i + 1}</span><h3 class="text-xl mt-1">{t}</h3><p class="muted mt-1.5">{d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="surface-paper section-tight">
+    <div class="wrap grid md:grid-cols-3 gap-4">
+      <a href="/ai-search/geo/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Next</span><span class="block text-xl font-semibold mt-2">GEO: citation readiness</span><span class="block muted mt-1 text-sm">How generated answers choose sources.</span></a>
+      <a href="/insights/seo-vs-aeo-vs-geo/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Guide</span><span class="block text-xl font-semibold mt-2">SEO vs AEO vs GEO</span><span class="block muted mt-1 text-sm">What each term means in practice.</span></a>
+      <a href="/services/content-seo/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Service</span><span class="block text-xl font-semibold mt-2">Content SEO</span><span class="block muted mt-1 text-sm">Briefs and pages built around real questions.</span></a>
+    </div>
+  </section>
+  <FaqList faqs={faqs} heading="AEO questions" />
+  <CtaBand heading="Find the questions you’re not answering yet" />
+</Base>

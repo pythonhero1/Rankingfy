@@ -1,0 +1,38 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+const models = [
+  { t: 'Audit', best: 'A clear diagnosis before committing to ongoing work', scope: ['Technical, content and authority review', 'AI answer sample (optional)', 'Prioritised roadmap', 'Walk-through session'], basis: 'Fixed scope, quoted after an initial review' },
+  { t: 'Monthly campaign', best: 'Ongoing growth with a dedicated lead', scope: ['Roadmap delivery in monthly sprints', 'Content and technical work', 'Monthly report and review', 'Quarterly strategy review'], basis: 'Monthly fee based on agreed scope', featured: true },
+  { t: 'Project', best: 'Migrations, launches and one-off initiatives', scope: ['Defined deliverables and timeline', 'QA and launch support', 'Post-project monitoring'], basis: 'Fixed project fee' },
+  { t: 'Consulting', best: 'In-house teams who want senior input', scope: ['Strategy sessions', 'Reviews and second opinions', 'Training'], basis: 'Day rate or monthly retainer' },
+];
+---
+<Base title="Pricing and engagement models" description="How Rankingfy prices SEO and AI search work: audits, monthly campaigns, projects and consulting. Fees are quoted after scoping."
+  breadcrumbs={[{ label: 'Pricing', href: '/pricing/' }]}>
+  <PageHero eyebrow="Pricing" title="Scope first, then a clear quote"
+    lede="SEO costs depend on site size, competition and how much your team handles in-house. We agree scope before quoting, and every proposal states exactly what’s included and what isn’t." />
+  <section class="surface-paper section" aria-labelledby="mod-h">
+    <div class="wrap">
+      <h2 id="mod-h" class="display-m">Engagement models</h2>
+      <ul class="mt-10 grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+        {models.map((m) => (
+          <li class={`rounded-3xl p-7 flex flex-col ${m.featured ? 'surface-dark' : 'bg-white border border-[var(--color-line-light)]'}`}>
+            <h3 class="text-2xl">{m.t}</h3>
+            <p class={`mt-2 text-[0.95rem] ${m.featured ? 'text-[var(--color-mist)]' : 'muted'}`}>Best for: {m.best}</p>
+            <ul class="mt-5 space-y-2 text-[0.95rem]">{m.scope.map((s) => <li class="flex gap-2"><span class={m.featured ? 'text-[var(--color-mint)]' : 'text-[var(--color-mint-ink)]'} aria-hidden="true">✓</span>{s}</li>)}</ul>
+            <p class={`mt-auto pt-6 text-sm font-semibold ${m.featured ? 'text-[var(--color-mint)]' : 'text-[var(--color-electric-ink)]'}`}>{m.basis}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8 muted max-w-3xl">Ad spend for paid search is always billed directly to your own account and approved by you. We don’t lock you into long contracts without a reason you agree with.</p>
+    </div>
+  </section>
+  <section class="surface-white section-tight">
+    <div class="wrap grid md:grid-cols-3 gap-6">
+      {[['What affects cost', 'Site size and complexity, number of markets, competition, content volume and how much implementation we handle.'], ['What every proposal includes', 'Scope, deliverables, reporting, responsibilities on both sides, term and notice period.'], ['What we won’t do', 'Sell link packages by quantity, guarantee rankings or charge for work we haven’t agreed.']].map(([t, d]) => <div><h2 class="text-xl">{t}</h2><p class="muted mt-2">{d}</p></div>)}
+    </div>
+  </section>
+  <CtaBand heading="Get a scoped quote" body="Start with an audit request. We’ll review your site and suggest the model that fits." />
+</Base>

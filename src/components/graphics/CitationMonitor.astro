@@ -1,0 +1,70 @@
+---
+/**
+ * GEO: a sourced generated answer plus a sampled citation-monitoring grid.
+ * All values are sample data. States: cited (link to your page), mentioned (brand named, no link), absent.
+ */
+const weeks = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'];
+type S = 'c' | 'm' | 'a';
+const prompts: { p: string; platform: string; row: S[] }[] = [
+  { p: 'best SEO agency for Shopify stores UK', platform: 'Assistant A', row: ['a', 'a', 'm', 'm', 'c', 'c'] },
+  { p: 'how to prepare for a site migration', platform: 'Assistant A', row: ['m', 'c', 'c', 'c', 'm', 'c'] },
+  { p: 'technical SEO checklist 2026', platform: 'Assistant B', row: ['a', 'a', 'a', 'm', 'a', 'm'] },
+  { p: 'local SEO for London dentists', platform: 'Assistant B', row: ['a', 'm', 'm', 'c', 'c', 'c'] },
+  { p: 'what is generative engine optimisation', platform: 'AI search mode', row: ['c', 'c', 'a', 'c', 'c', 'c'] },
+];
+const label = { c: 'Cited', m: 'Mentioned', a: 'Absent' } as const;
+---
+<figure class="cm grid gap-5 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" data-cm aria-labelledby="cm-cap">
+  <figcaption id="cm-cap" class="visually-hidden">A sourced AI answer and six weeks of sampled citation monitoring (sample data)</figcaption>
+  <div class="rounded-3xl border border-[var(--color-line-dark)] bg-[var(--color-deep)] p-5">
+    <p class="text-xs uppercase tracking-[0.08em] font-semibold text-[var(--color-mist)]">Generated answer · sample</p>
+    <p class="mt-3 text-white/90 text-[0.92rem] leading-relaxed">
+      Before a migration, benchmark rankings and traffic, map every old URL to its closest new equivalent
+      <a class="cm-src cm-you" href="#cm-sources" aria-label="Source 1: your guide">1</a>, and test redirects on staging
+      <a class="cm-src" href="#cm-sources" aria-label="Source 2">2</a>. Monitor index coverage for several weeks after launch
+      <a class="cm-src cm-you" href="#cm-sources" aria-label="Source 1: your guide">1</a>.
+    </p>
+    <ul id="cm-sources" class="mt-4 space-y-2 text-sm">
+      <li class="flex gap-2 items-center rounded-xl bg-[var(--color-mint)]/10 border border-[var(--color-mint)]/40 px-3 py-2"><span class="cm-src cm-you" aria-hidden="true">1</span><span class="text-white truncate">yourcompany.co.uk/guides/seo-migration</span></li>
+      <li class="flex gap-2 items-center rounded-xl bg-white/5 border border-white/10 px-3 py-2"><span class="cm-src" aria-hidden="true">2</span><span class="text-[var(--color-mist)] truncate">developer-docs.example/redirects</span></li>
+    </ul>
+  </div>
+  <div class="relative rounded-3xl border border-[var(--color-line-dark)] bg-[var(--color-deep)] p-5 overflow-x-auto relative">
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-xs uppercase tracking-[0.08em] font-semibold text-[var(--color-mist)]">Sampled citation monitoring</p>
+      <span class="tag-illustrative">Sample data</span>
+    </div>
+    <table class="mt-3 w-full text-[0.78rem] min-w-[30rem]">
+      <caption class="visually-hidden">Weekly sampled appearance per prompt</caption>
+      <thead><tr><th scope="col" class="text-left font-medium text-[var(--color-mist)] pb-2">Prompt · platform</th>{weeks.map((w) => <th scope="col" class="font-medium text-[var(--color-mist)] pb-2 w-9">{w}</th>)}</tr></thead>
+      <tbody>
+        {prompts.map((r, ri) => (
+          <tr class="border-t border-white/8">
+            <th scope="row" class="text-left font-normal py-2 pr-3"><span class="text-white block">{r.p}</span><span class="text-[var(--color-mist)]">{r.platform}</span></th>
+            {r.row.map((s, ci) => <td class="text-center"><span class={`cm-cell cm-${s}`} style={`--d:${(ri * 6 + ci) * 35}ms`} title={label[s]}><span class="visually-hidden">{label[s]}</span></span></td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="flex flex-wrap gap-4 mt-3 text-xs text-[var(--color-mist)]" aria-hidden="true">
+      <li class="flex items-center gap-1.5"><span class="cm-cell cm-c !animate-none"></span>Cited with link</li>
+      <li class="flex items-center gap-1.5"><span class="cm-cell cm-m !animate-none"></span>Brand mentioned</li>
+      <li class="flex items-center gap-1.5"><span class="cm-cell cm-a !animate-none"></span>Absent</li>
+    </ul>
+    <p class="mt-3 text-xs text-[var(--color-mist)]">Each cell is one sampled run on a fixed date and locale. Samples show presence, not market share across all users.</p>
+  </div>
+</figure>
+<style>
+  .cm-src { display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; padding: 0 .2rem; border-radius: 4px; font-size: .68rem; font-weight: 700; background: rgb(255 255 255 / .12); color: var(--color-mist); vertical-align: middle; text-decoration: none; }
+  .cm-you { background: var(--color-mint); color: var(--color-midnight); }
+  .cm-cell { display: inline-block; width: 1rem; height: 1rem; border-radius: 4px; vertical-align: middle; }
+  .cm-c { background: var(--color-mint); }
+  .cm-m { background: transparent; border: 2px solid var(--color-electric); }
+  .cm-a { background: rgb(255 255 255 / .08); }
+  .cm.is-visible .cm-cell { animation: cm-pop .35s var(--ease-out-soft) both; animation-delay: var(--d); }
+  @keyframes cm-pop { from { transform: scale(.4); } to { transform: none; } }
+</style>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.3 });
+  document.querySelectorAll('[data-cm]').forEach((el) => io.observe(el));
+</script>

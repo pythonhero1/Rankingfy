@@ -1,0 +1,22 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CardLinks from '@/components/sections/CardLinks.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+---
+<Base title="Locations: London, UK and international SEO" description="Where Rankingfy works: SEO for London businesses, UK-wide and multi-location campaigns, and international SEO across markets."
+  breadcrumbs={[{ label: 'Locations', href: '/locations/' }]}>
+  <PageHero eyebrow="Locations" title="London-led. UK-wide. Ready for new markets."
+    lede="Rankingfy serves London, the rest of the UK and international clients. We add a location page only when it has genuine local substance, never as a template with a swapped place name." />
+  <section class="surface-paper section">
+    <div class="wrap">
+      <CardLinks cols={3} items={[
+        { title: 'London', href: '/locations/london/', body: 'Organic rankings and Maps visibility for businesses across London.', meta: 'Service area' },
+        { title: 'United Kingdom', href: '/locations/uk/', body: 'National demand and multi-location planning.', meta: 'Nationwide' },
+        { title: 'International', href: '/services/international-seo/', body: 'Market selection, localisation, URL strategy and hreflang QA.', meta: 'Worldwide' },
+      ]} />
+      <p class="mt-10 muted max-w-2xl">Looking for help in another UK city? We plan new city pages when there is distinct demand, delivery context and local proof. Until then, the UK page covers how we work nationwide.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

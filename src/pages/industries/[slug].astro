@@ -1,0 +1,78 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { serviceHref } from '@/lib/links';
+
+export async function getStaticPaths() {
+  return (await getCollection('industries')).map((i) => ({ params: { slug: i.id }, props: { industry: i } }));
+}
+interface Props { industry: CollectionEntry<'industries'> }
+const { industry } = Astro.props;
+const d = industry.data;
+const services = await getCollection('services');
+const label = (id: string) => services.find((s) => s.id === id)?.data.navLabel ?? ({ aeo: 'AEO', geo: 'GEO', 'ai-visibility-audit': 'AI visibility audit' } as Record<string, string>)[id] ?? id;
+---
+<Base title={d.metaTitle} description={d.metaDescription}
+  breadcrumbs={[{ label: 'Industries', href: '/industries/' }, { label: d.navLabel, href: `/industries/${industry.id}/` }]}>
+  <PageHero eyebrow={`Industry · ${d.navLabel}`} title={d.title} lede={d.lead} />
+
+  <section class="surface-white section" aria-labelledby="disc-h">
+    <div class="wrap">
+      <h2 id="disc-h" class="display-m max-w-2xl">How your customers search</h2>
+      <ol class="mt-10 grid md:grid-cols-3 gap-4">
+        {d.discovery.map((s, i) => (
+          <li class="rounded-3xl p-7 bg-[var(--color-paper)]">
+            <span class="font-display text-3xl text-[var(--color-electric-ink)]">0{i + 1}</span>
+            <h3 class="text-xl mt-2">{s.title}</h3>
+            <p class="muted mt-2">{s.detail}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <h3 class="text-base font-semibold mr-2">Conversions we measure:</h3>
+        <ul class="flex flex-wrap gap-2">{d.conversions.map((c) => <li class="chip bg-white">{c}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-deep section-tight" aria-labelledby="con-h">
+    <div class="wrap grid-12 gap-y-8">
+      <h2 id="con-h" class="col-span-4 md:col-span-8 lg:col-span-4 display-s">Sector constraints we plan around</h2>
+      <ul class="col-span-4 md:col-span-8 lg:col-span-8 grid sm:grid-cols-3 gap-4">
+        {d.constraints.map((c) => <li class="rounded-2xl border border-[var(--color-line-dark)] p-5"><h3 class="text-lg">{c.title}</h3><p class="text-[var(--color-mist)] text-[0.95rem] mt-1.5">{c.detail}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="surface-paper section" aria-labelledby="ex-h">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div><p class="eyebrow">Audit example</p><h2 id="ex-h" class="display-m mt-4">{d.example.business}</h2></div>
+        <span class="tag-illustrative">Illustrative, not a client</span>
+      </div>
+      <p class="lede mt-4"><strong class="text-[var(--color-ink)]">Finding:</strong> {d.example.finding}</p>
+      <div class="mt-8 card overflow-x-auto relative">
+        <table class="w-full text-left min-w-[40rem]">
+          <caption class="visually-hidden">Illustrative audit rows for {d.example.business}</caption>
+          <thead class="bg-[var(--color-paper-2)] text-sm"><tr><th scope="col" class="p-4">Search</th><th scope="col" class="p-4">Intent</th><th scope="col" class="p-4">Current page</th><th scope="col" class="p-4">Gap</th></tr></thead>
+          <tbody>{d.example.rows.map((r) => <tr class="border-t border-[var(--color-line-light)]"><th scope="row" class="p-4 font-semibold">“{r.query}”</th><td class="p-4 text-sm">{r.intent}</td><td class="p-4 text-sm muted"><code>{r.page}</code></td><td class="p-4 text-sm">{r.gap}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="mt-5"><strong>Recommended next step:</strong> {d.example.nextStep}</p>
+    </div>
+  </section>
+
+  <section class="surface-white section-tight" aria-labelledby="task-h">
+    <div class="wrap">
+      <h2 id="task-h" class="display-s">Services by task</h2>
+      <ul class="mt-6 divide-y divide-[var(--color-line-light)] border-y border-[var(--color-line-light)]">
+        {d.tasks.map((t) => (
+          <li><a href={serviceHref(t.service)} class="group flex flex-wrap justify-between gap-2 py-4"><span class="font-medium">{t.task}</span><span class="text-[var(--color-electric-ink)] font-semibold">{label(t.service)} <span aria-hidden="true">→</span></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand heading={`Request an SEO audit for your ${d.navLabel.toLowerCase()} business`} />
+</Base>

@@ -1,0 +1,92 @@
+---
+import Base from '@/layouts/Base.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+const fields = [
+  { id: 'sessions', label: 'Monthly organic sessions today', value: 4000, min: 0, step: 100, hint: 'From your analytics, average of recent months.' },
+  { id: 'cr', label: 'Organic conversion rate (%)', value: 1.5, min: 0, step: 0.1, hint: 'Share of organic sessions that become an enquiry or sale.' },
+  { id: 'value', label: 'Average value per conversion (£)', value: 250, min: 0, step: 10, hint: 'Order value, or lead value × close rate.' },
+  { id: 'margin', label: 'Gross margin (%)', value: 40, min: 0, step: 1, hint: 'Used to estimate profit rather than revenue.' },
+  { id: 'cost', label: 'Monthly SEO investment (£)', value: 2500, min: 0, step: 100, hint: 'Agency, content and internal time.' },
+];
+---
+<Base title="SEO ROI scenario calculator" description="Estimate scenario-based return on SEO using your own traffic, conversion and margin figures. Every assumption is visible and editable."
+  breadcrumbs={[{ label: 'Insights', href: '/insights/' }, { label: 'SEO ROI calculator', href: '/tools/seo-roi-calculator/' }]}>
+  <section class="surface-dark section-tight">
+    <div class="wrap max-w-4xl">
+      <p class="eyebrow">Tool</p>
+      <h1 class="display-l mt-5">SEO ROI scenario calculator</h1>
+      <p class="lede mt-5">Explore what different growth scenarios would mean for your business. These are scenarios built from your inputs, not forecasts or promises.</p>
+    </div>
+  </section>
+  <section class="surface-paper section-tight">
+    <div class="wrap grid-12 gap-y-8">
+      <form class="col-span-4 md:col-span-8 lg:col-span-5 card p-6 sm:p-8 space-y-5" data-roi aria-labelledby="roi-in">
+        <h2 id="roi-in" class="text-2xl">Your inputs</h2>
+        {fields.map((f) => (
+          <div class="field">
+            <label for={`roi-${f.id}`}>{f.label}</label>
+            <p class="hint" id={`roi-${f.id}-h`}>{f.hint}</p>
+            <input id={`roi-${f.id}`} name={f.id} type="number" inputmode="decimal" min={f.min} step={f.step} value={f.value} class="input" aria-describedby={`roi-${f.id}-h`} />
+          </div>
+        ))}
+        <fieldset class="field">
+          <legend>Growth scenario in organic sessions after 12 months</legend>
+          <div class="grid grid-cols-3 gap-2 mt-1">
+            {[['10', 'Cautious +10%'], ['25', 'Moderate +25%'], ['50', 'Strong +50%']].map(([v, l], i) => (
+              <label class="cursor-pointer"><input type="radio" name="growth" value={v} checked={i === 1} class="peer sr-only" /><span class="block text-center rounded-xl border border-[var(--color-line-light)] px-2 py-3 text-sm font-semibold peer-checked:bg-[var(--color-ink)] peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-[var(--color-electric)]">{l}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <noscript><p class="text-sm muted">The calculator needs JavaScript. The formula is shown on the right so you can work it out by hand.</p></noscript>
+      </form>
+      <div class="col-span-4 md:col-span-8 lg:col-span-7">
+        <div class="rounded-3xl surface-dark p-6 sm:p-8" aria-live="polite">
+          <div class="flex items-center justify-between gap-3"><h2 class="text-2xl">Scenario result</h2><span class="tag-illustrative">Scenario, not forecast</span></div>
+          <dl class="mt-6 grid sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-[var(--color-line-dark)] p-5"><dt class="text-sm text-[var(--color-mist)]">Extra conversions per month (at month 12)</dt><dd class="font-display text-4xl mt-1" data-out="conv">–</dd></div>
+            <div class="rounded-2xl border border-[var(--color-line-dark)] p-5"><dt class="text-sm text-[var(--color-mist)]">Extra gross profit, first 12 months</dt><dd class="font-display text-4xl mt-1" data-out="profit">–</dd></div>
+            <div class="rounded-2xl border border-[var(--color-line-dark)] p-5"><dt class="text-sm text-[var(--color-mist)]">SEO investment, 12 months</dt><dd class="font-display text-4xl mt-1" data-out="cost">–</dd></div>
+            <div class="rounded-2xl border border-[var(--color-mint)]/40 bg-[var(--color-mint)]/10 p-5"><dt class="text-sm text-[var(--color-mist)]">Scenario return on investment, year 1</dt><dd class="font-display text-4xl mt-1 text-[var(--color-mint)]" data-out="roi">–</dd></div>
+          </dl>
+          <p class="mt-5 text-sm text-[var(--color-mist)]" data-out="note"></p>
+        </div>
+        <div class="mt-6 card p-6 prose-r max-w-none">
+          <h2 class="!mt-0 text-xl">How it’s calculated</h2>
+          <ul class="text-sm">
+            <li>Growth ramps in a straight line from month 1 to month 12, reaching your chosen percentage. Real SEO growth is rarely linear.</li>
+            <li>Extra sessions × conversion rate × value per conversion × margin = extra gross profit.</li>
+            <li>ROI = (extra gross profit − investment) ÷ investment.</li>
+            <li>It ignores brand effects, lifetime value and longer-term returns after month 12, all of which can matter.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <CtaBand heading="Want a realistic estimate for your site?" body="An audit gives us the evidence to estimate ranges for your market, not generic percentages." />
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-roi]');
+  const out = (k: string) => document.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+  const gbp = (n: number) => n.toLocaleString('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+  function calc() {
+    if (!form) return;
+    const fd = new FormData(form);
+    const n = (k: string) => Math.max(0, Number(fd.get(k)) || 0);
+    const sessions = n('sessions'), cr = n('cr') / 100, value = n('value'), margin = n('margin') / 100, cost = n('cost'), growth = n('growth') / 100;
+    let extraSessions = 0;
+    for (let m = 1; m <= 12; m++) extraSessions += sessions * growth * (m / 12);
+    const profit = extraSessions * cr * value * margin;
+    const totalCost = cost * 12;
+    const monthConv = sessions * growth * cr;
+    out('conv').textContent = monthConv.toLocaleString('en-GB', { maximumFractionDigits: 1 });
+    out('profit').textContent = gbp(profit);
+    out('cost').textContent = gbp(totalCost);
+    out('roi').textContent = totalCost > 0 ? `${Math.round(((profit - totalCost) / totalCost) * 100)}%` : 'n/a';
+    out('note').textContent = profit < totalCost
+      ? 'In this scenario year-one profit does not cover the investment. That is common: SEO returns often compound in later years. Adjust the inputs to see the break-even point.'
+      : 'In this scenario year-one profit exceeds the investment. Results depend on your market and on how the work is carried out.';
+  }
+  form?.addEventListener('input', calc);
+  form?.addEventListener('submit', (e) => e.preventDefault());
+  calc();
+</script>

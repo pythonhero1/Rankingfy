@@ -1,0 +1,78 @@
+---
+/**
+ * Location-search pathway with sample data. Each intent point reveals its detail on focus or tap.
+ */
+interface Props { area?: string }
+const { area = 'London' } = Astro.props;
+const points = [
+  { id: 'urgent', query: 'emergency plumber near me', x: 18, y: 64, intent: 'Urgent, nearby', signal: 'Distance and opening hours dominate. A tap-to-call listing wins.', action: 'Call' },
+  { id: 'compare', query: `best family dentist ${area === 'London' ? 'Islington' : 'nearby'}`, x: 46, y: 30, intent: 'Comparison', signal: 'Reviews, photos and services listed on the profile shape the shortlist.', action: 'Website visit' },
+  { id: 'specific', query: 'accountant open saturday', x: 72, y: 58, intent: 'Specific need', signal: 'Accurate hours and service attributes decide whether you appear at all.', action: 'Directions' },
+  { id: 'research', query: `commercial solicitor ${area === 'London' ? 'City of London' : 'near me'}`, x: 84, y: 22, intent: 'Research first', signal: 'Organic location and service pages often matter more than the Maps listing.', action: 'Enquiry form' },
+];
+---
+<figure class="lp rounded-3xl surface-dark border border-[var(--color-line-dark)] p-5 sm:p-8" data-lp aria-labelledby="lp-cap">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <figcaption id="lp-cap" class="font-semibold text-white">From local search to customer action</figcaption>
+    <span class="tag-illustrative">Sample data</span>
+  </div>
+  <p class="text-sm text-[var(--color-mist)] mt-2">Select a search to see the intent behind it and what tends to decide the result.</p>
+  <div class="grid lg:grid-cols-[1.4fr_1fr] gap-6 mt-6">
+    <div class="relative rounded-2xl overflow-hidden bg-[#0d1a2f] border border-white/8 aspect-[16/10]">
+      <svg viewBox="0 0 160 100" class="absolute inset-0 w-full h-full" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="#fff" stroke-opacity=".06" stroke-width="3"><path d="M0 40h160M0 75h160M35 0v100M95 0v100M130 0v100"/></g>
+        <path d="M0 88 C 40 70, 60 96, 100 70 S 150 50, 160 44" stroke="#568AFF" stroke-opacity=".22" stroke-width="7" fill="none"/>
+        <path class="lp-path" d="M29 64 L74 30 L115 58 L134 22" fill="none" stroke="#61E3BA" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="2 2"/>
+      </svg>
+      {points.map((p, i) => (
+        <button type="button" class="lp-point absolute -translate-x-1/2 -translate-y-1/2" style={`left:${p.x}%;top:${p.y}%`}
+          aria-controls="lp-detail" aria-pressed={i === 0 ? 'true' : 'false'} data-point={p.id}>
+          <span class="lp-ring" aria-hidden="true"></span>
+          <span class="lp-dot" aria-hidden="true"></span>
+          <span class="visually-hidden">Search: {p.query}</span>
+        </button>
+      ))}
+    </div>
+    <div id="lp-detail" class="rounded-2xl bg-white/[0.04] border border-white/10 p-5" aria-live="polite">
+      {points.map((p, i) => (
+        <div data-detail={p.id} class="lp-detail" hidden={i !== 0}>
+          <p class="text-xs uppercase tracking-[0.08em] text-[var(--color-mint)] font-semibold">Search</p>
+          <p class="text-white text-lg font-semibold mt-1">“{p.query}”</p>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div><dt class="text-[var(--color-mist)]">Intent</dt><dd class="text-white">{p.intent}</dd></div>
+            <div><dt class="text-[var(--color-mist)]">What tends to decide it</dt><dd class="text-white/90">{p.signal}</dd></div>
+            <div><dt class="text-[var(--color-mist)]">Likely next action</dt><dd class="text-[var(--color-mint)] font-semibold">{p.action}</dd></div>
+          </dl>
+        </div>
+      ))}
+      <noscript>
+        <ul class="space-y-3 text-sm text-white/90">
+          {points.map((p) => <li><strong>“{p.query}”</strong>: {p.intent}. {p.signal} Next action: {p.action}.</li>)}
+        </ul>
+      </noscript>
+    </div>
+  </div>
+</figure>
+<style>
+  .lp-point { width: 2.75rem; height: 2.75rem; border-radius: 999px; display: grid; place-items: center; }
+  .lp-dot { width: 0.9rem; height: 0.9rem; border-radius: 999px; background: #b9c6dc; border: 2px solid #0a1324; transition: transform .2s, background .2s; grid-area: 1/1; }
+  .lp-ring { grid-area: 1/1; width: 0.9rem; height: 0.9rem; border-radius: 999px; }
+  .lp-point[aria-pressed='true'] .lp-dot { background: var(--color-mint); transform: scale(1.35); }
+  .lp-point[aria-pressed='true'] .lp-ring { background: var(--color-mint); animation: ping-soft 1.6s ease-out 2; }
+  .lp-point:hover .lp-dot { background: #fff; }
+  .lp-path { animation: lp-dash 6s linear infinite; }
+  .lp.is-offscreen .lp-path { animation-play-state: paused; }
+  @keyframes lp-dash { to { stroke-dashoffset: -40; } }
+  :global(html:not(.js)) .lp-detail[hidden] { display: none !important; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lp]').forEach((root) => {
+    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-point]'));
+    const show = (b: HTMLButtonElement) => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      root.querySelectorAll<HTMLElement>('[data-detail]').forEach((d) => { d.hidden = d.dataset.detail !== b.dataset.point; });
+    };
+    btns.forEach((b) => { b.addEventListener('click', () => show(b)); b.addEventListener('focus', () => show(b)); });
+    new IntersectionObserver(([e]) => root.classList.toggle('is-offscreen', !e.isIntersecting)).observe(root);
+  });
+</script>

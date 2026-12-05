@@ -1,0 +1,60 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('platforms')).map((p) => ({ params: { slug: p.id }, props: { platform: p } }));
+}
+interface Props { platform: CollectionEntry<'platforms'> }
+const { platform } = Astro.props;
+const d = platform.data;
+---
+<Base title={d.metaTitle} description={d.metaDescription}
+  breadcrumbs={[{ label: 'Platforms', href: '/platforms/' }, { label: d.navLabel, href: `/platforms/${platform.id}/` }]}>
+  <PageHero eyebrow={`Platform · ${d.navLabel}`} title={d.title} lede={d.lead} />
+  <section class="surface-white section" aria-labelledby="arch-h">
+    <div class="wrap grid-12 gap-y-8">
+      <h2 id="arch-h" class="col-span-4 md:col-span-8 lg:col-span-4 display-s">How {d.navLabel} is built</h2>
+      <p class="col-span-4 md:col-span-8 lg:col-span-8 text-[length:var(--text-step-1)] leading-relaxed">{d.architecture}</p>
+    </div>
+  </section>
+  <section class="surface-paper section" aria-labelledby="prob-h">
+    <div class="wrap">
+      <h2 id="prob-h" class="display-m">Common crawl and indexing problems</h2>
+      <ol class="mt-10 grid md:grid-cols-2 gap-4">
+        {d.problems.map((p, i) => (
+          <li class="card p-7">
+            <span class="text-sm font-semibold text-[var(--color-electric-ink)]">Issue {i + 1}</span>
+            <h3 class="text-xl mt-1">{p.title}</h3>
+            <p class="muted mt-2">{p.detail}</p>
+            <p class="mt-4 text-sm rounded-xl bg-[var(--color-paper)] p-3"><strong>What we check:</strong> {p.check}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="surface-white section-tight" aria-label="Examples and limits">
+    <div class="wrap grid md:grid-cols-2 gap-6">
+      <div>
+        <h2 class="text-2xl">Typical decisions</h2>
+        <ul class="mt-4 space-y-4">{d.examples.map((e) => <li><h3 class="text-lg">{e.title}</h3><p class="muted">{e.detail}</p></li>)}</ul>
+      </div>
+      <div class="rounded-3xl surface-dark p-7">
+        <h2 class="text-2xl">Platform limits to know</h2>
+        <ul class="mt-4 space-y-2.5 text-[var(--color-mist)]">{d.limits.map((l) => <li class="flex gap-3"><span class="text-[#ffe08a]" aria-hidden="true">!</span>{l}</li>)}</ul>
+        <p class="mt-5 text-sm text-white/80">{d.deliveryNote}</p>
+      </div>
+    </div>
+  </section>
+  <section class="surface-paper section-tight">
+    <div class="wrap flex flex-wrap gap-3">
+      <a href="/services/ecommerce-seo/" class="chip bg-white">E-commerce SEO</a>
+      <a href="/services/technical-seo/" class="chip bg-white">Technical SEO</a>
+      <a href="/services/seo-migrations/" class="chip bg-white">Platform migrations</a>
+      <a href="/insights/shopify-seo-checklist/" class="chip bg-white">Shopify SEO checklist</a>
+    </div>
+  </section>
+  <CtaBand heading={`Get a ${d.navLabel} SEO audit`} />
+</Base>

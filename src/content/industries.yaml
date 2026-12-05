@@ -1,0 +1,349 @@
+- id: ecommerce
+  title: SEO for e-commerce brands
+  navLabel: E-commerce
+  metaTitle: E-commerce SEO agency for online retailers
+  metaDescription: How Rankingfy approaches SEO for e-commerce, from category demand and product data to marketplaces and AI shopping answers.
+  lead: Shoppers move between search, marketplaces, social and AI assistants before they buy. Your category and product pages need to win at the moments that lead to a basket.
+  discovery:
+    - title: Category-led searches
+      detail: Most commercial demand sits at category level (“men’s waterproof jackets”), not on individual products.
+    - title: Comparison and review research
+      detail: Shoppers compare brands and read reviews before committing, increasingly through AI summaries.
+    - title: Product-specific searches
+      detail: Model numbers, sizes and colours drive high-intent long-tail traffic.
+  conversions: [Purchase, Add to basket, Back-in-stock sign-up, Newsletter sign-up]
+  constraints:
+    - title: Faceted navigation
+      detail: Filters can multiply URLs into the millions without careful indexing rules.
+    - title: Stock churn
+      detail: Discontinued and out-of-stock products need consistent handling.
+    - title: Platform limits
+      detail: Hosted platforms constrain URL structure and template control.
+  example:
+    business: Fictional outdoor clothing retailer
+    finding: Category pages lacked buying guidance and competed with indexed filter URLs.
+    rows:
+      - { query: waterproof jackets women, intent: Category, page: /womens/jackets/, gap: Filter URLs outrank category }
+      - { query: best walking jacket uk, intent: Comparison, page: none, gap: No buying guide }
+      - { query: "[brand] jacket size guide", intent: Product support, page: PDF only, gap: Not indexable HTML }
+    nextStep: Consolidate filters, add category guidance and an HTML size guide.
+  tasks:
+    - { task: Fix faceted navigation and indexing, service: technical-seo }
+    - { task: Grow category and product visibility, service: ecommerce-seo }
+    - { task: Profitable shopping campaigns, service: ecommerce-ppc }
+    - { task: Improve checkout and product page conversion, service: conversion-rate-optimisation }
+
+- id: b2b
+  title: SEO for B2B companies
+  navLabel: B2B
+  metaTitle: B2B SEO agency for long sales cycles
+  metaDescription: Rankingfy’s B2B SEO reaches buying committees during research, with content and measurement tied to pipeline, not just traffic.
+  lead: B2B buyers research for weeks across several people before they speak to sales. Search needs to support every stage and be measured in pipeline.
+  discovery:
+    - title: Problem-aware research
+      detail: Buyers search for the problem before they know the solution category.
+    - title: Vendor comparison
+      detail: Shortlists form from comparison pages, reviews, peers and AI summaries.
+    - title: Validation searches
+      detail: Brand plus “pricing”, “reviews” or “integration” before a call.
+  conversions: [Demo or consultation request, Content download, Pricing page visit, Sales call booked]
+  constraints:
+    - title: Long sales cycles
+      detail: Attribution requires CRM stages, not just form fills.
+    - title: Low search volumes
+      detail: Niche terms have small volumes but high value.
+    - title: Subject expertise
+      detail: Content needs input from internal specialists.
+  example:
+    business: Fictional logistics software provider
+    finding: Strong product pages but nothing for buyers still defining the problem.
+    rows:
+      - { query: reduce warehouse picking errors, intent: Problem, page: none, gap: No problem-led guide }
+      - { query: wms vs erp, intent: Category education, page: blog post 2019, gap: Outdated }
+      - { query: "[brand] pricing", intent: Validation, page: /contact/, gap: No pricing guidance }
+    nextStep: Build problem-led guides and a transparent pricing explainer.
+  tasks:
+    - { task: Map content to the buying journey, service: content-seo }
+    - { task: Connect search to pipeline reporting, service: seo-reporting }
+    - { task: Appear in AI vendor comparisons, service: geo }
+    - { task: Earn industry authority, service: digital-pr }
+
+- id: saas
+  title: SEO for SaaS companies
+  navLabel: SaaS
+  metaTitle: SaaS SEO agency for product-led growth
+  metaDescription: Rankingfy’s SaaS SEO covers category creation, comparison and integration pages, documentation and JavaScript rendering, measured in sign-ups and pipeline.
+  lead: SaaS buyers search for jobs to be done, alternatives and integrations. Your marketing site, docs and app pages all compete for the same attention.
+  discovery:
+    - title: Jobs-to-be-done searches
+      detail: “How to automate invoice reminders” before “accounts receivable software”.
+    - title: Alternatives and comparisons
+      detail: “[competitor] alternatives” is high intent and highly contested.
+    - title: Integration searches
+      detail: “[tool A] [tool B] integration” captures users already in your ecosystem.
+  conversions: [Free trial or sign-up, Demo request, Integration install, Docs engagement]
+  constraints:
+    - title: JavaScript frameworks
+      detail: Marketing sites on client-rendered frameworks can hide content from crawlers.
+    - title: Docs on separate subdomains
+      detail: Authority and internal links split across properties.
+    - title: Fast product change
+      detail: Feature pages go stale quickly.
+  example:
+    business: Fictional scheduling SaaS
+    finding: Integration pages were client-rendered and largely missing from the index.
+    rows:
+      - { query: calendar slack integration, intent: Integration, page: /integrations/slack/, gap: Not indexed }
+      - { query: "[competitor] alternative", intent: Comparison, page: none, gap: No page }
+      - { query: how to reduce no-shows, intent: Job to be done, page: blog, gap: No product tie-in }
+    nextStep: Server-render integration pages and add honest comparison pages.
+  tasks:
+    - { task: Fix rendering and indexing, service: technical-seo }
+    - { task: Build comparison and integration content, service: content-seo }
+    - { task: Answer product questions directly, service: aeo }
+    - { task: Tie organic to sign-ups and pipeline, service: seo-reporting }
+
+- id: professional-services
+  title: SEO for professional services firms
+  navLabel: Professional services
+  metaTitle: SEO for professional services and consultancies
+  metaDescription: Rankingfy helps accountants, consultants and advisory firms be found for high-value services and trusted through demonstrable expertise.
+  lead: Clients choose advisers on trust. Search needs to show expertise, credentials and fit before the first conversation.
+  discovery:
+    - title: Service plus location
+      detail: “R&D tax credit adviser London” combines specialism and proximity.
+    - title: Question-led research
+      detail: Decision-makers search specific technical questions before choosing an adviser.
+    - title: People searches
+      detail: Prospects look up partners and advisers by name.
+  conversions: [Consultation request, Phone call, Brochure download, Event registration]
+  constraints:
+    - title: Regulated claims
+      detail: Marketing must follow professional body rules.
+    - title: Partner time
+      detail: Expert input is valuable and scarce.
+    - title: Bio accuracy
+      detail: Credentials must be current and verified.
+  example:
+    business: Fictional London accountancy firm
+    finding: Expertise lived in PDFs and partner LinkedIn posts, not on indexable pages.
+    rows:
+      - { query: r&d tax credit adviser london, intent: Service + location, page: /services/, gap: Generic list page }
+      - { query: are r&d tax credits taxable, intent: Question, page: PDF, gap: Not answerable in search }
+      - { query: "[partner name] accountant", intent: People, page: none, gap: No bio page }
+    nextStep: Dedicated service pages, HTML guides and verified partner bios.
+  tasks:
+    - { task: Build service and expertise pages, service: content-seo }
+    - { task: Win local and London searches, service: local-seo }
+    - { task: Be cited for technical questions, service: aeo }
+    - { task: Independent strategic advice, service: seo-consulting }
+
+- id: legal
+  title: SEO for law firms
+  navLabel: Legal
+  metaTitle: SEO for law firms and legal services
+  metaDescription: Rankingfy’s legal SEO helps law firms reach people and businesses at the moment they need advice, within regulatory rules.
+  lead: People often search for legal help under stress and time pressure. Clear, accurate, reassuring pages matter as much as rankings.
+  discovery:
+    - title: Urgent needs
+      detail: “Employment solicitor unfair dismissal” searches can be time-critical.
+    - title: Research questions
+      detail: “How long does probate take” long before choosing a firm.
+    - title: Local trust
+      detail: Many clients prefer a nearby firm for in-person meetings.
+  conversions: [Consultation call, Enquiry form, Callback request]
+  constraints:
+    - title: Regulation
+      detail: Publicity must meet professional conduct rules and avoid misleading claims.
+    - title: Accuracy
+      detail: Legal content needs qualified review and regular updates.
+    - title: Reviews
+      detail: Review practice must respect client confidentiality.
+  example:
+    business: Fictional high-street law firm
+    finding: Practice area pages were thin and lacked review dates or authors.
+    rows:
+      - { query: probate solicitor near me, intent: Local service, page: /probate/, gap: Thin page, no Maps presence }
+      - { query: how long does probate take, intent: Question, page: none, gap: No answer page }
+      - { query: lasting power of attorney cost, intent: Price research, page: none, gap: No fee guidance }
+    nextStep: Expand practice pages with reviewed answers and transparent fee guidance.
+  tasks:
+    - { task: Win local legal searches, service: local-seo }
+    - { task: Write reviewed answer content, service: content-seo }
+    - { task: Answer legal questions clearly, service: aeo }
+    - { task: Report on enquiries by practice area, service: seo-reporting }
+
+- id: healthcare
+  title: SEO for healthcare providers
+  navLabel: Healthcare
+  metaTitle: SEO for private healthcare and clinics
+  metaDescription: Rankingfy’s healthcare SEO helps clinics and private providers be found and trusted, with clinically reviewed content and accurate local profiles.
+  lead: Patients look for treatments, clinicians and availability. Content must be accurate, reviewed and careful about claims.
+  discovery:
+    - title: Treatment searches
+      detail: “Knee physiotherapy” or “private MRI scan” with or without a location.
+    - title: Symptom questions
+      detail: Early-stage research where accuracy and caution matter most.
+    - title: Clinician searches
+      detail: Patients research individual practitioners before booking.
+  conversions: [Appointment booking, Phone call, Enquiry form]
+  constraints:
+    - title: Clinical accuracy
+      detail: Health content needs qualified review and visible review dates.
+    - title: Advertising rules
+      detail: Claims about treatments must follow applicable healthcare advertising rules.
+    - title: Privacy
+      detail: Tracking must exclude sensitive health data.
+  example:
+    business: Fictional physiotherapy clinic
+    finding: Treatment pages lacked clinician authorship and booking was hard to find.
+    rows:
+      - { query: sports physio near me, intent: Local, page: homepage, gap: No dedicated page }
+      - { query: physio for runner's knee, intent: Treatment, page: none, gap: No condition page }
+      - { query: "[clinician] physiotherapist", intent: People, page: /team/, gap: No individual bios }
+    nextStep: Clinician-reviewed treatment pages with clear booking paths.
+  tasks:
+    - { task: Improve local visibility, service: local-seo }
+    - { task: Clinically reviewed content, service: content-seo }
+    - { task: Privacy-safe measurement, service: seo-reporting }
+    - { task: Improve booking conversion, service: conversion-rate-optimisation }
+
+- id: property
+  title: SEO for property businesses
+  navLabel: Property
+  metaTitle: SEO for estate agents and property companies
+  metaDescription: Rankingfy’s property SEO helps estate agents, developers and property services compete with portals on local and specialist searches.
+  lead: Property portals dominate many searches. Independent agents and developers win where local knowledge and specialist content beat listings.
+  discovery:
+    - title: Area research
+      detail: “Living in Walthamstow” or “best areas for families” before property searches.
+    - title: Valuation intent
+      detail: “House valuation [area]” is a primary lead source for agents.
+    - title: Development searches
+      detail: New-build buyers search developments and areas by name.
+  conversions: [Valuation request, Viewing request, Register interest, Phone call]
+  constraints:
+    - title: Portal competition
+      detail: Listing pages rarely beat portals; area and service content can.
+    - title: Listing churn
+      detail: Properties sell and pages expire quickly.
+    - title: Duplicate listings
+      detail: The same property appears on many sites.
+  example:
+    business: Fictional independent estate agent
+    finding: Valuation pages were generic and area guides were missing.
+    rows:
+      - { query: house valuation leyton, intent: Valuation, page: /valuation/, gap: No area detail }
+      - { query: living in leyton, intent: Area research, page: none, gap: No area guide }
+      - { query: estate agents leyton, intent: Local, page: homepage, gap: Profile categories incomplete }
+    nextStep: Area guides with genuine local insight and area-specific valuation pages.
+  tasks:
+    - { task: Win local agent searches, service: local-seo }
+    - { task: Area guides and valuation content, service: content-seo }
+    - { task: Handle expiring listings properly, service: technical-seo }
+    - { task: Track valuations and instructions, service: seo-reporting }
+
+- id: fashion
+  title: SEO for fashion brands
+  navLabel: Fashion
+  metaTitle: SEO for fashion and apparel brands
+  metaDescription: Rankingfy’s fashion SEO helps apparel brands capture style and category demand, manage seasonal catalogues and appear in AI shopping answers.
+  lead: Fashion search is seasonal, visual and trend-driven. Category structure and timing matter as much as product pages.
+  discovery:
+    - title: Style and trend searches
+      detail: “Linen trousers men” peaks seasonally.
+    - title: Occasion searches
+      detail: “Wedding guest dresses” combine intent with timing.
+    - title: Brand and collection searches
+      detail: Loyal customers search collections by name.
+  conversions: [Purchase, Wishlist, Newsletter sign-up, Store locator]
+  constraints:
+    - title: Seasonality
+      detail: Pages need to be ready before demand peaks.
+    - title: Variants
+      detail: Colour and size variants create duplicate URLs.
+    - title: Image-led pages
+      detail: Pages often lack text that explains fit and fabric.
+  example:
+    business: Fictional womenswear label
+    finding: Seasonal category pages were created too late and removed after the season.
+    rows:
+      - { query: wedding guest dresses, intent: Occasion, page: created May, gap: Launched after demand rose }
+      - { query: linen dress uk, intent: Category, page: removed in October, gap: Lost history each year }
+      - { query: "[brand] size guide", intent: Support, page: modal only, gap: Not indexable }
+    nextStep: Permanent seasonal URLs with an annual content calendar.
+  tasks:
+    - { task: Category and variant structure, service: ecommerce-seo }
+    - { task: Seasonal content calendar, service: content-seo }
+    - { task: Shopping campaigns, service: ecommerce-ppc }
+    - { task: Press coverage and links, service: digital-pr }
+
+- id: home-and-garden
+  title: SEO for home and garden businesses
+  navLabel: Home and garden
+  metaTitle: SEO for home, interiors and garden brands
+  metaDescription: Rankingfy’s home and garden SEO helps retailers and service providers capture project research, seasonal demand and local service searches.
+  lead: Home and garden purchases start with a project in mind. Search often begins with inspiration and how-to questions long before a purchase.
+  discovery:
+    - title: Project research
+      detail: “Small garden ideas” and “how to lay a patio” start the journey.
+    - title: Product comparison
+      detail: “Best cordless lawn mower” leads to category pages.
+    - title: Local service searches
+      detail: “Garden designer near me” for service businesses.
+  conversions: [Purchase, Quote request, Sample order, Showroom visit]
+  constraints:
+    - title: Seasonality
+      detail: Strong spring and summer peaks.
+    - title: Bulky delivery
+      detail: Delivery areas and costs shape intent.
+    - title: Mixed models
+      detail: Many businesses both sell products and offer installation.
+  example:
+    business: Fictional garden furniture retailer
+    finding: Strong products but no content for the project questions buyers ask first.
+    rows:
+      - { query: small garden ideas, intent: Inspiration, page: none, gap: No guide }
+      - { query: best rattan garden furniture, intent: Comparison, page: category, gap: No buying advice }
+      - { query: garden furniture delivery london, intent: Logistics, page: FAQ, gap: Hard to find }
+    nextStep: Project guides linked to categories and clear delivery information.
+  tasks:
+    - { task: Project and buying guides, service: content-seo }
+    - { task: Category optimisation, service: ecommerce-seo }
+    - { task: Local services visibility, service: local-seo }
+    - { task: Seasonal paid search, service: google-ads }
+
+- id: trades
+  title: SEO for trades and home services
+  navLabel: Trades
+  metaTitle: SEO for trades and local service businesses
+  metaDescription: Rankingfy’s trades SEO helps plumbers, electricians, builders and home service businesses win local searches and calls.
+  lead: Trade searches are local and often urgent. Being visible, contactable and credible in Maps results decides most jobs.
+  discovery:
+    - title: Urgent local searches
+      detail: “Emergency electrician near me” leads straight to a call.
+    - title: Planned project searches
+      detail: “Loft conversion cost” starts weeks of research.
+    - title: Trust checks
+      detail: Reviews, accreditations and photos of past work.
+  conversions: [Phone call, Quote request, WhatsApp or message, Booking]
+  constraints:
+    - title: Service areas
+      detail: Coverage across boroughs or towns without a shopfront.
+    - title: Accreditation accuracy
+      detail: Only display accreditations you actually hold.
+    - title: Call tracking
+      detail: Most leads are phone calls that need measuring.
+  example:
+    business: Fictional electrical contractor
+    finding: Service-area profile set up but the website had one page for all services.
+    rows:
+      - { query: emergency electrician hackney, intent: Urgent local, page: homepage, gap: No emergency page }
+      - { query: ev charger installation cost, intent: Project, page: none, gap: No cost guide }
+      - { query: electrician reviews, intent: Trust, page: none, gap: Reviews not shown on site }
+    nextStep: Service pages per job type and a compliant review process.
+  tasks:
+    - { task: Maps and local visibility, service: local-seo }
+    - { task: Service pages and cost guides, service: content-seo }
+    - { task: Call and quote tracking, service: seo-reporting }
+    - { task: Immediate visibility while SEO builds, service: google-ads }

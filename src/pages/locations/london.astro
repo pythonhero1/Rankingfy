@@ -1,0 +1,109 @@
+---
+import Base from '@/layouts/Base.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import LocalPathway from '@/components/graphics/LocalPathway.astro';
+import { PRIMARY_CTA } from '@/data/site';
+
+const useCases = [
+  { t: 'Professional firms in the City and West End', d: 'Solicitors, accountants and consultancies competing for high-value searches where buyers research for weeks before they enquire.' },
+  { t: 'Clinics and practices across the boroughs', d: 'Dental, physio and aesthetics clinics whose patients search by neighbourhood, treatment and availability.' },
+  { t: 'London e-commerce brands', d: 'Online retailers based in London selling UK-wide, where the city matters for brand and delivery but not for rankings.' },
+  { t: 'Trades and home services', d: 'Businesses covering several boroughs, balancing Maps visibility with organic pages for each service.' },
+  { t: 'B2B and SaaS teams in London', d: 'Companies selling nationally or internationally from London, competing on expertise rather than proximity.' },
+];
+const audit = [
+  { q: 'dentist islington', type: 'Maps + organic', now: 'Not in local pack; page 2 organic', fix: 'Profile categories, Islington page with practice detail and transport links' },
+  { q: 'invisalign cost london', type: 'Organic', now: 'Position 14, thin pricing page', fix: 'Transparent price ranges, finance options, FAQ' },
+  { q: 'emergency dentist near me', type: 'Maps', now: 'Appears within 0.5 mi only', fix: 'Accurate emergency hours, service attributes, review practice' },
+  { q: 'teeth whitening north london', type: 'Organic', now: 'Not ranking', fix: 'Dedicated treatment page with genuine case information' },
+];
+const faqs = [
+  { q: 'Do you have a London office?', a: 'Rankingfy serves businesses across London. We publish office details only once they are verified. Most work runs remotely, with meetings arranged around your team.' },
+  { q: 'Do I need a separate page for every London borough?', a: 'Usually not. A page earns its place when there is distinct demand, real local detail and something useful to say. Thin pages that swap borough names don’t help visitors or rankings.' },
+  { q: 'How is London SEO different from SEO elsewhere?', a: 'Competition is denser, searchers are often closer to many alternatives, and Maps results can change street by street. Strong organic pages and accurate profiles both matter more.' },
+];
+---
+<Base title="SEO agency for London businesses" description="Rankingfy is an SEO and AI search agency serving businesses across London: organic rankings, Maps visibility and AI answers, measured against enquiries."
+  breadcrumbs={[{ label: 'Locations', href: '/locations/' }, { label: 'London', href: '/locations/london/' }]}>
+  <section class="surface-dark relative overflow-hidden">
+    <svg class="absolute right-0 top-0 h-full w-2/3 opacity-30 hidden lg:block" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <path d="M0 190 C 60 160, 90 210, 150 175 S 240 120, 290 150 S 360 200, 400 160" stroke="#568AFF" stroke-width="18" fill="none" opacity=".35"/>
+      <g stroke="#fff" stroke-opacity=".08"><path d="M0 60h400M0 120h400M0 240h400M80 0v300M160 0v300M240 0v300M320 0v300"/></g>
+      <g fill="#61E3BA"><circle cx="200" cy="120" r="4"/><circle cx="270" cy="90" r="3"/><circle cx="120" cy="140" r="3"/><circle cx="330" cy="210" r="3"/><circle cx="170" cy="230" r="3"/></g>
+    </svg>
+    <div class="wrap relative py-14 md:py-24">
+      <p class="eyebrow">London · service area</p>
+      <h1 class="display-l mt-5 max-w-3xl">SEO for London businesses competing street by street</h1>
+      <p class="lede mt-5">We help London companies win organic rankings, local Maps visibility and citations in AI answers, from Shoreditch start-ups to established firms in the City.</p>
+      <dl class="mt-8 grid sm:grid-cols-3 gap-4 max-w-3xl text-sm">
+        <div class="rounded-2xl border border-[var(--color-line-dark)] p-4"><dt class="text-[var(--color-mist)]">Service area</dt><dd class="font-semibold mt-1">All 32 boroughs and the City of London</dd></div>
+        <div class="rounded-2xl border border-[var(--color-line-dark)] p-4"><dt class="text-[var(--color-mist)]">Who we work with</dt><dd class="font-semibold mt-1">Founders, marketing leads, e-commerce teams</dd></div>
+        <div class="rounded-2xl border border-[var(--color-line-dark)] p-4"><dt class="text-[var(--color-mist)]">How we work</dt><dd class="font-semibold mt-1">Remote-first; meetings arranged with your team</dd></div>
+      </dl>
+      <div class="flex flex-wrap gap-3 mt-8"><a href={PRIMARY_CTA.href} class="btn btn-primary">{PRIMARY_CTA.label}</a><a href="/services/local-seo/" class="btn btn-ghost">Local SEO</a></div>
+    </div>
+  </section>
+
+  <section class="surface-white section" aria-labelledby="uc-h">
+    <div class="wrap grid-12 gap-y-10">
+      <div class="col-span-4 md:col-span-8 lg:col-span-4">
+        <p class="eyebrow">Typical London work</p>
+        <h2 id="uc-h" class="display-m mt-4">Who we help in London</h2>
+      </div>
+      <ul class="col-span-4 md:col-span-8 lg:col-span-8 divide-y divide-[var(--color-line-light)] border-y border-[var(--color-line-light)]">
+        {useCases.map((u) => <li class="py-5 grid sm:grid-cols-[16rem_1fr] gap-2 sm:gap-6"><h3 class="text-lg">{u.t}</h3><p class="muted">{u.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="surface-paper section" aria-labelledby="ovm-h">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Two results, two jobs</p>
+        <h2 id="ovm-h" class="display-m mt-4">Organic rankings vs local Maps visibility</h2>
+        <p class="lede mt-4">In London the same search often shows a Maps pack and organic results on one page. They respond to different work, and most businesses need both.</p>
+      </div>
+      <div class="mt-10 grid md:grid-cols-2 gap-4">
+        <div class="card p-7">
+          <h3 class="text-2xl">Organic results</h3>
+          <p class="muted mt-2">Ranked web pages. Proximity matters less; relevance, content quality and authority matter more.</p>
+          <ul class="mt-4 space-y-2 text-[0.95rem]"><li>• Service and location pages with real substance</li><li>• Technical health and internal links</li><li>• Links and mentions from relevant London and industry sites</li></ul>
+        </div>
+        <div class="card p-7 border-[var(--color-mint-ink)]/40">
+          <h3 class="text-2xl">Maps (local pack)</h3>
+          <p class="muted mt-2">Business profiles ranked mainly on relevance, distance and prominence. In dense areas, distance can vary result by result.</p>
+          <ul class="mt-4 space-y-2 text-[0.95rem]"><li>• Accurate, eligible business profile</li><li>• Categories, services, hours and photos</li><li>• Reviews earned and answered consistently</li></ul>
+        </div>
+      </div>
+      <div class="mt-10"><LocalPathway area="London" /></div>
+    </div>
+  </section>
+
+  <section class="surface-white section" aria-labelledby="la-h">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div><p class="eyebrow">Example</p><h2 id="la-h" class="display-m mt-4">A London audit example</h2></div>
+        <span class="tag-illustrative">Illustrative, fictional practice</span>
+      </div>
+      <p class="lede mt-4">A fictional dental practice in Islington. This shows the kind of finding a London audit produces; it is not a client result.</p>
+      <div class="mt-8 card overflow-x-auto relative">
+        <table class="w-full text-left min-w-[44rem]">
+          <caption class="visually-hidden">Illustrative London audit findings for a fictional dental practice</caption>
+          <thead class="bg-[var(--color-paper-2)] text-sm"><tr><th scope="col" class="p-4">Search</th><th scope="col" class="p-4">Result type</th><th scope="col" class="p-4">Current state</th><th scope="col" class="p-4">Recommended fix</th></tr></thead>
+          <tbody>{audit.map((a) => <tr class="border-t border-[var(--color-line-light)] align-top"><th scope="row" class="p-4 font-semibold">“{a.q}”</th><td class="p-4 text-sm">{a.type}</td><td class="p-4 text-sm muted">{a.now}</td><td class="p-4 text-sm">{a.fix}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-paper section-tight">
+    <div class="wrap grid md:grid-cols-3 gap-4">
+      <a href="/services/local-seo/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Service</span><span class="block text-xl font-semibold mt-2">Local SEO</span><span class="block muted text-sm mt-1">Maps and local organic visibility.</span></a>
+      <a href="/locations/uk/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Beyond London</span><span class="block text-xl font-semibold mt-2">UK SEO</span><span class="block muted text-sm mt-1">Nationwide demand and multi-location planning.</span></a>
+      <a href="/insights/london-seo-agency-selection/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Buying guide</span><span class="block text-xl font-semibold mt-2">Choosing a London SEO agency</span><span class="block muted text-sm mt-1">Questions to ask before you sign.</span></a>
+    </div>
+  </section>
+  <FaqList faqs={faqs} heading="London SEO questions" />
+  <CtaBand heading="Get a London visibility review" />
+</Base>
