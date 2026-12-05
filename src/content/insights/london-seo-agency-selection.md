@@ -36,7 +36,7 @@ Before speaking to any agency, write down three things: the commercial goal (enq
 - Link packages sold by quantity.
 - Proposals to create a page for every London borough with swapped names.
 - Reluctance to explain methods, or reports full of vanity metrics.
-- Requests to own your Google Business Profile or analytics accounts.
+- Requests to own your [Google Business Profile](/topics/google-business-profile/) or analytics accounts.
 
 Google’s own guidance warns against agencies that guarantee rankings or are secretive about their methods.
 

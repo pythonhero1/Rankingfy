@@ -96,3 +96,37 @@ test('section bar highlights the section in view on long pages', async ({ page }
   await nav.getByRole('link', { name: /Findings/ }).click();
   await expect(nav.locator('a[aria-current="location"]')).toHaveText(/Findings/);
 });
+
+test('every capability in the marquee links to a live page, and topics are cited elsewhere', async ({ page, request }) => {
+  await page.goto('/');
+  const links = page.locator('[data-marquee] .m-copy:not(.is-dupe) a');
+  await expect(links).toHaveCount(16);
+  const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+  for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
+  await expect(page.locator('[data-marquee] .is-dupe a[tabindex="-1"]')).toHaveCount(16);
+  const hreflang = page.locator('[data-marquee] .m-copy:not(.is-dupe)').getByRole('link', { name: 'Hreflang', exact: true });
+  await page.keyboard.press('Tab'); // switch Chromium into keyboard modality so :focus-visible applies
+  await hreflang.focus();
+  await expect(hreflang).toBeInViewport();
+  await hreflang.press('Enter');
+  await expect(page).toHaveURL(/\/topics\/hreflang\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hreflang');
+  await page.goto('/services/international-seo/');
+  await expect(page.getByRole('region', { name: /SEO topics in/ }).getByRole('link', { name: /Hreflang/ })).toBeVisible();
+});
+
+test('marquee pauses on request and lays out statically for keyboard users', async ({ page }) => {
+  await page.goto('/');
+  const wrap = page.locator('[data-marquee]');
+  const toggle = wrap.locator('[data-marquee-toggle]');
+  await expect(toggle).toHaveAccessibleName('Pause');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(toggle).toHaveAccessibleName('Play');
+  await expect(wrap.locator('.marquee-row').first()).toHaveCSS('animation-play-state', 'paused');
+  await wrap.locator('.m-copy:not(.is-dupe) a').first().focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(wrap.locator('.marquee-row').first()).toHaveCSS('animation-name', 'none');
+  await expect(wrap.locator('.m-copy:not(.is-dupe) a').first()).toBeInViewport();
+});

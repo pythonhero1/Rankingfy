@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import TopicChips from '@/components/sections/TopicChips.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
@@ -88,7 +89,8 @@ const schema = [{
         <a href="/services/" class="link font-semibold">All services →</a>
       </div>
       <CardLinks items={adjacent.map((a) => ({ title: a.label, href: a.href, meta: 'Service' }))} cols={adjacent.length >= 4 ? 4 : 3} />
-      <div class="mt-12 rounded-[1.75rem] bg-white border border-[var(--color-line-light)] p-6 sm:p-8 grid md:grid-cols-[14rem_1fr] gap-6">
+      <div class="mt-12"><TopicChips service={service.id} heading={`SEO topics in ${s.navLabel}`} /></div>
+      <div class="mt-5 rounded-[1.75rem] bg-white border border-[var(--color-line-light)] p-6 sm:p-8 grid md:grid-cols-[14rem_1fr] gap-6">
         <h2 class="text-xl">Useful resources</h2>
         <ul class="divide-y divide-[var(--color-line-light)]">{s.resources.map((r) => (
           <li><a href={r} class="group flex items-center justify-between gap-4 py-3 font-medium hover:text-[var(--color-electric-ink)]">{RESOURCE_TITLES[r] ?? r}<span class="grid place-items-center size-8 rounded-full bg-[var(--color-sky)] text-[var(--color-electric-ink)] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></a></li>

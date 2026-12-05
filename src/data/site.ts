@@ -131,6 +131,13 @@ export const NAV: NavItem[] = [
         { label: 'Shopify SEO checklist', href: '/insights/shopify-seo-checklist/' },
         { label: 'Local SEO checklist', href: '/insights/local-seo-checklist/' },
       ] },
+      { heading: 'SEO topics', links: [
+        { label: 'Crawling and indexing', href: '/topics/crawl-and-index/' },
+        { label: 'Structured data', href: '/topics/structured-data/' },
+        { label: 'Core Web Vitals', href: '/topics/core-web-vitals/' },
+        { label: 'Hreflang', href: '/topics/hreflang/' },
+        { label: 'All SEO topics', href: '/topics/' },
+      ] },
       { heading: 'Tools', links: [
         { label: 'SEO ROI scenario calculator', href: '/tools/seo-roi-calculator/' },
         { label: 'AI visibility checklist', href: '/tools/ai-visibility-checklist/' },
@@ -161,6 +168,7 @@ export const FOOTER: NavGroup[] = [
     { label: 'London', href: '/locations/london/' },
     { label: 'United Kingdom', href: '/locations/uk/' },
     { label: 'Insights', href: '/insights/' },
+    { label: 'SEO topics', href: '/topics/' },
     { label: 'Tools', href: '/tools/seo-roi-calculator/' },
   ] },
   { heading: 'Company', links: [

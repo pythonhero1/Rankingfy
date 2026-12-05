@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import TopicChips from '@/components/sections/TopicChips.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
@@ -54,6 +55,7 @@ const models = [
       <a href="/services/international-seo/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Beyond the UK</span><span class="block text-xl font-semibold mt-2">International SEO</span></a>
     </div>
   </section>
+  <section class="section-tight pt-0"><div class="wrap"><TopicChips ids={['hreflang', 'crawl-and-index', 'core-web-vitals', 'google-business-profile']} /></div></section>
   <FaqList faqs={[
     { q: 'Will you create pages for every UK city?', a: 'Only where there is distinct demand, something genuinely useful to say and, ideally, local proof. Bulk city pages with swapped names are a spam risk and rarely help.' },
     { q: 'Do you work with businesses outside London?', a: 'Yes. We work with businesses across the UK and internationally. Most delivery is remote.' },

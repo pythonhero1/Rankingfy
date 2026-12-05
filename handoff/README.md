@@ -102,6 +102,15 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
   - Page-level dark sections on 14 pages were converted to light surfaces.
 - **Video:** `VideoPlaceholder` accepts `src`. Until a recording exists, the dialog says the walkthrough is being recorded. **Owner input:** supply the walkthrough video.
 
+## SEO topic pages and a clickable marquee (2026-12-05, owner request)
+
+- Every homepage marquee item is now a link (`src/lib/links.ts` → `CAPABILITIES`). Nine go to existing service or AI search pages. Seven new topic explainers cover the items that had no page: `/topics/crawl-and-index/`, `/topics/structured-data/`, `/topics/google-business-profile/`, `/topics/citation-sampling/`, `/topics/core-web-vitals/`, `/topics/hreflang/` and `/topics/internal-linking/`. There is also a hub at `/topics/`.
+- Content lives in `src/content/topics.yaml` (`topics` collection), and the template is `src/pages/topics/[slug].astro`. Every claim is backed by an official source (Google Search Central, Google Business Profile Help, web.dev, schema.org); all URLs were checked on 2026-12-05. Problems are labelled as general patterns, not client findings.
+- Other pages link to the topics through `TopicChips.astro` ("Related SEO topics"). It appears on every service page and AI search page, on guides that list the topic, and on the London and UK pages. Guides also have inline links, and topics appear in the Insights menu and the footer.
+- Marquee accessibility: a pause button; keyboard focus and reduced motion switch to a static, wrapped layout; duplicate copies are aria-hidden with tabindex -1.
+- Route manifest: added 8 launch rows to `docs/ROUTES.tsv`.
+- Verified: astro check 0 errors; verify-build passed (78 pages, 5,158 internal links); Playwright 31/31; overflow and a11y scans clean on 78 routes.
+
 ## Tables of contents and long-form styling (2026-12-05, owner feedback on the plain "On this page" box)
 
 - Insight articles (`src/pages/insights/[slug].astro`, `src/components/sections/Toc.astro`): sticky table-of-contents rail on desktop with numbered sections, nested sub-sections, active-section tracking, a reading percentage and back-to-top. On mobile it collapses into a sticky bar that names the current section and shows progress. A reading-progress bar runs across the top of the page. The header has meta pills (reviewed date, reading time, section count, editorial team). Also new: a short-answer card, numbered sources and a next-step card.

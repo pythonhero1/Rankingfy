@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import TopicChips from '@/components/sections/TopicChips.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import FaqList from '@/components/sections/FaqList.astro';
@@ -106,6 +107,7 @@ const faqs = [
       <a href="/insights/london-seo-agency-selection/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Buying guide</span><span class="block text-xl font-semibold mt-2">Choosing a London SEO agency</span><span class="block muted text-sm mt-1">Questions to ask before you sign.</span></a>
     </div>
   </section>
+  <section class="section-tight pt-0"><div class="wrap"><TopicChips ids={['google-business-profile', 'structured-data', 'internal-linking']} /></div></section>
   <FaqList faqs={faqs} heading="London SEO questions" />
   <CtaBand heading="Get a London visibility review" />
 </Base>

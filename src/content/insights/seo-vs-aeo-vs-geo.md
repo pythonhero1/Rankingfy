@@ -46,4 +46,4 @@ All three need crawlable, helpful, reliable content. Google states that its AI f
 
 ## What to do first
 
-Fix technical foundations, then rewrite your most important pages so each question gets a direct answer before the detail. Add original evidence where you have it. Then start sampling AI answers for a fixed set of prompts so you have a baseline.
+Fix technical foundations, then rewrite your most important pages so each question gets a direct answer before the detail. Add original evidence where you have it. Then start [sampling AI answers](/topics/citation-sampling/) for a fixed set of prompts so you have a baseline.

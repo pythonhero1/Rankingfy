@@ -25,9 +25,11 @@ Gather Search Console access, an export of analytics landing pages, your XML sit
 
 ## 1. Discovery: can crawlers find your URLs?
 
+New to the terms? Read [crawling and indexing explained](/topics/crawl-and-index/) first.
+
 - robots.txt allows important sections and blocks only what it should.
 - XML sitemaps list canonical, indexable URLs that return 200.
-- Every important page is linked internally from at least one crawlable link.
+- Every important page is [linked internally](/topics/internal-linking/) from at least one crawlable link.
 - Orphan pages found in analytics or sitemaps but not in the crawl are explained.
 - Pagination and faceted navigation don’t create endless crawl paths.
 
@@ -50,7 +52,7 @@ Gather Search Console access, an export of analytics landing pages, your XML sit
 
 - Unique, descriptive titles and meta descriptions per page.
 - Structured data validates and matches visible content.
-- Field performance data (Core Web Vitals) is reviewed by template.
+- Field performance data ([Core Web Vitals](/topics/core-web-vitals/)) is reviewed by template.
 - Images have descriptive alt text and appropriate dimensions.
 - Snippet controls such as `nosnippet` aren’t applied by mistake.
 

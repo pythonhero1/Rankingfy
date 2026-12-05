@@ -33,12 +33,12 @@ nextAction:
 ## Apps and theme
 
 - List installed apps and check for leftover code from removed ones.
-- Check that only one source outputs product structured data.
+- Check that only one source outputs product [structured data](/topics/structured-data/).
 - Review theme performance on product and collection templates using field data.
 
 ## International
 
-- Shopify Markets set-ups output correct hreflang and locale-specific URLs.
+- Shopify Markets set-ups output correct [hreflang](/topics/hreflang/) and locale-specific URLs.
 - Currency and language versions don’t compete for the same queries.
 
 ## Content

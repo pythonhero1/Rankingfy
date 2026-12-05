@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import TopicChips from '@/components/sections/TopicChips.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
@@ -60,6 +61,7 @@ const sample = [
       <p class="mt-10 max-w-3xl muted border-l-2 border-[var(--color-electric)] pl-4">AI answers change between runs, users and weeks. A baseline shows where you stand in a defined sample, not your share of every answer ever given. We say that in every report.</p>
     </div>
   </section>
+  <section class="section-tight pt-0"><div class="wrap"><TopicChips service="ai-visibility-audit" /></div></section>
   <FaqList faqs={[
     { q: 'How is this different from an SEO audit?', a: 'An SEO audit looks at how your site performs in search results. The AI visibility audit samples generated answers and analyses which sources they rely on. Many fixes overlap, so we often run them together.' },
     { q: 'Can we repeat the baseline later?', a: 'Yes. Because the method is recorded, we can rerun the same prompt set to compare like for like.' },

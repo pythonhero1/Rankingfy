@@ -1,0 +1,189 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import PageNav from '@/components/sections/PageNav.astro';
+import NumberedTiles from '@/components/sections/NumberedTiles.astro';
+import Stepper from '@/components/sections/Stepper.astro';
+import CardLinks from '@/components/sections/CardLinks.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import TopicChips from '@/components/sections/TopicChips.astro';
+import CoverArt from '@/components/graphics/CoverArt.astro';
+import { serviceHref, RESOURCE_TITLES, CATEGORY_ICON } from '@/lib/links';
+
+export async function getStaticPaths() {
+  return (await getCollection('topics')).map((t) => ({ params: { slug: t.id }, props: { topic: t } }));
+}
+interface Props { topic: CollectionEntry<'topics'> }
+const { topic } = Astro.props;
+const t = topic.data;
+const services = await getCollection('services');
+const insights = await getCollection('insights');
+const AI_LABELS: Record<string, string> = { aeo: 'Answer engine optimisation', geo: 'Generative engine optimisation', 'ai-visibility-audit': 'AI visibility audit' };
+const serviceCards = t.services.map((id) => {
+  const s = services.find((x) => x.id === id);
+  return { title: s?.data.navLabel ?? AI_LABELS[id] ?? id, href: serviceHref(id), body: s?.data.outcome, meta: s ? 'Service' : 'AI search' };
+});
+const guides = [
+  ...t.insights.map((id) => insights.find((x) => x.id === id)).filter(Boolean).map((e) => ({ href: `/insights/${e!.id}/`, label: e!.data.title, meta: 'Guide' })),
+  ...t.seeAlso.map((href) => ({ href, label: RESOURCE_TITLES[href] ?? href, meta: href.startsWith('/locations/') ? 'Location' : href.startsWith('/tools/') ? 'Tool' : 'Page' })),
+];
+// How each topic reads inside a sentence.
+const PHRASE: Record<string, { q: string; noun: string }> = {
+  'crawl-and-index': { q: 'What are crawling and indexing?', noun: 'crawling and indexing' },
+  'structured-data': { q: 'What is structured data?', noun: 'structured data' },
+  'google-business-profile': { q: 'What is a Google Business Profile?', noun: 'your Google Business Profile' },
+  'citation-sampling': { q: 'What is AI citation sampling?', noun: 'AI citation sampling' },
+  'core-web-vitals': { q: 'What are Core Web Vitals?', noun: 'Core Web Vitals' },
+  hreflang: { q: 'What is hreflang?', noun: 'hreflang' },
+  'internal-linking': { q: 'What is internal linking?', noun: 'internal linking' },
+};
+const phrase = PHRASE[topic.id] ?? { q: `What is ${t.title}?`, noun: t.title };
+const reviewed = t.reviewed.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const url = new URL(`/topics/${topic.id}/`, Astro.site).href;
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.metaDescription,
+  dateModified: t.reviewed.toISOString().slice(0, 10), inLanguage: 'en-GB', mainEntityOfPage: url,
+  author: { '@id': `${Astro.site!.origin}/#organization` }, publisher: { '@id': `${Astro.site!.origin}/#organization` },
+  about: { '@type': 'Thing', name: t.title },
+}];
+---
+<Base title={t.metaTitle} description={t.metaDescription} ogType="article" schema={schema}
+  breadcrumbs={[{ label: 'SEO topics', href: '/topics/' }, { label: t.navLabel, href: `/topics/${topic.id}/` }]}>
+  <PageHero eyebrow={`SEO topic · ${t.category}`} title={t.title} lede={t.lede}>
+    <div slot="aside" class="relative" aria-hidden="true">
+      <div class="glass rounded-[2rem] p-2.5" data-tilt="4">
+        <div class="relative aspect-[5/4] rounded-[1.5rem] overflow-hidden">
+          <CoverArt seed={`/topics/${topic.id}/`} class="absolute inset-0 w-full h-full" />
+          <div class="absolute inset-0 grid place-items-center">
+            <span class="grid place-items-center size-24 rounded-[1.75rem] bg-white/85 backdrop-blur shadow-xl shadow-[#19253a]/15 text-[var(--color-electric-ink)] float-y">
+              <svg width="44" height="44" viewBox="0 0 16 16"><path d={CATEGORY_ICON[t.category]} fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="absolute -bottom-5 -left-4 sm:-left-8 rounded-2xl bg-white border border-[var(--color-line-light)] shadow-xl shadow-[#19253a]/10 px-4 py-3 text-sm">
+        <span class="block text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-ink-soft)]">At a glance</span>
+        <span class="block font-semibold mt-0.5">{t.checks.length} checks · {t.problems.length} common problems · {t.sources.length} sources</span>
+      </div>
+    </div>
+  </PageHero>
+
+  <PageNav items={[
+    { id: 'def-h', label: 'Definition' }, { id: 'chk-h', label: 'What we check' }, { id: 'prob-h', label: 'Common problems' },
+    { id: 'how-h', label: 'How we work' }, { id: 'rel-h', label: 'Related' },
+    ...(t.faqs.length ? [{ id: 'faq-h', label: 'Questions' }] : []), { id: 'src-h', label: 'Sources' },
+  ]} />
+
+  <section class="surface-white section" aria-labelledby="def-h">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-8 lg:col-span-4">
+        <p class="eyebrow">Definition</p>
+        <h2 id="def-h" class="display-m mt-4">{phrase.q}</h2>
+      </div>
+      <div class="col-span-4 md:col-span-8 lg:col-span-8">
+        <div class="answer relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-electric-ink)]">Short answer</p>
+          <p class="mt-3 text-[length:var(--text-step-1)] leading-relaxed">{t.answer}</p>
+        </div>
+        <div class="prose-r mt-8 max-w-none">
+          <h3 class="!mt-0">Why it matters</h3>
+          {t.why.map((p) => <p>{p}</p>)}
+          {t.note && <blockquote><p>{t.note}</p></blockquote>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-tint section" aria-labelledby="chk-h">
+    <div class="wrap">
+      <p class="eyebrow">Checklist</p>
+      <h2 id="chk-h" class="display-m mt-4 max-w-2xl">What we check</h2>
+      <p class="lede mt-4 max-w-2xl">The points we review for {phrase.noun} before recommending any change.</p>
+      <div class="mt-10"><NumberedTiles items={t.checks} label="Check" seed={`/topics/${topic.id}/checks`} /></div>
+    </div>
+  </section>
+
+  <section class="surface-white section" aria-labelledby="prob-h">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div><p class="eyebrow">Patterns</p><h2 id="prob-h" class="display-m mt-4">Common problems and how to fix them</h2></div>
+        <p class="muted text-sm max-w-xs">General patterns from search documentation and audit practice, not findings from a specific client.</p>
+      </div>
+      <ol class="mt-10 space-y-4">
+        {t.problems.map((p, i) => (
+          <li class="prob grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-3 md:gap-0 rounded-[1.75rem] border border-[var(--color-line-light)] bg-white p-2" data-reveal>
+            <div class="rounded-[1.4rem] bg-[#fff6f4] p-6">
+              <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#b42318]"><span class="kicker-num !text-[#b42318]">{String(i + 1).padStart(2, '0')}</span>Problem</p>
+              <h3 class="text-xl mt-2">{p.title}</h3>
+              <p class="muted mt-2">{p.detail}</p>
+            </div>
+            <div class="hidden md:grid place-items-center px-3" aria-hidden="true">
+              <span class="grid place-items-center size-10 rounded-full bg-white border border-[var(--color-line-light)] shadow-sm text-[var(--color-electric-ink)]">→</span>
+            </div>
+            <div class="rounded-[1.4rem] bg-[#eef9f3] p-6">
+              <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-mint-ink)]">Fix</p>
+              <p class="mt-2 text-[1.02rem] leading-relaxed">{p.fix}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="surface-tint section" aria-labelledby="how-h">
+    <div class="wrap">
+      <p class="eyebrow">Process</p>
+      <h2 id="how-h" class="display-m mt-4">How we work on it</h2>
+      <div class="mt-10"><Stepper steps={t.approach} /></div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="rel-h">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <h2 id="rel-h" class="display-s">Services that cover {phrase.noun.replace(/^your /, '')}</h2>
+        <a href="/services/" class="link font-semibold">All services →</a>
+      </div>
+      <CardLinks items={serviceCards} cols={serviceCards.length >= 4 ? 4 : serviceCards.length === 2 ? 2 : 3} />
+      <div class="mt-10 grid lg:grid-cols-2 gap-5">
+        <TopicChips ids={t.related} heading="Related SEO topics" />
+        {guides.length > 0 && (
+          <section aria-label="Guides and pages" class="rounded-[1.75rem] bg-white border border-[var(--color-line-light)] p-6 sm:p-7">
+            <p class="font-display font-semibold text-lg">Guides and pages</p>
+            <ul class="mt-3 divide-y divide-[var(--color-line-light)]">{guides.map((g) => (
+              <li><a href={g.href} class="group flex items-center justify-between gap-4 py-3 font-medium hover:text-[var(--color-electric-ink)]"><span><span class="block text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-ink-soft)]">{g.meta}</span>{g.label}</span><span class="grid place-items-center size-8 shrink-0 rounded-full bg-[var(--color-sky)] text-[var(--color-electric-ink)] transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></a></li>
+            ))}</ul>
+          </section>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {t.faqs.length > 0 && <FaqList faqs={t.faqs} heading={`${t.navLabel}: common questions`} />}
+
+  <section class="section-tight" aria-labelledby="src-h">
+    <div class="wrap">
+      <div class="rounded-[1.75rem] border border-[var(--color-line-light)] bg-white p-6 sm:p-8 grid md:grid-cols-[14rem_1fr] gap-6">
+        <div>
+          <h2 id="src-h" class="text-xl">Sources</h2>
+          <p class="text-sm muted mt-2">Reviewed <time datetime={t.reviewed.toISOString().slice(0, 10)}>{reviewed}</time> by the Rankingfy editorial team.</p>
+        </div>
+        <div>
+          <ol class="space-y-2 text-sm">{t.sources.map((s, i) => (
+            <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-lg bg-[var(--color-canvas)] border border-[var(--color-line-light)] text-xs font-semibold text-[var(--color-electric-ink)]">{i + 1}</span><a href={s.url} class="link pt-0.5" rel="noopener">{s.label}</a></li>
+          ))}</ol>
+          <p class="mt-5 text-sm muted">Written from Rankingfy’s working checklists and checked against the sources above. Platform guidance changes, so check the sources for the latest version.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading={`Get a second opinion on ${phrase.noun}`} />
+</Base>
+
+<style>
+  .answer { background: linear-gradient(135deg, #e9f0ff, #f1edff 55%, #e8f8f1); border: 1px solid rgb(37 86 204 / 0.14); }
+  .answer::after { content: ""; position: absolute; right: -3rem; top: -3rem; width: 10rem; height: 10rem; border-radius: 99px; border: 1px dashed rgb(37 86 204 / 0.25); }
+</style>

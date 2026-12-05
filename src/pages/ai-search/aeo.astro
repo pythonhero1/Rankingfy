@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import TopicChips from '@/components/sections/TopicChips.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
@@ -96,6 +97,7 @@ const faqs = [
       <a href="/services/content-seo/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Service</span><span class="block text-xl font-semibold mt-2">Content SEO</span><span class="block muted mt-1 text-sm">Briefs and pages built around real questions.</span></a>
     </div>
   </section>
+  <section class="section-tight pt-0"><div class="wrap"><TopicChips service="aeo" /></div></section>
   <FaqList faqs={faqs} heading="AEO questions" />
   <CtaBand heading="Find the questions you’re not answering yet" />
 </Base>

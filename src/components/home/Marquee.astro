@@ -1,35 +1,76 @@
 ---
-/** Capability ticker (services, not client logos). Pauses on hover/focus; static for reduced motion. */
-const rows = [
-  ['Technical SEO', 'Local SEO', 'Answer engine optimisation', 'Digital PR', 'E-commerce SEO', 'Site migrations', 'International SEO', 'Content strategy'],
-  ['Crawl & index', 'Structured data', 'Google Business Profile', 'Citation sampling', 'Core Web Vitals', 'Hreflang', 'Internal linking', 'Search reporting'],
-];
+/**
+ * Capability ticker (services and topics, not client logos). Every pill links to the page that
+ * covers it. Pauses on hover; a pause button stops it for good; keyboard focus and reduced
+ * motion switch to a static, wrapped layout so every link is fully visible and reachable.
+ */
+import { CAPABILITIES } from '@/lib/links';
 const icons = ['M3 8h10M8 3v10', 'M8 2.5 13.5 8 8 13.5 2.5 8z', 'M3 8a5 5 0 1 0 10 0A5 5 0 1 0 3 8', 'M3 12 7 4l2 5 4-6'];
 ---
-<section class="marquee-wrap relative py-8 overflow-hidden" aria-label="What we work on">
-  <ul class="visually-hidden">{rows.flat().map((r) => <li>{r}</li>)}</ul>
-  {rows.map((row, ri) => (
-    <div class={`marquee-row flex w-max ${ri ? 'is-rev mt-3' : ''}`} aria-hidden="true">
-      {[0, 1].map(() => (
-        <div class="flex shrink-0 gap-3 pr-3">
-          {row.map((item, i) => (
-            <span class={`m-pill inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[0.95rem] font-medium whitespace-nowrap ${(i + ri) % 3 === 0 ? 'is-strong' : ''}`}>
-              <svg width="14" height="14" viewBox="0 0 16 16"><path d={icons[(i + ri) % icons.length]} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              {item}
-            </span>
-          ))}
-        </div>
-      ))}
-    </div>
-  ))}
+<section class="marquee-wrap relative py-8" aria-labelledby="mq-h" data-marquee>
+  <h2 id="mq-h" class="visually-hidden">What we work on</h2>
+  <div class="marquee-mask overflow-hidden">
+    {CAPABILITIES.map((row, ri) => (
+      <div class={`marquee-row flex w-max ${ri ? 'is-rev mt-3' : ''}`}>
+        {[0, 1].map((copy) => (
+          <ul class={`m-copy flex shrink-0 gap-3 pr-3 ${copy ? 'is-dupe' : ''}`} aria-hidden={copy ? 'true' : undefined}>
+            {row.map((item, i) => (
+              <li>
+                <a href={item.href} tabindex={copy ? -1 : undefined} class={`m-pill inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[0.95rem] font-medium whitespace-nowrap ${(i + ri) % 3 === 0 ? 'is-strong' : ''}`}>
+                  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d={icons[(i + ri) % icons.length]} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {item.label}
+                  <span class="m-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    ))}
+  </div>
+  <div class="wrap mt-4 flex items-center justify-between gap-4 text-sm">
+    <a href="/topics/" class="link font-semibold">Browse all SEO topics →</a>
+    <button type="button" class="m-toggle inline-flex items-center gap-2 rounded-full border border-[var(--color-line-light)] bg-white px-3.5 py-1.5 font-medium text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]" aria-pressed="false" data-marquee-toggle>
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M3.5 2v8M8.5 2v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-play" d="M3 2l7 4-7 4z" fill="currentColor"/></svg>
+      <span data-marquee-label>Pause</span>
+    </button>
+  </div>
 </section>
 <style>
-  .marquee-wrap { mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
+  .marquee-mask { mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
   .marquee-row { animation: marquee 48s linear infinite; }
   .marquee-row.is-rev { animation-direction: reverse; animation-duration: 56s; }
-  .marquee-wrap:hover .marquee-row { animation-play-state: paused; }
-  .m-pill { background: #fff; border: 1px solid rgb(25 37 58 / 0.08); color: var(--color-ink); box-shadow: 0 6px 16px -12px rgb(25 37 58 / 0.35); }
+  .marquee-mask:hover .marquee-row, .is-paused .marquee-row { animation-play-state: paused; }
+  .m-pill { background: #fff; border: 1px solid rgb(25 37 58 / 0.08); color: var(--color-ink); box-shadow: 0 6px 16px -12px rgb(25 37 58 / 0.35); transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
   .m-pill svg { color: var(--color-electric-ink); }
   .m-pill.is-strong { background: linear-gradient(135deg, var(--color-sky), var(--color-mint-soft)); border-color: transparent; }
-  @media (prefers-reduced-motion: reduce) { .marquee-row { animation: none; } .marquee-row.is-rev { transform: translateX(-12rem); } }
+  .m-pill:hover { border-color: rgb(37 86 204 / 0.4); box-shadow: 0 12px 24px -16px rgb(37 86 204 / 0.55); transform: translateY(-1px); }
+  .m-arrow { color: var(--color-electric-ink); max-width: 0; opacity: 0; overflow: hidden; transition: max-width 0.25s, opacity 0.25s; }
+  .m-pill:hover .m-arrow, .m-pill:focus-visible .m-arrow { max-width: 1rem; opacity: 1; }
+  .m-toggle .i-play { display: none; }
+  .is-paused .m-toggle .i-play { display: inline; }
+  .is-paused .m-toggle .i-pause { display: none; }
+  /* Static layout: keyboard focus inside the ticker, or reduced motion. */
+  .marquee-wrap:has(.m-pill:focus-visible) .marquee-mask, .marquee-wrap.is-static .marquee-mask { mask-image: none; }
+  .marquee-wrap:has(.m-pill:focus-visible) .marquee-row, .marquee-wrap.is-static .marquee-row { animation: none; width: auto; justify-content: center; padding-inline: 1rem; }
+  .marquee-wrap:has(.m-pill:focus-visible) .m-copy, .marquee-wrap.is-static .m-copy { flex-wrap: wrap; justify-content: center; flex-shrink: 1; padding-right: 0; }
+  .marquee-wrap:has(.m-pill:focus-visible) .is-dupe, .marquee-wrap.is-static .is-dupe { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-mask { mask-image: none; }
+    .marquee-row { animation: none; width: auto; justify-content: center; padding-inline: 1rem; }
+    .m-copy { flex-wrap: wrap; justify-content: center; flex-shrink: 1; padding-right: 0; }
+    .is-dupe { display: none; }
+    .m-toggle { display: none; }
+  }
 </style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((wrap) => {
+    const btn = wrap.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
+    const label = wrap.querySelector('[data-marquee-label]');
+    btn?.addEventListener('click', () => {
+      const paused = wrap.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      if (label) label.textContent = paused ? 'Play' : 'Pause';
+    });
+  });
+</script>

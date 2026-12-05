@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import TopicChips from '@/components/sections/TopicChips.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import FaqList from '@/components/sections/FaqList.astro';
@@ -83,6 +84,7 @@ const faqs = [
       <a href="/tools/ai-visibility-checklist/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Tool</span><span class="block text-xl font-semibold mt-2">AI visibility self-check</span></a>
     </div>
   </section>
+  <section class="section-tight pt-0"><div class="wrap"><TopicChips service="geo" /></div></section>
   <FaqList faqs={faqs} heading="GEO questions" />
   <CtaBand heading="See where you appear in AI answers today" />
 </Base>

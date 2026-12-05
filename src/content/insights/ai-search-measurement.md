@@ -17,7 +17,7 @@ nextAction:
 
 ## Why measurement is hard
 
-Generated answers vary by wording, user history, location, time and model version. Two people asking the same question can see different sources. Any measurement is therefore a sample, and good reporting says so.
+Generated answers vary by wording, user history, location, time and model version. Two people asking the same question can see different sources. Any measurement is therefore a sample, and good reporting says so. Our [AI citation sampling explainer](/topics/citation-sampling/) sets out the method in short.
 
 ## What to record for each observation
 

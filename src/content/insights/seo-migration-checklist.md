@@ -41,8 +41,8 @@ nextAction:
 
 - Staging is protected from indexing (password or IP restriction).
 - Titles, descriptions, headings and canonicals carried over correctly.
-- Structured data validates.
-- Internal links point to new URLs directly, not via redirects.
+- [Structured data](/topics/structured-data/) validates.
+- [Internal links](/topics/internal-linking/) point to new URLs directly, not via redirects.
 - XML sitemaps list new canonical URLs.
 
 ## Launch day
@@ -54,6 +54,6 @@ nextAction:
 
 ## After launch
 
-- Monitor crawl errors and indexing daily for the first two weeks.
+- Monitor crawl errors and [indexing](/topics/crawl-and-index/) daily for the first two weeks.
 - Compare traffic and conversions against the benchmark weekly.
 - Keep redirects in place for at least a year, ideally permanently.

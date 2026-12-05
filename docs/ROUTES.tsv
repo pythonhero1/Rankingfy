@@ -54,6 +54,14 @@ path	template	status	primary_intent	primary_action
 /insights/local-seo-checklist/	insight	launch	local seo checklist	Request an SEO audit
 /insights/ai-search-measurement/	insight	launch	ai search measurement	Request an SEO audit
 /insights/newsletter/	insight	launch	Subscribe to practical search guidance	Subscribe
+/topics/	hub	launch	seo topics	Request an SEO audit
+/topics/crawl-and-index/	topic	launch	crawling and indexing	Request an SEO audit
+/topics/structured-data/	topic	launch	structured data	Request an SEO audit
+/topics/google-business-profile/	topic	launch	google business profile optimisation	Request an SEO audit
+/topics/citation-sampling/	topic	launch	ai citation sampling	Request an SEO audit
+/topics/core-web-vitals/	topic	launch	core web vitals	Request an SEO audit
+/topics/hreflang/	topic	launch	hreflang	Request an SEO audit
+/topics/internal-linking/	topic	launch	internal linking	Request an SEO audit
 /tools/seo-roi-calculator/	tool	launch	Estimate scenario-based return using user inputs	Request an SEO audit
 /tools/ai-visibility-checklist/	tool	launch	Run a self-guided discovery readiness check	Request an SEO audit
 /about/	company	launch	about	Request an SEO audit

@@ -1,0 +1,441 @@
+- id: crawl-and-index
+  title: Crawling and indexing
+  navLabel: Crawl & index
+  category: Technical
+  metaTitle: Crawling and indexing explained
+  metaDescription: How search engines discover, fetch and store your pages, what stops a page being indexed, and how Rankingfy checks crawling and indexing on your site.
+  lede: Before a page can rank or be cited, a search engine has to find it, fetch it and decide to keep it. Most visibility problems start here.
+  answer: Crawling is how search engines discover and fetch your URLs. Indexing is the decision to store a fetched page so it can appear in results. A page that is never crawled cannot be indexed, and a page that is not indexed cannot rank or be cited in an answer.
+  why:
+    - Search engines find pages by following links and reading sitemaps, then render them much as a browser would. If an important page sits behind a robots.txt block, a leftover noindex, a broken redirect or content that only appears after a click, it may never be fetched properly, or it may be fetched and then left out of the index.
+    - On small and medium sites the usual failures are accidental, not strategic. A staging setting survives launch, a filter creates thousands of near-duplicate URLs, or the sitemap lists pages that redirect. Large and frequently changing sites also have to think about where crawlers spend their time.
+  note: A robots.txt rule controls crawling, not indexing. A blocked URL can still be indexed without its content if other pages link to it. To keep a page out of results, allow crawling and use a noindex directive.
+  checks:
+    - title: robots.txt rules
+      detail: Which paths are disallowed, whether CSS and JavaScript needed for rendering are reachable, and whether rules match the intent.
+    - title: Indexing directives
+      detail: Meta robots tags and X-Robots-Tag headers across templates, including the ones that only appear on certain page types.
+    - title: Canonical signals
+      detail: Whether canonical tags, internal links, redirects and sitemaps all point to the same preferred URL.
+    - title: XML sitemaps
+      detail: Sitemaps that list only canonical, indexable pages returning a 200 status, split sensibly and kept up to date.
+    - title: Status codes and redirects
+      detail: Broken links, redirect chains and loops, soft 404s and server errors that waste crawling or drop pages.
+    - title: Rendering
+      detail: Whether the main content, links and metadata exist in the rendered page, not only after user interaction.
+  problems:
+    - title: Filter and parameter URLs multiply
+      detail: Faceted navigation and tracking parameters can generate far more URLs than real pages, most of them near-duplicates.
+      fix: Decide which filter combinations deserve their own page, link only to those, and consolidate the rest with canonicals and consistent internal links.
+    - title: A leftover noindex after launch
+      detail: A template or plugin setting from staging keeps a section of the site out of the index.
+      fix: Check directives per template, and add an indexing check to every release checklist.
+    - title: Sitemaps full of noise
+      detail: Sitemaps list redirects, missing pages or non-canonical URLs, which makes them a weaker signal.
+      fix: Generate sitemaps from the list of canonical, indexable URLs and monitor them in Search Console.
+  approach:
+    - title: Crawl the site
+      detail: A full crawl with and without JavaScript rendering, compared with what the site intends to publish.
+    - title: Compare with search data
+      detail: Index coverage and page indexing reports from Search Console, and server logs where you can share them.
+    - title: Prioritise by template
+      detail: Group issues by template and business value so one fix covers hundreds of pages.
+    - title: Fix and verify
+      detail: Specify changes for your developers, then re-crawl and watch indexing reports to confirm the effect.
+  services: [technical-seo, seo-audit, seo-migrations, ecommerce-seo]
+  insights: [technical-seo-audit-checklist, seo-migration-checklist]
+  related: [internal-linking, structured-data, hreflang]
+  seeAlso: [/results/sample-seo-audit/]
+  faqs:
+    - q: Does blocking a page in robots.txt stop it being indexed?
+      a: Not reliably. robots.txt controls crawling. A blocked URL can still appear in results, without a description, if other pages link to it. Use a noindex directive on a crawlable page to keep it out of the index.
+    - q: How long does it take for a new page to be indexed?
+      a: It varies from hours to weeks and is not guaranteed. Internal links from well-crawled pages, an accurate sitemap and a useful, distinct page all help.
+    - q: Should every page on my site be indexed?
+      a: No. Thin filter combinations, internal search results, duplicates and utility pages are usually better kept out, so attention goes to the pages that serve searchers.
+  sources:
+    - label: "Google Search Central: In-depth guide to how Google Search works"
+      url: https://developers.google.com/search/docs/fundamentals/how-search-works
+    - label: "Google Search Central: Introduction to robots.txt"
+      url: https://developers.google.com/search/docs/crawling-indexing/robots/intro
+    - label: "Google Search Central: Consolidate duplicate URLs"
+      url: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+    - label: "Google Search Central: Sitemaps overview"
+      url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
+  reviewed: 2026-12-05
+
+- id: structured-data
+  title: Structured data
+  navLabel: Structured data
+  category: Technical
+  metaTitle: Structured data and schema markup explained
+  metaDescription: What structured data is, how schema.org markup helps search engines understand your pages, and how Rankingfy implements and validates it.
+  lede: Structured data describes your pages in a form machines can read without guessing. Done accurately, it makes pages eligible for richer results and clearer to every system that reads them.
+  answer: Structured data is machine-readable markup, usually JSON-LD using the schema.org vocabulary, that states what a page is about, such as a product, an organisation, an article or a local business. Search engines use it to understand pages and, where a page is eligible, to show rich results.
+  why:
+    - Markup removes ambiguity. It states that a number is a price, a date is an event date and a name is your organisation, rather than leaving a crawler to infer it from layout.
+    - It makes pages eligible for rich results, but it does not guarantee them. Google decides whether to show a rich result, and markup has to describe content that people can actually see on the page.
+    - Consistent entity details (name, URL, logo, profiles) across your site and listings also make it easier for search and AI systems to connect your pages to your business.
+  note: Markup must match visible content. Marking up reviews, prices or questions that are not on the page breaks Google’s structured data policies and can lead to a manual action.
+  checks:
+    - title: Type selection
+      detail: The schema types that fit each template, such as Organization, LocalBusiness, Product, Article and BreadcrumbList.
+    - title: Accuracy
+      detail: Every value matches what the page shows, including price, availability, dates and contact details.
+    - title: Required and recommended properties
+      detail: Properties that rich result features need, checked against current Google documentation.
+    - title: Validation
+      detail: Google’s Rich Results Test and the Schema Markup Validator, run on each template before release.
+    - title: Entity consistency
+      detail: One organisation name, URL, logo and set of profiles used everywhere they appear.
+    - title: Source of truth
+      detail: Markup generated from the same data as the page, so it cannot drift out of date.
+  problems:
+    - title: Markup for content that is not on the page
+      detail: Ratings, questions or offers appear in the markup but not on the page.
+      fix: Remove markup that is not supported by visible content, then add the content itself if it is genuine.
+    - title: Conflicting markup from plugins
+      detail: A theme and two plugins each output their own Organization or Product block with different values.
+      fix: Choose one source, disable the others and validate the merged output.
+    - title: Stale product details
+      detail: Hand-written markup shows old prices or stock status after the page has changed.
+      fix: Generate markup from live product data at render time.
+  approach:
+    - title: Inventory
+      detail: List templates and the markup each one outputs today.
+    - title: Specify
+      detail: A type and property map per template, tied to visible fields.
+    - title: Implement
+      detail: JSON-LD built from your data, reviewed with your developers or our implementation team.
+    - title: Validate and monitor
+      detail: Test before release and watch Search Console enhancement reports afterwards.
+  services: [technical-seo, ecommerce-seo, content-seo, geo]
+  insights: [shopify-seo-checklist, seo-vs-aeo-vs-geo]
+  related: [crawl-and-index, google-business-profile, citation-sampling]
+  seeAlso: [/ai-search/aeo/]
+  faqs:
+    - q: Does structured data improve rankings?
+      a: Structured data helps search engines understand a page and can make it eligible for rich results. It is not a shortcut to higher rankings on its own, and it only helps when it describes the page accurately.
+    - q: Which format should we use?
+      a: Google supports JSON-LD, Microdata and RDFa, and recommends JSON-LD because it is easiest to implement and maintain. We use JSON-LD unless your platform makes another format simpler.
+    - q: Do AI answers use structured data?
+      a: Google says its AI features have no special technical requirements beyond normal Search best practice. Accurate markup that matches visible content is part of that practice; it is not a separate AI switch.
+  sources:
+    - label: "Google Search Central: Introduction to structured data markup"
+      url: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+    - label: "Google Search Central: General structured data guidelines"
+      url: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+    - label: "Schema.org: Documentation"
+      url: https://schema.org/docs/documents.html
+  reviewed: 2026-12-05
+
+- id: google-business-profile
+  title: Google Business Profile
+  navLabel: Google Business Profile
+  category: Local
+  metaTitle: Google Business Profile optimisation explained
+  metaDescription: How Google Business Profile works for local search, what affects local ranking, and how Rankingfy reviews and improves profiles for shops and service-area businesses.
+  lede: For local searches, your Business Profile is often the first thing a customer sees, sometimes before your website. Accuracy and completeness matter more than tricks.
+  answer: A Google Business Profile is the free listing that can appear in Google Maps and in local results on Search. It shows your business name, category, location or service area, opening hours, photos and reviews. Google says local ranking depends mainly on relevance, distance and prominence.
+  why:
+    - Distance is outside your control. Relevance and prominence are not. Accurate categories, complete details, genuine reviews and a strong, consistent website all help Google match your profile to the right searches.
+    - The profile also has to follow Google’s guidelines. Keyword-stuffed names, profiles for locations you do not staff and fake reviews risk suspension, which can remove you from local results entirely.
+    - Businesses that serve customers at the customer’s location can hide their address and set a service area instead. A service area is not an office, and the profile should never imply one.
+  note: Rankingfy works only on profiles you own or manage and gives us access to. We do not buy, incentivise or write reviews.
+  checks:
+    - title: Categories
+      detail: The primary category that best describes the business, plus secondary categories that are genuinely offered.
+    - title: Name, address and service area
+      detail: The real-world business name, a staffed address or a hidden address with service areas, and no duplicates.
+    - title: Hours and attributes
+      detail: Regular and special hours, accessibility and service attributes that are accurate today.
+    - title: Services, products and photos
+      detail: Complete service lists and current photos that show the real business.
+    - title: Reviews and responses
+      detail: Review volume and recency, and whether responses are timely and helpful.
+    - title: Website link and consistency
+      detail: A link to the most relevant page, tagged for analytics, with details that match the site and major directories.
+  problems:
+    - title: Keywords added to the business name
+      detail: Adding services or places to the name goes against Google’s guidelines and can lead to suspension.
+      fix: Use the real-world name and put services in categories, services and the description.
+    - title: A service-area business showing a home address
+      detail: The address appears publicly even though customers are never served there.
+      fix: Hide the address and set the areas you actually serve.
+    - title: The profile links to the homepage
+      detail: Searchers land on a generic page and have to hunt for the local service they wanted.
+      fix: Link to the location or service page that best matches the profile.
+  approach:
+    - title: Audit
+      detail: Profile, categories, guideline risks, duplicates and the matching landing pages.
+    - title: Correct
+      detail: Fix inaccurate details and guideline issues first, with your approval for each change.
+    - title: Strengthen
+      detail: Complete services and photos, improve landing pages and set up a sustainable review request process.
+    - title: Measure
+      detail: Profile calls, direction requests and website visits, alongside local rankings for a tracked set of searches.
+  services: [local-seo, seo-audit]
+  insights: [local-seo-checklist, london-seo-agency-selection]
+  related: [structured-data, internal-linking, crawl-and-index]
+  seeAlso: [/locations/london/, /locations/uk/]
+  faqs:
+    - q: Can we have a Business Profile without an office?
+      a: Yes, if you meet customers in person at their location. Service-area businesses hide their address and list the areas they serve. You need a real, eligible business; a virtual office does not qualify.
+    - q: Do reviews affect local ranking?
+      a: Google says review count and score are factors in local ranking. Reviews should come from real customers. Buying or incentivising them breaks Google’s policies.
+    - q: How quickly do profile changes take effect?
+      a: Edits are usually reviewed by Google before they appear, which can take from minutes to several days. Some changes can trigger re-verification.
+  sources:
+    - label: "Google Business Profile Help: Tips to improve your local ranking on Google"
+      url: https://support.google.com/business/answer/7091
+    - label: "Google Business Profile Help: Guidelines for representing your business on Google"
+      url: https://support.google.com/business/answer/3038177
+  reviewed: 2026-12-05
+
+- id: citation-sampling
+  title: AI citation sampling
+  navLabel: Citation sampling
+  category: AI search
+  metaTitle: AI citation sampling explained
+  metaDescription: How to measure brand mentions and citations in AI answers with a repeatable prompt sample, what to record, and how Rankingfy reports it honestly.
+  lede: No AI platform gives you a full report of when it mentions or cites your brand. Citation sampling replaces guesswork with a documented, repeatable sample.
+  answer: Citation sampling is a repeatable way to estimate how often AI answers mention or cite your brand. You run a fixed set of prompts across chosen assistants and AI search modes on a schedule, record who is mentioned and which sources are linked, and track the results over time.
+  why:
+    - Generated answers change with wording, location, history, time and model version. A single screenshot proves very little. A fixed sample, run the same way each time, shows direction and lets you compare yourself with competitors.
+    - Sampling also shows which sources AI answers rely on. Those pages are often the best clue to the evidence, coverage or third-party mentions you are missing.
+    - Results are estimates from a sample, and reporting should say so. A mention is not a click, so sampling sits alongside traffic and conversion data and does not replace it.
+  note: This is different from local citations, which are listings of a business’s name, address and phone number in directories. Here, a citation is a source linked or named in an AI-generated answer.
+  checks:
+    - title: Prompt set
+      detail: Typically 40 to 100 prompts grouped by intent, such as category, comparison, problem and brand questions.
+    - title: Fixed wording
+      detail: Prompts are kept stable between runs, and any change is versioned.
+    - title: Platforms and modes
+      detail: Each named assistant or AI search mode is recorded, along with locale and signed-out state.
+    - title: Repeat runs
+      detail: Each prompt is run more than once per period, to show how variable the answers are.
+    - title: What gets recorded
+      detail: Mention, linked citation, position, competitors named and the domains cited instead.
+    - title: Dates and versions
+      detail: The run date and, where shown, the model or mode, so changes can be explained.
+  problems:
+    - title: Prompts change every month
+      detail: New wording makes results incomparable from one report to the next.
+      fix: Keep a versioned prompt set and add new prompts as a separate group.
+    - title: One screenshot reported as a trend
+      detail: A single answer is shared as proof of visibility, or of a drop.
+      fix: Report rates across repeated runs, with the sample size stated.
+    - title: Mentions treated as traffic
+      detail: Rising mentions are presented as a business result on their own.
+      fix: Report sampled visibility next to referral traffic, leads and revenue.
+  approach:
+    - title: Agree the questions
+      detail: Build the prompt set with you from search data, sales calls and support questions.
+    - title: Baseline
+      detail: Run the first sample and record the method in full.
+    - title: Analyse sources
+      detail: Find the pages and publications the answers cite, and the gaps in your own coverage.
+    - title: Re-sample
+      detail: Repeat on an agreed schedule and report change with its limits stated.
+  services: [ai-visibility-audit, geo, aeo, seo-reporting]
+  insights: [ai-search-measurement, seo-vs-aeo-vs-geo]
+  related: [structured-data, crawl-and-index, internal-linking]
+  seeAlso: [/tools/ai-visibility-checklist/]
+  faqs:
+    - q: Is this the same as local citations?
+      a: No. Local citations are directory listings of your business details. AI citation sampling measures mentions and linked sources in AI-generated answers.
+    - q: How many prompts do we need?
+      a: Usually 40 to 100, grouped by intent. Fewer makes results noisy. Many more is often hard to act on.
+    - q: Can you guarantee our brand will be cited?
+      a: No. Nobody controls what AI systems cite. We measure honestly and improve the things that make you easier to cite, such as clear answers, original evidence and consistent information.
+  sources:
+    - label: "Google Search Central: AI features and your website"
+      url: https://developers.google.com/search/docs/appearance/ai-features
+  reviewed: 2026-12-05
+
+- id: core-web-vitals
+  title: Core Web Vitals
+  navLabel: Core Web Vitals
+  category: Performance
+  metaTitle: Core Web Vitals explained (LCP, INP, CLS)
+  metaDescription: What Core Web Vitals measure, the thresholds for a good experience, and how Rankingfy diagnoses and fixes loading, responsiveness and layout stability.
+  lede: Core Web Vitals measure how real visitors experience your pages. They are a speed and stability health check, scored on real visits rather than a lab test.
+  answer: Core Web Vitals are three metrics for real-user experience. Largest Contentful Paint (LCP) measures loading, Interaction to Next Paint (INP) measures responsiveness, and Cumulative Layout Shift (CLS) measures visual stability. A page meets the ‘good’ threshold when at least 75% of visits have an LCP of 2.5 seconds or less, an INP of 200 milliseconds or less and a CLS of 0.1 or less.
+  why:
+    - Google recommends good Core Web Vitals as part of page experience. They rarely outweigh relevant, helpful content, but slow, jumpy pages frustrate visitors whatever your rankings.
+    - The scores come from field data, meaning real Chrome users on real devices. A green lab score on a fast laptop can hide a failing field score on mid-range phones.
+    - Problems usually live in templates and third-party scripts, so a fix to one template can improve thousands of URLs.
+  checks:
+    - title: Field data first
+      detail: Search Console and Chrome UX Report data by template and device, before any lab testing.
+    - title: LCP element
+      detail: What the largest element is, how early it is discovered and whether it is lazy-loaded by mistake.
+    - title: Images and fonts
+      detail: Sizing, modern formats, preloading where justified and font loading that avoids shifts.
+    - title: Third-party scripts
+      detail: Tag managers, chat widgets, consent tools and ads, and what each costs.
+    - title: Long tasks
+      detail: Main-thread work that delays responses to taps and clicks, which drives INP.
+    - title: Layout shifts
+      detail: Banners, embeds and images without reserved space that push content around.
+  problems:
+    - title: The lab score passes but field data fails
+      detail: Testing on fast hardware hides what most visitors experience on mobile.
+      fix: Diagnose from field data by template, then reproduce on a throttled mobile profile.
+    - title: The hero image is lazy-loaded
+      detail: The largest element waits for scripts before it starts downloading.
+      fix: Load the LCP image eagerly with a high priority and the right size.
+    - title: Third-party scripts block interaction
+      detail: Chat, consent and tracking scripts compete with the page for the main thread.
+      fix: Remove unused tags, delay non-essential ones and load the rest efficiently.
+  approach:
+    - title: Measure
+      detail: Field data by template and device, with the failing metric identified.
+    - title: Diagnose
+      detail: Lab traces on a representative page to find the cause.
+    - title: Specify fixes
+      detail: Ranked, developer-ready tickets with the expected effect on each metric.
+    - title: Confirm in the field
+      detail: Track the 28-day field data until the change shows up for real users.
+  services: [technical-seo, conversion-rate-optimisation, ecommerce-seo, seo-migrations]
+  insights: [technical-seo-audit-checklist, shopify-seo-checklist]
+  related: [crawl-and-index, internal-linking, structured-data]
+  seeAlso: [/platforms/]
+  faqs:
+    - q: What replaced First Input Delay?
+      a: Interaction to Next Paint (INP) replaced First Input Delay (FID) as the responsiveness Core Web Vital in March 2024. INP considers interactions across the whole visit, not just the first.
+    - q: Why does my Lighthouse score differ from Search Console?
+      a: Lighthouse is a lab test on one simulated device. Search Console reports field data from real visits over the previous 28 days. Both are useful, but the field data is what the assessment uses.
+    - q: Do we need a perfect score?
+      a: No. Aim for the ‘good’ thresholds on your important templates. Chasing the last few points often costs more than it returns.
+  sources:
+    - label: "Google Search Central: Understanding Core Web Vitals and Google search results"
+      url: https://developers.google.com/search/docs/appearance/core-web-vitals
+    - label: "web.dev: Web Vitals"
+      url: https://web.dev/articles/vitals
+    - label: "web.dev: Interaction to Next Paint (INP)"
+      url: https://web.dev/articles/inp
+  reviewed: 2026-12-05
+
+- id: hreflang
+  title: Hreflang
+  navLabel: Hreflang
+  category: International
+  metaTitle: Hreflang explained for international SEO
+  metaDescription: What hreflang does, the mistakes that break it, and how Rankingfy plans and validates hreflang for multi-language and multi-region sites.
+  lede: If you have versions of a page for different languages or countries, hreflang helps search engines show each audience the right one.
+  answer: Hreflang is an annotation that tells search engines which language or regional version of a page to show to which users, for example en-gb for the United Kingdom and en-us for the United States. It does not raise rankings by itself. It helps the right version appear for the right audience.
+  why:
+    - Without it, a UK visitor may land on the US page with dollar prices, or the versions may compete with each other in results. Hreflang links the versions as alternates of one another.
+    - It is fragile. Every version must list every other version, and itself, using valid codes and URLs that are canonical and indexable. One broken template can undo the whole set.
+    - Hreflang supports localised pages. It does not replace them. The content still needs the right currency, spelling, contact details and delivery information for each market.
+  note: Region codes follow ISO 3166-1. The United Kingdom is ‘gb’, so en-gb is valid and en-uk is not.
+  checks:
+    - title: Return links
+      detail: Each version references every other version, and those versions link back.
+    - title: Valid codes
+      detail: ISO 639-1 language codes with optional ISO 3166-1 region codes, plus x-default where useful.
+    - title: Self-reference
+      detail: Each page includes itself in its own set.
+    - title: Canonical alignment
+      detail: Hreflang points only at canonical, indexable URLs returning a 200 status.
+    - title: One method
+      detail: HTML head, HTTP headers or XML sitemap, used consistently rather than mixed.
+    - title: Real localisation
+      detail: Currency, spelling, contact details and legal information that match the market.
+  problems:
+    - title: en-uk used instead of en-gb
+      detail: An invalid region code is ignored, so the UK version gets no targeting.
+      fix: Correct the codes and validate the whole set after deployment.
+    - title: Every version canonicalised to one market
+      detail: Alternates point their canonical at the US page, which contradicts the hreflang.
+      fix: Let each version self-canonicalise and keep the hreflang set reciprocal.
+    - title: Forced redirects by IP address
+      detail: Visitors and crawlers are redirected by location, so other versions cannot be reached.
+      fix: Suggest the local version with a banner and let people, and crawlers, choose.
+  approach:
+    - title: Map markets
+      detail: Agree which languages and countries need their own pages and which can share.
+    - title: Plan URLs
+      detail: Choose subdirectories, subdomains or country domains, with the trade-offs explained.
+    - title: Implement
+      detail: Generate hreflang from one source of truth so sets stay complete.
+    - title: Validate
+      detail: Crawl-based validation after every release, with Search Console monitoring per market.
+  services: [international-seo, technical-seo, seo-migrations, ecommerce-seo]
+  insights: [seo-migration-checklist, technical-seo-audit-checklist]
+  related: [crawl-and-index, internal-linking, structured-data]
+  seeAlso: [/locations/uk/]
+  faqs:
+    - q: Do we need hreflang if we only have one English site?
+      a: No. Hreflang is for sites with multiple language or regional versions of the same content. A single English site serving one or more countries does not need it.
+    - q: Where should hreflang go, the head or the sitemap?
+      a: Either works. Sitemaps are often easier for large sites because the tags stay out of page templates. What matters is choosing one method and keeping every set complete.
+    - q: What is x-default for?
+      a: It names the page to show when no listed language or region matches the user, often a language selector or your main international page.
+  sources:
+    - label: "Google Search Central: Tell Google about localized versions of your page"
+      url: https://developers.google.com/search/docs/specialty/international/localized-versions
+    - label: "Google Search Central: Managing multi-regional and multilingual sites"
+      url: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+  reviewed: 2026-12-05
+
+- id: internal-linking
+  title: Internal linking
+  navLabel: Internal linking
+  category: Architecture
+  metaTitle: Internal linking for SEO explained
+  metaDescription: How internal links help search engines discover and understand your pages, the mistakes that bury important content, and how Rankingfy plans site linking.
+  lede: Internal links are the paths through your site. They decide which pages search engines find easily and which pages people reach when they need them.
+  answer: Internal linking is how the pages on your own site link to each other. Links help search engines discover pages and understand how they relate. They also help people move from a question to the page that answers it.
+  why:
+    - Pages that few internal links point to, or that sit many clicks from the homepage, are found less often and look less important. Pages with no internal links at all can be missed entirely.
+    - Anchor text describes the destination. "Technical SEO audit checklist" tells both readers and search engines far more than "click here".
+    - Google can only follow links that are real anchor elements with an href. Links that exist only as JavaScript click handlers may not be followed.
+  checks:
+    - title: Crawl depth
+      detail: How many clicks it takes to reach your most valuable pages.
+    - title: Orphan pages
+      detail: Pages in sitemaps or analytics that no other page links to.
+    - title: Anchor text
+      detail: Descriptive, varied anchors that match the destination page.
+    - title: Crawlable links
+      detail: Real anchor elements with resolvable URLs, including in menus and filters.
+    - title: Hub and topic structure
+      detail: Hub pages that link to related detail pages, with links back again.
+    - title: Broken and redirected links
+      detail: Internal links that hit 404s or pass through redirects.
+  problems:
+    - title: Key pages buried deep
+      detail: Commercial pages are reachable only through pagination or search.
+      fix: Link them from navigation, hubs and relevant guides.
+    - title: Generic anchors
+      detail: Links read "learn more" or "click here", which says nothing about the destination.
+      fix: Rewrite anchors to name the destination’s subject.
+    - title: Links only in JavaScript
+      detail: Menus or cards navigate with click handlers instead of anchors.
+      fix: Render real anchor links with href attributes and add behaviour on top.
+  approach:
+    - title: Map the site
+      detail: Crawl depth, inlinks and orphan pages for every template.
+    - title: Plan hubs
+      detail: Group pages into topics, each with a hub and clear links between related pages.
+    - title: Update templates
+      detail: Navigation, breadcrumbs, related links and in-content links.
+    - title: Re-crawl
+      detail: Confirm depth and inlinks improved, and monitor indexing.
+  services: [technical-seo, content-seo, seo-migrations, ecommerce-seo]
+  insights: [technical-seo-audit-checklist, seo-migration-checklist]
+  related: [crawl-and-index, hreflang, structured-data]
+  seeAlso: [/approach/]
+  faqs:
+    - q: How many internal links should a page have?
+      a: There is no magic number. Link where it genuinely helps a reader move on, and make sure every important page is reachable through several relevant paths.
+    - q: Should internal links be nofollow?
+      a: Almost never. Nofollow on internal links stops search engines following your own paths. If a page should not be indexed, use noindex instead.
+    - q: Does this page use internal linking?
+      a: Yes. The SEO topics on this site link to the services and guides they relate to, and those pages link back. That is the hub-and-detail pattern described above.
+  sources:
+    - label: "Google Search Central: Link best practices for Google"
+      url: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+  reviewed: 2026-12-05

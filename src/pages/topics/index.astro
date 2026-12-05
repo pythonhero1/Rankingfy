@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import CoverArt from '@/components/graphics/CoverArt.astro';
+import { topicHref, CATEGORY_ICON, CAPABILITIES } from '@/lib/links';
+const topics = await getCollection('topics');
+const capabilities = CAPABILITIES.flat().sort((a, b) => a.label.localeCompare(b.label, 'en-GB'));
+---
+<Base title="SEO topics explained" description="Plain-English explainers for the SEO disciplines Rankingfy works on: crawling and indexing, structured data, Google Business Profile, Core Web Vitals, hreflang, internal linking and AI citation sampling."
+  breadcrumbs={[{ label: 'SEO topics', href: '/topics/' }]}>
+  <PageHero eyebrow="SEO topics" title="The disciplines behind search visibility, explained"
+    lede="Short, sourced explainers for the specialist work that sits inside our services: what each one is, what we check, the problems we see most and how we fix them." />
+
+  <section class="section pt-4" aria-labelledby="tp-h">
+    <div class="wrap">
+      <h2 id="tp-h" class="visually-hidden">All SEO topics</h2>
+      <ul class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {topics.map((t, i) => (
+          <li class={i === 0 ? 'lg:col-span-2' : ''}>
+            <a href={topicHref(t.id)} class="tcard group relative flex flex-col h-full overflow-hidden rounded-[1.75rem] bg-white border border-[var(--color-line-light)]" data-tilt="3">
+              <div class={`relative overflow-hidden ${i === 0 ? 'aspect-[21/8]' : 'aspect-[16/8]'}`} aria-hidden="true">
+                <CoverArt seed={topicHref(t.id)} class="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105" />
+                <span class="absolute left-5 bottom-5 grid place-items-center size-12 rounded-2xl bg-white/90 backdrop-blur shadow-lg text-[var(--color-electric-ink)]">
+                  <svg width="22" height="22" viewBox="0 0 16 16"><path d={CATEGORY_ICON[t.data.category]} fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+              <div class="flex-1 flex flex-col p-6">
+                <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-electric-ink)]">{t.data.category}</p>
+                <h3 class="text-2xl mt-2">{t.data.title}</h3>
+                <p class="muted mt-2 line-clamp-3">{t.data.answer}</p>
+                <span class="mt-auto pt-5 inline-flex items-center gap-2 font-semibold text-[var(--color-electric-ink)]">Read the explainer <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="surface-white section" aria-labelledby="az-h">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-8 lg:col-span-4">
+        <p class="eyebrow">A–Z</p>
+        <h2 id="az-h" class="display-m mt-4">Everything we work on</h2>
+        <p class="lede mt-4">Every capability on our homepage, linked to the page that covers it: a full service, an AI search page or a topic explainer.</p>
+      </div>
+      <ul class="col-span-4 md:col-span-8 lg:col-span-8 grid sm:grid-cols-2 gap-x-8">
+        {capabilities.map((c) => (
+          <li class="border-b border-[var(--color-line-light)]">
+            <a href={c.href} class="group flex items-center justify-between gap-4 py-4 font-medium hover:text-[var(--color-electric-ink)]">
+              <span>{c.label}</span>
+              <span class="flex items-center gap-3">
+                <span class={`kind text-xs font-semibold rounded-full px-2.5 py-1 ${c.kind === 'Topic' ? 'is-topic' : c.kind === 'AI search' ? 'is-ai' : ''}`}>{c.kind}</span>
+                <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .tcard { transition: box-shadow 0.3s, border-color 0.3s; }
+  .tcard:hover { border-color: rgb(37 86 204 / 0.3); box-shadow: 0 30px 60px -40px rgb(25 37 58 / 0.55); }
+  .kind { background: var(--color-canvas); color: var(--color-ink-soft); border: 1px solid rgb(25 37 58 / 0.08); }
+  .kind.is-topic { background: var(--color-sky); color: var(--color-electric-ink); border-color: transparent; }
+  .kind.is-ai { background: #eef9f3; color: var(--color-mint-ink); border-color: transparent; }
+</style>

@@ -82,6 +82,35 @@ const insights = defineCollection({
 });
 
 /**
+ * SEO topics: focused explainer pages for specific disciplines (crawling, structured data, hreflang…).
+ * Linked from the homepage capability marquee and cited from services, guides and other pages.
+ */
+const topics = defineCollection({
+  loader: file('src/content/topics.yaml'),
+  schema: z.object({
+    title: z.string(),
+    navLabel: z.string(),
+    category: z.enum(['Technical', 'Local', 'AI search', 'Performance', 'International', 'Architecture']),
+    metaTitle: z.string(),
+    metaDescription: z.string(),
+    lede: z.string(),
+    answer: z.string(),
+    why: z.array(z.string()).min(1),
+    note: z.string().optional(),
+    checks: z.array(step).min(3),
+    problems: z.array(z.object({ title: z.string(), detail: z.string(), fix: z.string() })).min(2),
+    approach: z.array(step).min(3),
+    services: z.array(z.string()),
+    insights: z.array(z.string()).default([]),
+    related: z.array(z.string()).default([]),
+    seeAlso: z.array(z.string()).default([]),
+    faqs: z.array(faq).default([]),
+    sources: z.array(z.object({ label: z.string(), url: z.url() })).min(1),
+    reviewed: z.coerce.date(),
+  }),
+});
+
+/**
  * Case studies are publishable only with verified client approval, a baseline,
  * dates, the work done and an outcome. Entries without approval are filtered
  * out of every page and never generate a route.
@@ -101,4 +130,4 @@ const caseStudies = defineCollection({
   }),
 });
 
-export const collections = { services, industries, platforms, insights, caseStudies };
+export const collections = { services, industries, platforms, insights, topics, caseStudies };

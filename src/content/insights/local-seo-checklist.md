@@ -19,6 +19,8 @@ nextAction:
 
 ## Eligibility first
 
+For what a profile is and how local ranking works, see our [Google Business Profile explainer](/topics/google-business-profile/).
+
 - You make in-person contact with customers during stated hours, at your location or theirs.
 - If you serve customers at their location, set a service area and hide your address where appropriate.
 - Never use virtual offices or addresses you don’t operate from.

@@ -1,0 +1,46 @@
+---
+/**
+ * "Related SEO topics" panel. Pass explicit topic ids, or a service / insight id to list every
+ * topic that cites it, so services, guides and other pages can point to the topic pages.
+ */
+import { getCollection } from 'astro:content';
+import { topicHref, CATEGORY_ICON } from '@/lib/links';
+interface Props { ids?: string[]; service?: string; insight?: string; heading?: string; exclude?: string; tone?: 'white' | 'canvas' }
+const { ids, service, insight, heading = 'Related SEO topics', exclude, tone = 'white' } = Astro.props;
+const all = await getCollection('topics');
+let topics = ids
+  ? ids.map((id) => all.find((t) => t.id === id)).filter(Boolean) as typeof all
+  : all.filter((t) => (service && t.data.services.includes(service)) || (insight && t.data.insights.includes(insight)));
+topics = topics.filter((t) => t.id !== exclude);
+---
+{topics.length > 0 && (
+  <section aria-label={heading} class={`tchips rounded-[1.75rem] border border-[var(--color-line-light)] p-6 sm:p-7 ${tone === 'canvas' ? 'bg-[var(--color-canvas)]' : 'bg-white'}`}>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p class="flex items-center gap-2.5 font-display font-semibold text-lg">
+        <span class="grid place-items-center size-8 rounded-xl bg-[var(--color-sky)] text-[var(--color-electric-ink)]" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16"><path d="M2.5 4.5h6M2.5 8h11M2.5 11.5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        {heading}
+      </p>
+      <a href="/topics/" class="link text-sm font-semibold">All SEO topics →</a>
+    </div>
+    <ul class="mt-5 flex flex-wrap gap-2.5">
+      {topics.map((t) => (
+        <li>
+          <a href={topicHref(t.id)} class="tchip group inline-flex items-center gap-2.5 rounded-full pl-2 pr-4 py-2 text-[0.95rem] font-medium">
+            <span class="grid place-items-center size-7 rounded-full bg-white text-[var(--color-electric-ink)] shadow-sm" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 16 16"><path d={CATEGORY_ICON[t.data.category]} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            {t.data.navLabel}
+            <span class="tchip-cat text-xs" aria-hidden="true">{t.data.category}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .tchip { background: linear-gradient(135deg, #eef3ff, #f3f0ff 60%, #ecf8f2); border: 1px solid rgb(37 86 204 / 0.12); color: var(--color-ink); transition: transform 0.25s var(--ease-out-soft), box-shadow 0.25s, border-color 0.25s; }
+  .tchip:hover { transform: translateY(-2px); border-color: rgb(37 86 204 / 0.35); box-shadow: 0 12px 24px -18px rgb(37 86 204 / 0.6); }
+  .tchip-cat { color: var(--color-ink-soft); padding-left: 0.6rem; border-left: 1px solid rgb(25 37 58 / 0.12); }
+</style>
