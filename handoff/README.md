@@ -83,6 +83,15 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 - **Attribution and consent:** UTMs and landing/referrer kept in session storage. Click IDs and cross-session persistence happen only after consent. `dataLayer` events are emitted only with consent and strip personal fields. No analytics vendor is loaded.
 - **SEO:** canonicals, Organization (areaServed only, no address), BreadcrumbList, Service, Article and FAQPage JSON-LD, sitemap (production only, launch URLs only), and robots.txt. Preview blocks all crawling with no sitemap; production blocks `/api/`, `/thank-you/` and `/campaigns/`.
 
+## Cloudflare Pages deployment (rankingfy.pages.dev)
+
+- `wrangler.toml` sets `pages_build_output_dir = "./dist/client"`. Pages Git builds read it, so the site is served from the root. (The first deploy published `dist/`, which is why pages only existed under `/client/`.)
+- Dashboard build command: `npm run build`. Node is pinned by `.node-version` (22.23.5).
+- `functions/api/lead/index.ts` is a Pages Function serving `POST /api/lead/`, sharing `src/lib/lead-core.ts` with the Node endpoint.
+- Lead destination on Cloudflare: `LEAD_WEBHOOK_URL`/`LEAD_WEBHOOK_TOKEN` env vars (production), or a KV namespace bound as `LEADS` (previews). **With neither, forms return 503 "not configured" and show the retry message.**
+- Local test of the Cloudflare shape: `npm run build && npx wrangler pages dev dist/client --kv LEADS`. Verified 2026-12-05: pages at root, 404 for unknown paths, lead stored, duplicate dedupe, 422 validation. Browser tests: navigation 9/9; form UI tests passed except one assertion that reads the Node-only local file.
+- Optional build env vars in the dashboard: `SITE_URL` (canonicals; defaults to rankingfy.example) and `PUBLIC_SITE_ENV=production` only for the real launch.
+
 ## Owner inputs required before production
 
 1. **Production domain** → set `SITE_URL`, then build with `PUBLIC_SITE_ENV=production`.

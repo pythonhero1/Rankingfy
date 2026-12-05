@@ -6,12 +6,13 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [['list']],
-  use: { baseURL: 'http://localhost:4322', channel: 'chrome', trace: 'retain-on-failure' },
+  use: { baseURL: process.env.PW_BASE_URL || 'http://localhost:4322', channel: 'chrome', trace: 'retain-on-failure' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: 'chrome', viewport: { width: 1440, height: 900 } }, grepInvert: /@mobile/ },
     { name: 'mobile', use: { ...devices['Pixel 7'], channel: 'chrome' }, grep: /@mobile/ },
   ],
-  webServer: {
+  // Set PW_BASE_URL to test an already-running server (e.g. wrangler pages dev on :8788).
+  webServer: process.env.PW_BASE_URL ? undefined : {
     command: 'node dist/server/entry.mjs',
     port: 4322,
     reuseExistingServer: false,
