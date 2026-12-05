@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageNav from '@/components/sections/PageNav.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import FaqList from '@/components/sections/FaqList.astro';
@@ -16,6 +17,7 @@ const sample = [
   <PageHero eyebrow="AI visibility audit" title="Know where your brand appears in AI answers today"
     lede="A documented baseline: a fixed set of prompts, run on agreed platforms and locales, recording where you are mentioned, cited or absent. Then the content and evidence gaps behind it." />
 
+  <PageNav items={[{ id: 'base-h', label: 'Baseline summary' }, { id: 'inc-h', label: 'What’s included' }, { id: 'faq-h', label: 'Questions' }]} />
   <section class="surface-paper section" aria-labelledby="base-h">
     <div class="wrap grid-12 gap-y-8">
       <div class="col-span-4 md:col-span-8 lg:col-span-4">

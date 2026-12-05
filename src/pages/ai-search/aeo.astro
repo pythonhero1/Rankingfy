@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageNav from '@/components/sections/PageNav.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import FaqList from '@/components/sections/FaqList.astro';
@@ -25,6 +26,7 @@ const faqs = [
     <AnswerDiagram slot="aside" />
   </PageHero>
 
+  <PageNav items={[{ id: 'aeo-what', label: 'What AEO is' }, { id: 'cov-h', label: 'Question coverage' }, { id: 'aeo-del', label: 'What’s included' }, { id: 'faq-h', label: 'Questions' }]} />
   <section class="surface-white section" aria-labelledby="aeo-what">
     <div class="wrap grid-12 gap-y-8">
       <div class="col-span-4 md:col-span-8 lg:col-span-5">

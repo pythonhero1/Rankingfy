@@ -1,0 +1,73 @@
+---
+/**
+ * Sticky "jump to" bar for long landing pages. Section chips scroll horizontally on small
+ * screens; the chip for the section in view is highlighted. Plain in-page links without JS.
+ */
+interface Props { items: { id: string; label: string }[]; label?: string }
+const { items, label = 'Sections on this page' } = Astro.props;
+---
+<nav aria-label={label} class="pnav sticky top-[4.5rem] z-30" data-pnav>
+  <div class="wrap">
+    <div class="pnav-inner relative flex items-center gap-3 rounded-full bg-white/90 backdrop-blur-xl border border-[var(--color-line-light)] pl-4 pr-1.5 py-1.5 shadow-[0_14px_34px_-24px_rgb(25_37_58/0.55)]">
+      <span class="hidden sm:inline-flex items-center gap-2 shrink-0 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-[var(--color-ink-soft)]">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h8M5 8h8M5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        On this page
+      </span>
+      <span class="hidden sm:block w-px h-5 bg-[var(--color-line-light)] shrink-0" aria-hidden="true"></span>
+      <ol class="pnav-list flex gap-1 overflow-x-auto min-w-0 flex-1" data-pnav-list>
+        {items.map((it, i) => (
+          <li class="shrink-0"><a href={`#${it.id}`} data-pnav-link={it.id} class="pnav-link inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium whitespace-nowrap">
+            <span class="pnav-n tabular-nums" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{it.label}
+          </a></li>
+        ))}
+      </ol>
+      <span class="pnav-progress absolute left-6 right-6 -bottom-px h-[2px] rounded-full overflow-hidden" aria-hidden="true"><span></span></span>
+    </div>
+  </div>
+</nav>
+<style>
+  .pnav { margin-top: -0.5rem; margin-bottom: 0.5rem; }
+  .pnav-list { scrollbar-width: none; scroll-behavior: smooth; mask-image: linear-gradient(90deg, black 92%, transparent); }
+  .pnav-list::-webkit-scrollbar { display: none; }
+  .pnav-link { color: var(--color-ink-soft); transition: background-color 0.2s, color 0.2s; }
+  .pnav-link:hover { color: var(--color-ink); background: var(--color-canvas); }
+  .pnav-n { font-family: var(--font-display); font-size: 0.72rem; font-weight: 600; color: var(--color-electric-ink); opacity: 0.7; }
+  .pnav-link.is-active { color: #fff; background: linear-gradient(135deg, #1d47c2, #4a3fd0); }
+  .pnav-link.is-active .pnav-n { color: #fff; opacity: 0.8; }
+  .pnav-progress span { display: block; height: 100%; width: var(--p, 0%); background: linear-gradient(90deg, #2556cc, #8a7bff, #0f7a5a); }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pnav]').forEach((nav) => {
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('[data-pnav-link]'));
+    const targets = links.map((l) => document.getElementById(l.dataset.pnavLink!)).filter(Boolean) as HTMLElement[];
+    const list = nav.querySelector<HTMLElement>('[data-pnav-list]')!;
+    const bar = nav.querySelector<HTMLElement>('.pnav-progress')!;
+    if (!targets.length) return;
+    let last = '';
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.32;
+      let active: HTMLElement | null = null;
+      for (const t of targets) if (t.getBoundingClientRect().top - line <= 0) active = t;
+      const id = active?.id ?? '';
+      if (id !== last) {
+        last = id;
+        links.forEach((l) => {
+          const on = l.dataset.pnavLink === id;
+          l.classList.toggle('is-active', on);
+          if (on) { l.setAttribute('aria-current', 'location'); list.scrollTo({ left: l.offsetLeft - list.clientWidth / 2 + l.offsetWidth / 2 }); }
+          else l.removeAttribute('aria-current');
+        });
+      }
+      const first = targets[0].getBoundingClientRect().top + window.scrollY;
+      const end = document.querySelector('#cta-band-h')?.getBoundingClientRect().top ?? document.body.scrollHeight;
+      const span = end + window.scrollY - first;
+      const pct = Math.max(0, Math.min(100, ((window.scrollY + line - first) / span) * 100));
+      bar.style.setProperty('--p', `${pct}%`);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  });
+</script>

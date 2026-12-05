@@ -1,0 +1,139 @@
+---
+/**
+ * Article table of contents.
+ * Desktop: sticky rail with numbered sections, nested sub-sections, active-section tracking,
+ * a reading progress meter and back-to-top. Mobile: a sticky collapsible bar that names the
+ * current section. Fully usable without JavaScript (plain in-page links).
+ */
+interface Heading { depth: number; slug: string; text: string }
+interface Props { headings: Heading[]; minutes?: number }
+const { headings, minutes } = Astro.props;
+// Group h3s under their preceding h2.
+const groups: { h: Heading; subs: Heading[] }[] = [];
+for (const h of headings) {
+  if (h.depth === 2) groups.push({ h, subs: [] });
+  else if (h.depth === 3 && groups.length) groups[groups.length - 1].subs.push(h);
+}
+---
+{groups.length > 1 && (
+  <>
+    <!-- Mobile / tablet -->
+    <details class="toc-m min-w-0 lg:hidden sticky top-[4.5rem] z-30 -mx-1" data-toc-mobile>
+      <summary class="flex items-center gap-3 rounded-2xl bg-white/95 backdrop-blur border border-[var(--color-line-light)] px-4 py-3 shadow-[0_12px_30px_-20px_rgb(25_37_58/0.5)] cursor-pointer list-none">
+        <span class="grid place-items-center size-8 shrink-0 rounded-xl bg-[var(--color-sky)] text-[var(--color-electric-ink)]" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16"><path d="M5 4h8M5 8h8M5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-ink-soft)]">On this page · {groups.length} sections</span>
+          <span class="block truncate font-semibold text-[0.95rem]" data-toc-current>{groups[0].h.text}</span>
+        </span>
+        <svg class="toc-chev shrink-0 transition-transform" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="toc-bar absolute left-4 right-4 bottom-0 h-[2px] rounded-full overflow-hidden" aria-hidden="true"><span data-toc-progress-bar></span></span>
+      </summary>
+      <nav aria-label="On this page (mobile)" class="mt-2 rounded-2xl bg-white border border-[var(--color-line-light)] p-2 shadow-xl shadow-[#19253a]/10 max-h-[60vh] overflow-y-auto">
+        <ol>
+          {groups.map((g, i) => (
+            <li><a href={`#${g.h.slug}`} data-toc-link={g.h.slug} class="toc-link flex gap-3 rounded-xl px-3 py-2.5"><span class="toc-num">{String(i + 1).padStart(2, '0')}</span><span>{g.h.text}</span></a></li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+
+    <!-- Desktop rail -->
+    <nav aria-label="On this page" class="toc hidden lg:block sticky top-28" data-toc>
+      <div class="flex items-center justify-between">
+        <p class="text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-[var(--color-ink-soft)]">On this page</p>
+        <p class="text-xs font-semibold text-[var(--color-electric-ink)] tabular-nums" aria-hidden="true"><span data-toc-pct>0</span>%</p>
+      </div>
+      <div class="relative mt-4">
+        <span class="toc-track absolute left-[0.95rem] top-2 bottom-2 w-[2px] rounded-full" aria-hidden="true"><span data-toc-fill></span></span>
+        <ol class="relative space-y-0.5">
+          {groups.map((g, i) => (
+            <li>
+              <a href={`#${g.h.slug}`} data-toc-link={g.h.slug} class="toc-link group flex items-start gap-3 rounded-xl py-2 pr-2">
+                <span class="toc-dot relative z-[1] grid place-items-center size-[1.95rem] shrink-0 rounded-full text-[0.7rem] font-semibold tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                <span class="pt-1 text-[0.92rem] leading-snug">{g.h.text}</span>
+              </a>
+              {g.subs.length > 0 && (
+                <ol class="toc-subs ml-[2.9rem] mb-1 space-y-0.5 border-l border-[var(--color-line-light)]">
+                  {g.subs.map((s) => <li><a href={`#${s.slug}`} data-toc-link={s.slug} class="toc-sub block pl-3 py-1 text-[0.84rem] text-[var(--color-ink-soft)]">{s.text}</a></li>)}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="mt-6 pt-5 border-t border-[var(--color-line-light)] flex items-center justify-between text-sm">
+        {minutes && <span class="text-[var(--color-ink-soft)]">{minutes} min read</span>}
+        <a href="#main" class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-electric-ink)] hover:underline">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Back to top
+        </a>
+      </div>
+    </nav>
+  </>
+)}
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+  .toc-m[open] .toc-chev { transform: rotate(180deg); }
+  .toc-m summary { position: relative; }
+  .toc-bar { background: var(--color-paper-2); }
+  .toc-bar span { display: block; height: 100%; width: var(--p, 0%); background: linear-gradient(90deg, #2556cc, #0f7a5a); }
+  .toc-track { background: var(--color-paper-2); overflow: hidden; }
+  .toc-track span { display: block; width: 100%; height: var(--p, 0%); background: linear-gradient(#2556cc, #8a7bff, #0f7a5a); transition: height 0.2s linear; }
+  .toc-link { color: var(--color-ink-soft); transition: color 0.2s, background-color 0.2s; }
+  .toc-link:hover { color: var(--color-ink); }
+  .toc-num { font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; color: var(--color-electric-ink); padding-top: 0.1rem; }
+  .toc-m .toc-link.is-active { background: var(--color-sky); color: var(--color-ink); font-weight: 600; }
+  .toc-dot { background: #fff; color: var(--color-ink-soft); border: 1px solid rgb(25 37 58 / 0.14); transition: all 0.3s var(--ease-out-soft); }
+  .toc-link.is-done .toc-dot { color: var(--color-electric-ink); border-color: rgb(37 86 204 / 0.35); }
+  .toc-link.is-active { color: var(--color-ink); font-weight: 600; }
+  .toc-link.is-active .toc-dot { background: linear-gradient(135deg, #1d47c2, #4a3fd0); color: #fff; border-color: transparent; box-shadow: 0 0 0 4px rgb(37 86 204 / 0.14); }
+  .toc-sub { transition: color 0.2s, border-color 0.2s; margin-left: -1px; border-left: 2px solid transparent; }
+  .toc-sub:hover { color: var(--color-ink); }
+  .toc-sub.is-active { color: var(--color-electric-ink); border-left-color: var(--color-electric-ink); font-weight: 600; }
+</style>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  const ids = [...new Set(links.map((l) => l.dataset.tocLink!))];
+  const targets = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  const mainIds = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc] .toc-link, [data-toc-mobile] .toc-link')).map((a) => a.dataset.tocLink!);
+  const current = document.querySelector('[data-toc-current]');
+  const mobile = document.querySelector<HTMLDetailsElement>('[data-toc-mobile]');
+  const article = document.querySelector<HTMLElement>('[data-article-body]');
+  if (targets.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.3;
+      let active = targets[0];
+      for (const t of targets) if (t.getBoundingClientRect().top - line <= 0) active = t;
+      const activeMain = [...mainIds].reverse().find((id) => {
+        const el = document.getElementById(id);
+        return el && el.getBoundingClientRect().top - line <= 0;
+      }) ?? mainIds[0];
+      const mainIndex = mainIds.indexOf(activeMain);
+      links.forEach((l) => {
+        const id = l.dataset.tocLink!;
+        const isMain = l.classList.contains('toc-link');
+        l.classList.toggle('is-active', isMain ? id === activeMain : id === active.id);
+        if (isMain) l.classList.toggle('is-done', mainIds.indexOf(id) < mainIndex);
+        if (l.classList.contains('is-active')) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
+      });
+      if (current) current.textContent = document.getElementById(activeMain)?.textContent?.trim() ?? '';
+      if (article) {
+        const r = article.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(100, ((window.innerHeight * 0.3 - r.top) / r.height) * 100));
+        document.querySelectorAll<HTMLElement>('[data-toc-fill], [data-toc-progress-bar]').forEach((e) => e.parentElement!.style.setProperty('--p', `${pct}%`));
+        const p = document.querySelector('[data-toc-pct]'); if (p) p.textContent = String(Math.round(pct));
+        document.documentElement.style.setProperty('--read', `${pct}%`);
+      }
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+    mobile?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { mobile.open = false; }));
+  }
+</script>

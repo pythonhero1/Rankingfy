@@ -3,6 +3,8 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import CoverArt from '@/components/graphics/CoverArt.astro';
+import Toc from '@/components/sections/Toc.astro';
+import CardLinks from '@/components/sections/CardLinks.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('insights')).map((e) => ({ params: { slug: e.id }, props: { entry: e } }));
@@ -13,6 +15,7 @@ const d = entry.data;
 const { Content, headings } = await render(entry);
 const all = await getCollection('insights');
 const related = d.related.map((id) => all.find((x) => x.id === id)).filter(Boolean) as CollectionEntry<'insights'>[];
+const h2Count = headings.filter((h) => h.depth === 2).length;
 const reviewed = d.reviewed.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const kindLabel = { guide: 'Guide', checklist: 'Checklist', comparison: 'Comparison', method: 'Method' }[d.kind];
 const schema = [{
@@ -30,51 +33,85 @@ const schema = [{
         <div>
         <p class="eyebrow">{kindLabel} · {d.readingMinutes} min read</p>
         <h1 class="display-l mt-5">{d.title}</h1>
-        <p class="mt-5 text-sm text-[var(--color-ink-soft)]">Reviewed <time datetime={d.reviewed.toISOString().slice(0, 10)}>{reviewed}</time> · Rankingfy editorial team</p>
+        <p class="lede mt-5">{d.description}</p>
+        <dl class="mt-7 flex flex-wrap gap-2 text-sm">
+          <div class="meta-pill"><dt class="visually-hidden">Reviewed</dt><dd><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Reviewed <time datetime={d.reviewed.toISOString().slice(0, 10)}>{reviewed}</time></dd></div>
+          <div class="meta-pill"><dt class="visually-hidden">Reading time</dt><dd><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.2l2 1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>{d.readingMinutes} min read</dd></div>
+          {h2Count > 1 && <div class="meta-pill"><dt class="visually-hidden">Sections</dt><dd><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h8M5 8h8M5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>{h2Count} sections</dd></div>}
+          <div class="meta-pill"><dt class="visually-hidden">Author</dt><dd>Rankingfy editorial team</dd></div>
+        </dl>
         </div>
         <div class="hidden lg:block relative glass rounded-[2rem] p-2.5" data-tilt="4" aria-hidden="true">
           <div class="relative aspect-[16/10] rounded-[1.5rem] overflow-hidden"><CoverArt seed={`/insights/${entry.id}/`} class="absolute inset-0 w-full h-full" /></div>
         </div>
       </div>
     </header>
+    <div class="read-bar" aria-hidden="true"></div>
     <div class="surface-white">
-      <div class="wrap grid-12 gap-y-10 py-12 md:py-16">
-        <aside class="col-span-4 md:col-span-8 lg:col-span-3 lg:order-2">
-          {headings.filter((h) => h.depth === 2).length > 2 && (
-            <nav aria-label="On this page" class="lg:sticky lg:top-24 rounded-2xl bg-[var(--color-paper)] p-5">
-              <p class="text-sm font-semibold">On this page</p>
-              <ol class="mt-3 space-y-2 text-sm">{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`} class="link">{h.text}</a></li>)}</ol>
-            </nav>
-          )}
+      <div class="wrap grid grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)] gap-x-14 gap-y-6 py-10 md:py-14">
+        <aside class="contents lg:block lg:relative">
+          <Toc headings={headings} minutes={d.readingMinutes} />
         </aside>
-        <div class="col-span-4 md:col-span-8 lg:col-span-8 lg:order-1">
-          <section aria-label="Short answer" class="rounded-3xl border-l-4 border-[var(--color-electric)] bg-[var(--color-paper)] p-6 sm:p-7 max-w-[44rem]">
-            <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-electric-ink)]">Short answer</p>
-            <p class="mt-2 text-[length:var(--text-step-1)] leading-relaxed">{d.answer}</p>
+        <div class="min-w-0 max-w-[46rem]" data-article-body>
+          <section aria-label="Short answer" class="answer relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8">
+            <div class="flex items-center gap-3">
+              <span class="grid place-items-center size-9 rounded-xl bg-white text-[var(--color-electric-ink)] shadow-sm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.2 4.4.6-3.3 3 .9 4.4L8 11.4 4.4 13.7l.9-4.4-3.3-3 4.4-.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+              <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-electric-ink)]">Short answer</p>
+            </div>
+            <p class="mt-4 text-[length:var(--text-step-1)] leading-relaxed">{d.answer}</p>
           </section>
-          <div class="prose-r mt-10"><Content /></div>
+          <div class="prose-r mt-12"><Content /></div>
           {d.sources.length > 0 && (
-            <section class="mt-12 max-w-[44rem] border-t border-[var(--color-line-light)] pt-6" aria-labelledby="src-h">
+            <section class="mt-14 rounded-[1.75rem] border border-[var(--color-line-light)] bg-[var(--color-canvas)] p-6 sm:p-8" aria-labelledby="src-h">
               <h2 id="src-h" class="text-xl">Sources</h2>
-              <ul class="mt-3 space-y-1.5 text-sm">{d.sources.map((s) => <li><a href={s.url} class="link" rel="noopener">{s.label}</a></li>)}</ul>
-              <p class="mt-4 text-sm muted">Method: written from Rankingfy’s working checklists and checked against the sources above. Reviewed on {reviewed}. Platform guidance changes; check the sources for the latest version.</p>
+              <ol class="mt-4 space-y-2 text-sm">{d.sources.map((s, i) => (
+                <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-lg bg-white border border-[var(--color-line-light)] text-xs font-semibold text-[var(--color-electric-ink)]">{i + 1}</span><a href={s.url} class="link pt-0.5" rel="noopener">{s.label}</a></li>
+              ))}</ol>
+              <p class="mt-5 text-sm muted">Method: written from Rankingfy’s working checklists and checked against the sources above. Reviewed on {reviewed}. Platform guidance changes; check the sources for the latest version.</p>
             </section>
           )}
-          <div class="mt-10 rounded-3xl surface-dark p-7 max-w-[44rem] flex flex-wrap items-center justify-between gap-4">
-            <p class="font-semibold text-lg">Next step</p>
-            <a href={d.nextAction.href} class="btn btn-primary">{d.nextAction.label}</a>
+          <div class="next mt-8 relative overflow-hidden rounded-[1.75rem] p-7 sm:p-8 flex flex-wrap items-center justify-between gap-5">
+            <div>
+              <p class="kicker-num">Next step</p>
+              <p class="font-display font-semibold text-xl mt-1">Put this guide to work</p>
+            </div>
+            <a href={d.nextAction.href} class="btn btn-primary">{d.nextAction.label} <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
     </div>
   </article>
   {related.length > 0 && (
-    <section class="surface-paper section-tight" aria-labelledby="rel-h">
+    <section class="section-tight" aria-labelledby="rel-h">
       <div class="wrap">
-        <h2 id="rel-h" class="display-s">Related guides</h2>
-        <ul class="mt-6 grid md:grid-cols-2 gap-4">{related.map((r) => <li><a href={`/insights/${r.id}/`} class="card block p-6 hover:border-[var(--color-electric)]"><span class="block text-xl font-semibold">{r.data.title}</span><span class="block muted mt-1 text-sm">{r.data.description}</span></a></li>)}</ul>
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <h2 id="rel-h" class="display-m">Related guides</h2>
+          <a href="/insights/" class="link font-semibold">All insights →</a>
+        </div>
+        <CardLinks cols={related.length >= 3 ? 3 : 2} items={related.map((r) => ({ title: r.data.title, href: `/insights/${r.id}/`, body: r.data.description, meta: r.data.kind }))} />
       </div>
     </section>
   )}
   <CtaBand />
 </Base>
+
+<script>
+  // Wrap Markdown tables in a focusable, horizontally scrollable region.
+  document.querySelectorAll<HTMLTableElement>('.prose-r table').forEach((t) => {
+    if (t.parentElement?.classList.contains('table-wrap')) return;
+    const w = document.createElement('div');
+    w.className = 'table-wrap'; w.tabIndex = 0; w.setAttribute('role', 'region');
+    const cap = t.querySelector('caption')?.textContent?.trim();
+    w.setAttribute('aria-label', cap ? `${cap} (table)` : 'Table (scrolls horizontally)');
+    t.before(w); w.append(t);
+  });
+</script>
+
+<style>
+  .meta-pill dd { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem; border-radius: 999px; background: rgb(255 255 255 / 0.8); border: 1px solid rgb(25 37 58 / 0.08); color: var(--color-ink-soft); }
+  .meta-pill svg { color: var(--color-electric-ink); }
+  .answer { background: linear-gradient(135deg, #e9f0ff, #f1edff 55%, #e8f8f1); border: 1px solid rgb(37 86 204 / 0.14); }
+  .answer::after { content: ""; position: absolute; right: -3rem; top: -3rem; width: 10rem; height: 10rem; border-radius: 99px; border: 1px dashed rgb(37 86 204 / 0.25); }
+  .next { background: radial-gradient(30rem 14rem at 100% 0%, rgb(97 227 186 / 0.22), transparent 60%), radial-gradient(30rem 14rem at 0% 100%, rgb(86 138 255 / 0.2), transparent 60%), #f3f6fd; border: 1px solid rgb(25 37 58 / 0.07); }
+  .read-bar { position: fixed; left: 0; top: 0; z-index: 60; height: 3px; width: var(--read, 0%); background: linear-gradient(90deg, #2556cc, #8a7bff, #0f7a5a); pointer-events: none; }
+</style>

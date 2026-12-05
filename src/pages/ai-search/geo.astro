@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageNav from '@/components/sections/PageNav.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import FaqList from '@/components/sections/FaqList.astro';
 import CitationMonitor from '@/components/graphics/CitationMonitor.astro';
@@ -19,7 +20,7 @@ const faqs = [
 ---
 <Base title="Generative engine optimisation (GEO) services" description="GEO from Rankingfy improves citation readiness in generated answers through attributable sources, original evidence and entity consistency, with sampled citation monitoring."
   breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }, { label: 'GEO', href: '/ai-search/geo/' }]}>
-  <section class="relative relative overflow-hidden">
+  <section class="relative overflow-hidden">
     <div class="absolute inset-0 line-grid opacity-70" aria-hidden="true"></div>
     <div class="wrap relative py-14 md:py-20">
       <div class="max-w-3xl">
@@ -32,6 +33,7 @@ const faqs = [
     </div>
   </section>
 
+  <PageNav items={[{ id: 'geo-def', label: 'What GEO is' }, { id: 'geo-pillars', label: 'What makes a source citable' }, { id: 'geo-measure', label: 'What we record' }, { id: 'faq-h', label: 'Questions' }]} />
   <section class="surface-white section" aria-labelledby="geo-def">
     <div class="wrap grid-12 gap-y-8">
       <h2 id="geo-def" class="col-span-4 md:col-span-8 lg:col-span-5 display-m">What GEO is, and what it isn’t</h2>

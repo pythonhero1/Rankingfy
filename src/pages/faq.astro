@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageNav from '@/components/sections/PageNav.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import FaqList from '@/components/sections/FaqList.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
@@ -24,6 +25,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
 ---
 <Base title="FAQ: working with Rankingfy" description="Answers to common questions about working with Rankingfy: process, access, timelines, results, pricing and AI search." breadcrumbs={[{ label: 'FAQ', href: '/faq/' }]} schema={schema}>
   <PageHero eyebrow="FAQ" title="Straight answers to common questions" lede="If your question isn’t here, send it with your audit request or through the contact form." cta={null} secondary={{ label: 'Contact us', href: '/contact/' }} />
+  <PageNav items={[{ id: 'working-h', label: 'Working with us' }, { id: 'results-h', label: 'Results and expectations' }, { id: 'ai-h', label: 'AI search' }]} />
   {sections.map((s) => <FaqList faqs={s.faqs} heading={s.h} id={s.id} />)}
   <CtaBand />
 </Base>

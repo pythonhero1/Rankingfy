@@ -69,3 +69,30 @@ test('reduced motion keeps static Lottie frames and reveals all content', async 
   expect(hidden).toBe(0);
   await ctx.close();
 });
+
+test('article table of contents tracks the section in view and wraps tables', async ({ page }) => {
+  await page.goto('/insights/seo-vs-aeo-vs-geo/');
+  const toc = page.getByRole('navigation', { name: 'On this page', exact: true });
+  await expect(toc.locator('a[aria-current="location"]')).toHaveText(/Definitions/);
+  await toc.getByRole('link', { name: /How they compare/ }).click();
+  await expect(page).toHaveURL(/#how-they-compare$/);
+  await expect(toc.locator('a[aria-current="location"]')).toHaveText(/How they compare/);
+  await expect(page.locator('.prose-r .table-wrap[role="region"] > table')).toHaveCount(1);
+});
+
+test('article table of contents collapses into a sticky bar on mobile @mobile', async ({ page }) => {
+  await page.goto('/insights/seo-vs-aeo-vs-geo/');
+  const bar = page.locator('[data-toc-mobile]');
+  await bar.locator('summary').click();
+  await bar.getByRole('link', { name: /Where they differ/ }).click();
+  await expect(bar).not.toHaveAttribute('open', '');
+  await expect(bar.locator('[data-toc-current]')).toHaveText('Where they differ');
+  await expect(bar).toBeInViewport();
+});
+
+test('section bar highlights the section in view on long pages', async ({ page }) => {
+  await page.goto('/results/sample-seo-audit/');
+  const nav = page.getByRole('navigation', { name: 'Sections on this page' });
+  await nav.getByRole('link', { name: /Findings/ }).click();
+  await expect(nav.locator('a[aria-current="location"]')).toHaveText(/Findings/);
+});

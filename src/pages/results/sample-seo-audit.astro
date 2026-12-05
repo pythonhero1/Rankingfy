@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageNav from '@/components/sections/PageNav.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import BarChart from '@/components/graphics/BarChart.astro';
 
@@ -40,6 +41,7 @@ const roadmap = [
     </div>
   </section>
 
+  <PageNav items={[{ id: 'sum-h', label: 'Executive summary' }, { id: 'find-h', label: 'Findings' }, { id: 'road-h', label: '90-day roadmap' }, { id: 'meth-h', label: 'Methodology' }]} />
   <section class="surface-white section-tight" aria-labelledby="sum-h">
     <div class="wrap grid-12 gap-y-8">
       <div class="col-span-4 md:col-span-8 lg:col-span-5">

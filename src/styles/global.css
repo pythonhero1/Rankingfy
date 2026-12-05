@@ -158,22 +158,39 @@
   .surface-dark .chip, .surface-deep .chip { border-color: var(--color-line-dark); color: var(--color-mist); }
 
   /* Long-form reading */
-  .prose-r { max-width: 44rem; }
-  .prose-r > * + * { margin-top: 1.1em; }
-  .prose-r h2 { font-size: var(--text-step-3); margin-top: 2.2em; }
-  .prose-r h3 { font-size: var(--text-step-2); margin-top: 1.8em; }
+  .prose-r { max-width: 46rem; counter-reset: h2; font-size: 1.05rem; line-height: 1.75; color: #243149; }
+  .prose-r > * + * { margin-top: 1.15em; }
+  .prose-r h2, .prose-r h3 { scroll-margin-top: 7.5rem; color: var(--color-ink); }
+  .prose-r h2 { font-size: var(--text-step-3); margin-top: 2.6em; padding-top: 1.6em; border-top: 1px solid rgb(25 37 58 / 0.08); counter-increment: h2; }
+  .prose-r > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .prose-r h2::before { content: counter(h2, decimal-leading-zero); display: block; margin-bottom: 0.6rem; font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; color: var(--color-electric-ink); }
+  .prose-r h3 { font-size: var(--text-step-2); margin-top: 1.9em; }
+  .prose-r h2 + *, .prose-r h3 + * { margin-top: 0.7em; }
   .prose-r ul { list-style: none; padding-left: 0; }
-  .prose-r ul li { position: relative; padding-left: 1.5rem; margin-top: 0.5em; }
-  .prose-r ul li::before { content: ""; position: absolute; left: 0.2rem; top: 0.7em; width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--color-electric); }
-  .prose-r ol { list-style: decimal; padding-left: 1.4rem; }
-  .prose-r ol li { margin-top: 0.5em; padding-left: 0.3rem; }
-  .prose-r a { color: var(--color-electric-ink); text-decoration: underline; text-underline-offset: 0.2em; }
-  .prose-r table { width: 100%; border-collapse: collapse; font-size: 0.95rem; display: block; overflow-x: auto; }
-  .prose-r th, .prose-r td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-line-light); vertical-align: top; }
-  .prose-r th { font-weight: 650; background: var(--color-paper-2); }
-  .prose-r blockquote { border-left: 3px solid var(--color-mint-ink); padding-left: 1rem; color: var(--color-ink-soft); }
-  .prose-r code { font-size: 0.9em; background: var(--color-paper-2); padding: 0.1em 0.35em; border-radius: 4px; }
-  .prose-r strong { font-weight: 650; }
+  .prose-r ul li { position: relative; padding-left: 1.7rem; margin-top: 0.55em; }
+  .prose-r ul li::before { content: ""; position: absolute; left: 0.25rem; top: 0.68em; width: 0.5rem; height: 0.5rem; border-radius: 99px; background: var(--color-electric-ink); box-shadow: 0 0 0 4px var(--color-sky); }
+  .prose-r ol { list-style: none; padding-left: 0; counter-reset: ol; }
+  .prose-r ol > li { position: relative; padding-left: 2.6rem; margin-top: 0.8em; counter-increment: ol; }
+  .prose-r ol > li::before { content: counter(ol); position: absolute; left: 0; top: 0.15em; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 0.6rem; background: var(--color-sky); color: var(--color-electric-ink); font-family: var(--font-display); font-size: 0.85rem; font-weight: 650; }
+  .prose-r li > ul, .prose-r li > ol { margin-top: 0.4em; }
+  .prose-r a { color: var(--color-electric-ink); text-decoration: underline; text-decoration-color: rgb(37 86 204 / 0.35); text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; transition: text-decoration-color 0.2s; }
+  .prose-r a:hover { text-decoration-color: currentColor; }
+  /* Tables: framed, scrollable, header band, zebra rows, emphasised first column */
+  .prose-r .table-wrap { margin-top: 1.6em; overflow-x: auto; border-radius: 1.25rem; border: 1px solid rgb(25 37 58 / 0.1); background: #fff; box-shadow: 0 24px 50px -40px rgb(25 37 58 / 0.55); }
+  .prose-r .table-wrap:focus-visible { outline-offset: 2px; }
+  .prose-r table { width: 100%; min-width: 34rem; border-collapse: separate; border-spacing: 0; font-size: 0.93rem; line-height: 1.55; }
+  .prose-r > table { display: block; overflow-x: auto; min-width: 0; border-radius: 1.25rem; border: 1px solid rgb(25 37 58 / 0.1); margin-top: 1.6em; }
+  .prose-r thead th { background: linear-gradient(180deg, #eef3ff, #e6edfb); color: var(--color-ink); font-weight: 650; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid rgb(37 86 204 / 0.18); white-space: nowrap; }
+  .prose-r tbody td { padding: 0.85rem 1rem; vertical-align: top; border-bottom: 1px solid rgb(25 37 58 / 0.07); color: #2e3b52; }
+  .prose-r tbody tr:last-child td { border-bottom: 0; }
+  .prose-r tbody tr:nth-child(even) td { background: #f8faff; }
+  .prose-r tbody tr:hover td { background: #eef3ff; }
+  .prose-r tbody td:first-child { font-weight: 600; color: var(--color-ink); background-image: linear-gradient(90deg, rgb(37 86 204 / 0.05), transparent); }
+  .prose-r blockquote { position: relative; border-radius: 1.25rem; padding: 1.1rem 1.25rem 1.1rem 3.3rem; background: linear-gradient(135deg, #eefaf5, #eef3ff); border: 1px solid rgb(15 122 90 / 0.18); color: var(--color-ink); }
+  .prose-r blockquote::before { content: "i"; position: absolute; left: 1.1rem; top: 1.15rem; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 99px; background: var(--color-mint-ink); color: #fff; font-weight: 700; font-size: 0.8rem; font-family: var(--font-display); }
+  .prose-r code { font-size: 0.88em; background: var(--color-sky); color: #1d3f9a; padding: 0.12em 0.4em; border-radius: 0.4rem; }
+  .prose-r strong { font-weight: 650; color: var(--color-ink); }
+  .prose-r hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, rgb(25 37 58 / 0.15), transparent); margin-block: 2.5em; }
 
   /* Form fields */
   .field label, .field legend { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
@@ -301,3 +318,6 @@
 .page-glow::after { content: ""; position: absolute; inset: auto 0 0 0; height: 12rem; background: linear-gradient(transparent, var(--color-canvas)); }
 /* White sections fade in from the canvas so section changes never show a hard seam */
 .surface-white { background: linear-gradient(var(--color-canvas), #fff 10rem); }
+
+/* In-page anchors clear the sticky header and section bars */
+h2[id], h3[id], section[id] { scroll-margin-top: 8rem; }

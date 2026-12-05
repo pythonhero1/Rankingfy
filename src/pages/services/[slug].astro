@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import PageNav from '@/components/sections/PageNav.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import FaqList from '@/components/sections/FaqList.astro';
@@ -35,6 +36,10 @@ const schema = [{
   breadcrumbs={[{ label: 'Services', href: '/services/' }, { label: s.navLabel, href: `/services/${service.id}/` }]} schema={schema}>
   <PageHero eyebrow={s.navLabel} title={s.title} lede={s.outcome} secondary={SECONDARY_CTA} />
 
+  <PageNav items={[
+    { id: 'def-h', label: `What is ${s.navLabel}` }, { id: 'who-h', label: 'Who it’s for' }, { id: 'del-h', label: 'Deliverables' },
+    { id: 'proc-h', label: 'Process' }, { id: 'rel-h', label: 'Related' }, ...(s.faqs.length ? [{ id: 'faq-h', label: 'Questions' }] : []),
+  ]} />
   <section class="section-tight" aria-labelledby="def-h">
     <div class="wrap grid-12 gap-y-8 items-start">
       <div class="col-span-4 md:col-span-8 lg:col-span-5">

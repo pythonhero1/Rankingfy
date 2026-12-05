@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageNav from '@/components/sections/PageNav.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import FaqList from '@/components/sections/FaqList.astro';
 import LocalPathway from '@/components/graphics/LocalPathway.astro';
@@ -26,7 +27,7 @@ const faqs = [
 ---
 <Base title="SEO agency for London businesses" description="Rankingfy is an SEO and AI search agency serving businesses across London: organic rankings, Maps visibility and AI answers, measured against enquiries."
   breadcrumbs={[{ label: 'Locations', href: '/locations/' }, { label: 'London', href: '/locations/london/' }]}>
-  <section class="relative relative overflow-hidden">
+  <section class="relative overflow-hidden">
     <svg class="absolute right-0 top-0 h-full w-2/3 opacity-30 hidden lg:block" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
       <path d="M0 190 C 60 160, 90 210, 150 175 S 240 120, 290 150 S 360 200, 400 160" stroke="#568AFF" stroke-width="18" fill="none" opacity=".35"/>
       <g stroke="#2556CC" stroke-opacity=".1"><path d="M0 60h400M0 120h400M0 240h400M80 0v300M160 0v300M240 0v300M320 0v300"/></g>
@@ -45,6 +46,7 @@ const faqs = [
     </div>
   </section>
 
+  <PageNav items={[{ id: 'uc-h', label: 'Who we help' }, { id: 'ovm-h', label: 'Organic vs Maps' }, { id: 'la-h', label: 'Audit example' }, { id: 'faq-h', label: 'Questions' }]} />
   <section class="surface-white section" aria-labelledby="uc-h">
     <div class="wrap grid-12 gap-y-10">
       <div class="col-span-4 md:col-span-8 lg:col-span-4">
