@@ -5,28 +5,45 @@ interface Props { variant?: 'default' | 'campaign' }
 const { variant = 'default' } = Astro.props;
 const year = new Date().getFullYear();
 ---
-<footer class="surface-dark border-t border-[var(--color-line-dark)]" id="site-footer">
+<footer class="footer surface-dark relative overflow-hidden" id="site-footer">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute -top-40 left-1/4 w-[40rem] h-[24rem] rounded-full bg-[#2556cc]/30 blur-[100px]"></div>
+    <div class="absolute -bottom-40 right-0 w-[30rem] h-[20rem] rounded-full bg-[#61e3ba]/12 blur-[100px]"></div>
+    <div class="absolute inset-0 data-grid-bg [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"></div>
+  </div>
   {variant === 'default' && (
-    <div class="wrap grid-12 gap-y-12 pt-16 pb-12">
-      <div class="col-span-4 md:col-span-8 lg:col-span-4">
-        <Logo />
-        <p class="mt-5 text-[var(--color-mist)] max-w-sm">{SITE.support}</p>
-        <p class="mt-3 text-sm text-[var(--color-mist)]">Service area: {SITE.serviceArea}.</p>
-        <a href={PRIMARY_CTA.href} class="btn btn-primary mt-6">{PRIMARY_CTA.label}</a>
-      </div>
-      <nav id="footer-nav" aria-label="Footer" class="col-span-4 md:col-span-8 lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
-        {FOOTER.map((g) => (
-          <div>
-            <p class="text-xs uppercase tracking-[0.08em] text-[var(--color-mint)] font-semibold mb-3">{g.heading}</p>
-            <ul class="space-y-2 text-[0.95rem]">
-              {g.links.map((l) => <li><a class="text-white/85 hover:text-white" href={l.href}>{l.label}</a></li>)}
-            </ul>
+    <div class="wrap relative pt-20 pb-12">
+      <div class="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-10 items-end pb-14 border-b border-[var(--color-line-dark)]">
+        <p class="footer-statement font-display font-semibold leading-[0.95] tracking-[-0.04em]" aria-hidden="true">
+          Be found.<br /><span class="text-grad">Be cited.</span>
+        </p>
+        <div class="lg:justify-self-end max-w-sm">
+          <p class="text-[var(--color-mist)]">{SITE.support}</p>
+          <div class="flex flex-wrap gap-3 mt-6">
+            <a href={PRIMARY_CTA.href} class="btn btn-primary">{PRIMARY_CTA.label} <span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/insights/newsletter/" class="btn btn-ghost">Newsletter</a>
           </div>
-        ))}
-      </nav>
+        </div>
+      </div>
+      <div class="grid-12 gap-y-12 pt-14">
+        <div class="col-span-4 md:col-span-8 lg:col-span-3">
+          <a href="/" aria-label="Rankingfy home" class="text-white inline-block"><Logo /></a>
+          <p class="mt-4 text-sm text-[var(--color-mist)] max-w-xs">Service area: {SITE.serviceArea}.</p>
+        </div>
+        <nav id="footer-nav" aria-label="Footer" class="col-span-4 md:col-span-8 lg:col-span-9 grid grid-cols-2 md:grid-cols-4 gap-8">
+          {FOOTER.map((g) => (
+            <div>
+              <p class="text-xs uppercase tracking-[0.1em] text-[var(--color-mint)] font-semibold mb-4">{g.heading}</p>
+              <ul class="space-y-2.5 text-[0.95rem]">
+                {g.links.map((l) => <li><a class="footer-link text-white/80 hover:text-white" href={l.href}>{l.label}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
     </div>
   )}
-  <div class="wrap flex flex-col md:flex-row gap-3 justify-between py-6 border-t border-[var(--color-line-dark)] text-sm text-[var(--color-mist)]">
+  <div class="wrap relative flex flex-col md:flex-row gap-3 justify-between py-6 border-t border-[var(--color-line-dark)] text-sm text-[var(--color-mist)]">
     <p>© {year} Rankingfy. Search outcomes depend on your market, competition and how recommendations are implemented. We never guarantee rankings or AI citations.</p>
     <ul class="flex gap-4 shrink-0">
       {ENV.enableDrafts && <li><a href="/privacy/" class="hover:text-white">Privacy (draft)</a></li>}
@@ -35,3 +52,9 @@ const year = new Date().getFullYear();
     </ul>
   </div>
 </footer>
+<style>
+  .footer { background: linear-gradient(180deg, #0a1324, #0c1730); }
+  .footer-statement { font-size: clamp(3rem, 1.6rem + 6vw, 7rem); color: #fff; }
+  .footer-link { background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.3s, color 0.2s; }
+  .footer-link:hover { background-size: 100% 1px; }
+</style>

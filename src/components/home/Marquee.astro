@@ -1,0 +1,35 @@
+---
+/** Capability ticker (services, not client logos). Pauses on hover/focus; static for reduced motion. */
+const rows = [
+  ['Technical SEO', 'Local SEO', 'Answer engine optimisation', 'Digital PR', 'E-commerce SEO', 'Site migrations', 'International SEO', 'Content strategy'],
+  ['Crawl & index', 'Structured data', 'Google Business Profile', 'Citation sampling', 'Core Web Vitals', 'Hreflang', 'Internal linking', 'Search reporting'],
+];
+const icons = ['M3 8h10M8 3v10', 'M8 2.5 13.5 8 8 13.5 2.5 8z', 'M3 8a5 5 0 1 0 10 0A5 5 0 1 0 3 8', 'M3 12 7 4l2 5 4-6'];
+---
+<section class="marquee-wrap relative py-8 overflow-hidden" aria-label="What we work on">
+  <ul class="visually-hidden">{rows.flat().map((r) => <li>{r}</li>)}</ul>
+  {rows.map((row, ri) => (
+    <div class={`marquee-row flex w-max ${ri ? 'is-rev mt-3' : ''}`} aria-hidden="true">
+      {[0, 1].map(() => (
+        <div class="flex shrink-0 gap-3 pr-3">
+          {row.map((item, i) => (
+            <span class={`m-pill inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[0.95rem] font-medium whitespace-nowrap ${(i + ri) % 3 === 0 ? 'is-strong' : ''}`}>
+              <svg width="14" height="14" viewBox="0 0 16 16"><path d={icons[(i + ri) % icons.length]} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {item}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  ))}
+</section>
+<style>
+  .marquee-wrap { mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
+  .marquee-row { animation: marquee 48s linear infinite; }
+  .marquee-row.is-rev { animation-direction: reverse; animation-duration: 56s; }
+  .marquee-wrap:hover .marquee-row { animation-play-state: paused; }
+  .m-pill { background: #fff; border: 1px solid rgb(25 37 58 / 0.08); color: var(--color-ink); box-shadow: 0 6px 16px -12px rgb(25 37 58 / 0.35); }
+  .m-pill svg { color: var(--color-electric-ink); }
+  .m-pill.is-strong { background: linear-gradient(135deg, var(--color-sky), var(--color-mint-soft)); border-color: transparent; }
+  @media (prefers-reduced-motion: reduce) { .marquee-row { animation: none; } .marquee-row.is-rev { transform: translateX(-12rem); } }
+</style>

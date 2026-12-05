@@ -29,13 +29,13 @@ const roadmap = [
 ---
 <Base title="Sample SEO audit (illustrative)" description="An illustrative Rankingfy SEO audit of a fictional homewares retailer, showing findings, evidence, prioritisation, methodology and a 90-day roadmap."
   breadcrumbs={[{ label: 'Results', href: '/results/' }, { label: 'Sample SEO audit', href: '/results/sample-seo-audit/' }]}>
-  <section class="surface-dark section-tight">
+  <section class="relative section-tight">
     <div class="wrap max-w-4xl">
       <span class="tag-illustrative">Illustrative sample · fictional company</span>
       <h1 class="display-l mt-5">Sample SEO audit: a fictional homewares retailer</h1>
       <p class="lede mt-5">This sample shows the structure, evidence and prioritisation of a Rankingfy audit. The company and all figures are invented for illustration. It is not a client result.</p>
       <dl class="mt-8 grid sm:grid-cols-4 gap-3 text-sm">
-        {[['Site', 'Fictional UK homewares store'], ['Platform', 'Hosted e-commerce'], ['Scope', 'Technical, content, AI answers'], ['Data window', '12 months (fictional)']].map(([k, v]) => <div class="rounded-2xl border border-[var(--color-line-dark)] p-4"><dt class="text-[var(--color-mist)]">{k}</dt><dd class="font-semibold mt-1">{v}</dd></div>)}
+        {[['Site', 'Fictional UK homewares store'], ['Platform', 'Hosted e-commerce'], ['Scope', 'Technical, content, AI answers'], ['Data window', '12 months (fictional)']].map(([k, v]) => <div class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-4"><dt class="text-[var(--color-ink-soft)]">{k}</dt><dd class="font-semibold mt-1">{v}</dd></div>)}
       </dl>
     </div>
   </section>
@@ -83,11 +83,11 @@ const roadmap = [
     </div>
   </section>
 
-  <section class="surface-deep section" aria-labelledby="road-h">
+  <section class="surface-tint section" aria-labelledby="road-h">
     <div class="wrap">
       <h2 id="road-h" class="display-m">90-day roadmap</h2>
       <ol class="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {roadmap.map((r) => <li class="rounded-2xl border border-[var(--color-line-dark)] p-5"><p class="text-[var(--color-mint)] font-semibold">{r.w}</p><ul class="mt-3 space-y-1.5 text-[var(--color-mist)] text-[0.95rem]">{r.items.map((i) => <li>{i}</li>)}</ul></li>)}
+        {roadmap.map((r) => <li class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-5"><p class="text-[var(--color-mint-ink)] font-semibold">{r.w}</p><ul class="mt-3 space-y-1.5 text-[var(--color-ink-soft)] text-[0.95rem]">{r.items.map((i) => <li>{i}</li>)}</ul></li>)}
       </ol>
     </div>
   </section>

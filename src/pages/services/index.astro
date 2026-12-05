@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import CardLinks from '@/components/sections/CardLinks.astro';
 import { SERVICE_GROUP_LABELS } from '@/data/site';
 const services = await getCollection('services');
 const groups = ['organic', 'local-international', 'authority', 'growth'] as const;
@@ -11,25 +12,27 @@ const groups = ['organic', 'local-international', 'authority', 'growth'] as cons
   breadcrumbs={[{ label: 'Services', href: '/services/' }]}>
   <PageHero eyebrow="Services" title="Search services, joined up around your goals"
     lede="Pick a single service or combine them into one campaign. Every engagement starts from your business goals and ends with measurable outputs." />
-  <section class="surface-white section">
-    <div class="wrap space-y-16">
-      {groups.map((g) => (
-        <div class="grid-12 gap-y-6">
-          <h2 class="col-span-4 md:col-span-8 lg:col-span-3 display-s">{SERVICE_GROUP_LABELS[g]}</h2>
-          <ul class="col-span-4 md:col-span-8 lg:col-span-9 grid sm:grid-cols-2 gap-4">
-            {services.filter((s) => s.data.group === g).map((s) => (
-              <li><a href={`/services/${s.id}/`} class="card block h-full p-6 hover:border-[var(--color-electric)]"><span class="block text-xl font-semibold">{s.data.navLabel}</span><span class="block muted mt-2 text-[0.95rem]">{s.data.outcome}</span></a></li>
-            ))}
-          </ul>
+  <section class="section pt-4">
+    <div class="wrap space-y-20">
+      {groups.map((g, gi) => (
+        <div>
+          <div class="flex items-baseline gap-4 mb-8">
+            <span class="kicker-num text-base" aria-hidden="true">0{gi + 1}</span>
+            <h2 class="display-m">{SERVICE_GROUP_LABELS[g]}</h2>
+          </div>
+          <CardLinks cols={3} items={services.filter((s) => s.data.group === g).map((s) => ({ title: s.data.navLabel, href: `/services/${s.id}/`, body: s.data.outcome }))} />
         </div>
       ))}
-      <div class="grid-12 gap-y-6">
-        <h2 class="col-span-4 md:col-span-8 lg:col-span-3 display-s">AI search</h2>
-        <ul class="col-span-4 md:col-span-8 lg:col-span-9 grid sm:grid-cols-3 gap-4">
-          <li><a href="/ai-search/aeo/" class="card block h-full p-6 hover:border-[var(--color-electric)]"><span class="block text-xl font-semibold">AEO</span><span class="block muted mt-2 text-[0.95rem]">Answer readiness and question coverage.</span></a></li>
-          <li><a href="/ai-search/geo/" class="card block h-full p-6 hover:border-[var(--color-electric)]"><span class="block text-xl font-semibold">GEO</span><span class="block muted mt-2 text-[0.95rem]">Citation readiness in generated answers.</span></a></li>
-          <li><a href="/ai-search/ai-visibility-audit/" class="card block h-full p-6 hover:border-[var(--color-electric)]"><span class="block text-xl font-semibold">AI visibility audit</span><span class="block muted mt-2 text-[0.95rem]">A sampled baseline of mentions and citations.</span></a></li>
-        </ul>
+      <div>
+        <div class="flex items-baseline gap-4 mb-8">
+          <span class="kicker-num text-base" aria-hidden="true">05</span>
+          <h2 class="display-m">AI search</h2>
+        </div>
+        <CardLinks cols={3} items={[
+          { title: 'AEO', href: '/ai-search/aeo/', body: 'Answer readiness and question coverage.', meta: 'AI search' },
+          { title: 'GEO', href: '/ai-search/geo/', body: 'Citation readiness in generated answers.', meta: 'AI search' },
+          { title: 'AI visibility audit', href: '/ai-search/ai-visibility-audit/', body: 'A sampled baseline of mentions and citations.', meta: 'AI search' },
+        ]} />
       </div>
     </div>
   </section>

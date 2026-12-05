@@ -123,5 +123,13 @@ const f = (k: string) => `${id}-${k}`;
 
 <script>
   import { initLeadForms } from '@/lib/form-controller';
+  // Hand-off from the audit launcher (?website=): pre-fill step one, then drop the value from the URL.
+  const url = new URL(location.href);
+  const handed = url.searchParams.get('website');
+  if (handed) {
+    document.querySelectorAll<HTMLInputElement>('form[data-lead-form] input[name="website"]').forEach((i) => { if (!i.value) i.value = handed.slice(0, 200); });
+    url.searchParams.delete('website');
+    history.replaceState(history.state, '', url.pathname + (url.search || '') + url.hash);
+  }
   initLeadForms();
 </script>

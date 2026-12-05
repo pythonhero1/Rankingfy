@@ -3,20 +3,38 @@ interface Props { faqs: { q: string; a: string }[]; heading?: string; id?: strin
 const { faqs, heading = 'Questions', id = 'faq' } = Astro.props;
 ---
 {faqs.length > 0 && (
-  <section id={id} class="surface-white section-tight" aria-labelledby={`${id}-h`}>
+  <section id={id} class="section-tight relative" aria-labelledby={`${id}-h`}>
     <div class="wrap grid-12 gap-y-8">
-      <h2 id={`${id}-h`} class="col-span-4 md:col-span-8 lg:col-span-4 display-m">{heading}</h2>
-      <div class="col-span-4 md:col-span-8 lg:col-span-8 divide-y divide-[var(--color-line-light)] border-y border-[var(--color-line-light)]">
-        {faqs.map((f) => (
-          <details class="group py-5">
-            <summary class="flex justify-between gap-6 cursor-pointer list-none font-semibold text-lg">
-              {f.q}<span class="text-[var(--color-electric-ink)] transition-transform group-open:rotate-45 text-2xl leading-none" aria-hidden="true">+</span>
+      <div class="col-span-4 md:col-span-8 lg:col-span-4">
+        <div class="lg:sticky lg:top-28">
+          <p class="eyebrow">FAQ</p>
+          <h2 id={`${id}-h`} class="display-m mt-5">{heading}</h2>
+          <svg viewBox="0 0 200 120" class="hidden lg:block w-48 mt-8" aria-hidden="true">
+            <rect x="10" y="10" width="120" height="44" rx="22" fill="#E3ECFF"/><circle cx="34" cy="32" r="8" fill="#2556CC"/><rect x="50" y="27" width="60" height="10" rx="5" fill="#2556CC" fill-opacity=".35"/>
+            <rect x="70" y="66" width="120" height="44" rx="22" fill="#DDF8EF"/><circle cx="166" cy="88" r="8" fill="#0F7A5A"/><rect x="88" y="83" width="60" height="10" rx="5" fill="#0F7A5A" fill-opacity=".35"/>
+          </svg>
+        </div>
+      </div>
+      <div class="col-span-4 md:col-span-8 lg:col-span-8 space-y-3">
+        {faqs.map((f, i) => (
+          <details class="faq group rounded-[1.5rem] bg-white border border-[var(--color-line-light)]" data-reveal style={`--d:${i % 4}`}>
+            <summary class="flex items-center justify-between gap-6 cursor-pointer list-none font-semibold text-[1.08rem] p-5 sm:p-6">
+              <span class="flex gap-4"><span class="kicker-num pt-0.5" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span>{f.q}</span></span>
+              <span class="faq-icon grid place-items-center size-9 shrink-0 rounded-full" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
             </summary>
-            <p class="mt-3 muted max-w-2xl">{f.a}</p>
+            <p class="muted max-w-2xl px-5 sm:px-6 pb-6 sm:pl-[3.9rem] -mt-1">{f.a}</p>
           </details>
         ))}
       </div>
     </div>
   </section>
 )}
-<style>summary::-webkit-details-marker { display: none; }</style>
+<style>
+  summary::-webkit-details-marker { display: none; }
+  .faq { transition: box-shadow 0.3s, border-color 0.3s; }
+  .faq[open] { border-color: rgb(37 86 204 / 0.25); box-shadow: 0 24px 50px -36px rgb(37 86 204 / 0.55); }
+  .faq-icon { background: var(--color-sky); color: var(--color-electric-ink); transition: transform 0.35s var(--ease-out-soft), background-color 0.3s, color 0.3s; }
+  .faq[open] .faq-icon { transform: rotate(45deg); background: var(--color-electric-ink); color: #fff; }
+</style>

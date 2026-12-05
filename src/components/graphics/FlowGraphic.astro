@@ -14,21 +14,33 @@ const FLOWS: Record<string, { title: string; nodes: [string, string][] }> = {
 interface Props { type: string }
 const flow = FLOWS[Astro.props.type] ?? FLOWS.pipeline;
 ---
-<figure class="rounded-3xl surface-dark border border-[var(--color-line-dark)] p-6 sm:p-8 data-grid-bg" aria-labelledby="fg-cap">
-  <figcaption id="fg-cap" class="font-semibold text-white">{flow.title}</figcaption>
-  <ol class="fg mt-8 grid gap-3 sm:grid-cols-4">
-    {flow.nodes.map(([n, d], i) => (
-      <li class="fg-node relative rounded-2xl p-4 border" style={`--i:${i}`}>
-        <span class="block text-[0.7rem] text-[var(--color-mist)]">0{i + 1}</span>
-        <span class="block font-semibold text-white mt-0.5">{n}</span>
-        <span class="block text-[0.8rem] text-[var(--color-mist)] mt-1">{d}</span>
-      </li>
-    ))}
-  </ol>
+<figure class="fg-wrap relative rounded-[2rem] p-6 sm:p-8 overflow-hidden" aria-labelledby="fg-cap">
+  <div class="absolute inset-0 dot-grid opacity-80" aria-hidden="true"></div>
+  <figcaption id="fg-cap" class="relative flex items-center justify-between gap-4 font-semibold">
+    <span>{flow.title}</span>
+    <span class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-ink-soft)]" aria-hidden="true"><span class="size-2 rounded-full bg-[var(--color-mint-ink)] animate-pulse"></span>How it flows</span>
+  </figcaption>
+  <div class="relative mt-8">
+    <div class="fg-track hidden sm:block absolute left-[12.5%] right-[12.5%] top-[2.1rem] h-[2px]" aria-hidden="true"><span class="fg-dot"></span></div>
+    <ol class="fg relative grid gap-3 sm:grid-cols-4">
+      {flow.nodes.map(([n, d], i) => (
+        <li class={`fg-node relative rounded-[1.35rem] p-4 pt-3 text-center ${i === flow.nodes.length - 1 ? 'is-goal' : ''}`} style={`--i:${i}`}>
+          <span class="fg-badge mx-auto grid place-items-center size-11 rounded-2xl font-display font-semibold" aria-hidden="true">0{i + 1}</span>
+          <span class="block font-semibold mt-3">{n}</span>
+          <span class="block text-[0.82rem] text-[var(--color-ink-soft)] mt-1">{d}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
 </figure>
 <style>
-  .fg-node { border-color: rgb(255 255 255 / .12); background: rgb(255 255 255 / .04); }
-  .fg-node:last-child { border-color: rgb(97 227 186 / .5); background: rgb(97 227 186 / .1); }
-  .fg-node:not(:last-child)::after { content: '→'; position: absolute; color: var(--color-electric); right: -0.75rem; top: 50%; transform: translate(50%, -50%); font-weight: 700; z-index: 1; }
-  @media (max-width: 639px) { .fg-node:not(:last-child)::after { content: '↓'; right: 50%; top: auto; bottom: -0.75rem; transform: translate(50%, 50%); } }
+  .fg-wrap { background: linear-gradient(150deg, #eef3ff, #f6f3ff 55%, #eefaf5); border: 1px solid rgb(25 37 58 / 0.07); }
+  .fg-node { background: rgb(255 255 255 / 0.85); border: 1px solid rgb(25 37 58 / 0.08); box-shadow: 0 20px 40px -32px rgb(25 37 58 / 0.5); }
+  .fg-badge { background: var(--color-sky); color: var(--color-electric-ink); box-shadow: 0 0 0 6px rgb(255 255 255 / 0.9); }
+  .fg-node.is-goal { border-color: rgb(15 122 90 / 0.35); background: linear-gradient(180deg, #fff, #eefaf5); }
+  .fg-node.is-goal .fg-badge { background: linear-gradient(135deg, #0f7a5a, #2556cc); color: #fff; }
+  .fg-track { background: linear-gradient(90deg, rgb(37 86 204 / 0.25), rgb(15 122 90 / 0.45)); border-radius: 2px; }
+  .fg-dot { position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin-top: -5px; border-radius: 99px; background: var(--color-electric-ink); box-shadow: 0 0 0 5px rgb(37 86 204 / 0.18); animation: fg-run 4.5s var(--ease-out-soft) infinite; }
+  @keyframes fg-run { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+  @media (max-width: 639px) { .fg-node:not(:last-child)::after { content: '↓'; position: absolute; left: 50%; bottom: -0.85rem; transform: translateX(-50%); color: var(--color-electric-ink); font-weight: 700; z-index: 1; } }
 </style>

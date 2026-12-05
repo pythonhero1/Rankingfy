@@ -20,7 +20,8 @@
     "scan:a11y": "node scripts/a11y-scan.mjs",
     "perf:lab": "node scripts/perf-lab.mjs",
     "og-image": "node scripts/og-image.mjs",
-    "states": "node scripts/state-shots.mjs"
+    "states": "node scripts/state-shots.mjs",
+    "lottie": "node scripts/build-lottie.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",
@@ -29,6 +30,7 @@
     "@fontsource-variable/inter": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
+    "lottie-web": "^5.13.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

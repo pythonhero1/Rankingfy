@@ -1,0 +1,51 @@
+---
+/** Horizontal, scroll-snapping rail of illustrated resources with previous/next controls. */
+import CoverArt from '@/components/graphics/CoverArt.astro';
+interface Item { title: string; href: string; meta: string; body?: string }
+interface Props { items: Item[]; label: string }
+const { items, label } = Astro.props;
+---
+<div class="rail relative" data-rail>
+  <div class="flex justify-end gap-2 mb-4">
+    <button type="button" class="rail-btn" data-rail-prev aria-label={`Previous ${label}`}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button type="button" class="rail-btn" data-rail-next aria-label={`Next ${label}`}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <ul class="rail-track relative flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4" data-rail-track aria-label={label}>
+    {items.map((it, i) => (
+      <li class="snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[31.5%]">
+        <a href={it.href} class="group block h-full rounded-[1.75rem] bg-white border border-[var(--color-line-light)] p-2.5 transition-transform duration-500 hover:-translate-y-1">
+          <span class="relative block aspect-[16/10] overflow-hidden rounded-[1.35rem]">
+            <CoverArt seed={`rail-${it.href}`} class="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-[1.06]" />
+            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-electric-ink)]">{it.meta}</span>
+            <span class="absolute right-3 bottom-3 font-display text-5xl font-semibold text-white/80 leading-none" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          </span>
+          <span class="block px-3 pt-4 pb-3">
+            <span class="block font-display text-[1.2rem] font-semibold leading-snug group-hover:text-[var(--color-electric-ink)]">{it.title}</span>
+            {it.body && <span class="block mt-2 text-[0.93rem] muted">{it.body}</span>}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .rail-track { scrollbar-width: none; }
+  .rail-track::-webkit-scrollbar { display: none; }
+  .rail-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: #fff; border: 1px solid rgb(25 37 58 / 0.12); color: var(--color-ink); transition: background-color 0.2s, color 0.2s, opacity 0.2s; }
+  .rail-btn:hover:not(:disabled) { background: var(--color-ink); color: #fff; }
+  .rail-btn:disabled { opacity: 0.35; cursor: default; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rail]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-rail-track]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-rail-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-rail-next]')!;
+    const step = () => (track.querySelector('li')?.getBoundingClientRect().width ?? 300) + 20;
+    const sync = () => { prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+</script>

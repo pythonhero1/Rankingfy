@@ -1,5 +1,10 @@
 ---
-import { PRIMARY_CTA, SECONDARY_CTA } from '@/data/site';
+/**
+ * Audit launcher: a light, illustrated closing section with a website field that hands off to the
+ * audit funnel (/seo-audit/?website=…), where the value pre-fills step one. Works without JavaScript.
+ */
+import Lottie from '@/components/graphics/Lottie.astro';
+import { SECONDARY_CTA } from '@/data/site';
 interface Props { heading?: string; body?: string; secondary?: { label: string; href: string } | null }
 const {
   heading = 'Start with an honest look at your search visibility',
@@ -7,15 +12,43 @@ const {
   secondary = SECONDARY_CTA,
 } = Astro.props;
 ---
-<section class="surface-dark data-grid-bg section-tight" aria-labelledby="cta-band-h">
-  <div class="wrap grid-12 items-end gap-y-8">
-    <div class="col-span-4 md:col-span-8 lg:col-span-7">
-      <h2 id="cta-band-h" class="display-m">{heading}</h2>
-      <p class="lede mt-4">{body}</p>
-    </div>
-    <div class="col-span-4 md:col-span-8 lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
-      <a href={PRIMARY_CTA.href} class="btn btn-primary">{PRIMARY_CTA.label}</a>
-      {secondary && <a href={secondary.href} class="btn btn-ghost">{secondary.label}</a>}
+<section class="section-tight" aria-labelledby="cta-band-h">
+  <div class="wrap">
+    <div class="cta relative overflow-hidden rounded-[2.5rem] px-6 py-10 sm:px-12 sm:py-14" data-spot>
+      <div class="absolute inset-0 line-grid opacity-70" aria-hidden="true"></div>
+      <svg class="absolute -left-24 -bottom-32 w-[30rem] opacity-60 spin-slow" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" fill="none" stroke="#2556CC" stroke-opacity=".18" stroke-dasharray="2 10"/>
+        <circle cx="200" cy="200" r="140" fill="none" stroke="#8A7BFF" stroke-opacity=".25"/>
+        <circle cx="340" cy="200" r="6" fill="#8A7BFF"/>
+      </svg>
+      <div class="relative grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-10 items-center">
+        <div>
+          <p class="eyebrow">Start here</p>
+          <h2 id="cta-band-h" class="display-m mt-5 max-w-2xl">{heading}</h2>
+          <p class="lede mt-4">{body}</p>
+          <form action="/seo-audit/" method="get" class="launcher mt-8 flex flex-col sm:flex-row gap-2 rounded-[1.5rem] sm:rounded-full bg-white p-2 max-w-xl">
+            <label for="cta-site" class="visually-hidden">Domain to review</label>
+            <span class="hidden sm:grid place-items-center pl-3 text-[var(--color-ink-soft)]" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 10h15M10 2.5c2.5 2.6 2.5 12.4 0 15M10 2.5c-2.5 2.6-2.5 12.4 0 15" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <input id="cta-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.co.uk" class="flex-1 min-w-0 bg-transparent px-3 py-3 outline-none text-[1rem]" />
+            <button type="submit" class="btn btn-primary">Start my audit <span class="arrow" aria-hidden="true">→</span></button>
+          </form>
+          {secondary && <a href={secondary.href} class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-[var(--color-electric-ink)] hover:underline">{secondary.label} <span aria-hidden="true">→</span></a>}
+        </div>
+        <div class="relative hidden lg:block" aria-hidden="true">
+          <div class="glass rounded-[2rem] p-4 float-y">
+            <Lottie name="growth" class="w-full" />
+          </div>
+          <div class="absolute -left-8 bottom-8 glass rounded-2xl px-4 py-3 text-sm flex items-center gap-3">
+            <span class="grid place-items-center size-9 rounded-xl bg-[var(--color-mint-soft)] text-[var(--color-mint-ink)]"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.4 6.5 11 12.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span><span class="block font-semibold">Reviewed by a person</span><span class="text-xs text-[var(--color-ink-soft)]">Not an automated score</span></span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+<style>
+  .cta { background: radial-gradient(40rem 22rem at 0% 0%, rgb(86 138 255 / 0.22), transparent 60%), radial-gradient(36rem 22rem at 100% 100%, rgb(97 227 186 / 0.25), transparent 60%), radial-gradient(30rem 20rem at 85% 0%, rgb(138 123 255 / 0.2), transparent 60%), #f1f5fd; border: 1px solid rgb(25 37 58 / 0.07); }
+  .launcher { border: 1px solid rgb(25 37 58 / 0.1); box-shadow: 0 24px 50px -30px rgb(37 86 204 / 0.6); }
+  .launcher:focus-within { outline: 3px solid var(--color-electric-ink); outline-offset: 2px; }
+</style>

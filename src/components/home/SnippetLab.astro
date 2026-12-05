@@ -1,0 +1,144 @@
+---
+/**
+ * Snippet lab: an interactive, client-side preview of how a page could appear in a search result
+ * and as a cited source in an AI answer. Pixel widths are estimated with canvas text metrics.
+ * Nothing is sent anywhere. Server-rendered defaults keep it meaningful without JavaScript.
+ */
+const d = {
+  query: 'technical seo audit',
+  title: 'Technical SEO Audit for Growing UK Websites | Yourcompany',
+  desc: 'A technical SEO audit that finds crawl, index and speed issues, ranks them by impact and gives your developers a clear, prioritised plan.',
+  path: 'services/technical-seo-audit',
+};
+---
+<div class="lab grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-5" data-lab>
+  <form class="lab-controls rounded-[1.75rem] ghair p-6 sm:p-7 space-y-5" onsubmit="return false" aria-label="Snippet inputs">
+    <div class="flex items-center justify-between gap-3">
+      <p class="font-display text-lg font-semibold">Your page</p>
+      <button type="button" class="text-sm font-semibold text-[var(--color-electric-ink)] hover:underline" data-lab-reset>Reset example</button>
+    </div>
+    <div class="field">
+      <label for="lab-query">Target query</label>
+      <input id="lab-query" class="input" value={d.query} data-lab-in="query" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="lab-title">Page title</label>
+      <input id="lab-title" class="input" value={d.title} data-lab-in="title" autocomplete="off" />
+      <div class="meter mt-2" aria-hidden="true"><span data-meter="title"></span></div>
+      <p class="text-xs muted mt-1.5" data-lab-note="title">About 470 of ~580 px</p>
+    </div>
+    <div class="field">
+      <label for="lab-desc">Meta description</label>
+      <textarea id="lab-desc" class="input !min-h-[6.5rem]" data-lab-in="desc">{d.desc}</textarea>
+      <div class="meter mt-2" aria-hidden="true"><span data-meter="desc"></span></div>
+      <p class="text-xs muted mt-1.5" data-lab-note="desc">{d.desc.length} characters</p>
+    </div>
+    <div class="field">
+      <label for="lab-path">URL path</label>
+      <div class="flex items-stretch rounded-xl border border-[#9aa6ba] bg-white overflow-hidden focus-within:outline focus-within:outline-3 focus-within:outline-[var(--color-electric)]">
+        <span class="px-3 grid place-items-center text-sm text-[var(--color-ink-soft)] bg-[var(--color-canvas)] border-r border-[var(--color-line-light)]">yourcompany.co.uk/</span>
+        <input id="lab-path" class="flex-1 min-w-0 px-3 py-3 outline-none" value={d.path} data-lab-in="path" autocomplete="off" />
+      </div>
+    </div>
+  </form>
+
+  <div class="lab-out relative rounded-[1.75rem] p-5 sm:p-7 overflow-hidden" aria-live="polite">
+    <div class="absolute inset-0 dot-grid opacity-70" aria-hidden="true"></div>
+    <div class="relative flex flex-wrap items-center justify-between gap-3">
+      <p class="font-display text-lg font-semibold">Live preview</p>
+      <span class="tag-illustrative">Illustrative preview</span>
+    </div>
+
+    <div class="relative mt-5 rounded-2xl bg-white p-5 shadow-[0_20px_50px_-30px_rgb(25_37_58/0.45)] border border-[var(--color-line-light)]">
+      <p class="text-[0.72rem] uppercase tracking-[0.08em] font-semibold text-[var(--color-ink-soft)]">Search result</p>
+      <div class="mt-3 flex items-center gap-2.5">
+        <span class="grid place-items-center size-7 rounded-full bg-[var(--color-sky)] text-[var(--color-electric-ink)] text-xs font-bold" aria-hidden="true">Y</span>
+        <span class="min-w-0 leading-tight"><span class="block text-sm">Yourcompany</span><span class="block text-xs text-[var(--color-ink-soft)] truncate" data-lab-out="url">https://yourcompany.co.uk › {d.path.split('/').join(' › ')}</span></span>
+      </div>
+      <p class="serp-title mt-2 text-[1.2rem] leading-snug text-[#1a0dab]" data-lab-out="title">{d.title}</p>
+      <p class="serp-desc mt-1 text-[0.875rem] leading-relaxed text-[#4d5156]" data-lab-out="desc">{d.desc}</p>
+    </div>
+
+    <div class="relative mt-4 grid sm:grid-cols-[minmax(0,1fr)_auto] gap-4 items-stretch">
+      <div class="rounded-2xl bg-white p-5 border border-[var(--color-line-light)]">
+        <p class="text-[0.72rem] uppercase tracking-[0.08em] font-semibold text-[var(--color-ink-soft)]">As a cited source</p>
+        <p class="mt-2 text-sm">“<span data-lab-out="answer">{d.desc}</span>” <span class="inline-grid place-items-center rounded px-1 text-[0.7rem] font-bold align-middle bg-[var(--color-mint-ink)] text-white">1</span></p>
+        <p class="mt-3 inline-flex items-center gap-2 rounded-full bg-[var(--color-mint-soft)] text-[var(--color-mint-ink)] px-2.5 py-1 text-xs font-semibold max-w-full"><span class="size-1.5 rounded-full bg-[var(--color-mint-ink)] shrink-0"></span><span class="truncate" data-lab-out="cite">yourcompany.co.uk/{d.path}</span></p>
+      </div>
+      <div class="rounded-2xl bg-white p-5 border border-[var(--color-line-light)] flex sm:flex-col items-center gap-4 sm:w-44">
+        <svg viewBox="0 0 80 80" class="size-20 shrink-0 -rotate-90" aria-hidden="true">
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#E3ECFF" stroke-width="8" />
+          <circle cx="40" cy="40" r="32" fill="none" stroke="url(#lab-ring)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" data-lab-ring />
+          <defs><linearGradient id="lab-ring"><stop offset="0" stop-color="#2556CC"/><stop offset="1" stop-color="#0F7A5A"/></linearGradient></defs>
+        </svg>
+        <p class="text-sm"><strong class="font-display text-2xl block" data-lab-score>4/4</strong> basic checks met</p>
+      </div>
+    </div>
+
+    <ul class="relative mt-4 grid sm:grid-cols-2 gap-2 text-sm" data-lab-checks>
+      <li data-check="titleLen">Title fits the typical display width</li>
+      <li data-check="descLen">Description is 120–160 characters</li>
+      <li data-check="kwTitle">Query topic appears in the title</li>
+      <li data-check="kwDesc">Query topic appears in the description</li>
+    </ul>
+    <p class="relative mt-4 text-xs muted">Estimates only. Search engines and AI tools may rewrite titles and snippets or choose a different passage.</p>
+  </div>
+</div>
+
+<style>
+  .lab-out { background: linear-gradient(160deg, #eef3ff, #f3fbf8 60%, #f4f1ff); border: 1px solid rgb(25 37 58 / 0.07); }
+  .meter { height: 6px; border-radius: 99px; background: var(--color-paper-2); overflow: hidden; }
+  .meter span { display: block; height: 100%; width: 80%; border-radius: inherit; background: linear-gradient(90deg, #2556cc, #0f7a5a); transition: width 0.3s var(--ease-out-soft), background 0.3s; }
+  .meter span.is-over { background: linear-gradient(90deg, #d97706, #b42318); }
+  [data-check] { position: relative; padding: 0.55rem 0.75rem 0.55rem 2.2rem; border-radius: 0.9rem; background: rgb(255 255 255 / 0.75); border: 1px solid rgb(25 37 58 / 0.07); }
+  [data-check]::before { content: "✓"; position: absolute; left: 0.7rem; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 1.05rem; height: 1.05rem; border-radius: 99px; font-size: 0.65rem; font-weight: 800; color: #fff; background: var(--color-mint-ink); }
+  [data-check].is-fail::before { content: "!"; background: #b45309; }
+  [data-lab-ring] { transition: stroke-dasharray 0.5s var(--ease-out-soft); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lab]').forEach((root) => {
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const inputs = Array.from(root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-lab-in]'));
+    const defaults = new Map(inputs.map((i) => [i, i.value]));
+    const ctx = document.createElement('canvas').getContext('2d');
+    const width = (text: string, font: string) => { if (!ctx) return text.length * 9; ctx.font = font; return ctx.measureText(text).width; };
+    const fit = (text: string, font: string, max: number) => {
+      if (width(text, font) <= max) return text;
+      let t = text; while (t.length && width(t + ' …', font) > max) t = t.slice(0, -1);
+      return t.trimEnd() + ' …';
+    };
+    const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim();
+    const hasTopic = (hay: string, q: string) => {
+      const words = norm(q).split(/\s+/).filter((w) => w.length > 2);
+      return words.length > 0 && words.every((w) => norm(hay).includes(w));
+    };
+    const update = () => {
+      const v = Object.fromEntries(inputs.map((i) => [i.dataset.labIn, i.value.trim()]));
+      const path = (v.path || '').replace(/^\/+/, '');
+      const tW = width(v.title, '20px Arial');
+      $('[data-lab-out="title"]').textContent = fit(v.title || 'Add a page title', '20px Arial', 580);
+      $('[data-lab-out="desc"]').textContent = fit(v.desc || 'Add a description that answers the searcher’s question.', '14px Arial', 1000);
+      $('[data-lab-out="url"]').textContent = `https://yourcompany.co.uk${path ? ' › ' + path.split('/').filter(Boolean).join(' › ') : ''}`;
+      $('[data-lab-out="answer"]').textContent = (v.desc || '…').split(/(?<=[.!?])\s/)[0];
+      $('[data-lab-out="cite"]').textContent = `yourcompany.co.uk/${path}`;
+      const tm = $<HTMLElement>('[data-meter="title"]'); tm.style.width = `${Math.min(100, (tW / 580) * 100)}%`; tm.classList.toggle('is-over', tW > 580);
+      const dm = $<HTMLElement>('[data-meter="desc"]'); dm.style.width = `${Math.min(100, (v.desc.length / 160) * 100)}%`; dm.classList.toggle('is-over', v.desc.length > 160);
+      $('[data-lab-note="title"]').textContent = `About ${Math.round(tW)} of ~580 px${tW > 580 ? ' · likely to be cut off' : ''}`;
+      $('[data-lab-note="desc"]').textContent = `${v.desc.length} characters${v.desc.length > 160 ? ' · likely to be cut off' : v.desc.length < 120 ? ' · room to say more' : ''}`;
+      const checks: Record<string, boolean> = {
+        titleLen: tW > 0 && tW <= 580,
+        descLen: v.desc.length >= 120 && v.desc.length <= 160,
+        kwTitle: hasTopic(v.title, v.query),
+        kwDesc: hasTopic(v.desc, v.query),
+      };
+      let score = 0;
+      Object.entries(checks).forEach(([k, ok]) => { if (ok) score++; root.querySelector(`[data-check="${k}"]`)?.classList.toggle('is-fail', !ok); });
+      $('[data-lab-score]').textContent = `${score}/4`;
+      $<SVGCircleElement>('[data-lab-ring]').setAttribute('stroke-dasharray', `${score * 25} 100`);
+    };
+    inputs.forEach((i) => i.addEventListener('input', update));
+    $('[data-lab-reset]').addEventListener('click', () => { defaults.forEach((val, i) => { i.value = val; }); update(); });
+    update();
+  });
+</script>

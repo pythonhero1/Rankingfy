@@ -1,0 +1,33 @@
+---
+/** "Who it's for" as a numbered, hover-highlighted list with an illustrated side panel. */
+import CoverArt from '@/components/graphics/CoverArt.astro';
+interface Props { items: string[]; heading: string; id: string; seed: string }
+const { items, heading, id, seed } = Astro.props;
+---
+<div class="grid-12 gap-y-8 items-start">
+  <div class="col-span-4 md:col-span-8 lg:col-span-4">
+    <h2 id={id} class="display-s">{heading}</h2>
+    <div class="hidden lg:block relative mt-8 aspect-[4/3] rounded-[1.75rem] overflow-hidden" aria-hidden="true" data-tilt="5">
+      <CoverArt seed={seed} variant="orbit" class="absolute inset-0 w-full h-full" />
+    </div>
+  </div>
+  <ul class="col-span-4 md:col-span-8 lg:col-span-8 al">
+    {items.map((w, i) => (
+      <li class="al-row group flex items-center gap-5 py-5" data-reveal style={`--d:${i % 4}`}>
+        <span class="font-display text-[length:var(--text-step-3)] font-semibold leading-none al-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <span class="flex-1 text-[length:var(--text-step-1)] leading-snug">{w}</span>
+        <span class="al-dot grid place-items-center size-10 rounded-full shrink-0" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.2 5.5 10 11.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .al-row { border-bottom: 1px solid rgb(25 37 58 / 0.1); transition: padding 0.35s var(--ease-out-soft); }
+  .al-row:first-child { border-top: 1px solid rgb(25 37 58 / 0.1); }
+  .al-row:hover { padding-left: 0.75rem; }
+  .al-num { color: transparent; -webkit-text-stroke: 1.2px rgb(37 86 204 / 0.45); min-width: 3.2rem; transition: color 0.3s; }
+  .al-row:hover .al-num { color: var(--color-electric-ink); }
+  .al-dot { background: var(--color-sky); color: var(--color-electric-ink); transition: background-color 0.3s, color 0.3s; }
+  .al-row:hover .al-dot { background: var(--color-mint-ink); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .al-row:hover { padding-left: 0; } }
+</style>

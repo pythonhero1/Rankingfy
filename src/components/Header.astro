@@ -1,43 +1,67 @@
 ---
 import Logo from './Logo.astro';
+import CoverArt from './graphics/CoverArt.astro';
 import { NAV, PRIMARY_CTA } from '@/data/site';
 const path = Astro.url.pathname;
 const isActive = (href: string) => href !== '/' && path.startsWith(href);
+// Feature column copy for each mega menu (descriptive, no claims).
+const FEATURES: Record<string, { title: string; body: string; seed: string; variant: 'orbit' | 'waves' | 'blocks' | 'rings' | 'peaks' | 'scan' }> = {
+  '/services/': { title: 'Search services', body: 'Technical foundations, content and authority planned as one programme.', seed: 'nav-services', variant: 'blocks' },
+  '/ai-search/': { title: 'AI search', body: 'Answer-ready pages and sampled citation monitoring.', seed: 'nav-ai', variant: 'orbit' },
+  '/industries/': { title: 'Industries & platforms', body: 'Plans shaped by how your buyers actually search.', seed: 'nav-ind', variant: 'rings' },
+  '/locations/': { title: 'Where we work', body: 'London service area, UK-wide and international.', seed: 'nav-loc', variant: 'waves' },
+};
+const featureFor = (href: string) => FEATURES[href] ?? { title: 'Rankingfy', body: 'Be found in search. Be cited in answers.', seed: href, variant: 'peaks' as const };
 ---
-<header class="surface-dark sticky top-0 z-50 border-b border-[var(--color-line-dark)]" data-site-header>
-  <div class="wrap flex items-center justify-between gap-6 h-[4.25rem]">
-    <a href="/" class="shrink-0 text-white" aria-label="Rankingfy home"><Logo /></a>
+<header class="site-header sticky top-0 z-50" data-site-header>
+  <div class="wrap flex items-center justify-between gap-6 h-[4.5rem]">
+    <a href="/" class="shrink-0 text-[var(--color-ink)]" aria-label="Rankingfy home"><Logo tone="light" /></a>
 
     <nav aria-label="Main" class="hidden xl:block" data-desktop-nav>
-      <ul class="flex items-center gap-1">
+      <ul class="nav-pill flex items-center gap-0.5 rounded-full p-1">
         {NAV.map((item, i) => (
-          <li class="relative" data-dd>
-            <div class="flex items-center rounded-full hover:bg-white/5">
+          <li data-dd>
+            <div class={`nav-item flex items-center rounded-full ${isActive(item.href) ? 'is-active' : ''}`}>
               <a href={item.href}
-                 class={`pl-3.5 pr-1 py-2 text-[0.94rem] font-medium ${isActive(item.href) ? 'text-white' : 'text-[var(--color-mist)] hover:text-white'}`}
+                 class="pl-3.5 pr-0.5 py-2 text-[0.92rem] font-medium"
                  aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
-              <button type="button" class="dd-toggle grid place-items-center w-8 h-8 rounded-full text-[var(--color-mist)] hover:text-white"
+              <button type="button" class="dd-toggle grid place-items-center w-7 h-8 rounded-full"
                 aria-expanded="false" aria-controls={`dd-${i}`} aria-label={`${item.label} menu`}>
                 <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
               </button>
             </div>
-            <div id={`dd-${i}`} class={`dd-panel absolute top-full pt-3 ${i === 0 ? 'left-0' : i >= NAV.length - 2 ? 'right-0' : 'left-1/2 -translate-x-1/2'}`} hidden>
-              <div class="rounded-2xl border border-[var(--color-line-dark)] bg-[var(--color-deep)] shadow-2xl shadow-black/40 p-6 flex gap-8">
-                {item.groups.map((g) => (
-                  <div class="min-w-[12.5rem]">
-                    <p class="text-xs uppercase tracking-[0.08em] text-[var(--color-mint)] font-semibold mb-3 min-h-[1rem]">{g.heading}</p>
-                    <ul class="space-y-0.5">
-                      {g.links.map((l) => (
-                        <li>
-                          <a href={l.href} class="block rounded-lg px-2.5 py-1.5 -mx-2.5 text-[0.93rem] text-white/90 hover:bg-white/6 hover:text-white">
-                            {l.label}
-                            {l.note && <span class="block text-xs text-[var(--color-mist)] mt-0.5">{l.note}</span>}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
+            <div id={`dd-${i}`} class="dd-panel absolute left-0 right-0 top-full pt-2" hidden>
+              <div class="wrap">
+                <div class="dd-sheet rounded-[1.75rem] p-3 flex gap-3">
+                  <a href={item.href} class="dd-feature group relative hidden lg:flex flex-col justify-end w-[17rem] shrink-0 rounded-[1.35rem] overflow-hidden p-5 min-h-[15rem]">
+                    <CoverArt seed={featureFor(item.href).seed} variant={featureFor(item.href).variant} class="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105" />
+                    <span class="relative block rounded-2xl bg-white/85 backdrop-blur p-4 shadow-lg shadow-[#19253a]/10">
+                      <span class="block font-display font-semibold text-lg text-[var(--color-ink)]">{featureFor(item.href).title}</span>
+                      <span class="block text-[0.85rem] text-[var(--color-ink-soft)] mt-1 leading-snug">{featureFor(item.href).body}</span>
+                      <span class="block text-[0.85rem] font-semibold text-[var(--color-electric-ink)] mt-2">{item.label} overview <span aria-hidden="true">→</span></span>
+                    </span>
+                  </a>
+                  <div class="flex flex-1 gap-8 p-4 pr-6">
+                    {item.groups.map((g) => (
+                      <div class="min-w-[12rem]">
+                        <p class="text-[0.7rem] uppercase tracking-[0.1em] text-[var(--color-ink-soft)] font-semibold mb-3 min-h-[1rem]">{g.heading}</p>
+                        <ul class="space-y-0.5">
+                          {g.links.map((l) => (
+                            <li>
+                              <a href={l.href} class="dd-link group/l flex items-start gap-2 rounded-xl px-3 py-2 -mx-3 text-[0.93rem] text-[var(--color-ink)]">
+                                <span class="dd-dot mt-[0.45rem] size-1.5 rounded-full shrink-0" aria-hidden="true"></span>
+                                <span>
+                                  {l.label}
+                                  {l.note && <span class="block text-xs text-[var(--color-ink-soft)] mt-0.5">{l.note}</span>}
+                                </span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                </div>
               </div>
             </div>
           </li>
@@ -46,57 +70,73 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href={PRIMARY_CTA.href} class="btn btn-primary btn-sm hidden sm:inline-flex">{PRIMARY_CTA.label}</a>
+      <a href="/contact/" class="hidden 2xl:inline-flex text-[0.92rem] font-medium px-3 py-2 text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]">Contact</a>
+      <a href={PRIMARY_CTA.href} class="btn btn-primary btn-sm hidden sm:inline-flex">{PRIMARY_CTA.label} <span class="arrow" aria-hidden="true">→</span></a>
       <a href="#footer-nav" class="xl:hidden btn btn-ghost btn-sm" data-menu-open aria-haspopup="dialog">
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h10M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         Menu
       </a>
     </div>
   </div>
 
-  <dialog class="menu-sheet surface-dark" aria-label="Site menu" data-menu-sheet>
-    <div class="flex items-center justify-between h-[4.25rem] px-5 border-b border-[var(--color-line-dark)] sticky top-0 bg-[var(--color-midnight)] z-10">
-      <Logo />
+  <dialog class="menu-sheet" aria-label="Site menu" data-menu-sheet>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="relative flex items-center justify-between h-[4.5rem] px-5 border-b border-[var(--color-line-light)] sticky top-0 bg-white/80 backdrop-blur z-10">
+      <Logo tone="light" />
       <button type="button" class="btn btn-ghost btn-sm" data-menu-close>Close <span aria-hidden="true">✕</span></button>
     </div>
-    <nav aria-label="Main (mobile)" class="px-5 pb-28 pt-2">
-      {NAV.map((item) => (
-        <details class="border-b border-[var(--color-line-dark)] group">
+    <nav aria-label="Main (mobile)" class="relative px-5 pb-28 pt-2">
+      {NAV.map((item, n) => (
+        <details class="border-b border-[var(--color-line-light)] group">
           <summary class="flex items-center justify-between py-4 text-lg font-semibold cursor-pointer list-none">
-            {item.label}
-            <svg class="transition-transform group-open:rotate-180" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="flex items-baseline gap-3"><span class="kicker-num" aria-hidden="true">0{n + 1}</span><span>{item.label}</span></span>
+            <span class="grid place-items-center size-8 rounded-full bg-white border border-[var(--color-line-light)]">
+              <svg class="transition-transform group-open:rotate-180" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
           </summary>
-          <div class="pb-4 space-y-4">
-            <a href={item.href} class="block text-[var(--color-mint)] font-medium">{item.label} overview →</a>
+          <div class="pb-5 space-y-4">
+            <a href={item.href} class="block font-semibold text-[var(--color-electric-ink)]">{item.label} overview →</a>
             {item.groups.map((g) => (
               <div>
-                {g.heading && <p class="text-xs uppercase tracking-[0.08em] text-[var(--color-mist)] font-semibold mb-1.5">{g.heading}</p>}
+                {g.heading && <p class="text-xs uppercase tracking-[0.08em] text-[var(--color-ink-soft)] font-semibold mb-1.5">{g.heading}</p>}
                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
-                  {g.links.map((l) => <li><a href={l.href} class="block py-2 text-white/90">{l.label}</a></li>)}
+                  {g.links.map((l) => <li><a href={l.href} class="block py-2 text-[var(--color-ink)]">{l.label}</a></li>)}
                 </ul>
               </div>
             ))}
           </div>
         </details>
       ))}
-      <ul class="py-4 space-y-1 text-white/90">
+      <ul class="py-4 space-y-1">
         <li><a class="block py-2" href="/approach/">Our approach</a></li>
         <li><a class="block py-2" href="/pricing/">Pricing</a></li>
         <li><a class="block py-2" href="/contact/">Contact</a></li>
       </ul>
     </nav>
-    <div class="fixed bottom-0 inset-x-0 p-4 bg-[var(--color-midnight)] border-t border-[var(--color-line-dark)]">
+    <div class="fixed bottom-0 inset-x-0 p-4 bg-white/90 backdrop-blur border-t border-[var(--color-line-light)]">
       <a href={PRIMARY_CTA.href} class="btn btn-primary w-full">{PRIMARY_CTA.label}</a>
     </div>
   </dialog>
 </header>
 
 <style>
-  .menu-sheet { position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; overflow-y: auto; }
-  .menu-sheet::backdrop { background: rgb(10 19 36 / 0.6); }
-  .menu-sheet[open] { animation: sheet-in 0.28s var(--ease-out-soft); }
-  @keyframes sheet-in { from { transform: translateY(12px); opacity: 0.4; } to { transform: none; opacity: 1; } }
-  .dd-panel:not([hidden]) > div { animation: fade-up 0.18s var(--ease-out-soft); }
+  .site-header { background: rgb(246 248 252 / 0.72); backdrop-filter: blur(18px) saturate(1.5); border-bottom: 1px solid transparent; transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s; }
+  .site-header[data-scrolled] { background: rgb(255 255 255 / 0.82); border-bottom-color: rgb(25 37 58 / 0.08); box-shadow: 0 10px 30px -24px rgb(25 37 58 / 0.4); }
+  .nav-pill { background: rgb(255 255 255 / 0.6); border: 1px solid rgb(25 37 58 / 0.07); }
+  .nav-item { color: var(--color-ink-soft); transition: background-color 0.2s, color 0.2s; }
+  .nav-item:hover, .nav-item:has([aria-expanded='true']) { background: #fff; color: var(--color-ink); box-shadow: 0 4px 14px -8px rgb(25 37 58 / 0.3); }
+  .nav-item.is-active { color: var(--color-electric-ink); }
+  .dd-sheet { background: #fff; border: 1px solid rgb(25 37 58 / 0.08); box-shadow: 0 40px 80px -40px rgb(25 37 58 / 0.45), 0 12px 30px -20px rgb(25 37 58 / 0.25); }
+  .dd-link { transition: background-color 0.18s; }
+  .dd-link:hover, .dd-link:focus-visible { background: var(--color-sky); }
+  .dd-dot { background: rgb(37 86 204 / 0.3); transition: background-color 0.2s, transform 0.2s; }
+  .dd-link:hover .dd-dot { background: var(--color-mint-ink); transform: scale(1.5); }
+  .menu-sheet { position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; overflow-y: auto; background: var(--color-canvas); color: var(--color-ink); }
+  .menu-sheet::backdrop { background: rgb(10 19 36 / 0.35); backdrop-filter: blur(4px); }
+  .menu-sheet[open] { animation: sheet-in 0.32s var(--ease-out-soft); }
+  @keyframes sheet-in { from { transform: translateY(14px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+  .dd-panel:not([hidden]) .dd-sheet { animation: dd-in 0.24s var(--ease-out-soft); }
+  @keyframes dd-in { from { opacity: 0; transform: translateY(-6px) scale(0.985); } to { opacity: 1; transform: none; } }
   summary::-webkit-details-marker { display: none; }
 </style>
 

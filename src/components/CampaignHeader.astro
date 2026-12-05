@@ -1,13 +1,13 @@
 ---
 import Logo from './Logo.astro';
 ---
-<header class="surface-dark border-b border-[var(--color-line-dark)]">
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-[var(--color-line-light)]" data-site-header>
   <div class="wrap flex items-center justify-between gap-4 h-16">
-    <a href="/" class="text-white" aria-label="Rankingfy home"><Logo /></a>
+    <a href="/" class="text-[var(--color-ink)]" aria-label="Rankingfy home"><Logo tone="light" /></a>
     <nav aria-label="Campaign">
       <ul class="flex items-center gap-2 sm:gap-4 text-sm">
-        <li class="hidden sm:block"><a href="#how-it-works" class="text-[var(--color-mist)] hover:text-white px-2 py-2">How it works</a></li>
-        <li class="hidden sm:block"><a href="#faq" class="text-[var(--color-mist)] hover:text-white px-2 py-2">Questions</a></li>
+        <li class="hidden sm:block"><a href="#how-it-works" class="text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] px-2 py-2">How it works</a></li>
+        <li class="hidden sm:block"><a href="#faq" class="text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] px-2 py-2">Questions</a></li>
         <li><a href="#audit-form" class="btn btn-primary btn-sm">Start the audit</a></li>
       </ul>
     </nav>

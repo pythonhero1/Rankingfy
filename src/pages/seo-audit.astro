@@ -3,8 +3,8 @@ import Base from '@/layouts/Base.astro';
 import AuditForm from '@/components/forms/AuditForm.astro';
 ---
 <Base title="Request an SEO audit" description="Request an SEO audit from Rankingfy. Tell us your website and goal, then your contact details and market. A person reviews every request." breadcrumbs={[{ label: 'Request an SEO audit', href: '/seo-audit/' }]}>
-  <section class="surface-dark relative overflow-hidden">
-    <div class="absolute inset-0 data-grid-bg opacity-60" aria-hidden="true"></div>
+  <section class="relative relative overflow-hidden">
+    <div class="absolute inset-0 line-grid opacity-60" aria-hidden="true"></div>
     <div class="wrap relative grid-12 gap-y-10 py-12 md:py-20 items-start">
       <div class="col-span-4 md:col-span-8 lg:col-span-5">
         <p class="eyebrow">SEO audit request</p>
@@ -12,10 +12,10 @@ import AuditForm from '@/components/forms/AuditForm.astro';
         <p class="lede mt-5">Two short steps: your website and goal, then how to reach you. We review every request and reply with an initial view and the next step that makes sense.</p>
         <ol class="mt-8 space-y-5">
           {[['You tell us', 'Website, goal and anything we should know.'], ['We review', 'A person looks at your site, search visibility and market.'], ['We reply', 'Initial observations and a suggested scope, or questions if we need them.']].map(([t, d], i) => (
-            <li class="flex gap-4"><span class="grid place-items-center size-9 shrink-0 rounded-full border border-[var(--color-electric)] font-semibold">{i + 1}</span><span><span class="block font-semibold">{t}</span><span class="block text-[var(--color-mist)] text-sm">{d}</span></span></li>
+            <li class="flex gap-4"><span class="grid place-items-center size-9 shrink-0 rounded-full border border-[var(--color-electric)] font-semibold">{i + 1}</span><span><span class="block font-semibold">{t}</span><span class="block text-[var(--color-ink-soft)] text-sm">{d}</span></span></li>
           ))}
         </ol>
-        <p class="mt-8 text-sm text-[var(--color-mist)]">No obligation. Fees for a full audit are agreed before any paid work starts. <a href="/results/sample-seo-audit/" class="link">See a sample audit</a>.</p>
+        <p class="mt-8 text-sm text-[var(--color-ink-soft)]">No obligation. Fees for a full audit are agreed before any paid work starts. <a href="/results/sample-seo-audit/" class="link">See a sample audit</a>.</p>
       </div>
       <div class="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
         <AuditForm source="seo-audit-page" tone="dark" />

@@ -1,0 +1,121 @@
+---
+import Lottie from '@/components/graphics/Lottie.astro';
+type L = [string, string];
+const organic: L[] = [['SEO', '/services/seo/'], ['Technical SEO', '/services/technical-seo/'], ['SEO audit', '/services/seo-audit/'], ['SEO migrations', '/services/seo-migrations/'], ['Enterprise SEO', '/services/enterprise-seo/']];
+const ai: L[] = [['AEO', '/ai-search/aeo/'], ['GEO', '/ai-search/geo/'], ['AI visibility audit', '/ai-search/ai-visibility-audit/']];
+const local: L[] = [['Local SEO', '/services/local-seo/'], ['London', '/locations/london/'], ['UK-wide', '/locations/uk/']];
+---
+<div class="bento grid gap-4 lg:gap-5 grid-cols-1 md:grid-cols-6 lg:grid-cols-12">
+  <!-- Organic / technical -->
+  <article class="tile spot md:col-span-6 lg:col-span-7 lg:row-span-2 p-7 sm:p-9 flex flex-col" data-spot data-reveal>
+    <div class="flex items-start justify-between gap-4">
+      <span class="kicker-num">01 · Organic search</span>
+      <span class="tile-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+    </div>
+    <h3 class="display-s mt-4 max-w-md"><a href="/services/technical-seo/" class="tile-link">Foundations search engines can crawl, render and trust</a></h3>
+    <p class="mt-3 muted max-w-lg">Technical audits, site architecture and migrations planned around the pages that earn revenue, with tickets your developers can ship.</p>
+    <div class="relative my-6 lg:my-auto lg:py-6 grid place-items-center">
+      <div class="absolute inset-x-6 bottom-2 h-16 rounded-full bg-[var(--color-electric)]/15 blur-2xl" aria-hidden="true"></div>
+      <Lottie name="audit-scan" class="w-full max-w-[26rem]" />
+    </div>
+    <ul class="flex flex-wrap gap-2">{organic.map(([l, h]) => <li><a href={h} class="sub">{l}</a></li>)}</ul>
+  </article>
+
+  <!-- AI search: the one midnight accent tile -->
+  <article class="tile tile-dark spot md:col-span-3 lg:col-span-5 p-7 sm:p-8 relative overflow-hidden" data-spot data-reveal style="--d:1">
+    <div class="absolute -right-20 -top-12 sm:-right-16 sm:-top-10 w-[15rem] sm:w-[19rem] opacity-35 sm:opacity-90 pointer-events-none" aria-hidden="true"><Lottie name="ai-orbit" /></div>
+    <div class="relative max-w-[17rem]">
+      <span class="kicker-num !text-[var(--color-mint)]">02 · AI search</span>
+      <h3 class="display-s mt-4 text-white"><a href="/ai-search/" class="tile-link">Be the source answers cite</a></h3>
+      <p class="mt-3 text-[var(--color-mist)] text-[0.95rem]">Answer-ready pages, consistent entity facts and sampled monitoring of where you’re mentioned.</p>
+    </div>
+    <ul class="relative flex flex-wrap gap-2 mt-6">{ai.map(([l, h]) => <li><a href={h} class="sub sub-dark">{l}</a></li>)}</ul>
+  </article>
+
+  <!-- Local -->
+  <article class="tile spot md:col-span-3 lg:col-span-5 p-7 sm:p-8 grid grid-cols-[minmax(0,1fr)_7.5rem] sm:grid-cols-[minmax(0,1fr)_9rem] gap-4 items-center" data-spot data-reveal style="--d:2">
+    <div>
+      <span class="kicker-num">03 · Local search</span>
+      <h3 class="display-s mt-4"><a href="/services/local-seo/" class="tile-link">Win the nearby search</a></h3>
+      <p class="mt-3 muted text-[0.95rem]">Profiles, location pages and reviews that turn “near me” into calls.</p>
+      <ul class="flex flex-wrap gap-2 mt-5">{local.map(([l, h]) => <li><a href={h} class="sub">{l}</a></li>)}</ul>
+    </div>
+    <Lottie name="local-pin" class="w-full rounded-2xl overflow-hidden" />
+  </article>
+
+  <!-- Content -->
+  <article class="tile spot md:col-span-2 lg:col-span-4 p-7" data-spot data-reveal>
+    <svg viewBox="0 0 240 120" class="w-full h-28" aria-hidden="true">
+      <rect x="20" y="8" width="150" height="104" rx="12" fill="#fff" stroke="#C9D7F5" stroke-width="1.5"/>
+      <rect x="36" y="24" width="80" height="9" rx="4.5" fill="#19253A"/>
+      <rect x="36" y="42" width="118" height="6" rx="3" fill="#E3ECFF"/><rect x="36" y="54" width="104" height="6" rx="3" fill="#E3ECFF"/>
+      <rect x="30" y="66" width="130" height="30" rx="8" fill="#DDF8EF" class="hl"/>
+      <rect x="38" y="74" width="100" height="5" rx="2.5" fill="#0F7A5A"/><rect x="38" y="84" width="70" height="5" rx="2.5" fill="#0F7A5A" fill-opacity=".6"/>
+      <g class="float-y"><rect x="150" y="30" width="78" height="30" rx="15" fill="#2556CC"/><text x="189" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Inter, sans-serif">Answer</text></g>
+      <path d="M160 60 C 160 70, 150 72, 150 80" stroke="#2556CC" stroke-width="1.5" fill="none" class="dash-flow"/>
+    </svg>
+    <span class="kicker-num mt-4 block">04 · Content</span>
+    <h3 class="text-xl mt-2"><a href="/services/content-seo/" class="tile-link">Pages that answer real demand</a></h3>
+    <p class="mt-2 muted text-[0.93rem]">Briefs built from questions buyers ask, written to be quoted.</p>
+  </article>
+
+  <!-- Authority -->
+  <article class="tile spot md:col-span-2 lg:col-span-4 p-7" data-spot data-reveal style="--d:1">
+    <svg viewBox="0 0 240 120" class="w-full h-28" aria-hidden="true">
+      <g stroke="#8A7BFF" stroke-width="1.5" class="dash-flow" fill="none"><path d="M120 60 L40 26"/><path d="M120 60 L52 98"/><path d="M120 60 L200 22"/><path d="M120 60 L206 92"/><path d="M120 60 L150 110"/><path d="M120 60 L90 12"/></g>
+      <g fill="#fff" stroke="#C9D7F5" stroke-width="1.5"><circle cx="40" cy="26" r="11"/><circle cx="52" cy="98" r="9"/><circle cx="200" cy="22" r="10"/><circle cx="206" cy="92" r="12"/><circle cx="150" cy="110" r="7"/><circle cx="90" cy="12" r="7"/></g>
+      <circle cx="120" cy="60" r="24" fill="#E3ECFF"/><circle cx="120" cy="60" r="16" fill="url(#bnt-g)"/>
+      <path d="M114 60h12M120 54v12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <defs><linearGradient id="bnt-g" x1="0" x2="1"><stop offset="0" stop-color="#2556CC"/><stop offset="1" stop-color="#8A7BFF"/></linearGradient></defs>
+    </svg>
+    <span class="kicker-num mt-4 block">05 · Authority</span>
+    <h3 class="text-xl mt-2"><a href="/services/digital-pr/" class="tile-link">Mentions you earn, not buy</a></h3>
+    <p class="mt-2 muted text-[0.93rem]"><a href="/services/link-building/" class="link">Link building</a> and <a href="/services/digital-pr/" class="link">digital PR</a> from assets worth citing.</p>
+  </article>
+
+  <!-- Commerce -->
+  <article class="tile spot md:col-span-2 lg:col-span-4 p-7" data-spot data-reveal style="--d:2">
+    <svg viewBox="0 0 240 120" class="w-full h-28" aria-hidden="true">
+      {[0, 1, 2, 3].map((i) => (
+        <g transform={`translate(${16 + i * 54} ${i % 2 ? 22 : 12})`}>
+          <rect width="46" height="80" rx="9" fill="#fff" stroke={i === 2 ? '#0F7A5A' : '#C9D7F5'} stroke-width={i === 2 ? 2 : 1.5}/>
+          <rect x="6" y="6" width="34" height="34" rx="6" fill={['#E3ECFF', '#F0EDFF', '#DDF8EF', '#E3ECFF'][i]}/>
+          <rect x="6" y="48" width="28" height="5" rx="2.5" fill="#19253A" fill-opacity=".7"/><rect x="6" y="58" width="18" height="5" rx="2.5" fill="#2556CC"/>
+        </g>
+      ))}
+      <g class="float-y"><rect x="150" y="96" width="74" height="20" rx="10" fill="#0F7A5A"/><text x="187" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter, sans-serif">Indexed</text></g>
+    </svg>
+    <span class="kicker-num mt-4 block">06 · E-commerce</span>
+    <h3 class="text-xl mt-2"><a href="/services/ecommerce-seo/" class="tile-link">Catalogues that rank by category</a></h3>
+    <p class="mt-2 muted text-[0.93rem]">Filters, variants and product data for <a href="/platforms/" class="link">every major platform</a>.</p>
+  </article>
+
+  <!-- Reporting strip -->
+  <article class="tile spot md:col-span-6 lg:col-span-12 p-7 sm:p-9 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-6 items-center" data-spot data-reveal>
+    <div>
+      <span class="kicker-num">07 · Measurement</span>
+      <h3 class="display-s mt-4 max-w-lg"><a href="/services/seo-reporting/" class="tile-link">Reporting tied to enquiries, not vanity metrics</a></h3>
+      <p class="mt-3 muted max-w-lg">Organic, local and sampled AI visibility in one view, connected to leads and revenue, with a plain-English note on what changed and what we’ll do next.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><a href="/services/seo-reporting/" class="sub">SEO reporting</a><a href="/services/conversion-rate-optimisation/" class="sub">CRO</a><a href="/tools/seo-roi-calculator/" class="sub">ROI scenarios</a></div>
+    </div>
+    <div class="relative rounded-[1.5rem] bg-[var(--color-canvas)] p-3">
+      <span class="absolute top-3 right-3 tag-illustrative !text-[0.62rem] !py-0.5 z-[1]">Illustrative</span>
+      <Lottie name="growth" class="w-full" />
+    </div>
+  </article>
+</div>
+
+<style>
+  .tile { border-radius: 2rem; background: #fff; border: 1px solid rgb(25 37 58 / 0.08); box-shadow: 0 1px 0 #fff inset, 0 30px 60px -45px rgb(25 37 58 / 0.5); transition: box-shadow 0.4s, transform 0.4s var(--ease-out-soft); }
+  .tile:hover { box-shadow: 0 1px 0 #fff inset, 0 40px 70px -40px rgb(37 86 204 / 0.45); }
+  .tile-dark { background: radial-gradient(120% 90% at 100% 0%, #1b2f57 0%, var(--color-midnight) 60%); border-color: rgb(255 255 255 / 0.08); color: #fff; }
+  .tile-dark::before { background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), rgb(97 227 186 / 0.18), transparent 60%); }
+  .tile-link { background-image: linear-gradient(currentColor, currentColor); background-size: 0 1.5px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.4s var(--ease-out-soft); }
+  .tile-link:hover, .tile-link:focus-visible { background-size: 100% 1.5px; }
+  .tile-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 1rem; color: var(--color-electric-ink); background: linear-gradient(135deg, var(--color-sky), var(--color-mint-soft)); }
+  .sub { display: inline-flex; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: var(--color-ink); background: var(--color-canvas); border: 1px solid rgb(25 37 58 / 0.08); transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+  .sub:hover { background: var(--color-sky); color: var(--color-electric-ink); border-color: rgb(37 86 204 / 0.25); }
+  .sub-dark { background: rgb(255 255 255 / 0.06); color: #fff; border-color: rgb(255 255 255 / 0.14); }
+  .sub-dark:hover { background: rgb(97 227 186 / 0.14); color: #fff; border-color: rgb(97 227 186 / 0.4); }
+  .hl { animation: glow-pulse 3.5s ease-in-out infinite; }
+</style>

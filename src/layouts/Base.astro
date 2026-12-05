@@ -57,7 +57,7 @@ const jsonLd = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#0A1324" />
+    <meta name="theme-color" content="#F6F8FC" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
@@ -70,7 +70,8 @@ const jsonLd = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
     <meta name="generator" content={Astro.generator} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body class={`min-h-screen flex flex-col ${variant === 'campaign' ? 'is-campaign' : ''}`} data-site-env={ENV.siteEnv}>
+  <body class={`relative min-h-screen flex flex-col ${variant === 'campaign' ? 'is-campaign' : ''}`} data-site-env={ENV.siteEnv}>
+    <div class="page-glow" aria-hidden="true"><div class="aurora"><i></i><i></i><i></i></div><div class="absolute inset-0 line-grid"></div></div>
     <a href="#main" class="skip-link">Skip to content</a>
     {!ENV.isProduction && (
       <div class="bg-[#fff3cd] text-[#5c4400] text-center text-xs font-semibold py-1.5 px-4" data-preview-banner>
@@ -84,27 +85,29 @@ const jsonLd = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
     )}
     {variant === 'campaign' ? <CampaignHeader /> : <Header />}
     {breadcrumbs.length > 0 && (
-      <nav aria-label="Breadcrumb" class="surface-dark border-t border-[var(--color-line-dark)]">
-        <ol class="wrap flex flex-wrap gap-x-2 gap-y-1 py-3 text-sm text-[var(--color-mist)]">
-          <li><a href="/" class="hover:text-white">Home</a></li>
+      <nav aria-label="Breadcrumb" class="crumbs relative z-[2]">
+        <ol class="wrap flex flex-wrap items-center gap-x-1.5 gap-y-1 pt-4 text-[0.82rem] text-[var(--color-ink-soft)]">
+          <li><a href="/" class="inline-flex items-center gap-1.5 rounded-full px-2 py-1 hover:bg-white hover:text-[var(--color-ink)]">
+            <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13a.5.5 0 0 1-.5.5H10V10H6v3.5H3a.5.5 0 0 1-.5-.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Home</a></li>
           {breadcrumbs.map((c, i) => (
-            <li class="flex gap-2">
-              <span aria-hidden="true">/</span>
+            <li class="flex items-center gap-1.5">
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m3.5 2 3 3-3 3" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/></svg>
               {i === breadcrumbs.length - 1
-                ? <span aria-current="page" class="text-white">{c.label}</span>
-                : <a href={c.href} class="hover:text-white">{c.label}</a>}
+                ? <span aria-current="page" class="rounded-full px-2.5 py-1 bg-white border border-[var(--color-line-light)] text-[var(--color-ink)] font-medium">{c.label}</span>
+                : <a href={c.href} class="rounded-full px-2 py-1 hover:bg-white hover:text-[var(--color-ink)]">{c.label}</a>}
             </li>
           ))}
         </ol>
       </nav>
     )}
-    <main id="main" class="flex-1" tabindex="-1">
+    <main id="main" class="relative z-[1] flex-1" tabindex="-1">
       <slot />
     </main>
     <Footer variant={variant} />
     <ConsentBanner />
     <script>
       import { captureAttribution } from '@/lib/attribution';
+      import '@/scripts/fx';
       captureAttribution();
     </script>
   </body>

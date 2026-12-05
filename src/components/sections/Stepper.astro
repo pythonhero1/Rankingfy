@@ -1,0 +1,28 @@
+---
+/** Horizontal (desktop) / vertical (mobile) stepper with a gradient track and a travelling pulse. */
+interface Props { steps: { title: string; detail: string }[] }
+const { steps } = Astro.props;
+---
+<ol class="stp relative grid gap-8" style={`--n:${steps.length}`}>
+  <span class="stp-track" aria-hidden="true"><span class="stp-pulse"></span></span>
+  {steps.map((p, i) => (
+    <li class="relative" data-reveal style={`--d:${i}`}>
+      <span class="stp-node relative z-[1] grid place-items-center size-14 rounded-[1.1rem] font-display text-lg font-semibold" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <p class="visually-hidden">Step {i + 1}</p>
+      <h3 class="text-xl mt-5">{p.title}</h3>
+      <p class="mt-2 muted text-[0.95rem] max-w-xs">{p.detail}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .stp { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  @media (min-width: 768px) { .stp { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } }
+  .stp-track { position: absolute; left: 1.7rem; top: 1rem; bottom: 1rem; width: 2px; background: linear-gradient(var(--color-electric-ink), var(--color-violet), var(--color-mint-ink)); opacity: 0.35; border-radius: 2px; overflow: hidden; }
+  @media (min-width: 768px) { .stp-track { left: 1.75rem; right: 1.75rem; top: 1.75rem; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--color-electric-ink), var(--color-violet), var(--color-mint-ink)); } }
+  .stp-pulse { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #fff, transparent); animation: stp-run 3.2s linear infinite; }
+  @keyframes stp-run { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  .stp-node { background: #fff; color: var(--color-electric-ink); border: 1px solid rgb(37 86 204 / 0.2); box-shadow: 0 0 0 6px var(--color-canvas), 0 14px 28px -16px rgb(37 86 204 / 0.7); }
+  .stp li:last-child .stp-node { background: linear-gradient(135deg, #1d47c2, #4a3fd0); color: #fff; border-color: transparent; }
+  .stp li { padding-left: 0; }
+  @media (max-width: 767px) { .stp li { display: grid; grid-template-columns: 3.5rem 1fr; column-gap: 1.25rem; } .stp li > :not(.stp-node) { grid-column: 2; } .stp li h3 { margin-top: 0.75rem; } .stp-node { grid-row: span 3; } }
+</style>

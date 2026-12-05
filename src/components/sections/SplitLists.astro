@@ -1,0 +1,31 @@
+---
+/** Two complementary lists joined by an exchange marker (e.g. what you bring / how we measure). */
+interface Props { left: { heading: string; items: string[] }; right: { heading: string; items: string[]; note?: string } }
+const { left, right } = Astro.props;
+---
+<div class="sl relative grid md:grid-cols-2 rounded-[2rem] overflow-hidden" data-reveal>
+  <div class="sl-a p-7 sm:p-10">
+    <p class="kicker-num">You bring</p>
+    <h2 class="text-2xl mt-2">{left.heading}</h2>
+    <ul class="mt-6 space-y-3">{left.items.map((c) => (
+      <li class="flex gap-3"><span class="sl-tick mt-0.5" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 6h6M6 3v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>{c}</li>
+    ))}</ul>
+  </div>
+  <div class="sl-b p-7 sm:p-10">
+    <p class="kicker-num !text-[var(--color-mint-ink)]">We measure</p>
+    <h2 class="text-2xl mt-2">{right.heading}</h2>
+    <ul class="mt-6 space-y-3">{right.items.map((c) => (
+      <li class="flex gap-3"><span class="sl-tick sl-tick-b mt-0.5" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5 9.5 3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>{c}</li>
+    ))}</ul>
+    {right.note && <p class="mt-6 text-sm muted">{right.note}</p>}
+  </div>
+  <span class="sl-swap hidden md:grid" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 7h11l-3-3M16 13H5l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</div>
+<style>
+  .sl { border: 1px solid rgb(25 37 58 / 0.08); box-shadow: 0 30px 60px -45px rgb(25 37 58 / 0.5); }
+  .sl-a { background: #fff; }
+  .sl-b { background: linear-gradient(160deg, #eefaf5, #eef3ff); }
+  .sl-tick { display: grid; place-items: center; flex: none; width: 1.35rem; height: 1.35rem; border-radius: 0.5rem; background: var(--color-sky); color: var(--color-electric-ink); }
+  .sl-tick-b { background: var(--color-mint-ink); color: #fff; border-radius: 99px; }
+  .sl-swap { position: absolute; left: 50%; top: 50%; translate: -50% -50%; place-items: center; width: 3rem; height: 3rem; border-radius: 99px; background: #fff; color: var(--color-electric-ink); border: 1px solid rgb(25 37 58 / 0.1); box-shadow: 0 10px 24px -12px rgb(25 37 58 / 0.4); }
+</style>

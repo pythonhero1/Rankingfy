@@ -1,0 +1,71 @@
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ context }) => {
+  await context.addInitScript(() => localStorage.setItem('rf_consent_v1', 'denied'));
+});
+
+test('audit launcher hands the website to step one and removes it from the URL', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#hero-site').fill('launch-test.co.uk');
+  await page.locator('#hero-site').press('Enter');
+  await page.waitForURL(/\/seo-audit\//);
+  await expect(page.getByLabel('Website')).toHaveValue('launch-test.co.uk');
+  expect(new URL(page.url()).searchParams.get('website')).toBeNull();
+});
+
+test('snippet lab updates the preview and checks as you type', async ({ page }) => {
+  await page.goto('/');
+  const lab = page.locator('[data-lab]');
+  await expect(lab.locator('[data-lab-score]')).toHaveText('4/4');
+  await page.getByLabel('Page title').fill('Totally unrelated heading about gardening tools and other things for sale online today');
+  await expect(lab.locator('[data-lab-out="title"]')).toContainText('…');
+  await expect(lab.locator('[data-check="kwTitle"]')).toHaveClass(/is-fail/);
+  await expect(lab.locator('[data-lab-score]')).not.toHaveText('4/4');
+  await lab.getByRole('button', { name: 'Reset example' }).click();
+  await expect(lab.locator('[data-lab-score]')).toHaveText('4/4');
+});
+
+test('markets tabs switch panels with mouse and keyboard', async ({ page }) => {
+  await page.goto('/');
+  const tabs = page.getByRole('tablist', { name: 'Markets' });
+  await tabs.getByRole('tab', { name: 'United Kingdom' }).click();
+  await expect(page.getByRole('heading', { name: 'One plan, many locations' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Dense, competitive, local' })).toBeHidden();
+  await page.keyboard.press('ArrowRight');
+  await expect(tabs.getByRole('tab', { name: 'International' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('heading', { name: 'New markets, one at a time' })).toBeVisible();
+});
+
+test('video placeholder opens an honest dialog and restores focus', async ({ page }) => {
+  await page.goto('/');
+  const open = page.getByRole('button', { name: /Play: Walkthrough/ });
+  await open.click();
+  const dialog = page.getByRole('dialog', { name: /Walkthrough/ });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText('This walkthrough is being recorded')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+});
+
+test('Lottie animations load and replace their static frames', async ({ page }) => {
+  await page.goto('/');
+  const tile = page.locator('[data-lottie="/lottie/audit-scan.json"]').first();
+  await tile.scrollIntoViewIfNeeded();
+  await expect(tile).toHaveClass(/is-ready/, { timeout: 10000 });
+  await expect(tile.locator('.lottie-stage svg')).toHaveCount(1);
+});
+
+test('reduced motion keeps static Lottie frames and reveals all content', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  const tile = page.locator('[data-lottie="/lottie/audit-scan.json"]').first();
+  await tile.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  await expect(tile).not.toHaveClass(/is-ready/);
+  await expect(tile.locator('.lottie-fallback svg')).toBeVisible();
+  const hidden = await page.locator('[data-reveal]:not(.is-in)').count();
+  expect(hidden).toBe(0);
+  await ctx.close();
+});

@@ -28,7 +28,8 @@ test('desktop dropdown: click toggles, outside click closes, only one open', asy
   await page.getByRole('button', { name: 'Industries menu' }).click();
   await expect(page.locator('#dd-1')).toBeHidden();
   await expect(page.locator('#dd-2')).toBeVisible();
-  await page.locator('h1').click();
+  // The mega panel spans the header width, so click an empty page margin below it.
+  await page.locator('#main').click({ position: { x: 4, y: 600 } });
   await expect(page.locator('#dd-2')).toBeHidden();
 });
 

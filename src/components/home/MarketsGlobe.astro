@@ -1,0 +1,131 @@
+---
+/** Interactive markets view: a stylised rotating globe; each tab highlights a different reach. */
+const markets = [
+  { id: 'london', label: 'London', kicker: 'Service area', title: 'Dense, competitive, local', body: 'Support for London businesses competing in crowded map packs and city-wide results, with location pages that earn their place rather than thin borough copies.', href: '/locations/london/', cta: 'SEO for London businesses' },
+  { id: 'uk', label: 'United Kingdom', kicker: 'Nationwide', title: 'One plan, many locations', body: 'Nationwide organic demand and multi-location planning: which places deserve a page, how they link together and how each is measured.', href: '/locations/uk/', cta: 'UK-wide SEO' },
+  { id: 'intl', label: 'International', kicker: 'Worldwide', title: 'New markets, one at a time', body: 'Market selection, localisation, URL strategy and hreflang QA, with reporting per market so expansion decisions rest on evidence.', href: '/services/international-seo/', cta: 'International SEO' },
+];
+const lon = [0, 0.33, 0.66];
+---
+<div class="mg grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 items-center" data-mg data-mode="london">
+  <div class="relative order-2 lg:order-1" aria-hidden="true">
+    <div class="relative mx-auto max-w-[30rem]" data-parallax>
+      <div class="absolute inset-[8%] rounded-full bg-[var(--color-electric)]/20 blur-3xl"></div>
+      <svg viewBox="0 0 400 400" class="relative w-full h-auto" data-mg-svg>
+        <defs>
+          <radialGradient id="mg-sphere" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#E8EFFE"/><stop offset="1" stop-color="#C9D7F5"/></radialGradient>
+          <linearGradient id="mg-arc" x1="0" x2="1"><stop offset="0" stop-color="#2556CC"/><stop offset="1" stop-color="#8A7BFF"/></linearGradient>
+          <clipPath id="mg-clip"><circle cx="200" cy="200" r="150"/></clipPath>
+          <pattern id="mg-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#2556CC" fill-opacity=".22"/></pattern>
+        </defs>
+        <circle cx="200" cy="200" r="182" fill="none" stroke="#C9D7F5" stroke-dasharray="2 8" class="spin-slow"/>
+        <circle cx="200" cy="200" r="150" fill="url(#mg-sphere)"/>
+        <g clip-path="url(#mg-clip)">
+          <circle cx="200" cy="200" r="150" fill="url(#mg-dots)" opacity=".6"/>
+          <g fill="none" stroke="#2556CC" stroke-opacity=".16" stroke-width="1.2">
+            {[-100, -50, 0, 50, 100].map((y) => <ellipse cx="200" cy={200 + y} rx={Math.sqrt(150 ** 2 - y ** 2)} ry={Math.sqrt(150 ** 2 - y ** 2) * 0.18}/>)}
+            {lon.map((o) => (
+              <ellipse cx="200" cy="200" rx="150" ry="150">
+                <animate attributeName="rx" values="150;0;150" keyTimes="0;0.5;1" dur="14s" begin={`${-o * 14}s`} repeatCount="indefinite"/>
+              </ellipse>
+            ))}
+            <path d="M200 50V350"/>
+          </g>
+        </g>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#fff" stroke-width="2"/>
+
+        <!-- International arcs -->
+        <g class="mg-layer" data-layer="intl" fill="none" stroke="url(#mg-arc)" stroke-width="2.5" stroke-linecap="round">
+          <path d="M188 138 Q 90 120 70 220" class="mg-arc"/>
+          <path d="M188 138 Q 270 70 318 170" class="mg-arc"/>
+          <path d="M188 138 Q 260 200 268 300" class="mg-arc"/>
+          <path d="M188 138 Q 140 230 150 318" class="mg-arc"/>
+          <g fill="#fff" stroke="#2556CC" stroke-width="2.5"><circle cx="70" cy="220" r="6"/><circle cx="318" cy="170" r="6"/><circle cx="268" cy="300" r="6"/><circle cx="150" cy="318" r="6"/></g>
+        </g>
+        <!-- UK region -->
+        <g class="mg-layer" data-layer="uk">
+          <path d="M170 100 C 150 112, 160 130, 168 142 C 160 160, 176 176, 196 170 C 214 166, 210 146, 204 132 C 214 112, 196 92, 170 100Z" fill="#61E3BA" fill-opacity=".25" stroke="#0F7A5A" stroke-dasharray="3 4"/>
+          <g fill="#0F7A5A"><circle cx="176" cy="112" r="3.5"/><circle cx="170" cy="130" r="3.5"/><circle cx="182" cy="154" r="3.5"/><circle cx="198" cy="150" r="3.5"/></g>
+        </g>
+        <!-- London -->
+        <g class="mg-layer is-on" data-layer="london">
+          <circle cx="188" cy="138" r="26" fill="#2556CC" fill-opacity=".1"/>
+          <circle cx="188" cy="138" r="14" fill="none" stroke="#2556CC" stroke-opacity=".5" class="mg-ping"/>
+        </g>
+        <circle cx="188" cy="138" r="6.5" fill="#2556CC" stroke="#fff" stroke-width="3"/>
+      </svg>
+      <div class="absolute left-[2%] top-[14%] glass rounded-2xl px-3.5 py-2.5 text-sm" data-depth="2">
+        <span class="block text-[0.7rem] uppercase tracking-[0.08em] text-[var(--color-ink-soft)] font-semibold">Coverage</span>
+        <span class="font-semibold">London · UK · Worldwide</span>
+      </div>
+      <div class="absolute right-[0%] bottom-[16%] glass rounded-2xl px-3.5 py-2.5 text-sm" data-depth="3">
+        <span class="block text-[0.7rem] uppercase tracking-[0.08em] text-[var(--color-ink-soft)] font-semibold">Reporting</span>
+        <span class="font-semibold">Per market</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-1 lg:order-2">
+    <div role="tablist" aria-label="Markets" class="inline-flex flex-wrap gap-1 p-1 rounded-full bg-white border border-[var(--color-line-light)] shadow-sm">
+      {markets.map((m, i) => (
+        <button role="tab" type="button" id={`mg-tab-${m.id}`} aria-controls={`mg-panel-${m.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-mg-tab={m.id} class="mg-tab rounded-full px-4 py-2 text-sm font-semibold">{m.label}</button>
+      ))}
+    </div>
+    <div class="mg-panels mt-6 grid">
+      {markets.map((m, i) => (
+        <div role="tabpanel" id={`mg-panel-${m.id}`} aria-labelledby={`mg-tab-${m.id}`} class={`mg-panel ${i === 0 ? 'is-active' : ''}`} tabindex="0">
+          <p class="kicker-num">{m.kicker}</p>
+          <h3 class="display-s mt-2">{m.title}</h3>
+          <p class="muted mt-3 max-w-lg">{m.body}</p>
+          <a href={m.href} class="btn btn-ghost mt-6">{m.cta} <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .mg-tab { color: var(--color-ink-soft); transition: background-color 0.2s, color 0.2s; }
+  .mg-tab[aria-selected='true'] { color: #fff; background: linear-gradient(135deg, #1d47c2, #4a3fd0); }
+  .mg-tab:not([aria-selected='true']):hover { background: var(--color-sky); color: var(--color-ink); }
+  .mg-panels { gap: 2.5rem; }
+  :global(.js) .mg-panels { gap: 0; }
+  :global(.js) .mg-panel { grid-area: 1 / 1; transition: opacity 0.4s, transform 0.5s var(--ease-out-soft); }
+  :global(.js) .mg-panel:not(.is-active) { visibility: hidden; opacity: 0; transform: translateY(8px); }
+  .mg-layer { opacity: 0.15; transition: opacity 0.6s; }
+  .mg-layer.is-on { opacity: 1; }
+  .mg-arc { stroke-dasharray: 220; stroke-dashoffset: 220; }
+  .mg-layer.is-on .mg-arc { animation: mg-draw 1.4s var(--ease-out-soft) forwards; }
+  .mg-layer.is-on .mg-arc:nth-child(2) { animation-delay: 0.15s; } .mg-layer.is-on .mg-arc:nth-child(3) { animation-delay: 0.3s; } .mg-layer.is-on .mg-arc:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes mg-draw { to { stroke-dashoffset: 0; } }
+  .mg-ping { transform-box: fill-box; transform-origin: center; animation: ping-soft 2.4s var(--ease-out-soft) infinite; }
+  @media (prefers-reduced-motion: reduce) { .mg-arc { stroke-dashoffset: 0; } }
+  :global(html:not(.js)) .mg-layer { opacity: 1; }
+  :global(html:not(.js)) .mg-arc { stroke-dashoffset: 0; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mg]').forEach((root) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.querySelector<SVGSVGElement>('[data-mg-svg]')?.pauseAnimations();
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mg-tab]'));
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      const mode = tab.dataset.mgTab!;
+      tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      root.querySelectorAll<HTMLElement>('.mg-panel').forEach((p) => { const on = p.id === `mg-panel-${mode}`; p.classList.toggle('is-active', on); p.toggleAttribute('inert', !on); });
+      // London is always shown; UK adds the region; International adds the arcs.
+      const on = { london: ['london'], uk: ['london', 'uk'], intl: ['london', 'uk', 'intl'] }[mode] ?? ['london'];
+      root.querySelectorAll<SVGGElement>('[data-layer]').forEach((l) => l.classList.toggle('is-on', on.includes(l.dataset.layer!)));
+      if (focus) tab.focus();
+    };
+    root.querySelectorAll<HTMLElement>('.mg-panel:not(.is-active)').forEach((p) => p.setAttribute('inert', ''));
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const map: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+        if (!(e.key in map)) return;
+        e.preventDefault();
+        select(tabs[(map[e.key] + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+</script>

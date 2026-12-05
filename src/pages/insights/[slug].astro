@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import CoverArt from '@/components/graphics/CoverArt.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('insights')).map((e) => ({ params: { slug: e.id }, props: { entry: e } }));
@@ -24,11 +25,16 @@ const schema = [{
 <Base title={d.metaTitle} description={d.description} ogType="article" schema={schema}
   breadcrumbs={[{ label: 'Insights', href: '/insights/' }, { label: d.title, href: `/insights/${entry.id}/` }]}>
   <article>
-    <header class="surface-dark">
-      <div class="wrap py-14 md:py-20 max-w-4xl">
+    <header class="relative">
+      <div class="wrap py-12 md:py-16 grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-10 items-center">
+        <div>
         <p class="eyebrow">{kindLabel} · {d.readingMinutes} min read</p>
         <h1 class="display-l mt-5">{d.title}</h1>
-        <p class="mt-5 text-sm text-[var(--color-mist)]">Reviewed <time datetime={d.reviewed.toISOString().slice(0, 10)}>{reviewed}</time> · Rankingfy editorial team</p>
+        <p class="mt-5 text-sm text-[var(--color-ink-soft)]">Reviewed <time datetime={d.reviewed.toISOString().slice(0, 10)}>{reviewed}</time> · Rankingfy editorial team</p>
+        </div>
+        <div class="hidden lg:block relative glass rounded-[2rem] p-2.5" data-tilt="4" aria-hidden="true">
+          <div class="relative aspect-[16/10] rounded-[1.5rem] overflow-hidden"><CoverArt seed={`/insights/${entry.id}/`} class="absolute inset-0 w-full h-full" /></div>
+        </div>
       </div>
     </header>
     <div class="surface-white">

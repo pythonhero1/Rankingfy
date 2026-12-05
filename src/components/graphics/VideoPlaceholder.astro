@@ -1,0 +1,114 @@
+---
+/**
+ * Video slot with a designed SVG poster and a modal player. Until the owner supplies a recorded
+ * video (`src`), the modal explains that the walkthrough is in production instead of faking one.
+ */
+interface Props { title: string; summary: string; chapters?: string[]; src?: string; id?: string; tone?: 'light' | 'dark' }
+const { title, summary, chapters = [], src, id = 'video', tone = 'light' } = Astro.props;
+---
+<div class={`vp ${tone === 'dark' ? 'vp-dark' : ''}`} data-vp>
+  <button type="button" class="vp-poster group relative block w-full rounded-[1.75rem] overflow-hidden text-left" data-vp-open aria-haspopup="dialog" aria-controls={`${id}-dialog`}>
+    <svg viewBox="0 0 800 450" class="block w-full h-auto" aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1A30"/><stop offset=".55" stop-color="#16274A"/><stop offset="1" stop-color="#1B2550"/></linearGradient>
+        <radialGradient id={`${id}-glow`} cx=".72" cy=".3" r=".6"><stop offset="0" stop-color="#8A7BFF" stop-opacity=".45"/><stop offset="1" stop-color="#8A7BFF" stop-opacity="0"/></radialGradient>
+        <radialGradient id={`${id}-glow2`} cx=".15" cy=".9" r=".5"><stop offset="0" stop-color="#61E3BA" stop-opacity=".3"/><stop offset="1" stop-color="#61E3BA" stop-opacity="0"/></radialGradient>
+        <pattern id={`${id}-grid`} width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+      </defs>
+      <rect width="800" height="450" fill={`url(#${id}-bg)`}/>
+      <rect width="800" height="450" fill={`url(#${id}-grid)`}/>
+      <rect width="800" height="450" fill={`url(#${id}-glow)`}/>
+      <rect width="800" height="450" fill={`url(#${id}-glow2)`}/>
+      <!-- Presenter's screen: an audit dashboard -->
+      <g transform="translate(330 70) rotate(-4)">
+        <rect width="400" height="270" rx="18" fill="#fff" fill-opacity=".96"/>
+        <rect x="20" y="20" width="120" height="12" rx="6" fill="#19253A"/>
+        <rect x="290" y="16" width="90" height="22" rx="11" fill="#DDF8EF"/>
+        {[0, 1, 2].map((k) => <g transform={`translate(${20 + k * 124} 56)`}><rect width="112" height="70" rx="12" fill={['#E3ECFF', '#F0EDFF', '#DDF8EF'][k]}/><rect x="14" y="16" width="44" height="8" rx="4" fill="#46536B" fill-opacity=".5"/><rect x="14" y="34" width="64" height="18" rx="6" fill={['#2556CC', '#5A3FD0', '#0F7A5A'][k]}/></g>)}
+        <path d="M20 236 L80 222 L140 228 L200 196 L260 188 L320 160 L380 146" fill="none" stroke="#2556CC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 236 L80 222 L140 228 L200 196 L260 188 L320 160 L380 146 V250 H20Z" fill="#568AFF" fill-opacity=".12"/>
+        <rect x="20" y="146" width="160" height="8" rx="4" fill="#E3ECFF"/>
+      </g>
+      <!-- Floating annotation -->
+      <g transform="translate(250 280)"><g class="float-y">
+        <rect width="170" height="54" rx="14" fill="#fff"/>
+        <circle cx="26" cy="27" r="12" fill="#0F7A5A"/><path d="M20 27l4 4 8-8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="48" y="18" width="100" height="7" rx="3.5" fill="#19253A" fill-opacity=".8"/><rect x="48" y="31" width="70" height="7" rx="3.5" fill="#C9D7F5"/>
+      </g></g>
+      <!-- Presenter silhouette placeholder -->
+      <g transform="translate(110 150)" opacity=".9">
+        <circle cx="70" cy="60" r="44" fill="#2B3E66"/>
+        <path d="M0 260 C 0 170, 140 170, 140 260 Z" fill="#2B3E66"/>
+        <circle cx="70" cy="60" r="44" fill="none" stroke="#61E3BA" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 6"/>
+      </g>
+      <!-- Timeline -->
+      <rect x="40" y="410" width="720" height="4" rx="2" fill="#fff" fill-opacity=".15"/>
+      <rect x="40" y="410" width="180" height="4" rx="2" fill="#61E3BA"/>
+    </svg>
+    <span class="absolute inset-0 grid place-items-center" aria-hidden="true">
+      <span class="vp-play relative grid place-items-center size-20 sm:size-24 rounded-full">
+        <span class="absolute inset-0 rounded-full vp-ring"></span>
+        <svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+      </span>
+    </span>
+    <span class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)]">
+      <span class="size-2 rounded-full bg-[#d97706]"></span>Video placeholder · in production
+    </span>
+    <span class="visually-hidden">Play: {title}</span>
+  </button>
+  <div class="mt-5 flex flex-wrap items-start justify-between gap-4">
+    <div class="max-w-xl">
+      <p class="font-display text-xl font-semibold">{title}</p>
+      <p class="muted mt-1.5 text-[0.95rem]">{summary}</p>
+    </div>
+    {chapters.length > 0 && (
+      <ol class="flex flex-wrap gap-2 text-sm" aria-label="Planned chapters">
+        {chapters.map((c, i) => <li class="chip bg-white/70"><span class="kicker-num mr-1.5">{String(i + 1).padStart(2, '0')}</span>{c}</li>)}
+      </ol>
+    )}
+  </div>
+
+  <dialog id={`${id}-dialog`} class="vp-dialog" aria-label={title} data-vp-dialog>
+    <div class="relative rounded-[1.5rem] bg-[var(--color-midnight)] text-white overflow-hidden">
+      <button type="button" class="absolute right-3 top-3 z-[2] btn btn-ghost btn-sm" data-vp-close>Close <span aria-hidden="true">✕</span></button>
+      {src ? (
+        <video class="block w-full aspect-video bg-black" controls preload="none" playsinline data-vp-video><source src={src} /></video>
+      ) : (
+        <div class="aspect-video grid place-items-center p-8 text-center relative">
+          <div class="absolute inset-0 data-grid-bg" aria-hidden="true"></div>
+          <div class="relative max-w-md">
+            <svg width="72" height="72" viewBox="0 0 72 72" class="mx-auto" aria-hidden="true"><rect x="8" y="16" width="56" height="40" rx="10" fill="none" stroke="#61E3BA" stroke-width="3"/><path d="M30 28v16l14-8z" fill="#61E3BA"/></svg>
+            <p class="font-display text-2xl font-semibold mt-4">This walkthrough is being recorded</p>
+            <p class="text-[var(--color-mist)] mt-2">The video will appear here once it is published. In the meantime, the written version covers the same ground.</p>
+            <a href="/results/sample-seo-audit/" class="btn btn-primary mt-6">Read the sample audit</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .vp-poster { box-shadow: 0 40px 80px -40px rgb(25 37 58 / 0.6); }
+  .vp-poster svg { transition: transform 0.8s var(--ease-out-soft); }
+  .vp-poster:hover svg { transform: scale(1.02); }
+  .vp-play { color: var(--color-ink); background: rgb(255 255 255 / 0.92); box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.5); transition: transform 0.3s var(--ease-out-soft); }
+  .vp-poster:hover .vp-play { transform: scale(1.08); }
+  .vp-ring { border: 2px solid rgb(255 255 255 / 0.6); animation: ping-soft 2.4s var(--ease-out-soft) infinite; }
+  .vp-dialog { width: min(100% - 2rem, 64rem); max-width: none; padding: 0; border: 0; background: transparent; margin: auto; }
+  .vp-dialog::backdrop { background: rgb(10 19 36 / 0.7); backdrop-filter: blur(6px); }
+  .vp-dialog[open] { animation: fade-up 0.3s var(--ease-out-soft); }
+  .vp-dark .muted { color: var(--color-mist); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vp]').forEach((root) => {
+    const open = root.querySelector<HTMLButtonElement>('[data-vp-open]')!;
+    const dialog = root.querySelector<HTMLDialogElement>('[data-vp-dialog]')!;
+    const video = root.querySelector<HTMLVideoElement>('[data-vp-video]');
+    open.addEventListener('click', () => { dialog.showModal(); root.querySelector<HTMLButtonElement>('[data-vp-close]')?.focus(); video?.play().catch(() => {}); });
+    root.querySelector('[data-vp-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { video?.pause(); open.focus(); });
+  });
+</script>

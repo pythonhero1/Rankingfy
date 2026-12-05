@@ -17,7 +17,7 @@ ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); await init
 p = await ctx.newPage();
 await p.goto(base + '/'); 
 for (const t of ['Maps', 'AI Answers']) { await p.getByRole('tab', { name: t }).click(); await p.waitForTimeout(1400); await p.screenshot({ path: `${out}/hero-${t.toLowerCase().replace(' ', '-')}@1440.png` }); }
-await p.getByRole('button', { name: 'Search Services menu' }).click(); await p.waitForTimeout(250);
+await p.getByRole('button', { name: 'Search Services menu' }).click(); await p.waitForTimeout(350);
 await p.screenshot({ path: `${out}/desktop-dropdown@1440.png` });
 await p.goto(base + '/seo-audit/');
 await p.route('**/api/lead/', (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false,"error":"delivery_failed","retryable":true}' }));

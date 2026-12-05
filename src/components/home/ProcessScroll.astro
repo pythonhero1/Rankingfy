@@ -1,0 +1,82 @@
+---
+import ProcessScene from './ProcessScene.astro';
+const stages = [
+  { stage: 'Discover', detail: 'Goals, markets, analytics access and the questions that matter commercially.', output: 'Agreed brief and baseline' },
+  { stage: 'Diagnose', detail: 'Crawl, index, content, local and AI-answer checks against real search demand.', output: 'Prioritised findings' },
+  { stage: 'Plan', detail: 'Effort, impact and dependencies sequenced into work your team can ship.', output: '90-day roadmap' },
+  { stage: 'Implement', detail: 'Tickets, content briefs, page changes and outreach, done with you or for you.', output: 'Shipped changes log' },
+  { stage: 'Measure', detail: 'Organic, local and sampled AI visibility tied to enquiries and pipeline.', output: 'Monthly report and review' },
+];
+---
+<div class="ps grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-10 lg:gap-16" data-ps>
+  <div class="hidden lg:block">
+    <div class="sticky top-28">
+      <div class="ps-stage relative rounded-[2rem] p-6 overflow-hidden">
+        <div class="absolute inset-0 dot-grid" aria-hidden="true"></div>
+        <div class="relative flex items-center justify-between">
+          <p class="text-sm font-semibold"><span class="kicker-num" data-ps-num>01</span> <span class="text-[var(--color-ink-soft)]">/ 05</span></p>
+          <p class="text-sm font-semibold text-[var(--color-ink-soft)]" data-ps-label>{stages[0].stage}</p>
+        </div>
+        <div class="relative grid mt-2">
+          {stages.map((_, i) => (
+            <div class={`ps-scene [grid-area:1/1] ${i === 0 ? 'is-active' : ''}`} data-scene={i}>
+              <ProcessScene i={i} class="w-full h-auto" />
+            </div>
+          ))}
+        </div>
+        <div class="relative mt-2 h-1.5 rounded-full bg-white overflow-hidden"><span class="block h-full rounded-full bg-gradient-to-r from-[#2556cc] via-[#8a7bff] to-[#0f7a5a] transition-[width] duration-500" style="width:20%" data-ps-bar></span></div>
+      </div>
+    </div>
+  </div>
+  <ol class="ps-steps relative">
+    {stages.map((s, i) => (
+      <li class={`ps-step relative pl-16 ${i === 0 ? 'is-active' : ''}`} data-step={i}>
+        <span class="ps-dot absolute left-0 top-0 grid place-items-center size-11 rounded-2xl font-display font-semibold" aria-hidden="true">0{i + 1}</span>
+        <h3 class="display-s">{s.stage}</h3>
+        <p class="mt-3 muted text-[1.02rem] max-w-md">{s.detail}</p>
+        <p class="mt-5 inline-flex items-center gap-2 rounded-full bg-white border border-[var(--color-line-light)] pl-2 pr-4 py-1.5 text-sm shadow-sm">
+          <span class="grid place-items-center size-6 rounded-full bg-[var(--color-mint-soft)] text-[var(--color-mint-ink)]" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5 9.5 3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span><span class="muted">You receive:</span> <strong class="font-semibold">{s.output}</strong></span>
+        </p>
+        <div class="lg:hidden mt-6 rounded-[1.5rem] bg-white border border-[var(--color-line-light)] p-3"><ProcessScene i={i} class="w-full h-auto" /></div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .ps-stage { background: linear-gradient(160deg, #eef3ff, #f4f1ff 55%, #eefaf5); border: 1px solid rgb(25 37 58 / 0.07); box-shadow: 0 40px 80px -50px rgb(25 37 58 / 0.5); }
+  .ps-scene { opacity: 0; transform: translateY(14px) scale(0.98); transition: opacity 0.5s var(--ease-out-soft), transform 0.6s var(--ease-out-soft); }
+  .ps-scene.is-active { opacity: 1; transform: none; }
+  .ps-step { padding-bottom: 3.5rem; }
+  @media (min-width: 1024px) { .ps-step { min-height: 62vh; padding-top: 4vh; } .ps-step:last-child { min-height: 34vh; } }
+  .ps-step:not(:last-child)::before { content: ""; position: absolute; left: 1.35rem; top: 3.4rem; bottom: 0.6rem; width: 2px; border-radius: 2px; background: linear-gradient(var(--color-paper-2), var(--color-paper-2)); }
+  @media (min-width: 1024px) { .ps-step:not(:last-child)::before { top: calc(4vh + 3.4rem); } .ps-dot { top: 4vh; } }
+  .ps-dot { background: #fff; border: 1px solid rgb(25 37 58 / 0.1); color: var(--color-ink-soft); transition: all 0.4s var(--ease-out-soft); }
+  .ps-step.is-active .ps-dot { background: linear-gradient(135deg, #1d47c2, #4a3fd0); color: #fff; border-color: transparent; box-shadow: 0 12px 24px -12px rgb(37 86 204 / 0.9); }
+  @media (min-width: 1024px) {
+    :global(.js) .ps-step h3, :global(.js) .ps-step p { transition: opacity 0.4s; }
+    :global(.js) .ps-step:not(.is-active) h3, :global(.js) .ps-step:not(.is-active) > p { opacity: 0.4; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ps]').forEach((root) => {
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
+    const scenes = Array.from(root.querySelectorAll<HTMLElement>('[data-scene]'));
+    const num = root.querySelector('[data-ps-num]');
+    const label = root.querySelector('[data-ps-label]');
+    const bar = root.querySelector<HTMLElement>('[data-ps-bar]');
+    const set = (i: number) => {
+      steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      scenes.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      if (num) num.textContent = `0${i + 1}`;
+      if (label) label.textContent = steps[i].querySelector('h3')?.textContent ?? '';
+      if (bar) bar.style.width = `${((i + 1) / steps.length) * 100}%`;
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) set(Number((e.target as HTMLElement).dataset.step)); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    steps.forEach((s) => io.observe(s));
+  });
+</script>
