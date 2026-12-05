@@ -1,7 +1,7 @@
 ---
 /**
  * Capability ticker (services and topics, not client logos). Every pill links to the page that
- * covers it. Pauses on hover; a pause button stops it for good; keyboard focus and reduced
+ * covers it. Pauses on hover; keyboard focus and reduced
  * motion switch to a static, wrapped layout so every link is fully visible and reachable.
  */
 import { CAPABILITIES } from '@/lib/links';
@@ -28,28 +28,21 @@ const icons = ['M3 8h10M8 3v10', 'M8 2.5 13.5 8 8 13.5 2.5 8z', 'M3 8a5 5 0 1 0 
       </div>
     ))}
   </div>
-  <div class="wrap mt-4 flex items-center justify-between gap-4 text-sm">
+  <div class="wrap mt-4 text-sm">
     <a href="/topics/" class="link font-semibold">Browse all SEO topics →</a>
-    <button type="button" class="m-toggle inline-flex items-center gap-2 rounded-full border border-[var(--color-line-light)] bg-white px-3.5 py-1.5 font-medium text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]" aria-pressed="false" data-marquee-toggle>
-      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M3.5 2v8M8.5 2v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-play" d="M3 2l7 4-7 4z" fill="currentColor"/></svg>
-      <span data-marquee-label>Pause</span>
-    </button>
   </div>
 </section>
 <style>
   .marquee-mask { mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
   .marquee-row { animation: marquee 48s linear infinite; }
   .marquee-row.is-rev { animation-direction: reverse; animation-duration: 56s; }
-  .marquee-mask:hover .marquee-row, .is-paused .marquee-row { animation-play-state: paused; }
+  .marquee-mask:hover .marquee-row { animation-play-state: paused; }
   .m-pill { background: #fff; border: 1px solid rgb(25 37 58 / 0.08); color: var(--color-ink); box-shadow: 0 6px 16px -12px rgb(25 37 58 / 0.35); transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
   .m-pill svg { color: var(--color-electric-ink); }
   .m-pill.is-strong { background: linear-gradient(135deg, var(--color-sky), var(--color-mint-soft)); border-color: transparent; }
   .m-pill:hover { border-color: rgb(37 86 204 / 0.4); box-shadow: 0 12px 24px -16px rgb(37 86 204 / 0.55); transform: translateY(-1px); }
   .m-arrow { color: var(--color-electric-ink); max-width: 0; opacity: 0; overflow: hidden; transition: max-width 0.25s, opacity 0.25s; }
   .m-pill:hover .m-arrow, .m-pill:focus-visible .m-arrow { max-width: 1rem; opacity: 1; }
-  .m-toggle .i-play { display: none; }
-  .is-paused .m-toggle .i-play { display: inline; }
-  .is-paused .m-toggle .i-pause { display: none; }
   /* Static layout: keyboard focus inside the ticker, or reduced motion. */
   .marquee-wrap:has(.m-pill:focus-visible) .marquee-mask, .marquee-wrap.is-static .marquee-mask { mask-image: none; }
   .marquee-wrap:has(.m-pill:focus-visible) .marquee-row, .marquee-wrap.is-static .marquee-row { animation: none; width: auto; justify-content: center; padding-inline: 1rem; }
@@ -60,17 +53,5 @@ const icons = ['M3 8h10M8 3v10', 'M8 2.5 13.5 8 8 13.5 2.5 8z', 'M3 8a5 5 0 1 0 
     .marquee-row { animation: none; width: auto; justify-content: center; padding-inline: 1rem; }
     .m-copy { flex-wrap: wrap; justify-content: center; flex-shrink: 1; padding-right: 0; }
     .is-dupe { display: none; }
-    .m-toggle { display: none; }
   }
 </style>
-<script>
-  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((wrap) => {
-    const btn = wrap.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
-    const label = wrap.querySelector('[data-marquee-label]');
-    btn?.addEventListener('click', () => {
-      const paused = wrap.classList.toggle('is-paused');
-      btn.setAttribute('aria-pressed', String(paused));
-      if (label) label.textContent = paused ? 'Play' : 'Pause';
-    });
-  });
-</script>

@@ -115,18 +115,12 @@ test('every capability in the marquee links to a live page, and topics are cited
   await expect(page.getByRole('region', { name: /SEO topics in/ }).getByRole('link', { name: /Hreflang/ })).toBeVisible();
 });
 
-test('marquee pauses on request and lays out statically for keyboard users', async ({ page }) => {
+test('marquee lays out statically for keyboard users', async ({ page }) => {
   await page.goto('/');
   const wrap = page.locator('[data-marquee]');
-  const toggle = wrap.locator('[data-marquee-toggle]');
-  await expect(toggle).toHaveAccessibleName('Pause');
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-  await expect(toggle).toHaveAccessibleName('Play');
-  await expect(wrap.locator('.marquee-row').first()).toHaveCSS('animation-play-state', 'paused');
-  await wrap.locator('.m-copy:not(.is-dupe) a').first().focus();
+  await expect(wrap.getByRole('button')).toHaveCount(0);
   await page.keyboard.press('Tab');
-  await page.keyboard.press('Shift+Tab');
+  await wrap.locator('.m-copy:not(.is-dupe) a').first().focus();
   await expect(wrap.locator('.marquee-row').first()).toHaveCSS('animation-name', 'none');
   await expect(wrap.locator('.m-copy:not(.is-dupe) a').first()).toBeInViewport();
 });
