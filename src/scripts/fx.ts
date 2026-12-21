@@ -73,6 +73,23 @@ if (reduced || !('IntersectionObserver' in window)) {
   window.addEventListener('load', () => setTimeout(() => revealEls.forEach((el) => el.classList.add('is-in')), 4000));
 }
 
+// In-page jumps must land on final positions: reveal everything instantly before the browser scrolls
+// (rise-in offsets would otherwise shift the target after the jump).
+const settleReveals = () => {
+  document.documentElement.classList.add('fx-instant');
+  revealEls.forEach((el) => el.classList.add('is-in'));
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('fx-instant')));
+};
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element | null)?.closest?.('a[href^="#"]');
+  if (a && a.getAttribute('href')!.length > 1) settleReveals();
+}, true);
+if (location.hash.length > 1) {
+  settleReveals();
+  const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (t) requestAnimationFrame(() => t.scrollIntoView());
+}
+
 // Spotlight
 document.querySelectorAll<HTMLElement>('[data-spot]').forEach((el) => {
   el.addEventListener('pointermove', (e) => {

@@ -160,7 +160,7 @@
   /* Long-form reading */
   .prose-r { max-width: 46rem; counter-reset: h2; font-size: 1.05rem; line-height: 1.75; color: #243149; }
   .prose-r > * + * { margin-top: 1.15em; }
-  .prose-r h2, .prose-r h3 { scroll-margin-top: 7.5rem; color: var(--color-ink); }
+  .prose-r h2, .prose-r h3 { scroll-margin-top: 9.5rem; color: var(--color-ink); }
   .prose-r h2 { font-size: var(--text-step-3); margin-top: 2.6em; padding-top: 1.6em; border-top: 1px solid rgb(25 37 58 / 0.08); counter-increment: h2; }
   .prose-r > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
   .prose-r h2::before { content: counter(h2, decimal-leading-zero); display: block; margin-bottom: 0.6rem; font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; color: var(--color-electric-ink); }
@@ -320,7 +320,8 @@
 .surface-white { background: linear-gradient(var(--color-canvas), #fff 10rem); }
 
 /* In-page anchors clear the sticky header and section bars */
-h2[id], h3[id], section[id] { scroll-margin-top: 8rem; }
+h2[id], h3[id], section[id] { scroll-margin-top: 9.5rem; }
+.eyebrow + h2[id], .eyebrow + h3[id] { scroll-margin-top: 12.75rem; }
 
 /* ──────────────────────────────────────────────────────────────────────────────────────────
    Motion layer v2: ambient section light, word reveals, interactive cards, magnetic buttons,
@@ -458,3 +459,6 @@ h2[id], h3[id], section[id] { scroll-margin-top: 8rem; }
   }
   a.card:hover::after, a.card:focus-visible::after { transform: translateX(4px) rotate(-45deg); background: var(--color-electric-ink); color: #fff; }
 }
+
+/* Used for one frame when jumping to an in-page anchor so revealed content has no transition. */
+.fx-instant .fx-rise, .fx-instant [data-reveal], .fx-instant .split-words .w { transition: none !important; }

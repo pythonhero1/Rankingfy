@@ -6,15 +6,15 @@
 interface Props { items: { id: string; label: string }[]; label?: string }
 const { items, label = 'Sections on this page' } = Astro.props;
 ---
-<nav aria-label={label} class="pnav sticky top-[4.5rem] z-30" data-pnav>
+<nav aria-label={label} class="pnav sticky top-[5.25rem] z-30" data-pnav>
   <div class="wrap">
-    <div class="pnav-inner relative flex items-center gap-3 rounded-full bg-white/90 backdrop-blur-xl border border-[var(--color-line-light)] pl-4 pr-1.5 py-1.5 shadow-[0_14px_34px_-24px_rgb(25_37_58/0.55)]">
+    <div class="pnav-inner relative flex items-center gap-3 w-fit max-w-full mx-auto rounded-full bg-white/90 backdrop-blur-xl border border-[var(--color-line-light)] pl-4 pr-1.5 py-1.5 shadow-[0_14px_34px_-24px_rgb(25_37_58/0.55)]">
       <span class="hidden sm:inline-flex items-center gap-2 shrink-0 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-[var(--color-ink-soft)]">
         <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h8M5 8h8M5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         On this page
       </span>
       <span class="hidden sm:block w-px h-5 bg-[var(--color-line-light)] shrink-0" aria-hidden="true"></span>
-      <ol class="pnav-list flex gap-1 overflow-x-auto min-w-0 flex-1" data-pnav-list>
+      <ol class="pnav-list flex gap-1 overflow-x-auto min-w-0" data-pnav-list>
         {items.map((it, i) => (
           <li class="shrink-0"><a href={`#${it.id}`} data-pnav-link={it.id} class="pnav-link inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium whitespace-nowrap">
             <span class="pnav-n tabular-nums" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{it.label}
@@ -27,7 +27,8 @@ const { items, label = 'Sections on this page' } = Astro.props;
 </nav>
 <style>
   .pnav { margin-top: -0.5rem; margin-bottom: 0.5rem; }
-  .pnav-list { scrollbar-width: none; scroll-behavior: smooth; mask-image: linear-gradient(90deg, black 92%, transparent); }
+  .pnav-list { scrollbar-width: none; scroll-behavior: smooth; }
+  .pnav-list.is-overflow { mask-image: linear-gradient(90deg, black 90%, transparent); }
   .pnav-list::-webkit-scrollbar { display: none; }
   .pnav-link { color: var(--color-ink-soft); transition: background-color 0.2s, color 0.2s; }
   .pnav-link:hover { color: var(--color-ink); background: var(--color-canvas); }
@@ -43,6 +44,10 @@ const { items, label = 'Sections on this page' } = Astro.props;
     const list = nav.querySelector<HTMLElement>('[data-pnav-list]')!;
     const bar = nav.querySelector<HTMLElement>('.pnav-progress')!;
     if (!targets.length) return;
+    // Fade the trailing edge only when the chips actually overflow.
+    const fit = () => list.classList.toggle('is-overflow', list.scrollWidth > list.clientWidth + 1);
+    fit();
+    window.addEventListener('resize', fit);
     let last = '';
     let ticking = false;
     const update = () => {
