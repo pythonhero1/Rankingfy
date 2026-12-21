@@ -104,7 +104,7 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 
 ## Placeholders removed and SEO tracker (2026-12-22)
 
-- Removed (owner request): the preview banner, the About team placeholder profiles (now "Meet your team before you commit": three real steps for meeting the team) and the "Illustrative" badges. Kept: the video placeholder, the case-study and sample audit area, and the ROI calculator disclaimer. Example content keeps a plain-text note where the badge was its only disclosure.
+- Removed (owner request): the preview banner, all team content on About (no team section, profiles or bios; "How the team operates" is now "How engagements run") and the "Illustrative" badges. Kept: the video placeholder, the case-study and sample audit area, and the ROI calculator disclaimer. Example content keeps a plain-text note where the badge was its only disclosure.
 - SEO/AEO/GEO programme: `docs/seo/README.md` (standard, workflow, launch blockers) and `docs/seo/PAGE-TRACKER.tsv` (71 launch pages; refresh with `npm run build && npm run seo:baseline`). Baseline on 2026-12-22: 0/71 done for each of SEO, AEO and GEO; 45 pages without FAQ, 44 under 600 words, 26 with fewer than three contextual inlinks, 21 without sources, 14 titles over 60 characters, 12 meta descriptions outside 120–160.
 - Waiting on the owner: the keyword export (volumes and difficulty), and approval for a production deployment on the real domain (required before anything can be indexed).
 
@@ -163,7 +163,7 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 6. **Analytics vendor** and consent copy (cookie notice draft), Search Console and Bing Webmaster Tools verification on the final domain.
 7. **Legal drafts:** privacy, cookies and terms (currently draft-gated). The forms link to no privacy notice until these exist, and the site **should not launch without a privacy notice**.
 8. **AI crawler policy:** which training-only crawlers to allow or block (placeholder comment in `src/pages/robots.txt.ts`).
-9. **Proof:** approved case studies (client approval, baseline, dates, work, outcome), any team bios and credentials, any reviews. None are published or invented.
+9. **Proof:** approved case studies (client approval, baseline, dates, work, outcome) and any reviews. None are published or invented. The site does not feature team members or bios (owner decision, 2026-12-22).
 10. **Pricing:** approved fees, or confirmation that scope-first wording stays.
 11. **Newsletter:** confirm monthly frequency and the email platform.
 12. **Platform claims:** confirm delivery scope per platform page (Shopify, WooCommerce, WordPress, Wix, Magento, BigCommerce) and for Google Ads and e-commerce PPC.
