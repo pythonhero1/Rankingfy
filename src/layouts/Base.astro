@@ -74,11 +74,6 @@ const jsonLd = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="page-glow" aria-hidden="true"><div class="aurora"><i></i><i></i><i></i></div><div class="absolute inset-0 line-grid"></div></div>
     <a href="#main" class="skip-link">Skip to content</a>
-    {!ENV.isProduction && (
-      <div class="bg-[#fff3cd] text-[#5c4400] text-center text-xs font-semibold py-1.5 px-4" data-preview-banner>
-        Preview build · not indexed · sample data is labelled illustrative
-      </div>
-    )}
     {draft && (
       <div class="bg-[#b42318] text-white text-center text-sm font-semibold py-2 px-4">
         DRAFT for owner review. Not for publication.

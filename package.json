@@ -19,6 +19,7 @@
     "scan:overflow": "node scripts/overflow-scan.mjs",
     "scan:a11y": "node scripts/a11y-scan.mjs",
     "perf:lab": "node scripts/perf-lab.mjs",
+    "seo:baseline": "node scripts/seo-baseline.mjs",
     "og-image": "node scripts/og-image.mjs",
     "states": "node scripts/state-shots.mjs",
     "lottie": "node scripts/build-lottie.mjs"

@@ -1,0 +1,50 @@
+# Page optimisation programme (SEO, AEO, GEO)
+
+Goal: every indexable page targets one clear search intent and is optimised for classic search (SEO), extractable answers (AEO) and citation in AI-generated answers (GEO). Progress lives in [PAGE-TRACKER.tsv](PAGE-TRACKER.tsv). This document defines what "Done" means for each column.
+
+## Launch blockers (nothing ranks until these are cleared)
+
+| # | Blocker | Owner | Status |
+|---|---|---|---|
+| 1 | Production build on the real domain (`PUBLIC_SITE_ENV=production`, `SITE_URL=https://<domain>`). Preview builds send `noindex` and `robots.txt` blocks all crawling. rankingfy.pages.dev is a preview build. | Owner approves production deployment | Open |
+| 2 | Final domain connected in Cloudflare Pages | Owner | Open |
+| 3 | Google Search Console and Bing Webmaster Tools verified; sitemap submitted | Owner (access), Rankingfy (setup) | Open |
+| 4 | Keyword export (volumes and difficulty) supplied and mapped to pages | Owner supplies CSV | Waiting for export |
+
+## Workflow per page
+
+1. Map keywords from the export: one `target_keyword`, three to six `secondary_keywords`, and the `questions_to_answer` (People Also Ask style) to the page whose intent matches. One primary keyword per page, so pages don't compete with each other. Note any keyword with no matching page as a gap.
+2. Optimise the page against the three checklists below.
+3. Rebuild, then run `npm run seo:baseline` to refresh the measured columns.
+4. Set each status to `Done` only when every item in that checklist is met. Fill in `last_optimised` (YYYY-MM-DD) and short `notes`.
+
+Status values: `Not started`, `In progress`, `Done`, `Blocked` (give the reason in `notes`).
+
+## SEO checklist
+
+- Title of 60 characters or fewer, primary keyword near the start, unique sitewide.
+- Meta description of 120–160 characters, with the keyword and a clear reason to click.
+- One H1 that states the topic, with the primary keyword or a close variant.
+- Primary keyword in the first 100 words; secondary keywords used naturally in H2s and body text.
+- Depth matched to intent. Service, industry, platform and topic pages are usually 800 words or more of genuinely useful copy, with no padding.
+- At least three contextual internal links in (`links_in` counts links in the main content only; navigation and footer are excluded) and relevant links out with descriptive anchor text.
+- Valid structured data matching visible content: BreadcrumbList, plus Article, Service or FAQPage where they genuinely apply.
+- A self-referencing canonical, included in the sitemap (automatic in production builds).
+
+## AEO checklist
+
+- A direct one- or two-sentence answer to the page's main question near the top.
+- H2s phrased as the questions people search, each answered in its first sentence.
+- Steps, definitions or comparisons as lists or tables where that suits the content.
+- A FAQ of three to six real questions from the keyword export or sales conversations.
+
+## GEO checklist
+
+- Clear, attributable claims with sources cited (official documentation, standards).
+- Original material where we genuinely have it: method, checklists, worked examples clearly marked as examples. Never fabricate figures, clients, reviews or credentials.
+- Entity consistency: the same business name, service area and description everywhere.
+- A visible review date, and authorship that names the Rankingfy editorial team.
+
+## Rules that always apply
+
+Follow AGENTS.md and `.claude/rules/`. Use British English. A London service area is not an office, so never imply an address. Never promise rankings or AI citations. Sample data stays recognisable as an example, through its wording or a caption.

@@ -102,6 +102,12 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
   - Page-level dark sections on 14 pages were converted to light surfaces.
 - **Video:** `VideoPlaceholder` accepts `src`. Until a recording exists, the dialog says the walkthrough is being recorded. **Owner input:** supply the walkthrough video.
 
+## Placeholders removed and SEO tracker (2026-12-22)
+
+- Removed (owner request): the preview banner, the About team placeholder profiles (now "Meet your team before you commit": three real steps for meeting the team) and the "Illustrative" badges. Kept: the video placeholder, the case-study and sample audit area, and the ROI calculator disclaimer. Example content keeps a plain-text note where the badge was its only disclosure.
+- SEO/AEO/GEO programme: `docs/seo/README.md` (standard, workflow, launch blockers) and `docs/seo/PAGE-TRACKER.tsv` (71 launch pages; refresh with `npm run build && npm run seo:baseline`). Baseline on 2026-12-22: 0/71 done for each of SEO, AEO and GEO; 45 pages without FAQ, 44 under 600 words, 26 with fewer than three contextual inlinks, 21 without sources, 14 titles over 60 characters, 12 meta descriptions outside 120–160.
+- Waiting on the owner: the keyword export (volumes and difficulty), and approval for a production deployment on the real domain (required before anything can be indexed).
+
 ## Motion and depth upgrade (2026-12-21, owner feedback: "too plain and too simple")
 
 - Site-wide motion layer (`global.css` "Motion layer v2" and `src/scripts/fx.ts`). It needs no extra markup: ambient drifting light in tinted, paper and white sections; section h2s reveal word by word; staggered rise-in for section content and card grids; bordered panels lift, glow and follow the cursor; magnetic buttons with a rotating glow; a soft cursor aura; card hairlines; and link-card arrows.

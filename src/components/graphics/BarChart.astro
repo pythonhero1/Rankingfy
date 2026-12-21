@@ -8,7 +8,7 @@ const fmt = (n: number) => n.toLocaleString('en-GB');
 <figure class={`bar-chart ${tone === 'dark' ? 'text-white' : ''}`} data-reveal>
   <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
     <p class="font-semibold">{title}</p>
-    {illustrative && <span class="tag-illustrative">Illustrative data</span>}
+
   </div>
   <ul class="space-y-3">
     {rows.map((r) => (
