@@ -6,12 +6,26 @@ const { eyebrow, title, lede, cta = PRIMARY_CTA, secondary = null, wide = false,
 const hasAside = Astro.slots.has('aside');
 const showArt = !hasAside && !wide && art;
 const split = hasAside || showArt;
+// Headline words animate in on load; the last two words carry the animated gradient.
+const words = title.split(' ');
+const accentFrom = words.length > 3 ? words.length - 2 : words.length;
+const particles = [
+  { l: '8%', t: '22%', c: '#568aff', t2: '13s', d: '0s' }, { l: '46%', t: '12%', c: '#61e3ba', t2: '16s', d: '-4s' },
+  { l: '30%', t: '78%', c: '#8a7bff', t2: '15s', d: '-8s' }, { l: '88%', t: '30%', c: '#568aff', t2: '18s', d: '-2s' },
+  { l: '70%', t: '86%', c: '#61e3ba', t2: '14s', d: '-6s' }, { l: '58%', t: '50%', c: '#8a7bff', t2: '17s', d: '-10s' },
+];
 ---
-<section class="relative">
-  <div class="wrap relative grid-12 gap-y-10 pt-8 pb-14 md:pt-12 md:pb-20 items-center">
+<section class="relative" data-hero-fx>
+  <div class="hero-fx" aria-hidden="true">
+    <div class="hero-lit"></div>
+    {particles.map((p) => <span class="pt" style={`left:${p.l};top:${p.t};--c:${p.c};--t:${p.t2};--dl:${p.d}`}></span>)}
+  </div>
+  <div class="wrap relative z-[1] grid-12 gap-y-10 pt-8 pb-14 md:pt-12 md:pb-20 items-center">
     <div class={`col-span-4 md:col-span-8 ${split ? 'lg:col-span-6' : wide ? 'lg:col-span-10' : 'lg:col-span-8'}`}>
       <p class="eyebrow">{eyebrow}</p>
-      <h1 class="display-l mt-6">{title}</h1>
+      <h1 class="display-l mt-6 hero-words">{words.map((w, i) => (
+        <><span class={`w ${i >= accentFrom ? 'text-grad-anim' : ''}`} style={`--i:${i}`}>{w}</span>{i < words.length - 1 ? ' ' : ''}</>
+      ))}</h1>
       <p class="lede mt-5">{lede}</p>
       <slot name="below-lede" />
       {(cta || secondary) && (

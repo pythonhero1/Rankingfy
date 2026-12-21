@@ -47,7 +47,6 @@ const schema = [{
         </div>
       </div>
     </header>
-    <div class="read-bar" aria-hidden="true"></div>
     <div class="surface-white">
       <div class="wrap grid grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)] gap-x-14 gap-y-6 py-10 md:py-14">
         <aside class="contents lg:block lg:relative">
@@ -115,5 +114,4 @@ const schema = [{
   .answer { background: linear-gradient(135deg, #e9f0ff, #f1edff 55%, #e8f8f1); border: 1px solid rgb(37 86 204 / 0.14); }
   .answer::after { content: ""; position: absolute; right: -3rem; top: -3rem; width: 10rem; height: 10rem; border-radius: 99px; border: 1px dashed rgb(37 86 204 / 0.25); }
   .next { background: radial-gradient(30rem 14rem at 100% 0%, rgb(97 227 186 / 0.22), transparent 60%), radial-gradient(30rem 14rem at 0% 100%, rgb(86 138 255 / 0.2), transparent 60%), #f3f6fd; border: 1px solid rgb(25 37 58 / 0.07); }
-  .read-bar { position: fixed; left: 0; top: 0; z-index: 60; height: 3px; width: var(--read, 0%); background: linear-gradient(90deg, #2556cc, #8a7bff, #0f7a5a); pointer-events: none; }
 </style>

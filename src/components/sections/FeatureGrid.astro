@@ -1,0 +1,59 @@
+---
+/**
+ * Interactive feature panels: numbered, iconed tiles with a cursor-following light, an outlined
+ * index numeral and a gradient edge on hover. Replaces flat text lists. Static and fully
+ * readable without JavaScript or with reduced motion.
+ */
+interface Item { title: string; detail: string; icon?: string }
+interface Props { items: Item[]; cols?: 2 | 3 | 4; tone?: 'white' | 'canvas'; headingLevel?: 'h3' | 'h4' }
+const { items, cols = 2, tone = 'white', headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const colClass = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[cols];
+const GLYPHS: Record<string, string> = {
+  method: 'M4 6h12M4 10h8M4 14h10',
+  evidence: 'M5 10.5 8.5 14 15 6',
+  keep: 'M5 4h10v12l-5-3-5 3z',
+  whole: 'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM3 10h14M10 3c2 2 3 4.3 3 7s-1 5-3 7c-2-2-3-4.3-3-7s1-5 3-7',
+  cost: 'M10 3v14M13.5 6.5c-.6-1-1.9-1.5-3.5-1.5-2 0-3.5 1-3.5 2.5S8 9.8 10 10.2s3.5 1.2 3.5 2.8S12 15.5 10 15.5c-1.7 0-3-.6-3.7-1.7',
+  doc: 'M6 3h6l3 3v11H6zM12 3v3h3M8 10h5M8 13h5',
+  stop: 'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM5 5l10 10',
+  people: 'M7 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2.5 16c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2M14 9a2 2 0 1 0 0-4M13.5 11.8c2.2.2 4 1.8 4 4.2',
+  spark: 'M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z',
+  chart: 'M4 15l4-5 3 3 5-7',
+  default: 'M4 10h12M10 4v12',
+};
+---
+<ol class={`fgrid grid ${colClass} gap-4`} data-fgrid>
+  {items.map((it, i) => (
+    <li class={`fg-tile group relative overflow-hidden rounded-[1.6rem] border border-[var(--color-line-light)] p-7 ${tone === 'canvas' ? 'bg-[var(--color-canvas)]' : 'bg-white'}`} data-spot>
+      <span class="fg-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <span class="fg-icon relative grid place-items-center size-12 rounded-2xl" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 20 20"><path d={GLYPHS[it.icon ?? 'default'] ?? GLYPHS.default} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <H class="relative text-xl sm:text-[1.4rem] mt-6">{it.title}</H>
+      <p class="relative muted mt-2 leading-relaxed">{it.detail}</p>
+      <span class="fg-bar" aria-hidden="true"></span>
+    </li>
+  ))}
+</ol>
+<style>
+  .fg-tile { isolation: isolate; transition: transform 0.5s var(--ease-out-soft), box-shadow 0.5s var(--ease-out-soft), border-color 0.35s; box-shadow: 0 1px 0 #fff inset, 0 18px 40px -32px rgb(25 37 58 / 0.35); }
+  .fg-tile::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.4s; pointer-events: none;
+    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), rgb(86 138 255 / 0.13), transparent 55%);
+  }
+  .fg-tile:hover { transform: translateY(-5px); border-color: rgb(37 86 204 / 0.25); box-shadow: 0 1px 0 #fff inset, 0 34px 60px -38px rgb(25 37 58 / 0.5); }
+  .fg-tile:hover::before { opacity: 1; }
+  .fg-num {
+    position: absolute; right: 1.25rem; top: 0.6rem; z-index: -1; font-family: var(--font-display); font-weight: 700; font-size: 4.6rem; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px rgb(37 86 204 / 0.16); transition: -webkit-text-stroke-color 0.4s, transform 0.6s var(--ease-out-soft);
+  }
+  .fg-tile:hover .fg-num { -webkit-text-stroke-color: rgb(37 86 204 / 0.38); transform: translateY(-4px) scale(1.04); }
+  .fg-icon { color: var(--color-electric-ink); background: linear-gradient(135deg, var(--color-sky), var(--color-mint-soft)); transition: transform 0.5s var(--ease-out-soft), background 0.4s, color 0.3s; }
+  .fg-icon::after { content: ""; position: absolute; inset: -5px; border-radius: 1.2rem; border: 1px dashed rgb(37 86 204 / 0.3); opacity: 0; transition: opacity 0.4s; animation: spin-slow 14s linear infinite; }
+  .fg-tile:hover .fg-icon { transform: rotate(-6deg) scale(1.06); background: linear-gradient(135deg, #1d47c2, #4a3fd0); color: #fff; }
+  .fg-tile:hover .fg-icon::after { opacity: 1; }
+  .fg-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, #2556cc, #8a7bff, #0f7a5a); transition: transform 0.7s var(--ease-out-soft); }
+  .fg-tile:hover .fg-bar { transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) { .fg-tile:hover, .fg-tile:hover .fg-icon, .fg-tile:hover .fg-num { transform: none; } .fg-icon::after { animation: none; } }
+</style>

@@ -102,6 +102,17 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
   - Page-level dark sections on 14 pages were converted to light surfaces.
 - **Video:** `VideoPlaceholder` accepts `src`. Until a recording exists, the dialog says the walkthrough is being recorded. **Owner input:** supply the walkthrough video.
 
+## Motion and depth upgrade (2026-12-21, owner feedback: "too plain and too simple")
+
+- Site-wide motion layer (`global.css` "Motion layer v2" and `src/scripts/fx.ts`). It needs no extra markup: ambient drifting light in tinted, paper and white sections; section h2s reveal word by word; staggered rise-in for section content and card grids; bordered panels lift, glow and follow the cursor; magnetic buttons with a rotating glow; a soft cursor aura; card hairlines; and link-card arrows.
+- Every page: a scroll-progress bar (CSS scroll timeline) and cross-page view transitions (supporting browsers).
+- Page heroes (`PageHero.astro`): words rise in on load, the last two words use an animated gradient, a grid lights up around the pointer, and particles drift.
+- New `FeatureGrid.astro`: interactive numbered tiles with icons, now used on About and Pricing.
+- Page redesigns: About (principle tiles, animated team diagram, profile placeholders that publish only after approval), Pricing (plan cards with an animated gradient border on the ongoing model, labelled "Ongoing partnership" rather than making a popularity claim), Approach (scroll-filled timeline, animated pipeline diagram) and Contact (interactive hero, "What happens next" steps; no response-time claims).
+- Reduced motion: every animation stops. Without JavaScript, all content stays visible.
+- Build gotcha: the CSS minifier folds `animation-timeline` into the `animation` shorthand, which Chrome rejects. Declare timelines in a separate rule (see `.scroll-progress` and Approach `.tl`).
+- Verified: astro check 0 errors; verify-build passed; Playwright 31/31; a11y and overflow scans clean on 78 routes × 3 widths; perf lab LCP 1.74–1.99s, CLS ≤ 0.031.
+
 ## SEO topic pages and a clickable marquee (2026-12-05, owner request)
 
 - Every homepage marquee item is now a link (`src/lib/links.ts` → `CAPABILITIES`). Nine go to existing service or AI search pages. Seven new topic explainers cover the items that had no page: `/topics/crawl-and-index/`, `/topics/structured-data/`, `/topics/google-business-profile/`, `/topics/citation-sampling/`, `/topics/core-web-vitals/`, `/topics/hreflang/` and `/topics/internal-linking/`. There is also a hub at `/topics/`.

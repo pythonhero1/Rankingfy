@@ -321,3 +321,140 @@
 
 /* In-page anchors clear the sticky header and section bars */
 h2[id], h3[id], section[id] { scroll-margin-top: 8rem; }
+
+/* ──────────────────────────────────────────────────────────────────────────────────────────
+   Motion layer v2: ambient section light, word reveals, interactive cards, magnetic buttons,
+   cursor aura, scroll progress and page transitions. Decorative only: content is visible and
+   usable without JavaScript, and everything is static for reduced-motion users.
+   ────────────────────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Ambient light that drifts slowly behind tinted and paper sections */
+  section.surface-tint, section.surface-paper, section.surface-white { position: relative; isolation: isolate; overflow: clip; }
+  section.surface-tint::before, section.surface-paper::before, section.surface-white::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -10% -5%;
+    background:
+      radial-gradient(28rem 22rem at 12% 18%, rgb(86 138 255 / 0.10), transparent 70%),
+      radial-gradient(26rem 20rem at 88% 72%, rgb(97 227 186 / 0.10), transparent 70%),
+      radial-gradient(22rem 18rem at 60% 8%, rgb(138 123 255 / 0.08), transparent 70%);
+    animation: amb-drift 22s ease-in-out infinite alternate;
+  }
+  section.surface-white::before { opacity: 0.7; }
+  section.surface-paper:nth-of-type(even)::before { animation-duration: 28s; animation-direction: alternate-reverse; }
+
+  /* Animated gradient text */
+  .text-grad, .text-grad-anim { background-size: 220% 100%; animation: grad-pan 9s ease-in-out infinite alternate; }
+  .text-grad-anim {
+    background-image: linear-gradient(100deg, #1d47c2 0%, #5b4bd6 35%, #0f7a5a 65%, #2556cc 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Eyebrow pills: soft sheen sweep */
+  .eyebrow { position: relative; overflow: hidden; }
+  .eyebrow::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%);
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.85) 50%, transparent 70%);
+    animation: sheen 7s ease-in-out infinite; animation-delay: 1.2s;
+  }
+
+  /* Headline words: hero rise on load, section headings on scroll */
+  .w { display: inline-block; }
+  .hero-words .w { animation: word-rise 0.9s var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * 55ms + 80ms); }
+  .js .split-words .w { opacity: 0; transform: translateY(0.55em) rotate(2deg); transition: opacity 0.7s var(--ease-out-soft), transform 0.8s var(--ease-out-soft); transition-delay: calc(var(--i, 0) * 45ms); }
+  .js .split-words.is-in .w { opacity: 1; transform: none; }
+
+  /* Automatic staggered rise for section content */
+  .js .fx-rise { opacity: 0; transform: translateY(30px) scale(0.985); transition: opacity 0.85s var(--ease-out-soft), transform 0.95s var(--ease-out-soft); transition-delay: calc(var(--d, 0) * 80ms); }
+  .js .fx-rise.is-in { opacity: 1; transform: none; }
+
+  /* Interactive surfaces: lift, border glow and a cursor-following light */
+  .fx-card { transition: transform 0.45s var(--ease-out-soft), box-shadow 0.45s var(--ease-out-soft), border-color 0.35s; }
+  .fx-card.fx-light { background-image: radial-gradient(26rem circle at var(--mx, -20rem) var(--my, -20rem), rgb(86 138 255 / 0.09), transparent 45%); }
+  .fx-card:hover { transform: translateY(-4px); border-color: rgb(37 86 204 / 0.28); box-shadow: 0 1px 0 #fff inset, 0 30px 60px -36px rgb(25 37 58 / 0.45), 0 0 0 4px rgb(37 86 204 / 0.05); }
+  .fx-card:focus-within { border-color: rgb(37 86 204 / 0.35); }
+
+  /* Magnetic buttons use the independent translate property, so existing transforms still work */
+  .btn { transition: transform 0.2s var(--ease-out-soft), translate 0.35s var(--ease-out-soft), box-shadow 0.3s, background-color 0.3s, border-color 0.3s, color 0.3s; }
+  .btn-primary::before {
+    content: ""; position: absolute; inset: -2px; z-index: -2; border-radius: inherit; opacity: 0;
+    background: conic-gradient(from var(--ang, 0deg), #61e3ba, #568aff, #8a7bff, #61e3ba); filter: blur(10px);
+    transition: opacity 0.4s; animation: ang-spin 4s linear infinite;
+  }
+  .btn-primary:hover::before { opacity: 0.55; }
+
+  /* Interactive hero: grid lit around the pointer, drifting particles */
+  .hero-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .hero-fx .hero-lit {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgb(37 86 204 / 0.16) 1px, transparent 1px), linear-gradient(90deg, rgb(37 86 204 / 0.16) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(18rem circle at var(--mx, 70%) var(--my, 40%), #000, transparent 70%);
+    mask-image: radial-gradient(18rem circle at var(--mx, 70%) var(--my, 40%), #000, transparent 70%);
+    transition: opacity 0.4s;
+  }
+  .hero-fx .pt { position: absolute; width: 6px; height: 6px; border-radius: 99px; background: var(--c, #568aff); opacity: 0.55; animation: pt-float var(--t, 14s) ease-in-out infinite; animation-delay: var(--dl, 0s); box-shadow: 0 0 12px var(--c, #568aff); }
+
+  /* Site-wide scroll progress */
+  .scroll-progress { position: fixed; inset: 0 auto auto 0; z-index: 70; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; background: linear-gradient(90deg, #2556cc, #8a7bff, #0f7a5a); }
+
+  /* Soft cursor aura behind content */
+  .cursor-aura { position: fixed; left: 0; top: 0; z-index: 0; width: 46rem; height: 46rem; margin: -23rem 0 0 -23rem; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 0.6s;
+    background: radial-gradient(closest-side, rgb(86 138 255 / 0.13), rgb(97 227 186 / 0.06) 55%, transparent); }
+  .cursor-aura.is-on { opacity: 1; }
+
+  /* FAQ answers open smoothly where supported */
+  details.faq::details-content { block-size: 0; overflow: clip; transition: block-size 0.45s var(--ease-out-soft), content-visibility 0.45s allow-discrete; }
+  details.faq[open]::details-content { block-size: auto; }
+}
+:root { interpolate-size: allow-keywords; }
+
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes ang-spin { to { --ang: 360deg; } }
+@keyframes amb-drift { 0% { transform: translate3d(-2%, -1%, 0) scale(1); } 100% { transform: translate3d(3%, 2%, 0) scale(1.08); } }
+@keyframes grad-pan { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes sheen { 0%, 70% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+@keyframes word-rise { from { opacity: 0; transform: translateY(0.6em) rotate(2deg); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes pt-float { 0%, 100% { transform: translate3d(0, 0, 0); } 33% { transform: translate3d(18px, -26px, 0); } 66% { transform: translate3d(-14px, -10px, 0); } }
+@keyframes progress-grow { to { transform: scaleX(1); } }
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: progress-grow linear both; }
+  /* Separate rule so the minifier cannot fold the timeline into the animation shorthand. */
+  body > .scroll-progress { animation-timeline: scroll(root block); }
+}
+
+/* Smooth cross-page transitions (supporting browsers only) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 0.22s ease-in both; }
+::view-transition-new(root) { animation: vt-in 0.42s var(--ease-out-soft, ease-out) both; }
+[data-site-header] { view-transition-name: site-header; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  section.surface-tint::before, section.surface-paper::before, section.surface-white::before,
+  .text-grad, .text-grad-anim, .eyebrow::after, .hero-words .w, .btn-primary::before, .hero-fx .pt { animation: none !important; }
+  .js .split-words .w, .js .fx-rise { opacity: 1 !important; transform: none !important; }
+  .fx-card:hover { transform: none; }
+  .cursor-aura, .hero-fx .hero-lit { display: none; }
+  @view-transition { navigation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+@layer components {
+  /* Cards: a gradient hairline grows along the top edge on hover */
+  .card:not(.spot) { position: relative; }
+  .card:not(.spot)::before {
+    content: ""; position: absolute; left: 1.5rem; right: 1.5rem; top: -1px; height: 2px; border-radius: 2px; pointer-events: none;
+    background: linear-gradient(90deg, #2556cc, #8a7bff, #0f7a5a); transform: scaleX(0); transform-origin: 0 50%;
+    transition: transform 0.6s var(--ease-out-soft);
+  }
+  .card:not(.spot):hover::before, .card:not(.spot):focus-within::before { transform: scaleX(1); }
+  /* Link cards: an arrow badge that slides and fills on hover */
+  a.card { padding-right: 4.25rem !important; }
+  a.card::after {
+    content: "→"; position: absolute; right: 1.25rem; top: 1.25rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px;
+    background: var(--color-sky); color: var(--color-electric-ink); font-weight: 600;
+    transition: transform 0.35s var(--ease-out-soft), background-color 0.3s, color 0.3s;
+  }
+  a.card:hover::after, a.card:focus-visible::after { transform: translateX(4px) rotate(-45deg); background: var(--color-electric-ink); color: #fff; }
+}

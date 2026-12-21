@@ -2,6 +2,8 @@
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import FeatureGrid from '@/components/sections/FeatureGrid.astro';
+const ICONS = ['M4 15l4-5 3 3 5-7', 'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM10 6v4l3 2', 'M5 4h10v12H5zM8 8h4M8 11h4', 'M7 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2.5 16c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2M14 9a2 2 0 1 0 0-4M13.5 11.8c2.2.2 4 1.8 4 4.2'];
 const models = [
   { t: 'Audit', best: 'A clear diagnosis before committing to ongoing work', scope: ['Technical, content and authority review', 'AI answer sample (optional)', 'Prioritised roadmap', 'Walk-through session'], basis: 'Fixed scope, quoted after an initial review' },
   { t: 'Monthly campaign', best: 'Ongoing growth with a dedicated lead', scope: ['Roadmap delivery in monthly sprints', 'Content and technical work', 'Monthly report and review', 'Quarterly strategy review'], basis: 'Monthly fee based on agreed scope', featured: true },
@@ -15,24 +17,55 @@ const models = [
     lede="SEO costs depend on site size, competition and how much your team handles in-house. We agree scope before quoting, and every proposal states exactly what’s included and what isn’t." />
   <section class="surface-paper section" aria-labelledby="mod-h">
     <div class="wrap">
-      <h2 id="mod-h" class="display-m">Engagement models</h2>
-      <ul class="mt-10 grid md:grid-cols-2 xl:grid-cols-4 gap-4">
-        {models.map((m) => (
-          <li class={`rounded-3xl p-7 flex flex-col ${m.featured ? 'surface-dark' : 'bg-white border border-[var(--color-line-light)]'}`}>
-            <h3 class="text-2xl">{m.t}</h3>
-            <p class={`mt-2 text-[0.95rem] ${m.featured ? 'text-[var(--color-mist)]' : 'muted'}`}>Best for: {m.best}</p>
-            <ul class="mt-5 space-y-2 text-[0.95rem]">{m.scope.map((s) => <li class="flex gap-2"><span class={m.featured ? 'text-[var(--color-mint)]' : 'text-[var(--color-mint-ink)]'} aria-hidden="true">✓</span>{s}</li>)}</ul>
-            <p class={`mt-auto pt-6 text-sm font-semibold ${m.featured ? 'text-[var(--color-mint)]' : 'text-[var(--color-electric-ink)]'}`}>{m.basis}</p>
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div><p class="eyebrow">Ways to work together</p><h2 id="mod-h" class="display-m mt-4">Engagement models</h2></div>
+        <p class="muted max-w-sm">Every model starts with scoping. Fees are quoted once we understand your site, market and goals.</p>
+      </div>
+      <ul class="mt-10 grid md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+        {models.map((m, i) => (
+          <li class={`plan relative flex ${m.featured ? 'is-featured' : ''}`}>
+            <div class={`plan-in relative flex flex-col w-full rounded-[1.6rem] p-7 ${m.featured ? 'surface-dark' : 'bg-white border border-[var(--color-line-light)]'}`} data-spot>
+              {m.featured && <span class="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-[#61e3ba] to-[#8fb3ff] px-3 py-1 text-xs font-semibold text-[var(--color-midnight)]">Ongoing partnership</span>}
+              <span class={`plan-icon grid place-items-center size-12 rounded-2xl ${m.featured ? 'bg-white/10 text-[var(--color-mint)]' : 'bg-[var(--color-sky)] text-[var(--color-electric-ink)]'}`} aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 20 20"><path d={ICONS[i]} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3 class="text-2xl mt-5">{m.t}</h3>
+              <p class={`mt-2 text-[0.95rem] ${m.featured ? 'text-[var(--color-mist)]' : 'muted'}`}>Best for: {m.best}</p>
+              <ul class={`mt-5 pt-5 space-y-2.5 text-[0.95rem] border-t ${m.featured ? 'border-white/10' : 'border-[var(--color-line-light)]'}`}>{m.scope.map((s) => (
+                <li class="flex gap-2.5"><span class={`grid place-items-center size-5 shrink-0 rounded-full text-[0.7rem] mt-0.5 ${m.featured ? 'bg-[var(--color-mint)]/15 text-[var(--color-mint)]' : 'bg-[#e3f6ee] text-[var(--color-mint-ink)]'}`} aria-hidden="true">✓</span>{s}</li>
+              ))}</ul>
+              <div class="mt-auto pt-7">
+                <p class={`text-sm font-semibold ${m.featured ? 'text-[var(--color-mint)]' : 'text-[var(--color-electric-ink)]'}`}>{m.basis}</p>
+                <a href="/seo-audit/" class={`mt-4 btn btn-sm w-full justify-center ${m.featured ? 'btn-primary' : 'btn-ghost'}`}>Discuss {m.t.toLowerCase()}<span class="visually-hidden"> engagements</span> <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
           </li>
         ))}
       </ul>
       <p class="mt-8 muted max-w-3xl">Ad spend for paid search is always billed directly to your own account and approved by you. We don’t lock you into long contracts without a reason you agree with.</p>
     </div>
   </section>
-  <section class="surface-white section-tight">
-    <div class="wrap grid md:grid-cols-3 gap-6">
-      {[['What affects cost', 'Site size and complexity, number of markets, competition, content volume and how much implementation we handle.'], ['What every proposal includes', 'Scope, deliverables, reporting, responsibilities on both sides, term and notice period.'], ['What we won’t do', 'Sell link packages by quantity, guarantee rankings or charge for work we haven’t agreed.']].map(([t, d]) => <div><h2 class="text-xl">{t}</h2><p class="muted mt-2">{d}</p></div>)}
+  <section class="surface-white section-tight" aria-labelledby="pq-h">
+    <div class="wrap">
+      <h2 id="pq-h" class="display-s">Before you ask for a quote</h2>
+      <div class="mt-8"><FeatureGrid cols={3} items={[
+        { title: 'What affects cost', detail: 'Site size and complexity, number of markets, competition, content volume and how much implementation we handle.', icon: 'cost' },
+        { title: 'What every proposal includes', detail: 'Scope, deliverables, reporting, responsibilities on both sides, term and notice period.', icon: 'doc' },
+        { title: 'What we won’t do', detail: 'Sell link packages by quantity, guarantee rankings or charge for work we haven’t agreed.', icon: 'stop' },
+      ]} /></div>
     </div>
   </section>
   <CtaBand heading="Get a scoped quote" body="Start with an audit request. We’ll review your site and suggest the model that fits." />
 </Base>
+<style>
+  .plan-in { transition: transform 0.5s var(--ease-out-soft), box-shadow 0.5s var(--ease-out-soft), border-color 0.3s; isolation: isolate; }
+  .plan-in::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; transition: opacity 0.4s; pointer-events: none;
+    background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 50%), rgb(86 138 255 / 0.14), transparent 55%); }
+  .plan-in:hover { transform: translateY(-6px); box-shadow: 0 40px 70px -44px rgb(25 37 58 / 0.6); }
+  .plan-in:hover::before { opacity: 1; }
+  .plan-icon { transition: transform 0.5s var(--ease-out-soft); }
+  .plan-in:hover .plan-icon { transform: rotate(-8deg) scale(1.08); }
+  .is-featured { padding: 2px; border-radius: 1.7rem; background: conic-gradient(from var(--ang, 0deg), #61e3ba, #568aff, #8a7bff, #61e3ba); animation: ang-spin 6s linear infinite; box-shadow: 0 30px 70px -40px rgb(37 86 204 / 0.8); }
+  .is-featured .plan-in { border-radius: 1.55rem; }
+  @media (prefers-reduced-motion: reduce) { .is-featured { animation: none; } .plan-in:hover, .plan-in:hover .plan-icon { transform: none; } }
+</style>
