@@ -10,10 +10,10 @@ const { title, summary, chapters = [], src, id = 'video', tone = 'light' } = Ast
   <button type="button" class="vp-poster group relative block w-full rounded-[1.75rem] overflow-hidden text-left" data-vp-open aria-haspopup="dialog" aria-controls={`${id}-dialog`}>
     <svg viewBox="0 0 800 450" class="block w-full h-auto" aria-hidden="true">
       <defs>
-        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1A30"/><stop offset=".55" stop-color="#16274A"/><stop offset="1" stop-color="#1B2550"/></linearGradient>
-        <radialGradient id={`${id}-glow`} cx=".72" cy=".3" r=".6"><stop offset="0" stop-color="#8A7BFF" stop-opacity=".45"/><stop offset="1" stop-color="#8A7BFF" stop-opacity="0"/></radialGradient>
+        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF3FF"/><stop offset=".55" stop-color="#F4F1FF"/><stop offset="1" stop-color="#EAF8F3"/></linearGradient>
+        <radialGradient id={`${id}-glow`} cx=".72" cy=".3" r=".6"><stop offset="0" stop-color="#8A7BFF" stop-opacity=".28"/><stop offset="1" stop-color="#8A7BFF" stop-opacity="0"/></radialGradient>
         <radialGradient id={`${id}-glow2`} cx=".15" cy=".9" r=".5"><stop offset="0" stop-color="#61E3BA" stop-opacity=".3"/><stop offset="1" stop-color="#61E3BA" stop-opacity="0"/></radialGradient>
-        <pattern id={`${id}-grid`} width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+        <pattern id={`${id}-grid`} width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#19253A" stroke-opacity=".05"/></pattern>
       </defs>
       <rect width="800" height="450" fill={`url(#${id}-bg)`}/>
       <rect width="800" height="450" fill={`url(#${id}-grid)`}/>
@@ -21,7 +21,7 @@ const { title, summary, chapters = [], src, id = 'video', tone = 'light' } = Ast
       <rect width="800" height="450" fill={`url(#${id}-glow2)`}/>
       <!-- Presenter's screen: an audit dashboard -->
       <g transform="translate(330 70) rotate(-4)">
-        <rect width="400" height="270" rx="18" fill="#fff" fill-opacity=".96"/>
+        <rect width="400" height="270" rx="18" fill="#fff" fill-opacity=".96" style="filter: drop-shadow(0 18px 28px rgb(42 63 122 / .18))"/>
         <rect x="20" y="20" width="120" height="12" rx="6" fill="#19253A"/>
         <rect x="290" y="16" width="90" height="22" rx="11" fill="#DDF8EF"/>
         {[0, 1, 2].map((k) => <g transform={`translate(${20 + k * 124} 56)`}><rect width="112" height="70" rx="12" fill={['#E3ECFF', '#F0EDFF', '#DDF8EF'][k]}/><rect x="14" y="16" width="44" height="8" rx="4" fill="#46536B" fill-opacity=".5"/><rect x="14" y="34" width="64" height="18" rx="6" fill={['#2556CC', '#5A3FD0', '#0F7A5A'][k]}/></g>)}
@@ -38,12 +38,12 @@ const { title, summary, chapters = [], src, id = 'video', tone = 'light' } = Ast
       </g></g>
       <!-- Presenter silhouette placeholder -->
       <g transform="translate(110 150)" opacity=".9">
-        <circle cx="70" cy="60" r="44" fill="#2B3E66"/>
-        <path d="M0 260 C 0 170, 140 170, 140 260 Z" fill="#2B3E66"/>
-        <circle cx="70" cy="60" r="44" fill="none" stroke="#61E3BA" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 6"/>
+        <circle cx="70" cy="60" r="44" fill="#C9D7F5"/>
+        <path d="M0 260 C 0 170, 140 170, 140 260 Z" fill="#C9D7F5"/>
+        <circle cx="70" cy="60" r="44" fill="none" stroke="#0F7A5A" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 6"/>
       </g>
       <!-- Timeline -->
-      <rect x="40" y="410" width="720" height="4" rx="2" fill="#fff" fill-opacity=".15"/>
+      <rect x="40" y="410" width="720" height="4" rx="2" fill="#19253A" fill-opacity=".1"/>
       <rect x="40" y="410" width="180" height="4" rx="2" fill="#61E3BA"/>
     </svg>
     <span class="absolute inset-0 grid place-items-center" aria-hidden="true">
@@ -93,9 +93,9 @@ const { title, summary, chapters = [], src, id = 'video', tone = 'light' } = Ast
   .vp-poster { box-shadow: 0 40px 80px -40px rgb(25 37 58 / 0.6); }
   .vp-poster svg { transition: transform 0.8s var(--ease-out-soft); }
   .vp-poster:hover svg { transform: scale(1.02); }
-  .vp-play { color: var(--color-ink); background: rgb(255 255 255 / 0.92); box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.5); transition: transform 0.3s var(--ease-out-soft); }
+  .vp-play { color: #fff; background: linear-gradient(135deg, var(--color-electric-ink), var(--color-violet)); box-shadow: 0 20px 40px -12px rgb(37 86 204 / 0.55); transition: transform 0.3s var(--ease-out-soft); }
   .vp-poster:hover .vp-play { transform: scale(1.08); }
-  .vp-ring { border: 2px solid rgb(255 255 255 / 0.6); animation: ping-soft 2.4s var(--ease-out-soft) infinite; }
+  .vp-ring { border: 2px solid rgb(86 138 255 / 0.55); animation: ping-soft 2.4s var(--ease-out-soft) infinite; }
   .vp-dialog { width: min(100% - 2rem, 64rem); max-width: none; padding: 0; border: 0; background: transparent; margin: auto; }
   .vp-dialog::backdrop { background: rgb(10 19 36 / 0.7); backdrop-filter: blur(6px); }
   .vp-dialog[open] { animation: fade-up 0.3s var(--ease-out-soft); }

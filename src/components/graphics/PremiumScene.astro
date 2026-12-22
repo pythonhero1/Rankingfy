@@ -26,22 +26,22 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
 ---
 <svg data-premium viewBox="0 0 520 420" class={cls} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style="font-family: var(--font-sans)">
   <defs>
-    <linearGradient id={`${id}bg`} x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B1630" /><stop offset=".6" stop-color="#11214A" /><stop offset="1" stop-color="#1B2D66" /></linearGradient>
-    <radialGradient id={`${id}ge`} cx=".88" cy=".08" r=".7"><stop stop-color="#4F7DFF" stop-opacity=".55" /><stop offset="1" stop-color="#4F7DFF" stop-opacity="0" /></radialGradient>
-    <radialGradient id={`${id}gv`} cx=".08" cy=".98" r=".65"><stop stop-color={V} stop-opacity=".42" /><stop offset="1" stop-color={V} stop-opacity="0" /></radialGradient>
-    <radialGradient id={`${id}gm`} cx=".55" cy=".6" r=".4"><stop stop-color={M} stop-opacity=".13" /><stop offset="1" stop-color={M} stop-opacity="0" /></radialGradient>
-    <pattern id={`${id}grid`} width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke={W} stroke-opacity=".045" /></pattern>
+    <linearGradient id={`${id}bg`} x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F1F5FF" /><stop offset=".55" stop-color="#F6F3FF" /><stop offset="1" stop-color="#EEFAF6" /></linearGradient>
+    <radialGradient id={`${id}ge`} cx=".88" cy=".08" r=".7"><stop stop-color="#4F7DFF" stop-opacity=".28" /><stop offset="1" stop-color="#4F7DFF" stop-opacity="0" /></radialGradient>
+    <radialGradient id={`${id}gv`} cx=".08" cy=".98" r=".65"><stop stop-color={V} stop-opacity=".22" /><stop offset="1" stop-color={V} stop-opacity="0" /></radialGradient>
+    <radialGradient id={`${id}gm`} cx=".55" cy=".6" r=".4"><stop stop-color={M} stop-opacity=".18" /><stop offset="1" stop-color={M} stop-opacity="0" /></radialGradient>
+    <pattern id={`${id}grid`} width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke={INK} stroke-opacity=".05" /></pattern>
     <linearGradient id={`${id}ln`} x1="0" x2="1"><stop stop-color={E} /><stop offset=".55" stop-color={V} /><stop offset="1" stop-color={M} /></linearGradient>
     <linearGradient id={`${id}lnv`} x1="0" y1="0" x2="0" y2="1"><stop stop-color={M} /><stop offset="1" stop-color={E} /></linearGradient>
     <linearGradient id={`${id}area`} x1="0" y1="0" x2="0" y2="1"><stop stop-color={E} stop-opacity=".42" /><stop offset="1" stop-color={E} stop-opacity="0" /></linearGradient>
     <linearGradient id={`${id}areaL`} x1="0" y1="0" x2="0" y2="1"><stop stop-color={V} stop-opacity=".22" /><stop offset="1" stop-color={V} stop-opacity="0" /></linearGradient>
     <linearGradient id={`${id}card`} x1="0" y1="0" x2="0" y2="1"><stop stop-color={W} /><stop offset="1" stop-color="#F1F5FD" /></linearGradient>
-    <linearGradient id={`${id}glass`} x1="0" y1="0" x2="0" y2="1"><stop stop-color={W} stop-opacity=".1" /><stop offset="1" stop-color={W} stop-opacity=".035" /></linearGradient>
+    <linearGradient id={`${id}glass`} x1="0" y1="0" x2="0" y2="1"><stop stop-color={W} stop-opacity=".95" /><stop offset="1" stop-color={W} stop-opacity=".8" /></linearGradient>
     <linearGradient id={`${id}btn`} x1="0" y1="0" x2="1" y2="1"><stop stop-color={E} /><stop offset="1" stop-color={V} /></linearGradient>
     <linearGradient id={`${id}mint`} x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9FF3D6" /><stop offset="1" stop-color={MI} /></linearGradient>
     <linearGradient id={`${id}sheen`} x1="0" y1="0" x2="0" y2="1"><stop stop-color={W} stop-opacity=".16" /><stop offset="1" stop-color={W} stop-opacity="0" /></linearGradient>
     <radialGradient id={`${id}orb`} cx=".32" cy=".26" r=".8"><stop stop-color={W} /><stop offset=".3" stop-color="#9FF3D6" /><stop offset=".72" stop-color={E} /><stop offset="1" stop-color="#3A2FB8" /></radialGradient>
-    <filter id={`${id}sh`} x="-30%" y="-30%" width="160%" height="190%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#030817" flood-opacity=".5" /></filter>
+    <filter id={`${id}sh`} x="-30%" y="-30%" width="160%" height="190%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#2A3F7A" flood-opacity=".2" /></filter>
     <filter id={`${id}glow`} x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
   </defs>
 
@@ -51,29 +51,29 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
   <rect width="520" height="420" fill={u('ge')} />
   <rect width="520" height="420" fill={u('gv')} />
   <rect width="520" height="420" fill={u('gm')} />
-  <rect width="520" height="40" fill={W} fill-opacity=".035" />
-  <path d="M0 40.5H520" stroke={W} stroke-opacity=".08" />
+  <rect width="520" height="40" fill={W} fill-opacity=".75" />
+  <path d="M0 40.5H520" stroke={INK} stroke-opacity=".07" />
   <circle cx="22" cy="20" r="4.5" fill="#FF7A7A" fill-opacity=".85" /><circle cx="38" cy="20" r="4.5" fill="#FFC75A" fill-opacity=".85" /><circle cx="54" cy="20" r="4.5" fill={M} fill-opacity=".85" />
-  <rect x="76" y="11" width="184" height="18" rx="9" fill={W} fill-opacity=".07" />
-  <path d="M88 17.5v-1.2a2.6 2.6 0 0 1 5.2 0v1.2M86.8 17.5h7.6v5.2h-7.6z" fill="none" stroke={MIST} stroke-width="1.1" stroke-linejoin="round" />
-  <rect x="102" y="18" width="96" height="4" rx="2" fill={W} fill-opacity=".22" />
+  <rect x="76" y="11" width="184" height="18" rx="9" fill={INK} fill-opacity="0.035" />
+  <path d="M88 17.5v-1.2a2.6 2.6 0 0 1 5.2 0v1.2M86.8 17.5h7.6v5.2h-7.6z" fill="none" stroke={SOFT} stroke-width="1.1" stroke-linejoin="round" />
+  <rect x="102" y="18" width="96" height="4" rx="2" fill={INK} fill-opacity="0.11" />
   <rect x="438" y="11" width="64" height="18" rx="9" fill={M} fill-opacity=".12" stroke={M} stroke-opacity=".3" />
   <circle class="ps-blink" cx="451" cy="20" r="3" fill={M} />
-  <text x="459" y="23.5" font-size="9.5" font-weight="600" fill={M}>Live</text>
+  <text x="459" y="23.5" font-size="9.5" font-weight="600" fill={MI}>Live</text>
 
   {variant === 'search' && (
     <g>
-      <rect x="36" y="58" width="292" height="38" rx="19" fill={u('glass')} stroke={W} stroke-opacity=".14" />
-      <circle cx="58" cy="76" r="6" fill="none" stroke={MIST} stroke-width="1.8" /><path d="m62.5 80.5 4 4" stroke={MIST} stroke-width="1.8" stroke-linecap="round" />
-      <text x="76" y="81" font-size="12.5" fill={W}>how to choose an seo partner</text>
+      <rect x="36" y="58" width="292" height="38" rx="19" fill={u('glass')} stroke={INK} stroke-opacity="0.084" />
+      <circle cx="58" cy="76" r="6" fill="none" stroke={SOFT} stroke-width="1.8" /><path d="m62.5 80.5 4 4" stroke={SOFT} stroke-width="1.8" stroke-linecap="round" />
+      <text x="76" y="81" font-size="12.5" fill={INK}>how to choose an seo partner</text>
       <rect class="ps-blink" x="251" y="69" width="1.6" height="15" fill={M} />
       {[110, 254].map((y) => (
         <g>
-          <rect x="36" y={y} width="292" height="58" rx="12" fill={W} fill-opacity=".04" stroke={W} stroke-opacity=".08" />
-          <circle cx="56" cy={y + 18} r="7" fill={W} fill-opacity=".12" />
-          <rect x="70" y={y + 15} width="70" height="5" rx="2.5" fill={W} fill-opacity=".2" />
-          <rect x="50" y={y + 31} width="196" height="7" rx="3.5" fill={W} fill-opacity=".34" />
-          <rect x="50" y={y + 44} width="236" height="5" rx="2.5" fill={W} fill-opacity=".12" />
+          <rect x="36" y={y} width="292" height="58" rx="12" fill={INK} fill-opacity="0.02" stroke={INK} stroke-opacity="0.048" />
+          <circle cx="56" cy={y + 18} r="7" fill={INK} fill-opacity="0.06" />
+          <rect x="70" y={y + 15} width="70" height="5" rx="2.5" fill={INK} fill-opacity="0.1" />
+          <rect x="50" y={y + 31} width="196" height="7" rx="3.5" fill={INK} fill-opacity="0.17" />
+          <rect x="50" y={y + 44} width="236" height="5" rx="2.5" fill={INK} fill-opacity="0.06" />
         </g>
       ))}
       <!-- Lifted result -->
@@ -91,21 +91,21 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
       <path d="M300 199.5l4-5 4 5" fill="none" stroke={MI} stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
       <text x="311" y="200" font-size="9.5" font-weight="700" fill={MI}>Up</text>
       <!-- Visibility panel -->
-      <rect x="344" y="58" width="156" height="186" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="360" y="82" font-size="10.5" font-weight="600" fill={MIST}>Visibility</text>
-      <text x="360" y="100" font-size="9" fill={W} fill-opacity=".45">last 12 months</text>
-      {[130, 160, 190, 220].map((y) => <path d={`M360 ${y}H486`} stroke={W} stroke-opacity=".06" />)}
+      <rect x="344" y="58" width="156" height="186" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="360" y="82" font-size="10.5" font-weight="600" fill={SOFT}>Visibility</text>
+      <text x="360" y="100" font-size="9" fill={SOFT}>last 12 months</text>
+      {[130, 160, 190, 220].map((y) => <path d={`M360 ${y}H486`} stroke={INK} stroke-opacity="0.036" />)}
       <path d={`${curve([[360, 218], [384, 212], [408, 200], [432, 204], [456, 170], [486, 140]])} V228 H360Z`} fill={u('area')} />
       <path class="ps-draw" d={curve([[360, 218], [384, 212], [408, 200], [432, 204], [456, 170], [486, 140]])} fill="none" stroke={u('ln')} stroke-width="3" stroke-linecap="round" filter={u('glow')} pathLength="1" />
       <circle class="ps-pulse" cx="486" cy="140" r="10" fill={M} fill-opacity=".25" />
-      <circle cx="486" cy="140" r="4.5" fill={M} stroke="#0B1630" stroke-width="2" />
+      <circle cx="486" cy="140" r="4.5" fill={M} stroke="#fff" stroke-width="2" />
       <!-- Intent clusters -->
-      <rect x="36" y="326" width="250" height="78" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="52" y="348" font-size="10.5" font-weight="600" fill={MIST}>Search intent mapped</text>
+      <rect x="36" y="326" width="250" height="78" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="52" y="348" font-size="10.5" font-weight="600" fill={SOFT}>Search intent mapped</text>
       {[['Compare', 52, 70, E], ['Service', 128, 64, M], ['Location', 198, 72, V], ['Price', 52, 54, V], ['How to', 112, 60, E], ['Near me', 178, 70, M]].map(([t, x, w, c], i) => (
         <g>
           <rect x={x as number} y={i < 3 ? 358 : 380} width={w as number} height="18" rx="9" fill={c as string} fill-opacity=".16" stroke={c as string} stroke-opacity=".45" />
-          <text x={(x as number) + (w as number) / 2} y={i < 3 ? 370.5 : 392.5} font-size="9.5" font-weight="600" fill={W} text-anchor="middle">{t}</text>
+          <text x={(x as number) + (w as number) / 2} y={i < 3 ? 370.5 : 392.5} font-size="9.5" font-weight="600" fill={INK} text-anchor="middle">{t}</text>
         </g>
       ))}
       <!-- Floating trend card -->
@@ -121,8 +121,8 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
 
   {variant === 'technical' && (
     <g>
-      <rect x="36" y="58" width="232" height="232" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="52" y="82" font-size="10.5" font-weight="600" fill={MIST}>Site architecture</text>
+      <rect x="36" y="58" width="232" height="232" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="52" y="82" font-size="10.5" font-weight="600" fill={SOFT}>Site architecture</text>
       <g fill="none" stroke={u('lnv')} stroke-width="1.6" stroke-opacity=".75">
         <path class="ps-flow" d="M152 118C152 140 80 132 80 160M152 118V160M152 118C152 140 224 132 224 160" />
         <path class="ps-flow" d="M80 178C80 200 60 200 60 222M80 178C80 200 100 200 100 222M152 178V222M224 178C224 200 204 200 204 222M224 178C224 200 244 200 244 222M152 178C152 200 128 200 128 222M152 178C152 200 176 200 176 222" />
@@ -131,8 +131,8 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
       <text x="152" y="117" font-size="10" font-weight="700" fill={W} text-anchor="middle">Home</text>
       {[['Services', 80], ['Guides', 152], ['Areas', 224]].map(([t, x]) => (
         <g>
-          <rect x={(x as number) - 30} y="160" width="60" height="20" rx="10" fill="#14254F" stroke={E} stroke-opacity=".6" />
-          <text x={x as number} y="173.5" font-size="9.5" font-weight="600" fill={W} text-anchor="middle">{t}</text>
+          <rect x={(x as number) - 30} y="160" width="60" height="20" rx="10" fill="#fff" stroke={E} stroke-opacity=".6" />
+          <text x={x as number} y="173.5" font-size="9.5" font-weight="600" fill={INK} text-anchor="middle">{t}</text>
         </g>
       ))}
       {[60, 100, 128, 152, 176, 204, 244].map((x, i) => (
@@ -142,9 +142,9 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
         </g>
       ))}
       <circle class="ps-pulse" cx="176" cy="228" r="12" fill={AMB} fill-opacity=".22" />
-      <text x="52" y="266" font-size="9.5" fill={W} fill-opacity=".55">Every page within three clicks</text>
-      <circle cx="58" cy="278" r="3" fill={M} /><text x="66" y="281" font-size="8.5" fill={MIST}>indexable</text>
-      <circle cx="124" cy="278" r="3" fill={AMB} /><text x="132" y="281" font-size="8.5" fill={MIST}>redirect to fix</text>
+      <text x="52" y="266" font-size="9.5" fill={SOFT}>Every page within three clicks</text>
+      <circle cx="58" cy="278" r="3" fill={MI} /><text x="66" y="281" font-size="8.5" fill={SOFT}>indexable</text>
+      <circle cx="124" cy="278" r="3" fill={AMB} /><text x="132" y="281" font-size="8.5" fill={SOFT}>redirect to fix</text>
       <!-- Core Web Vitals -->
       <g filter={u('sh')}><rect x="284" y="58" width="216" height="140" rx="16" fill={u('card')} /></g>
       <text x="300" y="82" font-size="10.5" font-weight="650" fill={INK}>Core Web Vitals</text>
@@ -160,31 +160,31 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
         </g>
       ))}
       <!-- Crawl log -->
-      <rect x="284" y="214" width="216" height="118" rx="16" fill="#081126" fill-opacity=".7" stroke={W} stroke-opacity=".12" />
-      <text x="300" y="236" font-size="10.5" font-weight="600" fill={MIST}>Crawl log</text>
+      <rect x="284" y="214" width="216" height="118" rx="16" fill="#F5F8FD" stroke={INK} stroke-opacity="0.072" />
+      <text x="300" y="236" font-size="10.5" font-weight="600" fill={SOFT}>Crawl log</text>
       {[['GET', '/services/', '200', M], ['GET', '/old-pricing', '301', AMB], ['GET', '/sitemap.xml', '200', M], ['GET', '/robots.txt', '200', M]].map(([m, p, s, c], i) => (
         <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">
           <text x="300" y={256 + i * 18} fill={E}>{m}</text>
-          <text x="328" y={256 + i * 18} fill={W} fill-opacity=".8">{p}</text>
+          <text x="328" y={256 + i * 18} fill={SOFT}>{p}</text>
           <rect x="450" y={246 + i * 18} width="34" height="14" rx="7" fill={c as string} fill-opacity=".16" />
-          <text x="467" y={256.5 + i * 18} fill={c as string} text-anchor="middle" font-weight="700">{s}</text>
+          <text x="467" y={256.5 + i * 18} fill={c === M ? MI : '#A86A00'} text-anchor="middle" font-weight="700">{s}</text>
         </g>
       ))}
       <!-- Crawl map -->
-      <rect x="36" y="306" width="232" height="98" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="52" y="328" font-size="10.5" font-weight="600" fill={MIST}>Crawl coverage</text>
+      <rect x="36" y="306" width="232" height="98" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="52" y="328" font-size="10.5" font-weight="600" fill={SOFT}>Crawl coverage</text>
       {Array.from({ length: 36 }, (_, i) => {
         const col = i % 12; const row = Math.floor(i / 12);
         const c = [7, 19, 30].includes(i) ? AMB : (i * 7) % 5 === 0 ? E : M;
         return <rect x={52 + col * 17.5} y={340 + row * 18} width="13" height="13" rx="3.5" fill={c} fill-opacity={c === M ? 0.55 : 0.75} />;
       })}
       <!-- Schema -->
-      <rect x="284" y="346" width="216" height="58" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="300" y="366" font-size="9.5" font-weight="600" fill={MIST}>Structured data</text>
+      <rect x="284" y="346" width="216" height="58" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="300" y="366" font-size="9.5" font-weight="600" fill={SOFT}>Structured data</text>
       {[['Organization', 300, 70], ['Service', 376, 50], ['FAQ', 432, 34]].map(([t, x, w]) => (
         <g>
           <rect x={x as number} y="376" width={w as number} height="18" rx="9" fill={V} fill-opacity=".18" stroke={V} stroke-opacity=".5" />
-          <text x={(x as number) + (w as number) / 2} y="388.5" font-size="9" font-weight="600" fill={W} text-anchor="middle">{t}</text>
+          <text x={(x as number) + (w as number) / 2} y="388.5" font-size="9" font-weight="600" fill={INK} text-anchor="middle">{t}</text>
         </g>
       ))}
     </g>
@@ -192,34 +192,34 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
 
   {variant === 'ai' && (
     <g>
-      <rect x="36" y="58" width="296" height="346" rx="18" fill={u('glass')} stroke={W} stroke-opacity=".12" />
+      <rect x="36" y="58" width="296" height="346" rx="18" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
       <rect x="96" y="76" width="220" height="34" rx="17" fill={u('btn')} />
       <text x="206" y="97" font-size="11" font-weight="550" fill={W} text-anchor="middle">What should I look for in a provider?</text>
       <g filter={u('glow')}><circle cx="62" cy="140" r="13" fill={u('orb')} /></g>
       <path d="M62 133.5l1.6 4.9 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9-4.9-1.6 4.9-1.6z" fill={W} />
-      {[[86, 134, 210], [86, 148, 226], [86, 162, 160]].map(([x, y, w]) => <rect x={x} y={y} width={w} height="6" rx="3" fill={W} fill-opacity=".34" />)}
+      {[[86, 134, 210], [86, 148, 226], [86, 162, 160]].map(([x, y, w]) => <rect x={x} y={y} width={w} height="6" rx="3" fill={INK} fill-opacity="0.17" />)}
       <rect x="252" y="160" width="18" height="11" rx="5.5" fill={E} /><text x="261" y="168.5" font-size="8" font-weight="700" fill={W} text-anchor="middle">1</text>
-      {[[86, 184, 196], [86, 198, 220], [86, 212, 120]].map(([x, y, w]) => <rect x={x} y={y} width={w} height="6" rx="3" fill={W} fill-opacity=".26" />)}
-      <rect x="212" y="210" width="18" height="11" rx="5.5" fill={M} /><text x="221" y="218.5" font-size="8" font-weight="700" fill="#0B1630" text-anchor="middle">2</text>
+      {[[86, 184, 196], [86, 198, 220], [86, 212, 120]].map(([x, y, w]) => <rect x={x} y={y} width={w} height="6" rx="3" fill={INK} fill-opacity="0.13" />)}
+      <rect x="212" y="210" width="18" height="11" rx="5.5" fill={MI} /><text x="221" y="218.5" font-size="8" font-weight="700" fill={INK} text-anchor="middle">2</text>
       <rect x="86" y="232" width="230" height="48" rx="12" fill={M} fill-opacity=".08" stroke={M} stroke-opacity=".35" />
-      <text x="100" y="251" font-size="9.5" font-weight="650" fill={M}>Key points</text>
-      <rect x="100" y="260" width="150" height="5" rx="2.5" fill={W} fill-opacity=".3" />
-      <rect x="100" y="269" width="110" height="5" rx="2.5" fill={W} fill-opacity=".2" />
-      <text x="52" y="306" font-size="10" font-weight="600" fill={MIST}>Sources</text>
+      <text x="100" y="251" font-size="9.5" font-weight="650" fill={MI}>Key points</text>
+      <rect x="100" y="260" width="150" height="5" rx="2.5" fill={INK} fill-opacity="0.15" />
+      <rect x="100" y="269" width="110" height="5" rx="2.5" fill={INK} fill-opacity="0.1" />
+      <text x="52" y="306" font-size="10" font-weight="600" fill={SOFT}>Sources</text>
       {[0, 1, 2].map((i) => (
         <g>
-          <rect x={52 + i * 92} y="316" width="84" height="40" rx="10" fill={i === 1 ? M : W} fill-opacity={i === 1 ? 0.14 : 0.05} stroke={i === 1 ? M : W} stroke-opacity={i === 1 ? 0.6 : 0.1} />
-          <circle cx={66 + i * 92} cy="330" r="5.5" fill={i === 1 ? M : W} fill-opacity={i === 1 ? 1 : 0.2} />
-          <rect x={76 + i * 92} y="327" width="48" height="5" rx="2.5" fill={W} fill-opacity=".3" />
-          <rect x={62 + i * 92} y="342" width="56" height="4" rx="2" fill={W} fill-opacity=".14" />
+          <rect x={52 + i * 92} y="316" width="84" height="40" rx="10" fill={i === 1 ? M : INK} fill-opacity={i === 1 ? 0.14 : 0.05} stroke={i === 1 ? M : INK} stroke-opacity={i === 1 ? 0.6 : 0.1} />
+          <circle cx={66 + i * 92} cy="330" r="5.5" fill={i === 1 ? M : INK} fill-opacity={i === 1 ? 1 : 0.2} />
+          <rect x={76 + i * 92} y="327" width="48" height="5" rx="2.5" fill={INK} fill-opacity="0.15" />
+          <rect x={62 + i * 92} y="342" width="56" height="4" rx="2" fill={INK} fill-opacity="0.07" />
         </g>
       ))}
-      <rect x="52" y="370" width="264" height="22" rx="11" fill={W} fill-opacity=".05" stroke={W} stroke-opacity=".1" />
-      <rect x="66" y="379" width="110" height="4" rx="2" fill={W} fill-opacity=".18" />
+      <rect x="52" y="370" width="264" height="22" rx="11" fill={INK} fill-opacity="0.025" stroke={INK} stroke-opacity="0.06" />
+      <rect x="66" y="379" width="110" height="4" rx="2" fill={INK} fill-opacity="0.09" />
       <circle cx="302" cy="381" r="7" fill={u('btn')} /><path d="M299 381h6m-2.5-2.5L305 381l-2.5 2.5" fill="none" stroke={W} stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
       <!-- Answer engines -->
-      <rect x="348" y="58" width="152" height="84" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="364" y="80" font-size="10.5" font-weight="600" fill={MIST}>Answer engines</text>
+      <rect x="348" y="58" width="152" height="84" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="364" y="80" font-size="10.5" font-weight="600" fill={SOFT}>Answer engines</text>
       {[0, 1, 2, 3].map((i) => (
         <g>
           <circle cx={376 + i * 32} cy="112" r="12" fill={[E, V, M, '#B9D0FF'][i]} fill-opacity=".18" stroke={[E, V, M, '#B9D0FF'][i]} stroke-opacity=".7" />
@@ -239,15 +239,15 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
       <text x="339" y="270" font-size="9.5" font-weight="700" fill={MI}>Cited source</text>
       <path class="ps-flow" d="M300 224C280 224 276 336 212 316" fill="none" stroke={M} stroke-width="1.5" stroke-opacity=".8" />
       <!-- Entity graph -->
-      <rect x="348" y="304" width="152" height="100" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <g stroke={W} stroke-opacity=".25">
+      <rect x="348" y="304" width="152" height="100" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <g stroke={INK} stroke-opacity="0.15">
         <path d="M424 356L374 330M424 356L474 330M424 356L374 384M424 356L474 384" />
       </g>
       <circle cx="424" cy="356" r="14" fill={u('orb')} />
       {[['Service', 374, 330], ['Topic', 474, 330], ['Place', 374, 384], ['Sources', 474, 384]].map(([t, x, y]) => (
         <g>
-          <rect x={(x as number) - 22} y={(y as number) - 8} width="44" height="16" rx="8" fill="#14254F" stroke={E} stroke-opacity=".6" />
-          <text x={x as number} y={(y as number) + 3.5} font-size="8.5" font-weight="600" fill={W} text-anchor="middle">{t}</text>
+          <rect x={(x as number) - 22} y={(y as number) - 8} width="44" height="16" rx="8" fill="#fff" stroke={E} stroke-opacity=".6" />
+          <text x={x as number} y={(y as number) + 3.5} font-size="8.5" font-weight="600" fill={INK} text-anchor="middle">{t}</text>
         </g>
       ))}
     </g>
@@ -255,22 +255,22 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
 
   {variant === 'commerce' && (
     <g>
-      <rect x="36" y="58" width="268" height="346" rx="18" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="52" y="82" font-size="10.5" font-weight="600" fill={MIST}>Collection</text>
-      <rect x="204" y="70" width="84" height="18" rx="9" fill={W} fill-opacity=".06" />
-      <rect x="216" y="77" width="44" height="4" rx="2" fill={W} fill-opacity=".25" />
-      <path d="M272 77l3 3 3-3" fill="none" stroke={MIST} stroke-width="1.3" />
+      <rect x="36" y="58" width="268" height="346" rx="18" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="52" y="82" font-size="10.5" font-weight="600" fill={SOFT}>Collection</text>
+      <rect x="204" y="70" width="84" height="18" rx="9" fill={INK} fill-opacity="0.03" />
+      <rect x="216" y="77" width="44" height="4" rx="2" fill={INK} fill-opacity="0.125" />
+      <path d="M272 77l3 3 3-3" fill="none" stroke={SOFT} stroke-width="1.3" />
       {[0, 1, 2, 3].map((i) => {
         const x = 52 + (i % 2) * 124; const y = 100 + Math.floor(i / 2) * 150;
         const hue = [[E, V], [M, E], [V, '#B9D0FF'], ['#B9D0FF', M]][i];
         return (
           <g>
-            <rect x={x} y={y} width="112" height="138" rx="14" fill={W} fill-opacity=".05" stroke={W} stroke-opacity=".1" />
+            <rect x={x} y={y} width="112" height="138" rx="14" fill={INK} fill-opacity="0.025" stroke={INK} stroke-opacity="0.06" />
             <rect x={x + 8} y={y + 8} width="96" height="78" rx="10" fill={hue[0]} fill-opacity=".16" />
-            <ellipse cx={x + 56} cy={y + 74} rx="30" ry="5" fill="#030817" fill-opacity=".35" />
+            <ellipse cx={x + 56} cy={y + 74} rx="30" ry="5" fill={INK} fill-opacity=".12" />
             <path d={`M${x + 30} ${y + 66}c4-16 16-30 30-34 6 6 10 14 16 18 8 4 12 10 10 16z`} fill={hue[1]} fill-opacity=".85" />
-            <rect x={x + 10} y={y + 98} width="70" height="6" rx="3" fill={W} fill-opacity=".34" />
-            <rect x={x + 10} y={y + 112} width="40" height="6" rx="3" fill={W} fill-opacity=".18" />
+            <rect x={x + 10} y={y + 98} width="70" height="6" rx="3" fill={INK} fill-opacity="0.17" />
+            <rect x={x + 10} y={y + 112} width="40" height="6" rx="3" fill={INK} fill-opacity="0.09" />
           </g>
         );
       })}
@@ -279,7 +279,7 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
       <rect x="170" y="170" width="112" height="88" rx="12" fill="#E3ECFF" />
       <ellipse cx="226" cy="246" rx="34" ry="5" fill={INK} fill-opacity=".12" />
       <path d="M196 238c5-18 18-34 34-38 7 7 11 16 18 20 9 5 14 11 11 18z" fill={u('btn')} />
-      <path d="M210 222c8-2 16-2 24 2" stroke={W} stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round" />
+      <path d="M210 222c8-2 16-2 24 2" stroke={INK} stroke-opacity="0.42" stroke-width="2" fill="none" stroke-linecap="round" />
       <text x="172" y="276" font-size="11.5" font-weight="650" fill={INK}>Trail runner</text>
       <rect x="172" y="285" width="60" height="5" rx="2.5" fill={INK} fill-opacity=".16" />
       <rect x="172" y="300" width="58" height="18" rx="9" fill="#DDF8EF" />
@@ -301,16 +301,16 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
       <rect x="334" y="166" width="84" height="16" rx="8" fill={V} fill-opacity=".14" />
       <text x="376" y="177.5" font-size="8.5" font-weight="700" fill="#5A3FD0" text-anchor="middle">Product schema</text>
       <!-- Feed health -->
-      <rect x="318" y="206" width="182" height="198" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="334" y="230" font-size="10.5" font-weight="600" fill={MIST}>Product feed</text>
+      <rect x="318" y="206" width="182" height="198" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="334" y="230" font-size="10.5" font-weight="600" fill={SOFT}>Product feed</text>
       {['Titles', 'Prices', 'Availability', 'Images', 'Identifiers', 'Variants'].map((t, i) => (
         <g>
           <circle cx="342" cy={252 + i * 24} r="7" fill={i === 4 ? AMB : M} fill-opacity=".18" />
           {i === 4
             ? <path d={`M342 ${248 + i * 24}v4.5m0 2.5v.1`} stroke={AMB} stroke-width="1.7" stroke-linecap="round" />
             : <path d={`M338.8 ${252 + i * 24}l2.2 2.2 4-4.4`} fill="none" stroke={M} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />}
-          <text x="356" y={255.5 + i * 24} font-size="10" fill={W} fill-opacity=".85">{t}</text>
-          <rect x="430" y={249 + i * 24} width="54" height="6" rx="3" fill={W} fill-opacity=".08" />
+          <text x="356" y={255.5 + i * 24} font-size="10" fill={SOFT}>{t}</text>
+          <rect x="430" y={249 + i * 24} width="54" height="6" rx="3" fill={INK} fill-opacity="0.04" />
           <rect x="430" y={249 + i * 24} width={i === 4 ? 30 : 54} height="6" rx="3" fill={i === 4 ? AMB : u('ln')} />
         </g>
       ))}
@@ -319,29 +319,29 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
 
   {variant === 'growth' && (
     <g>
-      <rect x="36" y="58" width="300" height="218" rx="18" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="52" y="82" font-size="10.5" font-weight="600" fill={MIST}>Organic revenue</text>
-      <text x="52" y="98" font-size="9" fill={W} fill-opacity=".45">illustrative trend</text>
+      <rect x="36" y="58" width="300" height="218" rx="18" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="52" y="82" font-size="10.5" font-weight="600" fill={SOFT}>Organic revenue</text>
+      <text x="52" y="98" font-size="9" fill={SOFT}>illustrative trend</text>
       {[['Organic', 196, E], ['Paid', 254, V]].map(([t, x, c]) => (
-        <g><circle cx={x as number} cy="80" r="3.5" fill={c as string} /><text x={(x as number) + 8} y="83.5" font-size="9" fill={MIST}>{t}</text></g>
+        <g><circle cx={x as number} cy="80" r="3.5" fill={c as string} /><text x={(x as number) + 8} y="83.5" font-size="9" fill={SOFT}>{t}</text></g>
       ))}
-      {[120, 150, 180, 210, 240].map((y) => <path d={`M52 ${y}H320`} stroke={W} stroke-opacity=".06" />)}
+      {[120, 150, 180, 210, 240].map((y) => <path d={`M52 ${y}H320`} stroke={INK} stroke-opacity="0.036" />)}
       <path d={`${curve(trend.map(([x, y]) => [x, y + 16]))}`} fill="none" stroke={V} stroke-width="2" stroke-opacity=".7" stroke-dasharray="4 5" />
       <path d={`${curve(trend)} V252 H52Z`} fill={u('area')} />
       <path class="ps-draw" d={curve(trend)} fill="none" stroke={u('ln')} stroke-width="3.2" stroke-linecap="round" filter={u('glow')} pathLength="1" />
       <circle class="ps-pulse" cx="320" cy="138" r="11" fill={M} fill-opacity=".25" />
-      <circle cx="320" cy="138" r="5" fill={M} stroke="#0B1630" stroke-width="2" />
-      {['Q1', 'Q2', 'Q3', 'Q4'].map((q, i) => <text x={64 + i * 76} y="266" font-size="8.5" fill={W} fill-opacity=".4">{q}</text>)}
+      <circle cx="320" cy="138" r="5" fill={M} stroke="#fff" stroke-width="2" />
+      {['Q1', 'Q2', 'Q3', 'Q4'].map((q, i) => <text x={64 + i * 76} y="266" font-size="8.5" fill={SOFT}>{q}</text>)}
       {[['Sessions', E], ['Enquiries', V], ['Revenue', M]].map(([t, c], i) => {
         const x = 36 + i * 102;
         return (
           <g>
-            <rect x={x} y="290" width="94" height="114" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
+            <rect x={x} y="290" width="94" height="114" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
             <circle cx={x + 22} cy="312" r="10" fill={c as string} fill-opacity=".2" />
             <path d={`M${x + 17} ${315}l4-4 3 3 4-5`} fill="none" stroke={c as string} stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-            <text x={x + 14} y="342" font-size="10" font-weight="600" fill={W}>{t}</text>
+            <text x={x + 14} y="342" font-size="10" font-weight="600" fill={INK}>{t}</text>
             <path d={`M${x + 14} 382l12-6 12 3 12-10 12 2 12-12 12-4`} fill="none" stroke={c as string} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            <rect x={x + 14} y="352" width="40" height="5" rx="2.5" fill={W} fill-opacity=".2" />
+            <rect x={x + 14} y="352" width="40" height="5" rx="2.5" fill={INK} fill-opacity="0.1" />
           </g>
         );
       })}
@@ -356,36 +356,36 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
         </g>
       ))}
       <!-- Channel donut -->
-      <rect x="350" y="290" width="150" height="114" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
+      <rect x="350" y="290" width="150" height="114" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
       <g transform="translate(398 347) rotate(-90)" fill="none" stroke-width="10">
-        <circle r="28" stroke={W} stroke-opacity=".08" />
+        <circle r="28" stroke={INK} stroke-opacity="0.048" />
         <circle r="28" stroke={E} stroke-dasharray="88 176" pathLength="176" />
         <circle r="28" stroke={V} stroke-dasharray="44 176" stroke-dashoffset="-92" pathLength="176" />
         <circle r="28" stroke={M} stroke-dasharray="32 176" stroke-dashoffset="-140" pathLength="176" />
       </g>
       {[['Organic', E], ['Paid', V], ['Referral', M]].map(([t, c], i) => (
-        <g><circle cx="440" cy={330 + i * 17} r="3.5" fill={c as string} /><text x="448" y={333.5 + i * 17} font-size="9" fill={MIST}>{t}</text></g>
+        <g><circle cx="440" cy={330 + i * 17} r="3.5" fill={c as string} /><text x="448" y={333.5 + i * 17} font-size="9" fill={SOFT}>{t}</text></g>
       ))}
     </g>
   )}
 
   {variant === 'links' && (
     <g>
-      <rect x="36" y="58" width="296" height="346" rx="18" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="52" y="82" font-size="10.5" font-weight="600" fill={MIST}>Earned links and mentions</text>
+      <rect x="36" y="58" width="296" height="346" rx="18" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="52" y="82" font-size="10.5" font-weight="600" fill={SOFT}>Earned links and mentions</text>
       {[[60, 112], [210, 104], [44, 236], [232, 230], [70, 346], [214, 350]].map(([x, y], i) => (
         <path class="ps-flow" d={`M${x + 44} ${y + 18}Q${(x + 184) / 2 + (i % 2 ? 20 : -20)} ${(y + 246) / 2} 184 246`} fill="none" stroke={u('ln')} stroke-width="1.6" stroke-opacity=".75" />
       ))}
       <circle class="ps-pulse" cx="184" cy="246" r="54" fill={E} fill-opacity=".12" />
       <circle cx="184" cy="246" r="40" fill="none" stroke={u('ln')} stroke-width="2" stroke-dasharray="3 5" />
       <g filter={u('glow')}><circle cx="184" cy="246" r="26" fill={u('orb')} /></g>
-      <text x="184" y="300" font-size="10" font-weight="650" fill={W} text-anchor="middle">your site</text>
+      <text x="184" y="300" font-size="10" font-weight="650" fill={INK} text-anchor="middle">your site</text>
       {[[60, 112], [210, 104], [44, 236], [232, 230], [70, 346], [214, 350]].map(([x, y], i) => (
         <g>
-          <rect x={x - 6} y={y} width="96" height="36" rx="10" fill="#14254F" stroke={i === 1 ? M : E} stroke-opacity={i === 1 ? 0.9 : 0.45} />
+          <rect x={x - 6} y={y} width="96" height="36" rx="10" fill="#fff" stroke={i === 1 ? M : E} stroke-opacity={i === 1 ? 0.9 : 0.45} />
           <circle cx={x + 10} cy={y + 18} r="7" fill={[E, M, V, '#B9D0FF', V, E][i]} fill-opacity=".9" />
-          <rect x={x + 22} y={y + 11} width="52" height="5" rx="2.5" fill={W} fill-opacity=".38" />
-          <rect x={x + 22} y={y + 21} width="36" height="4" rx="2" fill={W} fill-opacity=".16" />
+          <rect x={x + 22} y={y + 11} width="52" height="5" rx="2.5" fill={INK} fill-opacity="0.19" />
+          <rect x={x + 22} y={y + 21} width="36" height="4" rx="2" fill={INK} fill-opacity="0.08" />
         </g>
       ))}
       <!-- Coverage card -->
@@ -402,12 +402,12 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
         </g>
       ))}
       <!-- Relevance -->
-      <rect x="348" y="240" width="152" height="164" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="364" y="264" font-size="10.5" font-weight="600" fill={MIST}>Topical relevance</text>
+      <rect x="348" y="240" width="152" height="164" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="364" y="264" font-size="10.5" font-weight="600" fill={SOFT}>Topical relevance</text>
       {[['Sector', 112], ['Region', 86], ['Topic', 100], ['Brand', 70]].map(([t, w], i) => (
         <g>
-          <text x="364" y={290 + i * 30} font-size="9" fill={W} fill-opacity=".7">{t}</text>
-          <rect x="364" y={296 + i * 30} width="120" height="7" rx="3.5" fill={W} fill-opacity=".08" />
+          <text x="364" y={290 + i * 30} font-size="9" fill={SOFT}>{t}</text>
+          <rect x="364" y={296 + i * 30} width="120" height="7" rx="3.5" fill={INK} fill-opacity="0.04" />
           <rect class="ps-grow" x="364" y={296 + i * 30} width={w as number} height="7" rx="3.5" fill={u('ln')} />
         </g>
       ))}
@@ -416,15 +416,15 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
 
   {variant === 'local' && (
     <g>
-      <rect x="36" y="58" width="464" height="346" rx="18" fill="#0E1C3D" stroke={W} stroke-opacity=".12" />
+      <rect x="36" y="58" width="464" height="346" rx="18" fill="#EEF3FC" stroke={INK} stroke-opacity=".08" />
       <g opacity=".9">
         <path d="M36 300C120 280 170 330 250 312S400 250 500 270V316C410 300 330 350 250 358S110 330 36 346Z" fill={E} fill-opacity=".16" />
-        <rect x="64" y="96" width="80" height="54" rx="10" fill={M} fill-opacity=".1" />
-        <rect x="380" y="150" width="96" height="62" rx="10" fill={M} fill-opacity=".1" />
-        <g stroke={W} stroke-opacity=".09" stroke-width="7" stroke-linecap="round">
+        <rect x="64" y="96" width="80" height="54" rx="10" fill={M} fill-opacity=".24" />
+        <rect x="380" y="150" width="96" height="62" rx="10" fill={M} fill-opacity=".24" />
+        <g stroke="#fff" stroke-width="9" stroke-linecap="round">
           <path d="M36 196L500 168M36 262L500 236M150 58L176 404M300 58L322 404M420 58L402 404" />
         </g>
-        <g stroke={W} stroke-opacity=".05" stroke-width="2">
+        <g stroke="#fff" stroke-opacity=".85" stroke-width="3">
           <path d="M36 128L500 108M36 380L500 356M96 58L112 404M236 58L252 404M366 58L360 404M470 58L462 404" />
         </g>
       </g>
@@ -433,7 +433,7 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
       <circle cx="120" cy="330" r="6" fill={E} stroke={W} stroke-width="2" />
       {[[340, 150, V], [176, 286, E]].map(([x, y, c]) => (
         <g>
-          <path d={`M${x} ${(y as number) + 18}c-9-10-14-17-14-24a14 14 0 0 1 28 0c0 7-5 14-14 24z`} fill="#14254F" stroke={c as string} stroke-width="2" />
+          <path d={`M${x} ${(y as number) + 18}c-9-10-14-17-14-24a14 14 0 0 1 28 0c0 7-5 14-14 24z`} fill="#fff" stroke={c as string} stroke-width="2" />
           <circle cx={x as number} cy={(y as number) - 6} r="4.5" fill={c as string} />
         </g>
       ))}
@@ -460,35 +460,35 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
         </g>
       ))}
       <!-- Area chip -->
-      <rect x="356" y="74" width="128" height="58" rx="14" fill={u('glass')} stroke={W} stroke-opacity=".14" />
-      <text x="370" y="96" font-size="9.5" font-weight="600" fill={MIST}>Service area</text>
+      <rect x="356" y="74" width="128" height="58" rx="14" fill={u('glass')} stroke={INK} stroke-opacity="0.084" />
+      <text x="370" y="96" font-size="9.5" font-weight="600" fill={SOFT}>Service area</text>
       <circle cx="376" cy="114" r="4" fill={M} />
-      <rect x="386" y="111" width="80" height="6" rx="3" fill={W} fill-opacity=".3" />
+      <rect x="386" y="111" width="80" height="6" rx="3" fill={INK} fill-opacity="0.15" />
     </g>
   )}
 
   {variant === 'content' && (
     <g>
-      <rect x="36" y="58" width="262" height="346" rx="18" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <rect x="36" y="58" width="262" height="34" rx="18" fill={W} fill-opacity=".04" />
-      {[54, 72, 90, 108].map((x, i) => <rect x={x} y="70" width="12" height="10" rx="3" fill={W} fill-opacity={i === 0 ? 0.35 : 0.14} />)}
+      <rect x="36" y="58" width="262" height="346" rx="18" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <rect x="36" y="58" width="262" height="34" rx="18" fill={INK} fill-opacity="0.02" />
+      {[54, 72, 90, 108].map((x, i) => <rect x={x} y="70" width="12" height="10" rx="3" fill={INK} fill-opacity={(i === 0 ? 0.35 : 0.14) * 0.5} />)}
       <rect x="226" y="68" width="58" height="14" rx="7" fill={M} fill-opacity=".14" />
-      <text x="255" y="78" font-size="8.5" font-weight="700" fill={M} text-anchor="middle">Draft</text>
-      <rect x="54" y="108" width="196" height="12" rx="6" fill={W} fill-opacity=".75" />
-      <rect x="54" y="126" width="140" height="12" rx="6" fill={W} fill-opacity=".75" />
-      {[148, 160, 172].map((y, i) => <rect x="54" y={y} width={[226, 210, 168][i]} height="5" rx="2.5" fill={W} fill-opacity=".22" />)}
+      <text x="255" y="78" font-size="8.5" font-weight="700" fill={MI} text-anchor="middle">Draft</text>
+      <rect x="54" y="108" width="196" height="12" rx="6" fill={INK} fill-opacity="0.375" />
+      <rect x="54" y="126" width="140" height="12" rx="6" fill={INK} fill-opacity="0.375" />
+      {[148, 160, 172].map((y, i) => <rect x="54" y={y} width={[226, 210, 168][i]} height="5" rx="2.5" fill={INK} fill-opacity="0.11" />)}
       <rect x="54" y="190" width="226" height="56" rx="12" fill={M} fill-opacity=".08" stroke={M} stroke-opacity=".4" />
       <rect x="54" y="190" width="4" height="56" rx="2" fill={M} />
-      <text x="68" y="208" font-size="9.5" font-weight="700" fill={M}>Short answer</text>
-      <rect x="68" y="217" width="190" height="5" rx="2.5" fill={W} fill-opacity=".32" />
-      <rect x="68" y="228" width="150" height="5" rx="2.5" fill={W} fill-opacity=".22" />
+      <text x="68" y="208" font-size="9.5" font-weight="700" fill={MI}>Short answer</text>
+      <rect x="68" y="217" width="190" height="5" rx="2.5" fill={INK} fill-opacity="0.16" />
+      <rect x="68" y="228" width="150" height="5" rx="2.5" fill={INK} fill-opacity="0.11" />
       <rect x="54" y="262" width="120" height="8" rx="4" fill={E} />
-      {[280, 292, 304].map((y, i) => <rect x="54" y={y} width={[220, 200, 186][i]} height="5" rx="2.5" fill={W} fill-opacity=".2" />)}
+      {[280, 292, 304].map((y, i) => <rect x="54" y={y} width={[220, 200, 186][i]} height="5" rx="2.5" fill={INK} fill-opacity="0.1" />)}
       {[322, 340, 358].map((y, i) => (
-        <g><circle cx="60" cy={y + 2.5} r="3" fill={[E, V, M][i]} /><rect x="70" y={y} width={[150, 130, 160][i]} height="5" rx="2.5" fill={W} fill-opacity=".22" /></g>
+        <g><circle cx="60" cy={y + 2.5} r="3" fill={[E, V, M][i]} /><rect x="70" y={y} width={[150, 130, 160][i]} height="5" rx="2.5" fill={INK} fill-opacity="0.11" /></g>
       ))}
-      <rect x="54" y="376" width="72" height="16" rx="8" fill={W} fill-opacity=".06" stroke={W} stroke-opacity=".14" />
-      <text x="90" y="387.5" font-size="8.5" fill={MIST} text-anchor="middle">Sources</text>
+      <rect x="54" y="376" width="72" height="16" rx="8" fill={INK} fill-opacity="0.03" stroke={INK} stroke-opacity="0.084" />
+      <text x="90" y="387.5" font-size="8.5" fill={SOFT} text-anchor="middle">Sources</text>
       <!-- Topic cluster -->
       <g filter={u('sh')}><rect x="270" y="74" width="230" height="200" rx="16" fill={u('card')} /></g>
       <text x="286" y="98" font-size="10.5" font-weight="650" fill={INK}>Topic cluster</text>
@@ -505,13 +505,13 @@ const mini = [[278, 372], [308, 366], [338, 370], [368, 354], [398, 358], [428, 
         </g>
       ))}
       <!-- Answer checklist -->
-      <rect x="314" y="290" width="186" height="114" rx="16" fill={u('glass')} stroke={W} stroke-opacity=".12" />
-      <text x="330" y="314" font-size="10.5" font-weight="600" fill={MIST}>Answer-ready checks</text>
+      <rect x="314" y="290" width="186" height="114" rx="16" fill={u('glass')} stroke={INK} stroke-opacity="0.072" />
+      <text x="330" y="314" font-size="10.5" font-weight="600" fill={SOFT}>Answer-ready checks</text>
       {['Direct answer first', 'Sources cited', 'Schema added'].map((t, i) => (
         <g>
           <circle cx="338" cy={334 + i * 22} r="7" fill={M} fill-opacity=".2" />
           <path d={`M334.8 ${334 + i * 22}l2.2 2.2 4-4.4`} fill="none" stroke={M} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="352" y={337.5 + i * 22} font-size="10" fill={W} fill-opacity=".85">{t}</text>
+          <text x="352" y={337.5 + i * 22} font-size="10" fill={SOFT}>{t}</text>
         </g>
       ))}
     </g>

@@ -52,7 +52,7 @@ const { c } = Astro.props;
       <div class="col-span-4 md:col-span-8 lg:col-span-7">
         {c.visual === 'local' && <LocalPathway area="your area" />}
         {c.visual === 'search' && <LocalPathway area="London" />}
-        {c.visual === 'ai' && <div class="surface-dark rounded-3xl p-4"><CitationMonitor /></div>}
+        {c.visual === 'ai' && <CitationMonitor />}
         {c.visual === 'b2b' && <FlowGraphic type="pipeline" />}
         {c.visual === 'commerce' && (
           <div class="card p-6 sm:p-8">

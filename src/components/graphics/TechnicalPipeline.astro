@@ -10,9 +10,9 @@ const stages = [
   { n: '04', name: 'Eligibility', q: 'Can it display well in results?', checks: ['Titles and snippets', 'Structured data', 'Page experience'], drop: '' },
 ];
 ---
-<figure class="tp surface-dark rounded-3xl border border-[var(--color-line-dark)] p-5 sm:p-8 relative overflow-hidden" data-tp aria-labelledby="tp-cap">
+<figure class="tp rounded-3xl bg-white border border-[var(--color-line-light)] shadow-[0_30px_60px_-45px_rgba(25,37,58,0.5)] p-5 sm:p-8 relative overflow-hidden" data-tp aria-labelledby="tp-cap">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <figcaption id="tp-cap" class="font-semibold text-white">How a URL reaches search results</figcaption>
+    <figcaption id="tp-cap" class="font-semibold text-[var(--color-ink)]">How a URL reaches search results</figcaption>
     <button type="button" class="btn btn-ghost btn-sm" data-tp-toggle aria-pressed="false">Pause animation</button>
   </div>
   <div class="tp-track relative mt-8" aria-hidden="true">
@@ -21,15 +21,15 @@ const stages = [
   </div>
   <ol class="grid gap-4 md:grid-cols-4 mt-6 relative">
     {stages.map((s, i) => (
-      <li class="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
-        <span class="text-xs font-semibold text-[var(--color-mint)]">{s.n}</span>
-        <h3 class="text-lg text-white mt-1">{s.name}</h3>
-        <p class="text-sm text-[var(--color-mist)] mt-1">{s.q}</p>
-        <ul class="mt-3 space-y-1 text-[0.8rem] text-white/80">
-          {s.checks.map((c) => <li class="flex gap-2"><span class="text-[var(--color-mint)]" aria-hidden="true">✓</span>{c}</li>)}
+      <li class="rounded-2xl bg-[var(--color-canvas)] border border-[var(--color-line-light)] p-4">
+        <span class="text-xs font-semibold text-[var(--color-mint-ink)]">{s.n}</span>
+        <h3 class="text-lg text-[var(--color-ink)] mt-1">{s.name}</h3>
+        <p class="text-sm text-[var(--color-ink-soft)] mt-1">{s.q}</p>
+        <ul class="mt-3 space-y-1 text-[0.8rem] text-[var(--color-ink-soft)]">
+          {s.checks.map((c) => <li class="flex gap-2"><span class="text-[var(--color-mint-ink)]" aria-hidden="true">✓</span>{c}</li>)}
         </ul>
-        {s.drop && <p class="mt-3 text-[0.75rem] text-[#ffb4a8]"><span aria-hidden="true">↳ </span>Drops out if: {s.drop}</p>}
-        {i === 3 && <p class="mt-3 text-[0.75rem] text-[var(--color-mint)]">↳ Ready to compete on relevance and quality</p>}
+        {s.drop && <p class="mt-3 text-[0.75rem] text-[#B4412F]"><span aria-hidden="true">↳ </span>Drops out if: {s.drop}</p>}
+        {i === 3 && <p class="mt-3 text-[0.75rem] text-[var(--color-mint-ink)]">↳ Ready to compete on relevance and quality</p>}
       </li>
     ))}
   </ol>
