@@ -1,37 +1,16 @@
 ---
 /**
- * Instant website snapshot on /seo-audit/. A visitor's website (typed here, or handed over from an
- * audit launcher as ?website=) is checked by /api/snapshot/: on-page SEO, technical basics, marketing
+ * Instant website snapshot on /seo-audit/, shown under the audit request form. The website the visitor
+ * enters in that form (or hands over from an audit launcher elsewhere as ?website=) is checked by /api/snapshot/: on-page SEO, technical basics, marketing
  * tags (page part) and Google PageSpeed Insights for mobile and desktop (speed part: scores, Core Web
  * Vitals, screenshots). Everything is rendered with textContent; nothing from the checked site is
  * injected as HTML. Results are automated, labelled as such, and never stored unless the visitor
  * then submits the audit form (a short summary travels with the request).
  */
 ---
-<section class="relative overflow-hidden" aria-labelledby="snap-h" data-snapshot>
-  <div class="absolute inset-0 line-grid opacity-60" aria-hidden="true"></div>
-  <div class="wrap relative pt-10 pb-6 md:pt-16">
-    <div class="grid-12 gap-y-10 items-center">
-      <div class="col-span-4 md:col-span-8 lg:col-span-6">
-        <p class="eyebrow">Free SEO snapshot</p>
-        <h1 id="snap-h" class="display-l mt-5">Request an SEO audit, starting with a free snapshot</h1>
-        <p class="lede mt-5">Enter your website to see an instant automated check: a preview of your site, Google speed scores, on-page SEO, technical basics and the marketing tags it loads. Then request the full audit, which a person carries out.</p>
-        <form class="snap-launch mt-8 flex flex-col sm:flex-row gap-2 rounded-[1.5rem] sm:rounded-full bg-white p-2 border border-[var(--color-line-light)] shadow-xl shadow-[#19253a]/5" action="/seo-audit/" method="get" data-snap-form novalidate>
-          <label for="snap-url" class="visually-hidden">Your website</label>
-          <input id="snap-url" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.co.uk" required
-            class="flex-1 min-w-0 rounded-full px-5 py-3 text-base outline-none bg-transparent" />
-          <button type="submit" class="btn btn-primary" data-snap-run>Run free snapshot <span class="arrow" aria-hidden="true">→</span></button>
-        </form>
-        <p class="mt-3 text-sm text-[var(--color-ink-soft)]" data-snap-hint>Checks one page, takes up to a minute, and nothing is saved unless you send a request.</p>
-        <p class="mt-3 text-sm text-[#b42318]" role="alert" data-snap-error hidden></p>
-        <p class="mt-6 text-sm"><a href="#request" class="link font-semibold">Skip to the audit request form ↓</a></p>
-      </div>
-      <div class="hidden md:block col-span-4 md:col-span-8 lg:col-span-6 lg:pl-8" data-snap-art><slot name="art" /></div>
-    </div>
-  </div>
-
-  <div class="wrap relative pb-16" id="snapshot" data-snap-report hidden tabindex="-1">
-    <div class="snap-head flex flex-wrap items-end justify-between gap-4 border-t border-[var(--color-line-light)] pt-10">
+<section class="relative overflow-hidden" aria-label="Instant website snapshot" data-snapshot>
+  <div class="wrap relative py-14 md:py-16" id="snapshot" data-snap-report hidden tabindex="-1">
+    <div class="snap-head flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="eyebrow">Instant snapshot</p>
         <h2 class="display-m mt-4 break-all" data-snap-host>yourcompany.co.uk</h2>
@@ -39,7 +18,7 @@
       </div>
       <div class="flex flex-wrap gap-3">
         <a href="#request" class="btn btn-primary">Request the full audit <span class="arrow" aria-hidden="true">→</span></a>
-        <button type="button" class="btn btn-ghost" data-snap-again>Check another site</button>
+        <button type="button" class="btn btn-ghost" data-snap-again>Check a different site</button>
       </div>
     </div>
 
@@ -145,7 +124,6 @@
   @keyframes snap-sh { to { background-position: -200% 0; } }
   .snap-tab[aria-pressed='true'] { background: #fff; font-weight: 600; box-shadow: 0 1px 3px rgb(25 37 58 / .12); }
   [data-shot] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .snap-launch:focus-within { outline: 2px solid var(--color-electric); outline-offset: 2px; }
 </style>
 
 <script>
@@ -170,11 +148,13 @@
 
   function init(root: HTMLElement) {
     const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
-    const form = $<HTMLFormElement>('[data-snap-form]');
-    const input = $<HTMLInputElement>('#snap-url');
     const report = $('[data-snap-report]');
-    const errorEl = $('[data-snap-error]');
+    const leadForm = document.querySelector<HTMLFormElement>('form[data-lead-form][data-form-type="audit"]');
+    const input = leadForm?.querySelector<HTMLInputElement>('input[name="website"]');
+    const statusEl = document.querySelector<HTMLElement>('[data-snap-status]');
+    if (!input) return;
     let runId = 0;
+    let lastUrl = '';
     let page: Page | null = null;
     const speed: Partial<Record<'mobile' | 'desktop', Speed | { error: string }>> = {};
     let current: 'mobile' | 'desktop' = 'mobile';
@@ -185,16 +165,28 @@
       if (!v) return null;
       try { const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`); return u.hostname.includes('.') ? u.href : null; } catch { return null; }
     };
-    const fail = (msg: string) => { errorEl.textContent = msg; errorEl.hidden = false; };
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+    const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const setStatus = (lead: string, linkText: string | null) => {
+      if (!statusEl) return;
+      statusEl.hidden = false;
+      const parts: Node[] = [document.createTextNode(lead)];
+      if (linkText) { const a = el('a', 'link font-semibold', linkText) as HTMLAnchorElement; a.href = '#snapshot'; parts.push(document.createTextNode(' '), a); }
+      statusEl.querySelector('[data-snap-status-text]')!.replaceChildren(...parts);
+    };
+    // Start the snapshot as soon as the visitor has entered a usable website: when they leave the field
+    // or continue to step two, not on every keystroke. The same address is never checked twice in a row.
+    const maybeRun = () => {
       const url = normalise(input.value);
-      if (!url) { fail('Enter your website address, such as yourcompany.co.uk.'); input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
-      input.removeAttribute('aria-invalid');
-      run(url, true);
+      if (!url || url === lastUrl) return;
+      run(url);
+    };
+    input.addEventListener('change', maybeRun);
+    leadForm!.querySelector('[data-next]')?.addEventListener('click', maybeRun);
+    $('[data-snap-again]').addEventListener('click', () => {
+      input.value = '';
+      input.scrollIntoView({ block: 'center', behavior: reduce() ? 'auto' : 'smooth' });
+      input.focus({ preventScroll: true });
     });
-    $('[data-snap-again]').addEventListener('click', () => { input.value = ''; input.focus(); input.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
     root.querySelectorAll<HTMLButtonElement>('.snap-tab').forEach((b) => b.addEventListener('click', () => {
       current = b.dataset.strategy as 'mobile' | 'desktop';
       root.querySelectorAll<HTMLButtonElement>('.snap-tab').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -202,14 +194,10 @@
     }));
 
     // Hand-off from audit launchers elsewhere on the site (?website=), via the URL or the audit form's event.
-    let started = false;
     const handOff = (v: string | null | undefined) => {
-      if (started || !v) return;
-      const url = normalise(v);
-      if (!url) return;
-      started = true;
-      input.value = v;
-      run(url, true);
+      if (!v || lastUrl) return;
+      if (!input.value) input.value = v.slice(0, 200);
+      maybeRun();
     };
     handOff(new URL(location.href).searchParams.get('website') ?? document.documentElement.dataset.handedWebsite);
     document.addEventListener('rf:website', (e) => handOff((e as CustomEvent<string>).detail));
@@ -223,10 +211,9 @@
       return body.data;
     }
 
-    function run(url: string, scroll: boolean) {
+    function run(url: string) {
       const id = ++runId;
-      started = true;
-      errorEl.hidden = true;
+      lastUrl = url;
       page = null; delete speed.mobile; delete speed.desktop;
       const host = new URL(url).hostname.replace(/^www\./, '');
       report.hidden = false;
@@ -234,11 +221,7 @@
       $('[data-snap-meta]').textContent = 'Checking the page…';
       $('[data-preview-url]').textContent = url;
       resetUi();
-      // Keep the audit form in step with the site being checked.
-      document.querySelectorAll<HTMLInputElement>('form[data-lead-form] input[name="website"]').forEach((i) => { i.value = input.value.trim().slice(0, 200); });
-      const btn = $<HTMLButtonElement>('[data-snap-run]');
-      btn.disabled = true;
-      if (scroll) setTimeout(() => { report.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); report.focus({ preventScroll: true }); }, 150);
+      setStatus(`Running a free snapshot of ${host}.`, 'See the results below ↓');
       track('snapshot_start');
 
       const pagePromise = get(url, 'page').then((d: Page) => {
@@ -260,7 +243,7 @@
       }));
       Promise.allSettled([pagePromise, ...speedPromises]).then(() => {
         if (id !== runId) return;
-        btn.disabled = false;
+        setStatus(page ? `Your free snapshot of ${host} is ready.` : `We couldn’t check ${host}. You can still send your request.`, page ? 'See the results below ↓' : null);
         track('snapshot_done', { page_ok: !!page, speed_ok: !!(speed.mobile && 'scores' in speed.mobile) });
       });
     }

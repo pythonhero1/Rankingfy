@@ -36,6 +36,8 @@ test('audit page runs a handed-over snapshot and sends its summary with the requ
   const report = page.locator('[data-snap-report]');
   await expect(report).toBeVisible();
   await expect(page).toHaveURL(/\/seo-audit\/$/); // website removed from the address bar
+  await expect(page.locator('h1')).toHaveText('Request an SEO audit');
+  await expect(page.locator('[data-snap-status]')).toContainText('good.snapshot-fixture.dev');
   await expect(report.getByRole('heading', { name: 'good.snapshot-fixture.dev' })).toBeVisible();
   await expect(report.locator('[data-snap-meta]')).toContainText('Built with Shopify');
   await expect(report.locator('[data-score="performance"] text')).toHaveText('62');
@@ -68,14 +70,20 @@ test('audit page runs a handed-over snapshot and sends its summary with the requ
   expect(rec.snapshot.tags).toContain('ga4');
 });
 
-test('typing a website on the audit page runs the snapshot; bad input is explained', async ({ page }) => {
+test('without a handed-over website, the snapshot starts once the visitor enters one in the form', async ({ page }) => {
   await page.goto('/seo-audit/');
+  const form = page.locator('#audit-form');
   await expect(page.locator('[data-snap-report]')).toBeHidden();
-  await page.getByLabel('Your website').fill('not a website');
-  await page.getByRole('button', { name: /Run free snapshot/ }).click();
-  await expect(page.locator('[data-snap-error]')).toHaveText(/Enter your website address/);
-  await page.getByLabel('Your website').fill('bare.snapshot-fixture.dev');
-  await page.getByRole('button', { name: /Run free snapshot/ }).click();
+  await expect(page.locator('[data-snap-status]')).toBeHidden();
+  await form.getByLabel('Website', { exact: true }).fill('not a website');
+  await form.getByLabel('Website', { exact: true }).press('Tab');
+  await expect(page.locator('[data-snap-report]')).toBeHidden();
+  await form.getByLabel('Website', { exact: true }).fill('bare.snapshot-fixture.dev');
+  await form.getByLabel('Main goal').focus(); // leaving the field starts the check, before any submit
+  await expect(page.locator('[data-snap-report]')).toBeVisible();
+  await expect(page.locator('[data-snap-status]')).toContainText('bare.snapshot-fixture.dev');
   await expect(page.locator('[data-checks="technical"]')).toContainText('Mobile viewport');
   await expect(page.locator('[data-snap-consent]')).toContainText('didn’t detect a known cookie consent tool');
+  await expect(page.locator('[data-snap-status]')).toContainText('is ready');
+  await expect(page).toHaveURL(/\/seo-audit\/$/);
 });
