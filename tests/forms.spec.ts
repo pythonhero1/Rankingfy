@@ -226,3 +226,26 @@ test.describe('no JavaScript submission', () => {
     expect(leads().find((l) => l.fields.email === email)?.formType).toBe('newsletter');
   });
 });
+
+test('city page: service-area map and on-page audit form record the city as the source', async ({ page }) => {
+  await page.goto('/locations/manchester/');
+  const map = page.locator('figure.service-map');
+  await expect(map.getByRole('img', { name: /area Rankingfy serves around Manchester/ })).toBeVisible();
+  await expect(map).toContainText('Manchester city centre (not an office)');
+  await page.getByRole('link', { name: 'Request a Manchester SEO review' }).click();
+  await expect(page).toHaveURL(/#audit-form$/);
+  const form = page.locator('#audit-form');
+  await expect(form.getByLabel('Main goal')).toHaveValue('local');
+  await form.getByLabel('Website').fill('example-salford.co.uk');
+  await form.getByRole('button', { name: /Continue to contact details/ }).click();
+  await expect(form.getByLabel('Main market')).toHaveValue('uk-region');
+  const email = uniq();
+  await form.getByLabel('Your name').fill('Test Person');
+  await form.getByLabel('Work email').fill(email);
+  await form.getByLabel(/Rankingfy may contact me/).check();
+  await page.waitForTimeout(1600); // minimum fill time used by bot protection
+  await form.getByRole('button', { name: 'Send my request' }).click();
+  await page.waitForURL(/thank-you/);
+  const rec = leads().find((l) => l.fields.email === email);
+  expect(rec?.source).toBe('city:manchester');
+});

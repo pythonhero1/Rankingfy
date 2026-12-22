@@ -186,3 +186,9 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 - **Navigation:** Locations menu lists the 12 cities; Industries menu adds the three sectors; footer links Manchester and Birmingham; the homepage links every city.
 - **Status:** SEO Done 88/88; AEO Done 83, N/A 5 (form pages and listing hubs); GEO Done 70, N/A 18 (hubs, company, form and tool pages). Checks after the change: astro check 0 errors, verify-build passed (95 pages, 8,093 internal links), Playwright 31/31, a11y and overflow scans clean on 95 routes.
 - **Still needed to rank:** production deployment on the real domain (separate approval), Search Console and Bing verification, a verified Business Profile for "near me" and Maps queries, and approved case studies.
+
+## City pages: service-area map and on-page audit form (2026-12-22)
+
+- Each of the 12 `/locations/<city>/` pages now has an "Area we cover" section with a schematic map (`src/components/graphics/ServiceAreaMap.astro`, inline SVG, with no Google embed, third-party requests or cookies). Town positions come from `src/data/city-areas.ts`, and the build fails if a city has no entry there. The city is marked as the "city centre (not an office)" and never with a pin, because Rankingfy has no office in these cities. Swap in a real map only for a city where a verified office and Business Profile exist.
+- The closing CTA band is replaced by the audit form on the page (`#audit-form`). The goal defaults to local and the market to a UK region. Leads are recorded with source `city:<id>`. The hero and map buttons scroll to the form. Live delivery still needs the LEADS KV or webhook.
+- Tested: astro check 0 errors; verify-build passed; Playwright 32/32, including a new Manchester map and form submission test; a11y and overflow scans clean on 95 routes; seo:keywords unchanged (SEO 88, AEO 83, GEO 70).
