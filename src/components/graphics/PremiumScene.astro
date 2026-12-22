@@ -4,7 +4,7 @@
  * One composition per page type. Every label is generic and illustrative: no figures, names, ratings or
  * platform logos. Purely decorative (aria-hidden).
  */
-export type SceneVariant = 'search' | 'technical' | 'ai' | 'commerce' | 'growth' | 'links' | 'local' | 'content';
+import type { SceneVariant } from '@/lib/scene';
 interface Props { variant: SceneVariant; class?: string }
 const { variant, class: cls = '' } = Astro.props;
 const id = `ps${crypto.randomUUID().slice(0, 8)}`;

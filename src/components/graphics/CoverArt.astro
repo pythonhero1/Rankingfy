@@ -6,7 +6,7 @@ import Dial from '@/components/graphics/Dial.astro';
  * Purely decorative (aria-hidden).
  */
 interface Props { seed: string; variant?: 'orbit' | 'waves' | 'blocks' | 'rings' | 'peaks' | 'scan'; class?: string; dark?: boolean }
-const { seed, class: cls = '', dark = true } = Astro.props;
+const { seed, class: cls = '', dark = false } = Astro.props;
 
 let h = 2166136261;
 for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }

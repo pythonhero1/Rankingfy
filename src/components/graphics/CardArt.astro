@@ -1,0 +1,277 @@
+---
+/**
+ * Light card illustration: a soft pastel canvas with one white interface card that shows what the linked
+ * page is about, plus a small floating detail. The type comes from the link's path; the accent colours
+ * vary by seed so neighbouring cards of the same type still differ. Labels are generic and illustrative.
+ * Key content stays inside the central 260px so square and wide crops both work. Decorative (aria-hidden).
+ */
+import { sceneFor, type SceneVariant } from '@/lib/scene';
+interface Props { path: string; seed?: string; variant?: SceneVariant; class?: string; wide?: boolean }
+const { path, seed = path, class: cls = '', wide = false } = Astro.props;
+const variant = Astro.props.variant ?? sceneFor(path);
+
+let h = 2166136261;
+for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+h >>>= 0;
+const PAL = [
+  { a: '#2556CC', b: '#8A7BFF', soft: '#E3ECFF', blob: '#568AFF' },
+  { a: '#5A3FD0', b: '#568AFF', soft: '#ECE8FF', blob: '#8A7BFF' },
+  { a: '#0F7A5A', b: '#568AFF', soft: '#DDF8EF', blob: '#61E3BA' },
+  { a: '#2556CC', b: '#61E3BA', soft: '#E3F3FF', blob: '#61E3BA' },
+];
+const p = PAL[h % PAL.length];
+const flip = (h >>> 4) % 2 === 1;
+const id = `cd${crypto.randomUUID().slice(0, 8)}`;
+const u = (n: string) => `url(#${id}${n})`;
+const INK = '#19253A';
+const SOFT = '#6B7891';
+const MI = '#0F7A5A';
+const MS = '#DDF8EF';
+const LINE = '#E4EAF5';
+const curve = (pts: number[][]) => pts.map(([x, y], i) => i ? `C${x - (x - pts[i - 1][0]) / 2} ${pts[i - 1][1]} ${x - (x - pts[i - 1][0]) / 2} ${y} ${x} ${y}` : `M${x} ${y}`).join(' ');
+const chart = [[16, 132], [44, 124], [72, 128], [100, 108], [128, 112], [156, 88], [194, 70]];
+---
+<svg data-card-art viewBox="0 0 400 260" class={cls} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style="font-family: var(--font-sans)">
+  <defs>
+    <linearGradient id={`${id}bg`} x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F1F5FF" /><stop offset=".55" stop-color="#F6F3FF" /><stop offset="1" stop-color="#EEFAF6" /></linearGradient>
+    <radialGradient id={`${id}b1`} cx={flip ? '.18' : '.84'} cy=".12" r=".55"><stop stop-color={p.blob} stop-opacity=".32" /><stop offset="1" stop-color={p.blob} stop-opacity="0" /></radialGradient>
+    <radialGradient id={`${id}b2`} cx={flip ? '.86' : '.14'} cy=".95" r=".5"><stop stop-color="#8A7BFF" stop-opacity=".22" /><stop offset="1" stop-color="#8A7BFF" stop-opacity="0" /></radialGradient>
+    <pattern id={`${id}grid`} width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke={INK} stroke-opacity=".05" /></pattern>
+    <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="1"><stop stop-color={p.a} /><stop offset="1" stop-color={p.b} /></linearGradient>
+    <linearGradient id={`${id}gx`} x1="0" x2="1"><stop stop-color={p.a} /><stop offset="1" stop-color={p.b} /></linearGradient>
+    <linearGradient id={`${id}area`} x1="0" y1="0" x2="0" y2="1"><stop stop-color={p.b} stop-opacity=".3" /><stop offset="1" stop-color={p.b} stop-opacity="0" /></linearGradient>
+    <linearGradient id={`${id}mint`} x1="0" y1="0" x2="1" y2="1"><stop stop-color="#61E3BA" /><stop offset="1" stop-color={MI} /></linearGradient>
+    <radialGradient id={`${id}orb`} cx=".32" cy=".26" r=".8"><stop stop-color="#fff" /><stop offset=".3" stop-color="#9FF3D6" /><stop offset=".72" stop-color={p.b} /><stop offset="1" stop-color={p.a} /></radialGradient>
+    <filter id={`${id}sh`} x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#2A3F7A" flood-opacity=".2" /></filter>
+    <filter id={`${id}sh2`} x="-30%" y="-30%" width="160%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#2A3F7A" flood-opacity=".22" /></filter>
+  </defs>
+  <rect width="400" height="260" fill={u('bg')} />
+  <rect width="400" height="260" fill={u('grid')} />
+  <rect width="400" height="260" fill={u('b1')} />
+  <rect width="400" height="260" fill={u('b2')} />
+  <circle cx={flip ? 330 : 70} cy="60" r="34" fill="none" stroke={p.a} stroke-opacity=".12" stroke-dasharray="2 6" />
+  <circle cx={flip ? 80 : 322} cy="214" r="5" fill={p.b} fill-opacity=".5" />
+  <circle cx={flip ? 300 : 96} cy="226" r="3" fill="#61E3BA" />
+
+  <g transform={wide ? 'translate(200 130) scale(.78) translate(-200 -130)' : undefined}>
+  <!-- Main card -->
+  <g filter={u('sh')}><rect x="95" y="36" width="210" height="188" rx="16" fill="#fff" /></g>
+  <g transform="translate(95 36)">
+    {variant === 'search' && (
+      <g>
+        <rect x="12" y="12" width="186" height="26" rx="13" fill="#F3F6FC" />
+        <circle cx="27" cy="24.5" r="4.5" fill="none" stroke={p.a} stroke-width="1.6" /><path d="m30.5 28 3 3" stroke={p.a} stroke-width="1.6" stroke-linecap="round" />
+        <rect x="40" y="22.5" width="96" height="4" rx="2" fill={INK} fill-opacity=".25" />
+        {[50, 136].map((y) => (
+          <g>
+            <circle cx="22" cy={y + 9} r="5" fill={LINE} />
+            <rect x="32" y={y + 7} width="50" height="4" rx="2" fill={INK} fill-opacity=".14" />
+            <rect x="16" y={y + 20} width="150" height="5" rx="2.5" fill={INK} fill-opacity=".2" />
+            <rect x="16" y={y + 30} width="176" height="4" rx="2" fill={INK} fill-opacity=".09" />
+          </g>
+        ))}
+        <rect x="8" y="88" width="194" height="42" rx="11" fill="#F2FBF8" stroke="#61E3BA" stroke-width="1.4" />
+        <circle cx="22" cy="100" r="5.5" fill={u('g')} />
+        <text x="32" y="103" font-size="8.5" fill={SOFT}>yourcompany.co.uk</text>
+        <text x="16" y="121" font-size="11" font-weight="650" fill={p.a}>Your page, top of the list</text>
+        <rect x="164" y="94" width="30" height="14" rx="7" fill={MS} /><path d="M173 104l4-4.5 4 4.5" fill="none" stroke={MI} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    )}
+    {variant === 'technical' && (
+      <g>
+        <text x="14" y="24" font-size="10" font-weight="650" fill={INK}>Core Web Vitals</text>
+        <rect x="150" y="13" width="46" height="15" rx="7.5" fill={MS} /><text x="173" y="23.5" font-size="8" font-weight="700" fill={MI} text-anchor="middle">passing</text>
+        {[['LCP', 42, .8], ['INP', 105, .88], ['CLS', 168, .94]].map(([t, cx, f]) => (
+          <g>
+            <path d={`M${(cx as number) - 22} 76a22 22 0 0 1 44 0`} fill="none" stroke="#EEF2FA" stroke-width="7" stroke-linecap="round" />
+            <path d={`M${(cx as number) - 22} 76a22 22 0 0 1 44 0`} fill="none" stroke={u('mint')} stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray={`${f} 1`} />
+            <text x={cx as number} y="94" font-size="9" font-weight="650" fill={INK} text-anchor="middle">{t}</text>
+          </g>
+        ))}
+        <path d="M14 108H196" stroke={LINE} />
+        {[['/services', '200', true], ['/old-url', '301', false], ['/sitemap', '200', true]].map(([path, code, ok], i) => (
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">
+            <text x="66" y={130 + i * 20} fill={p.a}>GET</text>
+            <text x="90" y={130 + i * 20} fill={INK} fill-opacity=".75">{path}</text>
+            <rect x="160" y={120 + i * 20} width="34" height="14" rx="7" fill={ok ? MS : '#FFF2DB'} />
+            <text x="177" y={130.5 + i * 20} fill={ok ? MI : '#A86A00'} font-weight="700" text-anchor="middle">{code}</text>
+          </g>
+        ))}
+      </g>
+    )}
+    {variant === 'ai' && (
+      <g>
+        <rect x="56" y="12" width="142" height="26" rx="13" fill={u('g')} />
+        <rect x="70" y="23" width="96" height="4" rx="2" fill="#fff" fill-opacity=".8" />
+        <circle cx="24" cy="58" r="10" fill={u('orb')} />
+        <path d="M24 52.5l1.3 4 4 1.3-4 1.3-1.3 4-1.3-4-4-1.3 4-1.3z" fill="#fff" />
+        {[[42, 52, 140], [42, 64, 150], [42, 76, 100]].map(([x, y, w]) => <rect x={x} y={y} width={w} height="5" rx="2.5" fill={INK} fill-opacity=".18" />)}
+        <rect x="146" y="74" width="16" height="10" rx="5" fill={p.a} /><text x="154" y="81.5" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+        {[[42, 92, 132], [42, 104, 90]].map(([x, y, w]) => <rect x={x} y={y} width={w} height="5" rx="2.5" fill={INK} fill-opacity=".13" />)}
+        <rect x="136" y="102" width="16" height="10" rx="5" fill="#61E3BA" /><text x="144" y="109.5" font-size="7.5" font-weight="700" fill={INK} text-anchor="middle">2</text>
+        <text x="14" y="138" font-size="8.5" font-weight="650" fill={SOFT}>Sources</text>
+        {[0, 1, 2].map((i) => (
+          <g>
+            <rect x={14 + i * 62} y="146" width="56" height="28" rx="8" fill={i === 1 ? MS : '#F3F6FC'} stroke={i === 1 ? '#61E3BA' : 'none'} />
+            <circle cx={25 + i * 62} cy="160" r="4.5" fill={i === 1 ? MI : '#C9D7F5'} />
+            <rect x={33 + i * 62} y="158" width="30" height="4" rx="2" fill={INK} fill-opacity=".2" />
+          </g>
+        ))}
+      </g>
+    )}
+    {variant === 'commerce' && (
+      <g>
+        <rect x="12" y="12" width="186" height="98" rx="12" fill={p.soft} />
+        <ellipse cx="105" cy="96" rx="44" ry="6" fill={INK} fill-opacity=".1" />
+        <path d="M66 88c6-22 22-40 42-46 8 8 13 18 22 23 11 6 17 13 13 23z" fill={u('g')} />
+        <path d="M84 70c10-3 20-3 30 2" stroke="#fff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round" />
+        <rect x="150" y="20" width="40" height="15" rx="7.5" fill="#fff" /><text x="170" y="30.5" font-size="8" font-weight="700" fill={p.a} text-anchor="middle">New</text>
+        <text x="14" y="130" font-size="11.5" font-weight="650" fill={INK}>Trail runner</text>
+        <rect x="14" y="139" width="70" height="5" rx="2.5" fill={INK} fill-opacity=".14" />
+        <rect x="14" y="154" width="56" height="16" rx="8" fill={MS} />
+        <circle cx="23" cy="162" r="2.6" fill={MI} /><text x="29" y="165" font-size="8" font-weight="700" fill={MI}>In stock</text>
+        <circle cx="184" cy="160" r="11" fill={u('g')} /><path d="M179.5 160h9M184 155.5v9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" />
+      </g>
+    )}
+    {variant === 'growth' && (
+      <g>
+        <text x="14" y="24" font-size="10" font-weight="650" fill={INK}>Organic revenue</text>
+        <rect x="150" y="13" width="46" height="15" rx="7.5" fill={MS} /><text x="173" y="23.5" font-size="8" font-weight="700" fill={MI} text-anchor="middle">rising</text>
+        {[50, 80, 110, 140].map((y) => <path d={`M14 ${y}H196`} stroke={LINE} />)}
+        <path d={`${curve(chart)} V142 H16Z`} fill={u('area')} />
+        <path d={curve(chart)} fill="none" stroke={u('gx')} stroke-width="3" stroke-linecap="round" />
+        {chart.filter((_, i) => i % 2 === 1).map(([x, y]) => <circle cx={x} cy={y} r="3" fill="#fff" stroke={p.a} stroke-width="1.8" />)}
+        <circle cx="194" cy="70" r="9" fill="#61E3BA" fill-opacity=".3" /><circle cx="194" cy="70" r="4" fill={MI} stroke="#fff" stroke-width="1.5" />
+        {[0, 1].map((i) => (
+          <g>
+            <rect x={78 + i * 62} y="152" width="56" height="24" rx="8" fill="#F3F6FC" />
+            <rect x={86 + i * 62} y="160" width="20" height="4" rx="2" fill={INK} fill-opacity=".22" />
+            <path d={`M${112 + i * 62} 170l4-5 4 3 6-7`} fill="none" stroke={[p.a, MI][i]} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        ))}
+      </g>
+    )}
+    {variant === 'links' && (
+      <g>
+        {[[34, 34], [176, 34], [26, 150], [184, 150], [105, 168]].map(([x, y]) => (
+          <path d={`M${x} ${y}Q${(x + 105) / 2} ${(y + 92) / 2 + 10} 105 92`} fill="none" stroke={u('gx')} stroke-width="1.5" stroke-opacity=".7" />
+        ))}
+        <circle cx="105" cy="92" r="34" fill="none" stroke={p.a} stroke-opacity=".25" stroke-dasharray="3 5" />
+        <circle cx="105" cy="92" r="20" fill={u('orb')} />
+        <text x="105" y="128" font-size="8.5" font-weight="650" fill={INK} text-anchor="middle">your site</text>
+        {[[34, 34], [176, 34], [26, 150], [184, 150], [105, 168]].map(([x, y], i) => (
+          <g>
+            <rect x={x - 22} y={y - 10} width="44" height="20" rx="10" fill={i === 1 ? MS : '#F3F6FC'} stroke={i === 1 ? '#61E3BA' : LINE} />
+            <circle cx={x - 11} cy={y} r="4" fill={[p.a, MI, p.b, '#9DB4E8', p.b][i]} />
+            <rect x={x - 4} y={y - 2} width="20" height="4" rx="2" fill={INK} fill-opacity=".22" />
+          </g>
+        ))}
+      </g>
+    )}
+    {variant === 'local' && (
+      <g>
+        <clipPath id={`${id}map`}><rect width="210" height="188" rx="16" /></clipPath>
+        <g clip-path={u('map')}>
+          <rect width="210" height="188" fill="#EEF3FC" />
+          <path d="M0 132C50 118 90 150 130 138S190 110 210 116V140C180 136 150 162 120 166S40 150 0 160Z" fill="#CFE0FF" />
+          <rect x="18" y="20" width="46" height="34" rx="8" fill="#D7F5EA" />
+          <rect x="150" y="62" width="44" height="34" rx="8" fill="#D7F5EA" />
+          <g stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M0 76L210 64M0 112L210 100M70 0L82 188M146 0L138 188" /></g>
+        </g>
+        <circle cx="108" cy="78" r="36" fill="#61E3BA" fill-opacity=".14" stroke={MI} stroke-opacity=".45" stroke-dasharray="3 5" />
+        <path d="M108 90c-10-11-16-19-16-27a16 16 0 0 1 32 0c0 8-6 16-16 27z" fill={u('g')} stroke="#fff" stroke-width="2" />
+        <circle cx="108" cy="63" r="5.5" fill="#fff" />
+        <path d="M44 148l-6-8a7 7 0 1 1 12 0z" fill="#fff" stroke={p.b} stroke-width="1.6" />
+        <path d="M170 132l-6-8a7 7 0 1 1 12 0z" fill="#fff" stroke={p.b} stroke-width="1.6" />
+      </g>
+    )}
+    {variant === 'content' && (
+      <g>
+        <rect x="14" y="16" width="140" height="9" rx="4.5" fill={INK} fill-opacity=".75" />
+        <rect x="14" y="30" width="96" height="9" rx="4.5" fill={INK} fill-opacity=".75" />
+        {[48, 58].map((y, i) => <rect x="14" y={y} width={[176, 150][i]} height="4" rx="2" fill={INK} fill-opacity=".14" />)}
+        <rect x="14" y="72" width="182" height="40" rx="10" fill="#F2FBF8" stroke="#61E3BA" />
+        <rect x="14" y="72" width="4" height="40" rx="2" fill={MI} />
+        <text x="26" y="87" font-size="8.5" font-weight="700" fill={MI}>Short answer</text>
+        <rect x="26" y="94" width="150" height="4" rx="2" fill={INK} fill-opacity=".22" />
+        <rect x="26" y="102" width="110" height="4" rx="2" fill={INK} fill-opacity=".14" />
+        <rect x="14" y="124" width="86" height="7" rx="3.5" fill={p.a} />
+        {[140, 152, 164].map((y, i) => (
+          <g><circle cx="18" cy={y + 2} r="2.6" fill={[p.a, p.b, MI][i]} /><rect x="26" y={y} width={[130, 110, 140][i]} height="4" rx="2" fill={INK} fill-opacity=".14" /></g>
+        ))}
+      </g>
+    )}
+  </g>
+
+  <!-- Floating detail -->
+  {variant === 'search' && (
+    <g>
+      <g filter={u('sh2')}><rect x="234" y="20" width="96" height="42" rx="12" fill="#fff" /></g>
+      <path d="M 246 50 Q 254 44 262 47 T 278 40 T 292 36 T 306 28" fill="none" stroke={u('gx')} stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="318" cy="30" r="6" fill={MS} /><path d="M 315 31.5 l 3 -3.5 3 3.5" fill="none" stroke={MI} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  )}
+  {variant === 'technical' && (
+    <g>
+      <g filter={u('sh2')}><rect x="68" y="160" width="80" height="50" rx="12" fill="#fff" /></g>
+      <path d="M 108 174 V 182 M 108 182 H 86 V 192 M 108 182 V 192 M 108 182 H 130 V 192" fill="none" stroke={p.b} stroke-width="1.5" />
+      <rect x="96" y="168" width="24" height="9" rx="4.5" fill={u('g')} />
+      {[86, 108, 130].map((x, i) => <circle cx={x} cy="196" r="4.5" fill={i === 2 ? '#FFC75A' : '#61E3BA'} />)}
+    </g>
+  )}
+  {variant === 'ai' && (
+    <g>
+      <g filter={u('sh2')}><rect x="220" y="130" width="112" height="48" rx="12" fill="#fff" stroke="#61E3BA" stroke-width="1.2" /></g>
+      <circle cx="236" cy="146" r="6" fill={u('g')} />
+      <rect x="248" y="143" width="52" height="5" rx="2.5" fill={INK} fill-opacity=".22" />
+      <rect x="230" y="158" width="70" height="13" rx="6.5" fill={MS} />
+      <text x="265" y="167.5" font-size="7.5" font-weight="700" fill={MI} text-anchor="middle">Cited source</text>
+    </g>
+  )}
+  {variant === 'commerce' && (
+    <g>
+      <g filter={u('sh2')}><rect x="226" y="26" width="104" height="44" rx="12" fill="#fff" /></g>
+      <rect x="236" y="36" width="24" height="24" rx="7" fill="#ECE8FF" />
+      <path d="M 242 44 h 12 M 242 48 h 12 M 242 52 h 7" stroke="#5A3FD0" stroke-width="1.5" stroke-linecap="round" />
+      <text x="266" y="45" font-size="8" font-weight="700" fill={INK}>Product</text>
+      <text x="266" y="56" font-size="8" fill={SOFT}>schema</text>
+      <circle cx="318" cy="40" r="5" fill="#61E3BA" /><path d="M 315.8 40 l 1.5 1.5 2.7 -3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" />
+    </g>
+  )}
+  {variant === 'growth' && (
+    <g>
+      <g filter={u('sh2')}><rect x="70" y="168" width="96" height="48" rx="12" fill="#fff" /></g>
+      {[84, 66, 46].map((w, i) => <rect x="80" y={178 + i * 11} width={w} height="7" rx="3.5" fill={i === 2 ? u('mint') : u('gx')} fill-opacity={1 - i * 0.15} />)}
+    </g>
+  )}
+  {variant === 'links' && (
+    <g>
+      <g filter={u('sh2')}><rect x="234" y="164" width="96" height="40" rx="12" fill="#fff" /></g>
+      <circle cx="250" cy="184" r="8" fill={MS} /><path d="M 246.5 184 l 2.5 2.5 4.5 -5" fill="none" stroke={MI} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="264" y="182" font-size="8" font-weight="700" fill={INK}>Earned</text>
+      <text x="264" y="193" font-size="8" fill={SOFT}>coverage</text>
+    </g>
+  )}
+  {variant === 'local' && (
+    <g>
+      <g filter={u('sh2')}><rect x="214" y="128" width="116" height="80" rx="12" fill="#fff" /></g>
+      {[0, 1, 2].map((i) => (
+        <g>
+          <rect x="222" y={136 + i * 22} width="100" height="18" rx="6" fill={i === 0 ? MS : '#F3F6FC'} />
+          <circle cx="232" cy={145 + i * 22} r="5" fill={i === 0 ? MI : '#C9D7F5'} />
+          <text x="232" y={147.5 + i * 22} font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">{i + 1}</text>
+          {i === 0 ? <text x="242" y="148" font-size="8" font-weight="700" fill={MI}>Your business</text> : <rect x="242" y={143 + i * 22} width={i === 1 ? 56 : 44} height="4" rx="2" fill={INK} fill-opacity=".16" />}
+        </g>
+      ))}
+    </g>
+  )}
+  {variant === 'content' && (
+    <g>
+      <g filter={u('sh2')}><rect x="228" y="24" width="102" height="84" rx="12" fill="#fff" /></g>
+      {[[246, 44], [312, 44], [246, 90], [312, 90]].map(([x, y]) => <path d={`M279 67L${x} ${y}`} stroke={p.b} stroke-opacity=".6" stroke-width="1.4" />)}
+      <circle cx="279" cy="67" r="12" fill={u('g')} />
+      {[[246, 44], [312, 44], [246, 90], [312, 90]].map(([x, y], i) => <circle cx={x} cy={y} r="6" fill={['#E3ECFF', MS, '#ECE8FF', '#E3ECFF'][i]} stroke={[p.a, MI, '#5A3FD0', p.a][i]} stroke-width="1.3" />)}
+    </g>
+  )}
+  </g>
+</svg>

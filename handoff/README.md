@@ -246,6 +246,7 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 
 - New `src/components/graphics/PremiumScene.astro`: dark glass "app window" scenes with layered interface cards, glows and gentle motion (motion is off when reduced motion is set). Eight compositions: search, technical, ai, commerce, growth, links, local, content. All labels are generic and illustrative, with no figures, names, ratings or platform logos.
 - `HeroArt` picks the scene from the page path. It now covers service, industry, platform, AI search, hub, topic and insight heroes. Topic and insight pages now use `HeroArt` in place of the plain cover art.
-- `CoverArt` (cards, menu, resource rails) now defaults to a dark gradient base with glows and a grid.
+- Card illustrations (services and other hub cards, resource rails, topics index) use the new light `CardArt`: a pastel canvas with one white interface card that matches the linked page type, plus a floating detail. Accent colours vary by link. The owner preferred light cards to the dark version. `CoverArt` stays light for the menu and section art.
+- `src/lib/scene.ts` chooses the page type from the path for both heroes and cards. Hreflang uses the links scene.
 - `HeroScene` (cities, London, GEO, tools, sample audit, 404, thank-you) uses the same premium gradient frame.
 - Checks: astro check 0 errors; build complete; verify:routes passed (95 pages); scan:overflow clean (95 routes × 3 widths); scan:a11y no issues; Playwright 36/36. One form test needed a longer timeout because the machine's load average was about 390 at the time.

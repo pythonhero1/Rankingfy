@@ -3,32 +3,12 @@
  * Shared page-hero illustration: a premium interface scene chosen from the page's path, in a glass frame
  * with floating parallax chips. Labels are descriptive, never claims or figures.
  */
-import PremiumScene, { type SceneVariant } from './PremiumScene.astro';
+import PremiumScene from './PremiumScene.astro';
+import { sceneFor, type SceneVariant } from '@/lib/scene';
 interface Props { seed: string; variant?: SceneVariant }
 const path = Astro.url.pathname;
 
-const pick = (): SceneVariant => {
-  const has = (...keys: string[]) => keys.some((k) => path.includes(k));
-  if (has('citation-sampling', 'ai-search-measurement', 'seo-vs-aeo')) return 'ai';
-  if (has('google-business-profile', 'local-seo-checklist')) return 'local';
-  if (has('shopify-seo-checklist')) return 'commerce';
-  if (has('core-web-vitals', 'crawl-and-index', 'structured-data', 'hreflang', 'migration', 'audit-checklist')) return 'technical';
-  if (has('choosing-an-seo-agency', 'agency-selection')) return 'search';
-  if (has('internal-linking')) return 'content';
-  if (path.startsWith('/ai-search/ai-visibility-audit')) return 'technical';
-  if (path.startsWith('/ai-search')) return 'ai';
-  if (has('technical-seo', 'seo-audit', 'seo-migrations', '/platforms/wordpress', '/platforms/wix', '/platforms/')) {
-    if (has('shopify', 'woocommerce', 'magento', 'bigcommerce')) return 'commerce';
-    return 'technical';
-  }
-  if (has('ecommerce', 'shopify', 'woocommerce', 'magento', 'bigcommerce', '/industries/fashion')) return 'commerce';
-  if (has('local-seo', 'small-business-seo', '/locations', '/industries/trades', '/industries/home-and-garden', '/industries/property', '/industries/automotive', '/industries/hospitality')) return 'local';
-  if (has('link-building', 'digital-pr', 'white-label', 'international-seo')) return 'links';
-  if (has('google-ads', 'conversion-rate', 'seo-reporting', '/results', '/pricing', '/industries/saas', '/industries/b2b', '/industries/financial-services')) return 'growth';
-  if (has('/insights', '/topics', '/guides', 'content-seo', '/glossary')) return 'content';
-  return 'search';
-};
-const variant = Astro.props.variant ?? pick();
+const variant = Astro.props.variant ?? sceneFor(path);
 
 const CHIPS: Record<SceneVariant, [string, string]> = {
   search: ['Crawlable', 'Intent matched'],
