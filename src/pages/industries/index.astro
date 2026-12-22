@@ -4,12 +4,20 @@ import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CardLinks from '@/components/sections/CardLinks.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
 const items = (await getCollection('industries')).map((i) => ({ title: i.data.navLabel, href: `/industries/${i.id}/`, body: i.data.lead }));
 ---
-<Base title="Industries we help with SEO" description="How Rankingfy adapts SEO to e-commerce, B2B, SaaS, professional services, legal, healthcare, property, fashion, home and garden and trades."
+<Base title="Industry SEO: sector-specific SEO agency" description="How Rankingfy adapts SEO to e-commerce, B2B, SaaS, legal, healthcare, property, financial services, hospitality, automotive, trades and more sectors."
   breadcrumbs={[{ label: 'Industries', href: '/industries/' }]}>
   <PageHero eyebrow="Industries" title="SEO shaped by how your sector buys"
     lede="Search behaviour, conversion actions and rules differ by sector. Each guide explains how we adapt, with an illustrative audit example." secondary={{ label: 'Browse platforms', href: '/platforms/' }} />
+  <AnswerBox question="Why does Rankingfy plan SEO by industry?" answer="Because customers in each sector search, compare and convert differently, and some sectors have strict rules on claims. Each industry page explains how buyers search in that sector, the constraints we plan around and the services that usually matter most." />
   <section class="surface-paper section"><div class="wrap"><CardLinks items={items} cols={3} /></div></section>
+  <FaqList faqs={[
+    { q: 'Why does SEO differ by industry?', a: 'Customers in each sector search differently, convert differently and face different rules. A law firm, an online retailer and a hotel need different page types, evidence and measurement.' },
+    { q: 'Do you have experience in my sector?', a: 'Each industry page explains how we approach that sector’s search patterns and constraints. If yours isn’t listed, we will tell you honestly whether our method fits after a short review.' },
+    { q: 'Which industries need extra care with claims?', a: 'Healthcare, legal and financial services have strict rules on advertising and claims. We build review and sign-off into the content workflow for regulated sectors.' },
+  ]} heading='Industry SEO questions' />
   <CtaBand />
 </Base>

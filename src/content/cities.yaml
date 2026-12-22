@@ -1,0 +1,493 @@
+# UK city pages (/locations/<id>/). Rankingfy has no office in any of these cities: copy describes
+# remote delivery only. Local context uses public, qualitative facts; example rows are fictional.
+# Target keywords are recorded in docs/seo/PAGE-TRACKER.tsv.
+
+- id: manchester
+  name: Manchester
+  region: Greater Manchester
+  metaTitle: "SEO agency Manchester: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Manchester businesses on SEO, from technical fixes and content to Maps visibility and AI search, measured by enquiries.
+  title: SEO agency for Manchester businesses, from the Northern Quarter to Trafford
+  lede: Manchester companies compete in a dense, digitally confident market. We help them win organic rankings, Maps visibility and mentions in AI answers, working remotely with your team.
+  answer: Yes. Rankingfy works with businesses across Manchester and Greater Manchester as a remote SEO agency. We plan technical SEO, content, local Maps visibility and AI search together, then report against enquiries and sales rather than rankings alone. We don’t have a Manchester office; the work runs by video call and shared documents.
+  covers: Manchester, Salford, Trafford, Stockport and the other Greater Manchester boroughs
+  market:
+    - title: Digital, media and creative firms
+      detail: MediaCityUK on the Salford and Trafford quays, and the agencies around the Northern Quarter, make Manchester one of the UK’s most competitive markets for marketing, media and technology services. Expertise pages and proof of work matter more than proximity.
+    - title: Professional services in Spinningfields and the city centre
+      detail: Law, accountancy and finance firms compete for high-value searches where buyers research for weeks before they enquire. Practice-area pages, clear credentials and direct answers to specific questions carry the weight.
+    - title: Retail, hospitality and consumer brands
+      detail: Independent shops, restaurants and online retailers based in Greater Manchester need two things at once, Maps visibility for local visits and category pages that can rank nationally.
+  search:
+    - title: Boroughs and towns search separately
+      detail: Many people search by their own town, such as Stockport, Bolton or Altrincham, rather than “Manchester”. We check which place names your customers actually use before planning any location pages.
+    - title: City centre density
+      detail: In the city centre, dozens of competitors can sit within a few streets of the searcher. Maps rankings shift quickly with distance, so profile relevance and reviews do more of the work.
+    - title: Boundaries that matter
+      detail: MediaCityUK and the Quays straddle Salford and Trafford, and the Trafford Centre area is a destination of its own. Your Business Profile address and service area must match how you actually operate.
+  example:
+    business: A fictional accountancy firm in Spinningfields
+    rows:
+      - { query: accountant manchester, type: Maps + organic, now: Not in the local pack; homepage on page 2, fix: "Review the primary category; build a services page with fee guidance and sector detail; ask for reviews consistently" }
+      - { query: r&d tax credits manchester, type: Organic, now: Ranks with a generic services page, fix: Dedicated page on eligibility, process and the evidence clients need }
+      - { query: accountants stockport, type: Maps, now: Outside the local pack (office is in the city centre), fix: An organic page about serving Stockport clients; no virtual office or fake address }
+      - { query: how much does an accountant cost for a small business, type: AI overview + organic, now: Not cited; no pricing guidance, fix: Transparent fee ranges and a short-answer FAQ }
+  services: [local-seo, technical-seo, content-seo, ai-visibility-audit]
+  nearby: [liverpool, leeds, sheffield]
+  faqs:
+    - q: Do I need a Manchester address to rank in Manchester?
+      a: For Maps results, your Business Profile must show a real address or a genuine service area, and Google’s guidelines don’t allow virtual offices. For organic results, relevance, content and authority matter more than your postcode, so a business based elsewhere can still rank with genuinely useful pages.
+    - q: Should I create a page for each Greater Manchester borough?
+      a: Only where there is distinct demand and something genuinely different to say, such as a real branch, different services or local projects. Pages that only swap town names are treated as doorway pages and rarely help.
+    - q: How long does SEO take for a Manchester business?
+      a: Technical fixes can change crawling and indexing within weeks. Rankings for competitive Manchester searches usually take several months and depend on the competition and how quickly changes go live. We forecast in ranges after the baseline.
+
+- id: birmingham
+  name: Birmingham
+  region: West Midlands
+  metaTitle: "SEO agency Birmingham: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Birmingham and West Midlands businesses on SEO, including technical fixes, Maps visibility, content and AI search.
+  title: SEO agency for Birmingham and West Midlands businesses
+  lede: From the Colmore Business District to the Jewellery Quarter, Birmingham firms compete across a large, varied region. We help them win the searches that lead to enquiries, working remotely.
+  answer: Yes. Rankingfy is a UK SEO agency that works with Birmingham and West Midlands businesses remotely. We combine technical SEO, content, Maps visibility and AI search in one plan and report on enquiries and sales. We don’t have a Birmingham office.
+  covers: Birmingham, Solihull, the Black Country and the wider West Midlands
+  market:
+    - title: Professional and financial services
+      detail: The Colmore Business District and city centre host law, accountancy and finance firms, and HSBC UK has its head office in Birmingham. Buyers compare expertise in detail, so service pages need depth and evidence.
+    - title: Manufacturing and engineering suppliers
+      detail: The West Midlands has a deep automotive and advanced manufacturing supply chain. Industrial buyers search for capabilities, accreditations and specifications, often with low volumes but high value.
+    - title: Independent retail and hospitality
+      detail: The Jewellery Quarter, Digbeth and suburban high streets depend on local discovery. Accurate profiles, opening hours and reviews decide who appears in Maps.
+  search:
+    - title: Many centres, one region
+      detail: "Customers search by their own town: Solihull, Wolverhampton, Sutton Coldfield, Dudley or West Bromwich. A single “Birmingham” page rarely ranks for all of them."
+    - title: Neighbourhood destinations
+      detail: Areas like the Jewellery Quarter and Digbeth work as search terms in their own right for retail, events and hospitality.
+    - title: B2B searches by capability
+      detail: Industrial buyers search for processes and materials, such as “CNC machining aluminium” or “powder coating West Midlands”, rather than company types. Capability pages win these.
+  example:
+    business: A fictional precision engineering supplier in the Black Country
+    rows:
+      - { query: cnc machining birmingham, type: Organic + Maps, now: Homepage only; no capability page, fix: "A page per core process with tolerances, materials, sectors served and photos of real work" }
+      - { query: iso 9001 machining supplier west midlands, type: Organic, now: Certifications listed only in a PDF, fix: An indexable quality page with certificate scope and details }
+      - { query: powder coating near me, type: Maps, now: Profile category set to “Manufacturer” only, fix: Accurate secondary categories and a full services list }
+      - { query: how to choose a cnc machining supplier, type: AI overview, now: Not cited, fix: A buyer guide with a short answer and a checklist }
+  services: [technical-seo, local-seo, content-seo, link-building]
+  nearby: [nottingham, manchester, bristol]
+  faqs:
+    - q: Can you help a business that serves the whole West Midlands?
+      a: Yes. We map demand by town first, then decide whether one strong page, a few genuine area pages or a service-area Business Profile fits best. We don’t create pages for places you don’t genuinely serve.
+    - q: Is B2B SEO in Birmingham different from consumer SEO?
+      a: Yes. B2B searches have smaller volumes, longer research and several decision-makers. We focus on capability pages, proof and measuring leads through your CRM rather than raw traffic.
+    - q: Do you work with businesses in Solihull and Coventry?
+      a: Yes. We work remotely with businesses across the West Midlands and the rest of the UK.
+
+- id: nottingham
+  name: Nottingham
+  region: East Midlands
+  metaTitle: "SEO agency Nottingham: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Nottingham and East Midlands businesses on SEO, including technical audits, local search, e-commerce and AI visibility.
+  title: SEO agency for Nottingham and East Midlands businesses
+  lede: Nottingham mixes national brands, two large universities and a strong independent scene. We help local and national businesses based here win the searches that matter, working remotely.
+  answer: Yes. Rankingfy works with Nottingham businesses as a remote UK SEO agency. We plan technical SEO, content, local visibility and AI search together and report against enquiries and revenue. We don’t have a Nottingham office.
+  covers: Nottingham, Beeston, West Bridgford and Nottinghamshire, plus Derby and Leicester
+  market:
+    - title: National brands and their suppliers
+      detail: Boots is headquartered in Nottingham and Experian has its UK headquarters in the city, so Nottingham supports many agencies, suppliers and specialists selling to large organisations. Their buyers search for expertise and proof.
+    - title: Student and graduate demand
+      detail: The University of Nottingham and Nottingham Trent University bring a large student population, which shapes searches for housing, hospitality, retail and services, with strong seasonal patterns around term dates.
+    - title: Independent retail and e-commerce
+      detail: The Lace Market and Hockley host independent shops and creative businesses, and many online retailers based in the East Midlands sell nationwide.
+  search:
+    - title: Seasonal swings
+      detail: Searches for lettings, takeaways and student services rise and fall with term dates. Content and profiles should be ready before demand arrives, not during it.
+    - title: Suburbs and nearby cities
+      detail: People search by Beeston, West Bridgford, Arnold or Hucknall. Some businesses also compete across Derby and Leicester, which have their own local results.
+    - title: National reach from a local base
+      detail: Many Nottingham e-commerce brands sell UK-wide. For them the city barely matters to rankings; category pages, product data and technical health do.
+  example:
+    business: A fictional student lettings agency near the city centre
+    rows:
+      - { query: student houses nottingham, type: Organic, now: Listing pages blocked from indexing, fix: Allow area pages to be indexed; keep thin filter combinations out of the index }
+      - { query: student accommodation lenton, type: Organic + Maps, now: No page for the area, fix: "An area page with property types, travel times and genuine local detail" }
+      - { query: letting agent nottingham reviews, type: Organic, now: Reviews only on third-party sites, fix: Respond to reviews and show genuine ones in line with platform rules }
+      - { query: when should students start looking for houses in nottingham, type: AI overview, now: Not cited, fix: A seasonal guide with a short answer and a timeline }
+  services: [ecommerce-seo, local-seo, technical-seo, seo-audit]
+  nearby: [birmingham, sheffield, leeds]
+  faqs:
+    - q: Can you help a Nottingham e-commerce brand that sells nationally?
+      a: Yes. For national retailers we focus on category pages, product data and technical health. Your Nottingham location matters for your Business Profile but not for most product rankings.
+    - q: Do you cover Derby and Leicester as well?
+      a: Yes. We work with businesses across the East Midlands and the UK. If you serve several cities, we check where demand justifies separate pages.
+    - q: How do seasonal searches affect SEO?
+      a: Pages need to be indexed and ranking before demand peaks. For term-time or holiday demand we publish and update content weeks ahead, then review what changed once the season passes.
+
+- id: bristol
+  name: Bristol
+  region: South West England
+  metaTitle: "SEO agency Bristol: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Bristol and South West businesses on SEO, including technical fixes, Maps visibility, content and AI search.
+  title: SEO agency for Bristol and South West businesses
+  lede: Bristol combines aerospace and engineering, a strong creative sector and a fiercely independent high street. We help Bristol businesses win the searches that bring enquiries and sales, working remotely.
+  answer: Yes. Rankingfy works with Bristol businesses as a remote UK SEO agency. We plan technical SEO, content, Maps visibility and AI search together and report on enquiries and sales. We don’t have a Bristol office.
+  covers: Bristol, South Gloucestershire, North Somerset and Bath
+  market:
+    - title: Aerospace and engineering
+      detail: The Filton area has long been a centre for aerospace, with large manufacturers and a wide supplier base. B2B buyers search for capabilities, standards and specialist services.
+    - title: Creative and digital businesses
+      detail: Bristol is known for animation, film and digital production, with studios such as Aardman based in the city. Creative firms compete on portfolio and expertise rather than proximity.
+    - title: Independent retail and hospitality
+      detail: Neighbourhood high streets such as Gloucester Road, Clifton and Bedminster depend on local discovery. Profiles, reviews and accurate opening hours decide who appears in Maps.
+  search:
+    - title: Neighbourhoods as search terms
+      detail: People search “Clifton”, “Bedminster”, “Southville” or “Redland” as often as “Bristol” for local services. We check which areas your customers actually use.
+    - title: Bristol and Bath overlap
+      detail: Many businesses serve both cities, but they are separate markets with separate local results. One page rarely ranks well for both.
+    - title: Values-led buying
+      detail: Bristol shoppers often look for independent, sustainable or ethical options. If that’s genuinely true of your business, say so with evidence; vague claims don’t help and can mislead.
+  example:
+    business: A fictional independent café and coffee roastery in Southville
+    rows:
+      - { query: coffee roasters bristol, type: Organic + Maps, now: Shop page only; no roastery information, fix: "A page on sourcing and roasting with real detail, plus wholesale enquiries" }
+      - { query: cafe southville, type: Maps, now: Profile hours wrong on bank holidays, fix: Set special hours; add the menu and recent photos }
+      - { query: wholesale coffee bristol, type: Organic, now: No page, fix: "A wholesale page with minimum orders, delivery area and an enquiry form" }
+      - { query: best brunch in bristol, type: AI overview, now: Not mentioned, fix: Earn coverage from local guides; keep the profile complete and reviews answered }
+  services: [local-seo, content-seo, technical-seo, digital-pr]
+  nearby: [oxford, birmingham, cambridge]
+  faqs:
+    - q: Do you work with businesses in Bath as well as Bristol?
+      a: Yes. We treat them as separate markets. Where you genuinely serve both, we plan pages and profiles for each based on real demand.
+    - q: Can you help Bristol engineering suppliers win B2B searches?
+      a: Yes. B2B SEO centres on capability pages, specifications, accreditations and buyer guides, with leads tracked through your CRM.
+    - q: Should I mention sustainability on my website?
+      a: Only with evidence. Specific, verifiable claims help buyers decide, while vague environmental claims can mislead customers and breach advertising rules.
+  sources:
+    - { label: "ASA: The CAP Code (non-broadcast advertising rules)", url: "https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html" }
+
+- id: newcastle
+  name: Newcastle
+  region: North East England
+  metaTitle: "SEO agency Newcastle: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Newcastle upon Tyne and North East businesses on SEO, including Maps visibility, technical fixes, content and AI search.
+  title: SEO agency for Newcastle upon Tyne and North East businesses
+  lede: Newcastle has a growing tech scene, a busy city centre and a name shared with several other places. We help North East businesses be found by the right searchers, working remotely.
+  answer: Yes. Rankingfy works with businesses in Newcastle upon Tyne and across the North East as a remote UK SEO agency. We plan technical SEO, content, Maps visibility and AI search together and report on enquiries and sales. We don’t have a Newcastle office.
+  covers: Newcastle upon Tyne, Gateshead, North Tyneside, Sunderland and Northumberland
+  market:
+    - title: Software and technology
+      detail: Sage was founded in Newcastle and is still headquartered on Tyneside, and the city has a growing base of software and digital businesses. Tech firms compete nationally on expertise, not location.
+    - title: City centre retail and hospitality
+      detail: The Quayside, Grey Street and the city centre draw visitors from across the region. Accurate profiles and genuine reviews decide who appears when people search nearby.
+    - title: Regional professional services
+      detail: Firms serving the wider North East need to be found across Gateshead, Sunderland and Northumberland without claiming offices they don’t have.
+  search:
+    - title: Which Newcastle?
+      detail: Newcastle-under-Lyme in Staffordshire, Newcastle in County Down and Newcastle in New South Wales share the name. Clear “upon Tyne” and North East signals in your content, profile and structured data help search engines show you to the right people.
+    - title: The river is a boundary
+      detail: Newcastle and Gateshead face each other across the Tyne but are separate places in search. Businesses on either bank should describe accurately where they are and who they serve.
+    - title: Regional searches
+      detail: People often search “North East” or a county name for services they will travel for, such as wedding venues, trades and specialist clinics.
+  example:
+    business: A fictional wedding venue near the Quayside
+    rows:
+      - { query: wedding venues newcastle, type: Organic, now: Ranks alongside venues in Newcastle-under-Lyme, fix: "Add “upon Tyne” and North East detail to titles, content and LocalBusiness markup" }
+      - { query: wedding venue gateshead, type: Maps, now: Profile address and website address don’t match, fix: Use one address format everywhere and correct the profile }
+      - { query: quayside wedding venue, type: Organic, now: No dedicated page, fix: "A page with capacity, packages, transport and real photos" }
+      - { query: how far in advance should you book a wedding venue, type: AI overview, now: Not cited, fix: A planning guide with a short answer and a timeline }
+  services: [local-seo, technical-seo, content-seo, seo-audit]
+  nearby: [leeds, edinburgh, sheffield]
+  faqs:
+    - q: How do I stop my business being confused with Newcastle-under-Lyme?
+      a: Use “Newcastle upon Tyne” where it reads naturally, mention the area you serve, keep your Business Profile accurate and add LocalBusiness structured data with your real address. Search engines combine these signals to work out which Newcastle you mean.
+    - q: Do you cover Sunderland and Northumberland?
+      a: Yes. We work remotely with businesses across the North East and the rest of the UK.
+    - q: Is SEO worth it for a small Newcastle business?
+      a: Often, if customers search for what you sell. A focused plan usually starts with your Business Profile, a few strong service pages and genuine reviews. Our small business SEO page explains what to prioritise.
+  sources:
+    - { label: "Google Search Central: Local business structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/local-business" }
+
+- id: leeds
+  name: Leeds
+  region: West Yorkshire
+  metaTitle: "SEO agency Leeds: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Leeds and West Yorkshire businesses on SEO, including technical audits, local search, content and AI visibility.
+  title: SEO agency for Leeds and West Yorkshire businesses
+  lede: Leeds is one of the UK’s biggest centres for finance, law and digital business outside London. We help Leeds companies win the searches their buyers make, working remotely with your team.
+  answer: Yes. Rankingfy works with Leeds and West Yorkshire businesses as a remote UK SEO agency. We plan technical SEO, content, Maps visibility and AI search together and report on qualified enquiries and sales. We don’t have a Leeds office.
+  covers: Leeds, Bradford, Wakefield, Huddersfield, Halifax and the rest of West Yorkshire
+  market:
+    - title: Financial and legal services
+      detail: Leeds is one of the UK’s largest financial and legal centres outside London. Buyers compare firms in detail, so service pages need specifics, credentials and answers to real questions.
+    - title: Media and digital
+      detail: Channel 4 opened its national headquarters in Leeds, and the city has a strong digital and agency sector. Competition for marketing and technology searches is high.
+    - title: Retail and consumer brands
+      detail: Leeds city centre is a major regional shopping destination, and many online retailers operate from West Yorkshire, selling nationally.
+  search:
+    - title: West Yorkshire towns search separately
+      detail: Bradford, Wakefield, Huddersfield and Halifax have their own local results. A Leeds page won’t rank for them on its own.
+    - title: Professional searches are specific
+      detail: Buyers search for the exact service, such as “commercial property solicitor Leeds” or “R&D tax adviser Leeds”, not just the type of firm.
+    - title: Crowded agency results
+      detail: For marketing, design and software services, Leeds results are full of specialists. Proof of work and clear positioning matter more than repeating keywords.
+  example:
+    business: A fictional commercial law firm in the city centre
+    rows:
+      - { query: commercial property solicitor leeds, type: Organic, now: Generic property page on page 2, fix: "A practice page with matter types, process, fee guidance and regulatory information" }
+      - { query: employment law advice for employers leeds, type: Organic, now: No employer-focused page, fix: A separate page for employers with clear contact routes }
+      - { query: solicitors near me, type: Maps, now: Profile has no services listed, fix: Complete services and categories; respond to reviews }
+      - { query: how long does a commercial lease take, type: AI overview, now: Not cited, fix: A guide with a short answer and the typical stages }
+  services: [technical-seo, content-seo, local-seo, seo-consulting]
+  nearby: [sheffield, manchester, newcastle]
+  faqs:
+    - q: Do you work with law firms in Leeds?
+      a: Yes. Legal SEO has to follow the SRA’s rules on publicity and transparency, so we build practice pages that are specific, accurate and compliant. Our legal industry page explains the approach.
+    - q: Can one page rank across West Yorkshire?
+      a: Rarely for local searches. We check demand in each town and recommend separate pages only where you genuinely serve the area and have something specific to say.
+    - q: Do you offer technical SEO audits for Leeds businesses?
+      a: Yes. Audits are delivered remotely and prioritise fixes by impact, effort and dependency.
+  sources:
+    - { label: "SRA: Code of Conduct for Solicitors, RELs and RFLs", url: "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/" }
+
+- id: liverpool
+  name: Liverpool
+  region: Merseyside
+  metaTitle: "SEO agency Liverpool: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Liverpool and Merseyside businesses on SEO, including Maps visibility, technical fixes, content and AI search.
+  title: SEO agency for Liverpool and Merseyside businesses
+  lede: Liverpool’s visitor economy, creative districts and port-led businesses all search differently. We help Merseyside companies be found by the right customers, working remotely.
+  answer: Yes. Rankingfy works with businesses across Liverpool and the Liverpool City Region as a remote UK SEO agency. We plan technical SEO, content, Maps visibility and AI search together and report on enquiries and bookings. We don’t have a Liverpool office.
+  covers: Liverpool, Wirral, Sefton, Knowsley, St Helens and Halton
+  market:
+    - title: Visitor economy
+      detail: The waterfront, music heritage and football draw visitors year round. Hotels, tours, restaurants and attractions compete for searches made by people who don’t yet know the city.
+    - title: Creative and digital
+      detail: The Baltic Triangle is home to creative, digital and tech businesses that compete nationally on expertise and portfolio.
+    - title: Port, logistics and health science
+      detail: The port supports logistics and trade businesses, and the Knowledge Quarter brings health, life sciences and university activity. B2B buyers search by capability.
+  search:
+    - title: Visitor questions
+      detail: Visitors search for experiences and areas, such as “things to do near the Albert Dock” or “restaurants near Lime Street”, more than business names. Content that answers those questions earns visibility and AI mentions.
+    - title: Event-driven spikes
+      detail: Match days, concerts and major events change demand around the city centre. Accurate special hours and booking links matter.
+    - title: The City Region
+      detail: The Wirral, Southport and St Helens have their own local results. Serving them takes genuine local detail, not swapped place names.
+  example:
+    business: A fictional boutique hotel near the waterfront
+    rows:
+      - { query: boutique hotel liverpool, type: Organic + Maps, now: Booking engine URLs indexed; room pages thin, fix: Strong room pages; keep booking parameters out of the index }
+      - { query: hotel near albert dock, type: Maps, now: Profile lacks attributes and photos, fix: "Complete amenities, accessibility details and photos" }
+      - { query: liverpool hotel with parking, type: Organic, now: Parking information only in a PDF, fix: An indexable parking and travel page }
+      - { query: where to stay in liverpool for a concert, type: AI overview, now: Not mentioned, fix: A neighbourhood guide with practical, accurate detail }
+  services: [local-seo, content-seo, technical-seo, digital-pr]
+  nearby: [manchester, leeds, birmingham]
+  faqs:
+    - q: Can SEO help hotels and attractions in Liverpool?
+      a: Yes. Visitors research before they arrive, so pages that answer practical questions about location, parking, accessibility and what’s nearby help in organic results, Maps and AI answers. Our hospitality page covers the detail.
+    - q: Do you work with businesses on the Wirral?
+      a: Yes. We work remotely across the Liverpool City Region and the rest of the UK.
+    - q: How should we handle event days in our Business Profile?
+      a: Set special hours ahead of time, keep your phone number and booking links accurate, and post updates for significant changes. Inaccurate hours frustrate customers and can attract suggested edits.
+
+- id: edinburgh
+  name: Edinburgh
+  region: Scotland
+  metaTitle: "SEO agency Edinburgh: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Edinburgh businesses on SEO, including technical fixes, Maps, content and AI search, planned for Scottish search habits.
+  title: SEO agency for Edinburgh businesses, planned for Scottish search
+  lede: Edinburgh’s financial services, tourism and festival economy bring sharp seasonal demand and specialist competition. We help Edinburgh firms be found year round, working remotely.
+  answer: Yes. Rankingfy works with Edinburgh businesses as a remote UK SEO agency. We plan technical SEO, content, Maps visibility and AI search together, account for Scottish terminology and seasonal demand, and report on enquiries and sales. We don’t have an Edinburgh office.
+  covers: Edinburgh, Leith, Midlothian, East Lothian and West Lothian
+  market:
+    - title: Financial services
+      detail: Edinburgh is a major centre for asset management, insurance and banking. Firms compete on trust and specialism, and their content often needs regulatory care.
+    - title: Tourism and the festivals
+      detail: The August festivals and the winter season bring heavy visitor demand. Hotels, venues, tours and restaurants see sharp seasonal search peaks.
+    - title: Professional services under Scots law
+      detail: Legal, property and some financial services work differently in Scotland. Content written for England and Wales can be wrong for Edinburgh customers.
+  search:
+    - title: Scottish terminology
+      detail: Property buyers search for “home report” and “offers over”, and legal searches differ because Scots law differs. Pages written with English terms can miss Scottish searches or mislead readers.
+    - title: Festival-season spikes
+      detail: Demand for accommodation, venues and food rises sharply around August. Pages and profiles should be updated well before the season starts.
+    - title: Leith and neighbourhoods
+      detail: Leith, Stockbridge, Morningside and Portobello work as search terms in their own right for local services and hospitality.
+  example:
+    business: A fictional estate agency covering Edinburgh and Leith
+    rows:
+      - { query: estate agents edinburgh, type: Organic + Maps, now: Profile category and website both say “letting agent”, fix: Correct categories; separate sales and lettings pages }
+      - { query: home report edinburgh, type: Organic, now: No page; content uses English conveyancing terms, fix: A Scottish buying guide explaining the home report and offer process }
+      - { query: flats for sale leith, type: Organic, now: Listings filtered by parameters; no indexable area page, fix: An indexable Leith page with genuine local information }
+      - { query: how does buying a house in scotland work, type: AI overview, now: Not cited, fix: "A step-by-step guide with a short answer, reviewed by a qualified professional" }
+  services: [local-seo, content-seo, technical-seo, geo]
+  nearby: [glasgow, newcastle]
+  faqs:
+    - q: Is SEO different in Scotland?
+      a: The ranking systems are the same, but customers in some sectors use different terms, especially in property and legal services, where Scottish law and processes differ. Content should match how Scottish customers actually search and what applies to them.
+    - q: Do you work with businesses in Glasgow too?
+      a: Yes. We treat Edinburgh and Glasgow as separate markets, each with its own local results and search patterns.
+    - q: How should Edinburgh businesses prepare for festival season?
+      a: Update opening hours, availability and key pages weeks before August, make sure booking routes work well on mobile, and publish the practical information visitors look for. Then review what changed afterwards.
+  sources:
+    - { label: "mygov.scot: Buying a home", url: "https://www.mygov.scot/buying-a-home" }
+
+- id: glasgow
+  name: Glasgow
+  region: Scotland
+  metaTitle: "SEO agency Glasgow: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Glasgow businesses on SEO, including technical fixes, Maps visibility, content and AI search across the city region.
+  title: SEO agency for Glasgow businesses and the West of Scotland
+  lede: Glasgow is Scotland’s largest city, with a major shopping district, a busy financial quarter and engineering on the Clyde. We help Glasgow businesses win the searches that lead to customers, working remotely.
+  answer: Yes. Rankingfy works with Glasgow businesses as a remote UK SEO agency. We plan technical SEO, content, Maps visibility and AI search together and report on enquiries and sales. We don’t have a Glasgow office.
+  covers: Glasgow, Paisley, East Kilbride, Clydebank and the wider Glasgow City Region
+  market:
+    - title: Retail and hospitality
+      detail: Buchanan Street and the city centre form one of the UK’s major shopping areas, and the Merchant City and West End are dense with restaurants and bars. Local visibility drives footfall.
+    - title: Financial and business services
+      detail: The International Financial Services District hosts banks, insurers and business services. Their buyers compare specialists carefully and expect clear, accurate content.
+    - title: Engineering and the Clyde
+      detail: Shipbuilding and engineering on the Clyde support a supplier base selling to industrial buyers, who search by capability and accreditation.
+  search:
+    - title: City Region towns
+      detail: Paisley, East Kilbride, Hamilton and Clydebank have their own local results. Serving them takes genuine local detail, not swapped town names.
+    - title: West End and Southside
+      detail: Many people search by area within the city, such as the West End, Southside or Finnieston, for food, health and personal services.
+    - title: Scottish terms and law
+      detail: As in Edinburgh, property and legal searches use Scottish terms. Content written for England and Wales can miss or mislead Glasgow customers.
+  example:
+    business: A fictional physiotherapy clinic in the West End
+    rows:
+      - { query: physio glasgow west end, type: Maps, now: Profile has the wrong primary category, fix: "Correct the category; add services, hours and accessibility details" }
+      - { query: sports massage glasgow, type: Organic, now: One page lists every treatment, fix: Separate treatment pages explaining what to expect and pricing }
+      - { query: physiotherapist near me, type: Maps, now: Few recent reviews, fix: "A consistent review request process that follows platform rules" }
+      - { query: do i need a referral for physio in scotland, type: AI overview, now: Not cited, fix: A clear answer page reviewed by a qualified clinician }
+  services: [local-seo, technical-seo, content-seo, seo-audit]
+  nearby: [edinburgh, newcastle]
+  faqs:
+    - q: Can you help a Glasgow business serving the wider City Region?
+      a: Yes. We check where demand exists and recommend pages or service-area settings only for places you genuinely serve.
+    - q: How do reviews affect local rankings in Glasgow?
+      a: Google lists prominence, which includes reviews, as one of the local ranking factors alongside relevance and distance. We help you ask for reviews consistently and within the platform’s rules; we never buy or write reviews.
+    - q: Do you work with Glasgow e-commerce brands?
+      a: Yes. For brands selling across the UK we focus on category pages, product data and technical health rather than local signals.
+
+- id: sheffield
+  name: Sheffield
+  region: South Yorkshire
+  metaTitle: "SEO company Sheffield: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Sheffield and South Yorkshire businesses on SEO, including technical audits, local search, content and AI visibility.
+  title: SEO company for Sheffield and South Yorkshire businesses
+  lede: Sheffield blends advanced manufacturing, two large universities and a strong outdoor and independent scene. We help Sheffield firms win the searches that matter, working remotely.
+  answer: Yes. Rankingfy works with Sheffield and South Yorkshire businesses as a remote UK SEO company. We plan technical SEO, content, Maps visibility and AI search together and report on enquiries and sales. We don’t have a Sheffield office.
+  covers: Sheffield, Rotherham, Doncaster, Barnsley and the rest of South Yorkshire
+  market:
+    - title: Advanced manufacturing
+      detail: Sheffield’s steel heritage continues in advanced manufacturing, with the University of Sheffield’s Advanced Manufacturing Research Centre on the edge of the city. Industrial buyers search for processes, materials and standards.
+    - title: Outdoor and consumer brands
+      detail: With the Peak District on the doorstep, Sheffield has a strong outdoor sector. Outdoor retailers and brands compete nationally for product and category searches.
+    - title: Independents and the student economy
+      detail: Kelham Island, Division Street and Ecclesall Road are known for independent businesses, and two universities shape demand for housing, food and services.
+  search:
+    - title: South Yorkshire towns
+      detail: Rotherham, Doncaster and Barnsley have their own local results. A Sheffield page won’t cover them without genuine local substance.
+    - title: The industrial long tail
+      detail: B2B searches are specific and low volume, such as “heat treatment services” or “precision forging UK”, but one enquiry can be worth a lot. Capability pages win these.
+    - title: Outdoor seasonality
+      detail: Searches for walking, climbing and cycling gear follow the seasons and the weather. Category content should be ready before demand peaks.
+  example:
+    business: A fictional outdoor gear retailer with a shop near Ecclesall Road
+    rows:
+      - { query: walking boots sheffield, type: Maps + organic, now: Shop not linked from the main navigation, fix: "A store page with stock, fitting services and directions" }
+      - { query: best walking boots for the peak district, type: AI overview + organic, now: No buying guide, fix: A guide with honest comparisons and a short answer }
+      - { query: waterproof jackets, type: Organic, now: Filter URLs outrank the category page, fix: Consolidate filters; add category guidance }
+      - { query: boot fitting near me, type: Maps, now: Service not listed on the profile, fix: Add the service and photos; describe the fitting process }
+  services: [ecommerce-seo, technical-seo, local-seo, content-seo]
+  nearby: [leeds, manchester, nottingham]
+  faqs:
+    - q: Do you work with manufacturers in Sheffield and Rotherham?
+      a: Yes. Industrial SEO centres on capability pages, accreditations and specifications, with enquiries tracked through to your CRM.
+    - q: Can you help a Sheffield retailer that also sells online?
+      a: Yes. We plan for both, with a strong Business Profile and store page for local visits and category and product pages for national online demand.
+    - q: Do you cover Doncaster and Barnsley?
+      a: Yes. We work remotely across South Yorkshire and the rest of the UK.
+
+- id: oxford
+  name: Oxford
+  region: Oxfordshire
+  metaTitle: "SEO agency Oxford: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Oxford and Oxfordshire businesses on SEO, including technical fixes, local search, content and AI visibility.
+  title: SEO agency for Oxford and Oxfordshire businesses
+  lede: Oxford’s university, science parks and visitor economy create very different kinds of search demand. We help Oxfordshire businesses be found by the right audience, working remotely.
+  answer: Yes. Rankingfy works with Oxford and Oxfordshire businesses as a remote UK SEO agency. We plan technical SEO, content, Maps visibility and AI search together and report on enquiries and sales. We don’t have an Oxford office.
+  covers: Oxford, Abingdon, Didcot, Bicester, Witney, Banbury and the rest of Oxfordshire
+  market:
+    - title: Science and technology
+      detail: The Oxford Science Park, Begbroke and Harwell Campus near Didcot host life sciences, deep tech and research businesses. Their audiences include investors, partners and specialist hires as well as customers.
+    - title: Education and the university economy
+      detail: The University of Oxford and Oxford Brookes shape demand for tutoring, language schools, accommodation and professional services, much of it international.
+    - title: Tourism and retail
+      detail: Oxford draws visitors year round, and Bicester Village is a major retail destination. Hospitality and retail businesses compete for searches made by people new to the area.
+  search:
+    - title: International audiences
+      detail: Students, visitors and research partners often search from abroad. Clear English, accurate practical information and, where justified, localised pages help.
+    - title: County towns
+      detail: Abingdon, Didcot, Witney and Banbury have their own local results. Businesses covering Oxfordshire need a plan for which towns they genuinely serve.
+    - title: Specialist B2B audiences
+      detail: Science and technology firms rank for niche technical terms, where expertise, authorship and evidence matter more than search volume.
+  example:
+    business: A fictional tutoring company serving Oxford and Abingdon
+    rows:
+      - { query: tutors oxford, type: Organic + Maps, now: Profile set up as a storefront although lessons are online or at home, fix: Switch to a service-area profile; no fake address }
+      - { query: oxford entrance exam preparation, type: Organic, now: Blog post from several years ago, fix: An updated guide with current exam information and clear sources }
+      - { query: maths tutor abingdon, type: Organic, now: No page, fix: "A page only if tutors genuinely serve Abingdon, with real detail" }
+      - { query: how to prepare for an oxford interview, type: AI overview, now: Not cited, fix: "A guide with a short answer, written by a qualified tutor" }
+  services: [technical-seo, content-seo, local-seo, international-seo]
+  nearby: [cambridge, bristol, birmingham]
+  faqs:
+    - q: Do you work with science and technology companies in Oxfordshire?
+      a: Yes. We help research-led businesses explain what they do clearly, publish credible expertise and make technical pages crawlable, while keeping claims accurate and sourced.
+    - q: Can you help a business that serves the whole of Oxfordshire?
+      a: Yes. We map demand by town and recommend a service-area profile and selected town pages only where you genuinely serve those areas.
+    - q: Do you offer local SEO for Oxford businesses?
+      a: Yes. Local SEO covers your Business Profile, location and service pages, reviews and local links. Our local SEO page explains the full scope.
+
+- id: cambridge
+  name: Cambridge
+  region: Cambridgeshire
+  metaTitle: "SEO agency Cambridge: search, Maps and AI"
+  metaDescription: Rankingfy works remotely with Cambridge and Cambridgeshire businesses on SEO, including technical fixes, content, local search and AI visibility.
+  title: SEO agency for Cambridge and Cambridgeshire businesses
+  lede: The Cambridge cluster is one of Europe’s leading centres for technology and life sciences. We help Cambridge businesses be found by customers, partners and talent, working remotely.
+  answer: Yes. Rankingfy works with Cambridge and Cambridgeshire businesses as a remote UK SEO agency. We plan technical SEO, content, Maps visibility and AI search together and report on enquiries and sales. We don’t have a Cambridge office.
+  covers: Cambridge, Ely, Huntingdon, St Neots, Peterborough and the rest of Cambridgeshire
+  market:
+    - title: Technology and deep tech
+      detail: Arm is headquartered in Cambridge, and the Cambridge Science Park and the wider cluster host a large number of technology companies. Their buyers search for specialist capabilities and proof.
+    - title: Life sciences
+      detail: AstraZeneca’s global headquarters is on the Cambridge Biomedical Campus, alongside research hospitals and biotech firms. Content needs scientific accuracy and careful claims.
+    - title: University, visitors and local services
+      detail: The university and tourism drive demand for accommodation, hospitality and services, while fast-growing surrounding towns add demand for local trades and services.
+  search:
+    - title: Which Cambridge?
+      detail: Cambridge, Massachusetts is home to major universities and tech firms and often appears for the same searches. UK signals in your content, profile and structured data help search engines show you to UK audiences.
+    - title: Niche technical terms
+      detail: Deep tech and biotech companies rank for specialist terms with small volumes. Expert authorship, clear explanations and citations matter more than repetition.
+    - title: Cambridge and Peterborough
+      detail: They sit in the same county but are separate markets with separate local results.
+  example:
+    business: A fictional laboratory equipment supplier near the Science Park
+    rows:
+      - { query: laboratory equipment supplier uk, type: Organic, now: Product pages rendered by JavaScript and partly unindexed, fix: Server-render key product content; verify with URL Inspection }
+      - { query: cell culture incubator, type: Organic, now: Specifications only in PDFs, fix: HTML specification tables with model numbers }
+      - { query: lab equipment servicing cambridge, type: Organic + Maps, now: No service page, fix: "A service page covering area, response options and accreditations" }
+      - { query: what to look for in a co2 incubator, type: AI overview, now: Not cited, fix: "A buyer guide with a short answer, reviewed by a specialist" }
+  services: [technical-seo, content-seo, geo, international-seo]
+  nearby: [oxford, nottingham]
+  faqs:
+    - q: How do Cambridge tech companies stand out in search?
+      a: By explaining specialist capabilities clearly, publishing expert-written content with evidence, and making sure technical pages are crawlable and fast. Mentions and links from respected industry sites help too.
+    - q: How do we avoid competing with Cambridge, Massachusetts?
+      a: Use clear UK signals, such as your real address in your profile and structured data, UK terminology and pricing, UK targeting where appropriate, and content written for UK buyers.
+    - q: Can you help life sciences companies with SEO?
+      a: Yes, with care. Claims about medicines and medical devices are regulated, so content must be accurate and reviewed by qualified people. We focus on crawlability, clarity and credible sources.
+  sources:
+    - { label: "Google Search Central: JavaScript SEO basics", url: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" }

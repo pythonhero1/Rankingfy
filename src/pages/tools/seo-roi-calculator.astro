@@ -1,6 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqList from '@/components/sections/FaqList.astro';
 const fields = [
   { id: 'sessions', label: 'Monthly organic sessions today', value: 4000, min: 0, step: 100, hint: 'From your analytics, average of recent months.' },
   { id: 'cr', label: 'Organic conversion rate (%)', value: 1.5, min: 0, step: 0.1, hint: 'Share of organic sessions that become an enquiry or sale.' },
@@ -62,6 +63,11 @@ const fields = [
       </div>
     </div>
   </section>
+  <FaqList faqs={[
+    { q: 'How do you calculate SEO ROI?', a: 'Estimate the extra organic visits a scenario would bring, multiply by your conversion rate and average order or lead value, apply your margin, then compare the result with the cost of the work over the same period.' },
+    { q: 'Is this calculator a forecast?', a: 'No. It shows the outcome of the assumptions you enter. Real results depend on competition, implementation speed and your market, so treat the output as a scenario.' },
+    { q: 'What is a realistic timeframe for SEO ROI?', a: 'SEO usually takes months to show in rankings and longer to show in revenue, so judge return over a period that matches your sales cycle.' },
+  ]} heading='SEO ROI questions' />
   <CtaBand heading="Want a realistic estimate for your site?" body="An audit gives us the evidence to estimate ranges for your market, not generic percentages." />
 </Base>
 <script>

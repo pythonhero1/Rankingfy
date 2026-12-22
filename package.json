@@ -22,7 +22,8 @@
     "seo:baseline": "node scripts/seo-baseline.mjs",
     "og-image": "node scripts/og-image.mjs",
     "states": "node scripts/state-shots.mjs",
-    "lottie": "node scripts/build-lottie.mjs"
+    "lottie": "node scripts/build-lottie.mjs",
+    "seo:keywords": "node scripts/seo-keyword-map.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",

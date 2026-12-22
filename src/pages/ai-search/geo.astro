@@ -3,6 +3,8 @@ import Base from '@/layouts/Base.astro';
 import TopicChips from '@/components/sections/TopicChips.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import SourcesBlock from '@/components/sections/SourcesBlock.astro';
 import FaqList from '@/components/sections/FaqList.astro';
 import CitationMonitor from '@/components/graphics/CitationMonitor.astro';
 import { PRIMARY_CTA } from '@/data/site';
@@ -19,7 +21,7 @@ const faqs = [
   { q: 'Which platforms do you monitor?', a: 'We agree a prompt set and platforms with you, typically including Google’s AI features and leading assistants available in your market, and record the method for every sample.' },
 ];
 ---
-<Base title="Generative engine optimisation (GEO) services" description="GEO from Rankingfy improves citation readiness in generated answers through attributable sources, original evidence and entity consistency, with sampled citation monitoring."
+<Base title="GEO agency: generative engine optimisation" description="Rankingfy is a GEO agency improving citation readiness in AI answers through attributable sources, original evidence, entity consistency and sampled monitoring."
   breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }, { label: 'GEO', href: '/ai-search/geo/' }]}>
   <section class="relative overflow-hidden">
     <div class="absolute inset-0 line-grid opacity-70" aria-hidden="true"></div>
@@ -33,6 +35,7 @@ const faqs = [
       <div class="mt-12"><CitationMonitor /></div>
     </div>
   </section>
+  <AnswerBox question="What is generative engine optimisation?" answer="Generative engine optimisation (GEO) makes your brand, facts and evidence easy for AI systems to find, understand and cite when they write answers. It focuses on attributable sources, original evidence, consistent entity information and sampled monitoring of where you are cited." />
 
   <PageNav items={[{ id: 'geo-def', label: 'What GEO is' }, { id: 'geo-pillars', label: 'What makes a source citable' }, { id: 'geo-measure', label: 'What we record' }, { id: 'faq-h', label: 'Questions' }]} />
   <section class="surface-white section" aria-labelledby="geo-def">
@@ -86,5 +89,6 @@ const faqs = [
   </section>
   <section class="section-tight pt-0"><div class="wrap"><TopicChips service="geo" /></div></section>
   <FaqList faqs={faqs} heading="GEO questions" />
+  <SourcesBlock sources={[{ label: 'Google Search Central: AI features and your website', url: 'https://developers.google.com/search/docs/appearance/ai-features' }, { label: 'Google Search Central: Creating helpful, reliable, people-first content', url: 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content' }, { label: 'Bing Webmaster Guidelines', url: 'https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a' }]} />
   <CtaBand heading="See where you appear in AI answers today" />
 </Base>

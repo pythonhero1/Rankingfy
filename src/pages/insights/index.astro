@@ -7,7 +7,7 @@ import CtaBand from '@/components/sections/CtaBand.astro';
 const entries = (await getCollection('insights')).sort((a, b) => b.data.reviewed.getTime() - a.data.reviewed.getTime());
 const kind = { guide: 'Guide', checklist: 'Checklist', comparison: 'Comparison', method: 'Method' } as const;
 ---
-<Base title="SEO and AI search insights" description="Practical guides, checklists and methods from Rankingfy on technical SEO, local SEO, migrations, Shopify and AI search measurement."
+<Base title="SEO guides and AI search insights" description="Practical guides, checklists and methods from Rankingfy on technical SEO, local SEO, migrations, Shopify and AI search measurement."
   breadcrumbs={[{ label: 'Insights', href: '/insights/' }]}>
   <PageHero eyebrow="Insights" title="Practical guidance, with sources" cta={null} secondary={null}
     lede="Checklists and methods we use in real projects, each with a short answer up front, the sources behind it and a reviewed date." />

@@ -1,10 +1,10 @@
 ---
 title: Shopify SEO checklist
-metaTitle: Shopify SEO checklist for collections, products and apps
+metaTitle: "Shopify SEO checklist: collections and products"
 description: A Shopify-specific SEO checklist covering collection-product URLs, filters, apps, structured data, international markets and content.
 answer: On Shopify, make internal links point to canonical /products/ URLs, control indexing of tag and filter pages, remove leftover app code, validate product structured data, set up hreflang correctly for Markets, and give collections useful buying content.
 kind: checklist
-reviewed: 2026-12-01
+reviewed: 2026-12-22
 readingMinutes: 7
 related: [technical-seo-audit-checklist, seo-migration-checklist]
 sources:
@@ -15,6 +15,15 @@ sources:
 nextAction:
   label: Read our Shopify SEO guide
   href: /platforms/shopify/
+faqs:
+  - q: "Do Shopify Markets need hreflang?"
+    a: "Shopify adds hreflang for Markets that use different languages or regional URLs. Check that each version returns the right alternate links and that content is genuinely localised, not just converted to another currency."
+  - q: "What are the most common Shopify SEO issues?"
+    a: "Internal links to collection-filtered product URLs, indexable tag and filter pages, leftover app code slowing pages down and thin collection pages without buying guidance."
+  - q: "Can you change Shopify URLs?"
+    a: "You can change the handle (the last part of the URL), but not the fixed /products/ or /collections/ paths. Shopify creates a redirect when you change a handle if you tick the option."
+  - q: "Does Shopify add structured data automatically?"
+    a: "Many themes include product structured data, but quality varies. Validate it with Google’s Rich Results Test and fill any gaps, such as missing brand or availability."
 ---
 
 ## Structure

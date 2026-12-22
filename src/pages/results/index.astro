@@ -3,13 +3,16 @@ import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import FaqList from '@/components/sections/FaqList.astro';
 // Only case studies with verified client approval and published: true are shown.
 const cases = (await getCollection('caseStudies')).filter((c) => c.data.published && c.data.clientApproval?.approvedBy);
 ---
-<Base title="Results and proof of process" description="Rankingfy publishes client results only with written approval, a baseline, dates, the work done and the outcome. Explore our illustrative sample audit and methods."
+<Base title="SEO results and proof of process" description="Rankingfy publishes client results only with written approval, a baseline, dates, the work done and the outcome. See our illustrative sample audit."
   breadcrumbs={[{ label: 'Results', href: '/results/' }]}>
   <PageHero eyebrow="Results" title="Evidence you can check"
     lede="We publish client results only with written approval and with the baseline, dates, work and outcome shown. Until our approved library is live, this page shows our process openly." />
+  <AnswerBox question="How does Rankingfy show SEO results?" answer="We publish client results only with written approval, a recorded baseline, dates, the work done and the outcome, so every claim can be checked. Until a case study meets that standard, our illustrative sample audit shows exactly how we diagnose, prioritise and report." />
   <section class="surface-white section">
     <div class="wrap grid-12 gap-y-10">
       <div class="col-span-4 md:col-span-8 lg:col-span-7">
@@ -41,5 +44,10 @@ const cases = (await getCollection('caseStudies')).filter((c) => c.data.publishe
       <a href="/insights/ai-search-measurement/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">Method</span><span class="block text-xl font-semibold mt-2">How we measure AI visibility</span></a>
     </div>
   </section>
+  <FaqList faqs={[
+    { q: 'Why aren’t there more client case studies here?', a: 'We publish a client result only with written approval, a baseline, dates, the work done and the outcome. Until a case study meets that standard, we show our method through the sample audit instead of unverified claims.' },
+    { q: 'How do you measure SEO results?', a: 'Against KPIs agreed at the start, such as organic enquiries, sales and visibility for priority page groups, compared with a recorded baseline and reported monthly.' },
+    { q: 'Can I speak to a current client?', a: 'Where clients agree to act as references, we can arrange it during the proposal stage.' },
+  ]} heading="Questions about results" />
   <CtaBand />
 </Base>

@@ -1,7 +1,7 @@
 - id: shopify
   title: Shopify SEO
   navLabel: Shopify
-  metaTitle: Shopify SEO services and fixes
+  metaTitle: "Shopify SEO agency: technical and content SEO"
   metaDescription: Shopify SEO from Rankingfy covers fixed URL structures, collection-product paths, duplicate content, apps and structured data, with tested recommendations.
   lead: Shopify is quick to launch and reliable to run, but its fixed URL patterns and app ecosystem create predictable SEO problems.
   architecture: Shopify uses fixed path prefixes such as /products/, /collections/, /pages/ and /blogs/. Products can also be reached through collection-scoped URLs (/collections/x/products/y), with a canonical pointing back to the main product URL. Themes control much of the on-page output, and apps can inject scripts and markup.
@@ -28,11 +28,25 @@
     - robots.txt can be edited through a theme template, but changes should be made carefully.
     - Some checkout pages are outside theme control.
   deliveryNote: We work in your theme code or alongside your Shopify developer. We confirm app and theme specifics during scoping.
+  answer: "Yes. Shopify handles hosting, speed basics, sitemaps and canonical tags well, so most stores rank on the strength of their category pages, product content and structure. Its fixed URL patterns, collection-filtered product URLs and app bloat need managing, and we work within those limits rather than fighting them."
+  faqs:
+    - q: "Does Shopify’s URL structure hurt SEO?"
+      a: "Not much in practice. Shopify’s fixed /collections/ and /products/ paths can’t be changed, but they are clear and consistent. The bigger risk is internal links pointing to collection-filtered product URLs instead of the canonical product URL."
+    - q: "Do Shopify SEO apps help?"
+      a: "Some do, but many duplicate what the theme already handles or add scripts that slow pages down. We audit apps and keep only the ones that earn their place."
+    - q: "Can you help migrate to Shopify without losing rankings?"
+      a: "Yes. Shopify migrations need a redirect map from old URLs, content and metadata carried over, and checks after launch. Our SEO migration service covers the full process."
+    - q: "What does a Shopify SEO agency do?"
+      a: "It improves the visibility of Shopify stores through collection and product page optimisation, theme and app performance fixes, structured data and content, working within Shopify’s platform limits."
+  sources:
+    - { label: "Shopify Developers: SEO for themes", url: "https://shopify.dev/docs/storefronts/themes/seo" }
+    - { label: "Google Search Central: E-commerce SEO guidance", url: "https://developers.google.com/search/docs/specialty/ecommerce" }
+    - { label: "Google Search Central: Product structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/product" }
 
 - id: woocommerce
   title: WooCommerce SEO
   navLabel: WooCommerce
-  metaTitle: WooCommerce SEO services
+  metaTitle: "WooCommerce SEO agency and technical fixes"
   metaDescription: WooCommerce SEO from Rankingfy covers WordPress foundations, product taxonomies, layered navigation, plugin conflicts and performance.
   lead: WooCommerce gives full control of a WordPress store, and with it full responsibility for performance, plugins and indexing rules.
   architecture: WooCommerce runs on WordPress, using product post types, product categories and tags, and attributes. URL bases (/product/, /product-category/) are configurable. Plugins add filtering, SEO metadata and structured data, sometimes in conflict.
@@ -58,11 +72,27 @@
     - Performance depends on hosting and plugin choices.
     - Plugin updates can change SEO output without warning, so release checks matter.
   deliveryNote: We review plugin stacks and work with your developer or host on changes.
+  answer: "Yes. WooCommerce runs on WordPress, so you control URLs, templates and metadata. That flexibility is its strength and its risk: plugin conflicts, slow hosting and uncontrolled product filters cause most of the problems we see."
+  faqs:
+    - q: "Is WooCommerce better than Shopify for SEO?"
+      a: "Neither is better in every case. WooCommerce gives more control over URLs and templates; Shopify is simpler to keep fast and secure. Results depend more on how the store is built and maintained."
+    - q: "Which SEO plugin should we use with WooCommerce?"
+      a: "Any well-maintained SEO plugin can handle titles, sitemaps and canonicals. What matters is configuring it correctly and not running two that conflict."
+    - q: "Why is our WooCommerce store slow?"
+      a: "Usually hosting, heavy themes, too many plugins or unoptimised images. We measure Core Web Vitals and fix the causes in order of impact."
+    - q: "Do you work with WooCommerce developers and hosts?"
+      a: "Yes. We write clear tickets for your developer and, where hosting is the bottleneck, explain the evidence and options to your hosting provider."
+    - q: "How do we stop product filters creating duplicate pages?"
+      a: "Decide which filter combinations have real search demand and deserve indexable pages, then keep the rest out of the index with consistent canonical, noindex or crawl rules."
+  sources:
+    - { label: "WooCommerce documentation: WooCommerce pages", url: "https://woocommerce.com/document/woocommerce-pages/" }
+    - { label: "Google Search Central: E-commerce SEO guidance", url: "https://developers.google.com/search/docs/specialty/ecommerce" }
+    - { label: "Google Search Central: Understanding page experience", url: "https://developers.google.com/search/docs/appearance/page-experience" }
 
 - id: wordpress
   title: WordPress SEO
   navLabel: WordPress
-  metaTitle: WordPress SEO services
+  metaTitle: "WordPress SEO agency and technical fixes"
   metaDescription: WordPress SEO from Rankingfy covers themes, plugins, archives, page builders and performance for business and content sites.
   lead: WordPress powers many business sites. Its flexibility is a strength, but default archives, page builders and plugins need attention.
   architecture: WordPress organises content as posts, pages and custom post types, with category, tag, author and date archives. Permalink settings set URL structure. SEO plugins manage metadata, sitemaps and canonicals.
@@ -87,11 +117,27 @@
   limits:
     - Plugin and theme quality varies; we recommend changes only after testing.
   deliveryNote: We work in WordPress directly or brief your developer.
+  answer: "Yes. WordPress gives full control over URLs, templates, metadata and structured data, and well-built WordPress sites rank very well. Problems usually come from bloated themes, plugin conflicts, thin archive pages and weak hosting rather than WordPress itself."
+  faqs:
+    - q: "What does a WordPress SEO agency do?"
+      a: "It audits and fixes WordPress sites for search: theme and plugin performance, indexing of archives and tags, structured data, internal linking and content, usually working with your developer or hosting provider."
+    - q: "Should tag and category archives be indexed?"
+      a: "Only if they are genuinely useful pages with unique content. Thin tag archives are usually better set to noindex or removed."
+    - q: "Is a page builder bad for SEO?"
+      a: "Not inherently, but some page builders add heavy code that slows pages down. We measure the impact and recommend changes only where they make a real difference."
+    - q: "Do you work with our existing WordPress developer?"
+      a: "Yes. We document each change with acceptance criteria and review it on staging, so your developer stays in control of the codebase."
+    - q: "Can WordPress handle a large site?"
+      a: "Yes, with good hosting, caching and a lean theme. Large WordPress sites need careful control of archives, internal search pages and plugin load."
+  sources:
+    - { label: "WordPress documentation: Search engine optimization", url: "https://wordpress.org/documentation/article/search-engine-optimization/" }
+    - { label: "Google Search Central: Understanding page experience", url: "https://developers.google.com/search/docs/appearance/page-experience" }
+    - { label: "Google Search Central: Introduction to structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" }
 
 - id: wix
   title: Wix SEO
   navLabel: Wix
-  metaTitle: Wix SEO services
+  metaTitle: "Wix SEO agency: what Wix can and can’t do"
   metaDescription: Wix SEO from Rankingfy works within the platform’s tools to improve structure, content, local visibility and performance for small businesses.
   lead: Wix suits many small businesses. Good SEO on Wix means using its built-in settings well and knowing where its limits are.
   architecture: Wix generates pages, blog posts and store products with platform-managed URLs and sitemaps. SEO settings allow custom titles, descriptions, URL slugs, structured data and robots directives per page or by page type.
@@ -117,11 +163,27 @@
     - Less control over server configuration and some template output than self-hosted platforms.
     - Large catalogues may outgrow the platform; we will say so if that’s the case.
   deliveryNote: We work inside your Wix editor with your permission.
+  answer: "Yes, for many small businesses. Wix now supports custom titles, descriptions, canonical tags, redirects and structured data, and small Wix sites can rank well. Larger or more complex sites can hit limits on URL structure, performance and fine-grained control."
+  faqs:
+    - q: "Can a Wix website rank on Google?"
+      a: "Yes. Wix sites rank when they have useful content, clear structure and technical basics in place. The platform is rarely the main reason a small site doesn’t rank."
+    - q: "When should we move off Wix?"
+      a: "When you need control Wix can’t give, such as complex URL structures, large catalogues or advanced performance work. A migration has costs and risks, so we only recommend it with a clear benefit."
+    - q: "Does Wix handle redirects?"
+      a: "Yes, Wix has a built-in redirect manager. Redirects are essential when you change or remove page URLs."
+    - q: "Can we add structured data on Wix?"
+      a: "Yes. Wix adds some structured data automatically and lets you add custom markup to pages. We check it validates and matches what is visible on the page."
+    - q: "Is Wix fast enough for SEO?"
+      a: "For most small sites, yes. Heavy apps, large images and complex animations slow pages down, so we measure Core Web Vitals and fix the biggest causes first."
+  sources:
+    - { label: "Wix Help Center: SEO (get found on Google)", url: "https://support.wix.com/en/seo" }
+    - { label: "Google Search Central: SEO Starter Guide", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" }
+    - { label: "Google Search Central: Site moves with URL changes", url: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" }
 
 - id: magento
   title: Magento (Adobe Commerce) SEO
   navLabel: Magento
-  metaTitle: Magento and Adobe Commerce SEO services
+  metaTitle: "Magento SEO agency for Adobe Commerce"
   metaDescription: Magento SEO from Rankingfy covers layered navigation, store views, multi-store hreflang, indexing rules and performance for large catalogues.
   lead: Magento handles large, complex catalogues. That complexity creates crawl and duplication issues that need firm rules.
   architecture: Magento (Adobe Commerce) supports multiple websites, stores and store views, layered navigation, configurable products and URL rewrites. Category paths in product URLs and layered navigation parameters are configurable.
@@ -146,11 +208,27 @@
   limits:
     - Changes usually need developer time and release cycles.
   deliveryNote: We work with your Magento developers or agency and provide ticket-ready requirements.
+  answer: "Yes, with the right configuration. Magento (Adobe Commerce) offers extensive control over URLs, layered navigation and metadata, which suits large catalogues. That power creates risk: layered navigation, duplicate category paths and slow pages need careful technical management."
+  faqs:
+    - q: "What are the most common Magento SEO problems?"
+      a: "Indexable layered navigation URLs, duplicate product URLs through category paths, slow page loads and inconsistent metadata across store views."
+    - q: "Do you work with Magento developers?"
+      a: "Yes. We write tickets with clear acceptance criteria and expected impact, and review changes on staging before release."
+    - q: "Can you help with a migration from Magento 1 or to another platform?"
+      a: "Yes. Our SEO migration service covers redirect mapping, staging QA and post-launch monitoring."
+    - q: "How should Magento layered navigation be handled for SEO?"
+      a: "Allow indexing only for filter combinations with genuine search demand and unique value, and keep the rest out of the index with consistent canonical or noindex rules and controlled internal linking."
+    - q: "Is Magento slow for SEO?"
+      a: "It can be without good hosting, caching and front-end optimisation. We measure Core Web Vitals on key templates and prioritise fixes by impact."
+  sources:
+    - { label: "Adobe Experience League: Commerce SEO overview", url: "https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/seo/seo-overview" }
+    - { label: "Google Search Central: Managing crawling of faceted navigation URLs", url: "https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation" }
+    - { label: "Google Search Central: Managing crawl budget for large sites", url: "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget" }
 
 - id: bigcommerce
   title: BigCommerce SEO
   navLabel: BigCommerce
-  metaTitle: BigCommerce SEO services
+  metaTitle: "BigCommerce SEO agency and technical fixes"
   metaDescription: BigCommerce SEO from Rankingfy covers URL settings, faceted search, multi-storefront set-ups and product data for growing retailers.
   lead: BigCommerce combines hosted reliability with flexible URL settings. SEO work focuses on faceted search, product data and storefront structure.
   architecture: BigCommerce lets you choose URL structures for products and categories, supports faceted search, and offers multi-storefront and headless set-ups. Themes control templates and structured data output.
@@ -175,3 +253,19 @@
   limits:
     - Some platform behaviour is fixed; headless builds trade that for more responsibility.
   deliveryNote: We work in your BigCommerce theme or with your developers.
+  answer: "Yes. BigCommerce offers customisable URLs, built-in redirects and solid technical foundations for growing catalogues. As with any hosted platform, faceted search, theme performance and app scripts need managing."
+  faqs:
+    - q: "Is BigCommerce good for large catalogues?"
+      a: "It can be. BigCommerce handles large catalogues and gives control over URLs, but faceted search and category structures need careful indexing rules."
+    - q: "Can we customise BigCommerce URLs?"
+      a: "Yes. BigCommerce lets you set URL structures for products and categories and manages redirects when they change."
+    - q: "Do you work with BigCommerce Stencil themes?"
+      a: "Yes. We review theme templates for rendering, structured data and performance, and work with your developer on changes."
+    - q: "Does BigCommerce support structured data?"
+      a: "Many BigCommerce themes include product structured data. We validate it and fill gaps, such as missing brand, availability or review information."
+    - q: "Can BigCommerce handle international stores?"
+      a: "Yes, with multi-storefront or multi-currency setups. Each language or regional version needs a clear URL structure and hreflang where appropriate."
+  sources:
+    - { label: "BigCommerce Developers: Stencil themes", url: "https://developer.bigcommerce.com/docs/storefront/stencil" }
+    - { label: "Google Search Central: E-commerce SEO guidance", url: "https://developers.google.com/search/docs/specialty/ecommerce" }
+    - { label: "Google Search Central: Pagination and incremental page loading", url: "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading" }

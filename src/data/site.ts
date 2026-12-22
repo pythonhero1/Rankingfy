@@ -13,6 +13,9 @@ export const ENV = {
   enableDrafts: import.meta.env.ENABLE_DRAFTS === 'true',
 };
 
+/** Review date shown on service, industry, platform and location pages (update when content is re-checked). */
+export const CONTENT_REVIEWED = new Date('2026-12-22');
+
 export const PRIMARY_CTA = { label: 'Request an SEO audit', href: '/seo-audit/' };
 export const SECONDARY_CTA = { label: 'Explore our approach', href: '/approach/' };
 
@@ -32,6 +35,7 @@ export const NAV: NavItem[] = [
         { label: 'SEO migrations', href: '/services/seo-migrations/' },
         { label: 'Enterprise SEO', href: '/services/enterprise-seo/' },
         { label: 'SEO consulting', href: '/services/seo-consulting/' },
+        { label: 'Small business SEO', href: '/services/small-business-seo/' },
       ] },
       { heading: 'Local & international', links: [
         { label: 'Local SEO', href: '/services/local-seo/' },
@@ -81,6 +85,9 @@ export const NAV: NavItem[] = [
         { label: 'Fashion', href: '/industries/fashion/' },
         { label: 'Home and garden', href: '/industries/home-and-garden/' },
         { label: 'Trades', href: '/industries/trades/' },
+        { label: 'Automotive', href: '/industries/automotive/' },
+        { label: 'Financial services', href: '/industries/financial-services/' },
+        { label: 'Hospitality', href: '/industries/hospitality/' },
       ] },
       { heading: 'Platforms', links: [
         { label: 'Shopify', href: '/platforms/shopify/' },
@@ -100,9 +107,21 @@ export const NAV: NavItem[] = [
         { label: 'United Kingdom', href: '/locations/uk/', note: 'Nationwide and multi-location' },
         { label: 'International', href: '/services/international-seo/', note: 'Market selection and hreflang' },
       ] },
-      { heading: 'Local search', links: [
-        { label: 'Local SEO', href: '/services/local-seo/' },
-        { label: 'Local SEO checklist', href: '/insights/local-seo-checklist/' },
+      { heading: 'UK cities', links: [
+        { label: 'Manchester', href: '/locations/manchester/' },
+        { label: 'Birmingham', href: '/locations/birmingham/' },
+        { label: 'Leeds', href: '/locations/leeds/' },
+        { label: 'Bristol', href: '/locations/bristol/' },
+        { label: 'Nottingham', href: '/locations/nottingham/' },
+        { label: 'Newcastle', href: '/locations/newcastle/' },
+      ] },
+      { heading: '', links: [
+        { label: 'Liverpool', href: '/locations/liverpool/' },
+        { label: 'Sheffield', href: '/locations/sheffield/' },
+        { label: 'Edinburgh', href: '/locations/edinburgh/' },
+        { label: 'Glasgow', href: '/locations/glasgow/' },
+        { label: 'Oxford', href: '/locations/oxford/' },
+        { label: 'Cambridge', href: '/locations/cambridge/' },
       ] },
     ],
   },
@@ -125,6 +144,7 @@ export const NAV: NavItem[] = [
     label: 'Insights', href: '/insights/',
     groups: [
       { heading: 'Guides', links: [
+        { label: 'Choosing an SEO agency in the UK', href: '/insights/choosing-an-seo-agency-uk/' },
         { label: 'Choosing a London SEO agency', href: '/insights/london-seo-agency-selection/' },
         { label: 'Technical SEO audit checklist', href: '/insights/technical-seo-audit-checklist/' },
         { label: 'SEO migration checklist', href: '/insights/seo-migration-checklist/' },
@@ -167,6 +187,8 @@ export const FOOTER: NavGroup[] = [
     { label: 'Platforms', href: '/platforms/' },
     { label: 'London', href: '/locations/london/' },
     { label: 'United Kingdom', href: '/locations/uk/' },
+    { label: 'Manchester', href: '/locations/manchester/' },
+    { label: 'Birmingham', href: '/locations/birmingham/' },
     { label: 'Insights', href: '/insights/' },
     { label: 'SEO topics', href: '/topics/' },
     { label: 'Tools', href: '/tools/seo-roi-calculator/' },

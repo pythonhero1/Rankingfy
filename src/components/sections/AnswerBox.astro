@@ -1,0 +1,18 @@
+---
+/** "Short answer" panel: the page's main question answered in one or two sentences (AEO). */
+interface Props { question?: string; answer: string; label?: string }
+const { question, answer, label = 'Short answer' } = Astro.props;
+---
+<section aria-label={label} class="section-tight pb-0">
+  <div class="wrap">
+    <div class="answer-box relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 max-w-4xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-electric-ink)]">{label}</p>
+      {question && <h2 class="text-xl sm:text-2xl mt-3">{question}</h2>}
+      <p class="mt-3 text-[length:var(--text-step-1)] leading-relaxed">{answer}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .answer-box { background: linear-gradient(135deg, #e9f0ff, #f1edff 55%, #e8f8f1); border: 1px solid rgb(37 86 204 / 0.14); }
+  .answer-box::after { content: ""; position: absolute; right: -3rem; top: -3rem; width: 10rem; height: 10rem; border-radius: 99px; border: 1px dashed rgb(37 86 204 / 0.25); }
+</style>

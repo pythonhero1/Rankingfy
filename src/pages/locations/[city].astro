@@ -1,0 +1,160 @@
+---
+/**
+ * UK city pages. Each city has its own market, search behaviour, worked example and FAQs in
+ * src/content/cities.yaml. Rankingfy has no office in these cities: delivery is remote, and the
+ * page says so plainly. No local address, team or client claims are made.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageNav from '@/components/sections/PageNav.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import Stepper from '@/components/sections/Stepper.astro';
+import CardLinks from '@/components/sections/CardLinks.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import SourcesBlock from '@/components/sections/SourcesBlock.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import TopicChips from '@/components/sections/TopicChips.astro';
+import LocalPathway from '@/components/graphics/LocalPathway.astro';
+import { PRIMARY_CTA } from '@/data/site';
+import { serviceHref } from '@/lib/links';
+
+export async function getStaticPaths() {
+  return (await getCollection('cities')).map((c) => ({ params: { city: c.id }, props: { city: c } }));
+}
+interface Props { city: CollectionEntry<'cities'> }
+const { city } = Astro.props;
+const d = city.data;
+const all = await getCollection('cities');
+const services = await getCollection('services');
+const AI: Record<string, string> = { aeo: 'Answer engine optimisation', geo: 'Generative engine optimisation', 'ai-visibility-audit': 'AI visibility audit' };
+const serviceCards = d.services.map((id) => {
+  const s = services.find((x) => x.id === id);
+  return { title: s?.data.navLabel ?? AI[id] ?? id, href: serviceHref(id), body: s?.data.outcome, meta: 'Service' };
+});
+const nearby = d.nearby.map((id) => all.find((c) => c.id === id)).filter(Boolean) as CollectionEntry<'cities'>[];
+
+const steps = [
+  { title: 'Review', detail: `We review your site, Search Console data and the ${d.name} results you compete in, then agree goals and the measures that matter to you.` },
+  { title: 'Plan', detail: 'A prioritised 90-day plan: which pages to fix, build or merge, and what your Business Profile needs, with the reasoning written down.' },
+  { title: 'Deliver', detail: 'We work through your CMS or developers in agreed sprints, by video call and shared documents. Nothing changes without your approval.' },
+  { title: 'Report', detail: 'Monthly reporting on visibility, enquiries and sales by page group, with what we did, what moved and what comes next.' },
+];
+const faqs = [
+  { q: `Do you have an office in ${d.name}?`, a: `No. Rankingfy doesn’t have an office in ${d.name}, and we won’t pretend otherwise. We work with ${d.name} businesses remotely, by video call and shared documents, which is how most SEO work runs anyway. Your rankings depend on your website and your Business Profile, not on where your agency sits.` },
+  ...d.faqs,
+];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Service', name: `SEO services for ${d.name} businesses`, serviceType: 'Search engine optimisation',
+  description: d.answer, provider: { '@id': `${Astro.site!.origin}/#organization` },
+  areaServed: { '@type': 'City', name: d.name, containedInPlace: { '@type': 'AdministrativeArea', name: d.region } },
+}];
+const sources = [
+  ...d.sources,
+  { label: 'Google Business Profile Help: Tips to improve your local ranking on Google', url: 'https://support.google.com/business/answer/7091' },
+  { label: 'Google Business Profile Help: Guidelines for representing your business on Google', url: 'https://support.google.com/business/answer/3038177' },
+  { label: 'Google Search Central: Spam policies (doorway abuse)', url: 'https://developers.google.com/search/docs/essentials/spam-policies' },
+];
+---
+<Base title={d.metaTitle} description={d.metaDescription}
+  breadcrumbs={[{ label: 'Locations', href: '/locations/' }, { label: d.name, href: `/locations/${city.id}/` }]} schema={schema}>
+  <section class="relative overflow-hidden" data-hero-fx>
+    <div class="hero-fx" aria-hidden="true"><div class="hero-lit"></div></div>
+    <svg class="absolute right-0 top-0 h-full w-2/3 opacity-30 hidden lg:block" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <path d="M0 200 C 70 150, 110 230, 170 180 S 250 110, 300 160 S 370 210, 400 150" stroke="#568AFF" stroke-width="16" fill="none" opacity=".3"/>
+      <g stroke="#2556CC" stroke-opacity=".1"><path d="M0 60h400M0 120h400M0 240h400M80 0v300M160 0v300M240 0v300M320 0v300"/></g>
+      <g fill="#61E3BA"><circle cx="210" cy="130" r="5"/><circle cx="280" cy="95" r="3"/><circle cx="130" cy="150" r="3"/><circle cx="320" cy="215" r="3"/></g>
+    </svg>
+    <div class="wrap relative z-[1] py-14 md:py-24">
+      <p class="eyebrow">{d.name} · {d.region}</p>
+      <h1 class="display-l mt-5 max-w-3xl">{d.title}</h1>
+      <p class="lede mt-5 max-w-3xl">{d.lede}</p>
+      <dl class="mt-8 grid sm:grid-cols-3 gap-4 max-w-3xl text-sm">
+        <div class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-4"><dt class="text-[var(--color-ink-soft)]">Area we cover</dt><dd class="font-semibold mt-1">{d.covers}</dd></div>
+        <div class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-4"><dt class="text-[var(--color-ink-soft)]">How we work</dt><dd class="font-semibold mt-1">Remote delivery, video calls and shared documents</dd></div>
+        <div class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-4"><dt class="text-[var(--color-ink-soft)]">Local office</dt><dd class="font-semibold mt-1">None in {d.name}; we say so plainly</dd></div>
+      </dl>
+      <div class="flex flex-wrap gap-3 mt-8"><a href={PRIMARY_CTA.href} class="btn btn-primary">{PRIMARY_CTA.label}</a><a href="/services/local-seo/" class="btn btn-ghost">Local SEO</a></div>
+    </div>
+  </section>
+
+  <PageNav items={[{ id: 'mk-h', label: 'Who we help' }, { id: 'sr-h', label: `Searching in ${d.name}` }, { id: 'ex-h', label: 'Example' }, { id: 'hw-h', label: 'How we work' }, { id: 'faq-h', label: 'Questions' }]} />
+  <AnswerBox question={`Do you offer SEO services in ${d.name}?`} answer={d.answer} />
+
+  <section class="section" aria-labelledby="mk-h">
+    <div class="wrap grid-12 gap-y-10">
+      <div class="col-span-4 md:col-span-8 lg:col-span-4">
+        <p class="eyebrow">The {d.name} market</p>
+        <h2 id="mk-h" class="display-m mt-4">SEO for {d.name} businesses</h2>
+        <p class="mt-4 text-[var(--color-ink-soft)]">Which searches matter depends on what the local economy buys and sells. These are the patterns we plan around in {d.name}.</p>
+      </div>
+      <ul class="col-span-4 md:col-span-8 lg:col-span-8 divide-y divide-[var(--color-line-light)] border-y border-[var(--color-line-light)]">
+        {d.market.map((m) => <li class="py-5 grid sm:grid-cols-[15rem_1fr] gap-2 sm:gap-6"><h3 class="text-lg">{m.title}</h3><p class="muted">{m.detail}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="surface-paper section" aria-labelledby="sr-h">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Local search behaviour</p>
+        <h2 id="sr-h" class="display-m mt-4">How do people search for businesses in {d.name}?</h2>
+        <p class="lede mt-4">Organic results and the Maps pack respond to different work. In {d.name}, these details change what we recommend.</p>
+      </div>
+      <ol class="mt-10 grid md:grid-cols-3 gap-4">
+        {d.search.map((s, i) => (
+          <li class="card p-7"><span class="kicker-num">{String(i + 1).padStart(2, '0')}</span><h3 class="text-xl mt-2">{s.title}</h3><p class="muted mt-2">{s.detail}</p></li>
+        ))}
+      </ol>
+      <div class="mt-10"><LocalPathway area={d.name} /></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ex-h">
+    <div class="wrap">
+      <p class="eyebrow">Example</p>
+      <h2 id="ex-h" class="display-m mt-4">What a {d.name} audit looks for</h2>
+      <p class="lede mt-4">{d.example.business}. This is an example of the findings an audit produces; it is not a client result.</p>
+      <div class="mt-8 card overflow-x-auto relative">
+        <table class="w-full text-left min-w-[44rem]">
+          <caption class="visually-hidden">Example audit findings for a fictional {d.name} business</caption>
+          <thead class="bg-[var(--color-paper-2)] text-sm"><tr><th scope="col" class="p-4">Search</th><th scope="col" class="p-4">Result type</th><th scope="col" class="p-4">Current state</th><th scope="col" class="p-4">Recommended fix</th></tr></thead>
+          <tbody>{d.example.rows.map((r) => <tr class="border-t border-[var(--color-line-light)] align-top"><th scope="row" class="p-4 font-semibold">“{r.query}”</th><td class="p-4 text-sm">{r.type}</td><td class="p-4 text-sm muted">{r.now}</td><td class="p-4 text-sm">{r.fix}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-tint section-tight" aria-labelledby="hw-h">
+    <div class="wrap">
+      <p class="eyebrow">Working together</p>
+      <h2 id="hw-h" class="display-m mt-5 mb-12">How we work with {d.name} businesses</h2>
+      <Stepper steps={steps} />
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="sv-h">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <h2 id="sv-h" class="display-s">SEO services for {d.name} companies</h2>
+        <a href="/services/" class="link font-semibold">All services →</a>
+      </div>
+      <CardLinks cols={serviceCards.length >= 4 ? 4 : 3} items={serviceCards} />
+      <div class="mt-12"><TopicChips ids={['google-business-profile', 'structured-data', 'internal-linking']} /></div>
+    </div>
+  </section>
+
+  <section class="surface-paper section-tight" aria-labelledby="nb-h">
+    <div class="wrap">
+      <h2 id="nb-h" class="display-s mb-8">Other places we work</h2>
+      <CardLinks cols={4} items={[
+        ...nearby.map((c) => ({ title: `SEO agency ${c.data.name}`, href: `/locations/${c.id}/`, meta: c.data.region })),
+        { title: 'SEO agency London', href: '/locations/london/', meta: 'Service area' },
+        { title: 'UK-wide SEO', href: '/locations/uk/', meta: 'Nationwide' },
+      ]} />
+    </div>
+  </section>
+
+  <FaqList faqs={faqs} heading={`SEO in ${d.name}: common questions`} />
+  <SourcesBlock sources={sources} note={`Local context on this page is written from public information about ${d.name} and Rankingfy’s working method. Example findings are illustrative, not client results.`} />
+  <CtaBand heading={`Get an SEO review for your ${d.name} business`} />
+</Base>

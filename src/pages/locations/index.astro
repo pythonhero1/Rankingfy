@@ -1,22 +1,41 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CardLinks from '@/components/sections/CardLinks.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import FaqList from '@/components/sections/FaqList.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+const cities = (await getCollection('cities')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const faqs = [
+  { q: 'Is there an SEO agency near me?', a: 'Rankingfy works with businesses across London, the rest of the UK and internationally. We deliver remotely, so you get the same service wherever you are based. For most businesses, what matters is an agency that understands your market, not one on your street.' },
+  { q: 'Does my SEO agency need to be local?', a: 'No. Rankings depend on your website, your Business Profile and your reputation, not your agency’s postcode. A local agency may know the area well, but expertise in your sector and clear reporting matter more.' },
+  { q: 'Why do you have pages for cities where you have no office?', a: 'Because we work with businesses there, and each city page explains how search works locally and what we would look at first. Every page says plainly that delivery is remote. We don’t claim offices, addresses or local teams we don’t have.' },
+  { q: 'Do you work outside the UK?', a: 'Yes. Our international SEO service covers market selection, localisation and hreflang for businesses entering new countries.' },
+];
 ---
-<Base title="Locations: London, UK and international SEO" description="Where Rankingfy works: SEO for London businesses, UK-wide and multi-location campaigns, and international SEO across markets."
+<Base title="SEO agency near you: London and UK cities" description="Find Rankingfy’s SEO services for your area: London, Manchester, Birmingham, Leeds, Bristol, Edinburgh and more UK cities, plus international SEO."
   breadcrumbs={[{ label: 'Locations', href: '/locations/' }]}>
-  <PageHero eyebrow="Locations" title="London-led. UK-wide. Ready for new markets."
-    lede="Rankingfy serves London, the rest of the UK and international clients. We add a location page only when it has genuine local substance, never as a template with a swapped place name." />
-  <section class="surface-paper section">
+  <PageHero eyebrow="Locations" title="An SEO agency for London, UK cities and new markets"
+    lede="Rankingfy serves London, businesses across the UK and international clients. Each city page explains how search works locally. We work remotely and never claim offices we don’t have." />
+  <AnswerBox question="Where does Rankingfy offer SEO services?" answer="Rankingfy offers SEO and AI search services to businesses in London, across the UK and internationally. Work is delivered remotely by video call and shared documents, with city pages explaining local search patterns in Manchester, Birmingham, Leeds, Bristol, Edinburgh, Glasgow and other UK cities." />
+  <section class="section" aria-labelledby="core-h">
     <div class="wrap">
+      <h2 id="core-h" class="display-s mb-8">London, the UK and international</h2>
       <CardLinks cols={3} items={[
         { title: 'London', href: '/locations/london/', body: 'Organic rankings and Maps visibility for businesses across London.', meta: 'Service area' },
         { title: 'United Kingdom', href: '/locations/uk/', body: 'National demand and multi-location planning.', meta: 'Nationwide' },
         { title: 'International', href: '/services/international-seo/', body: 'Market selection, localisation, URL strategy and hreflang QA.', meta: 'Worldwide' },
       ]} />
-      <p class="mt-10 muted max-w-2xl">Looking for help in another UK city? Our UK page covers how we work with businesses nationwide, wherever you are based.</p>
     </div>
   </section>
+  <section class="surface-paper section" aria-labelledby="city-h">
+    <div class="wrap">
+      <h2 id="city-h" class="display-m">SEO agency services in UK cities</h2>
+      <p class="lede mt-4 max-w-3xl">Each page covers the local market, how people search there and an example of what an audit looks for. All work is delivered remotely.</p>
+      <div class="mt-10"><CardLinks cols={4} items={cities.map((c) => ({ title: `SEO agency ${c.data.name}`, href: `/locations/${c.id}/`, body: c.data.covers, meta: c.data.region }))} /></div>
+    </div>
+  </section>
+  <FaqList faqs={faqs} heading="Finding an SEO agency near you" />
   <CtaBand />
 </Base>

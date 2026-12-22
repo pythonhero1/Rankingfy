@@ -9,7 +9,18 @@ Goal: every indexable page targets one clear search intent and is optimised for 
 | 1 | Production build on the real domain (`PUBLIC_SITE_ENV=production`, `SITE_URL=https://<domain>`). Preview builds send `noindex` and `robots.txt` blocks all crawling. rankingfy.pages.dev is a preview build. | Owner approves production deployment | Open |
 | 2 | Final domain connected in Cloudflare Pages | Owner | Open |
 | 3 | Google Search Console and Bing Webmaster Tools verified; sitemap submitted | Owner (access), Rankingfy (setup) | Open |
-| 4 | Keyword export (volumes and difficulty) supplied and mapped to pages | Owner supplies CSV | Waiting for export |
+| 4 | Keyword export (volumes and difficulty) supplied and mapped to pages | Owner supplies CSV | Done 2026-12-22: three exports in `keywords/`, mapped in `KEYWORD-MAP.tsv` |
+
+## Files and commands
+
+- `keywords/*.csv`: the owner's keyword exports (1,075 unique keywords).
+- `KEYWORD-MAP.tsv`: one target keyword per page, secondary keywords, questions and notes. Edit this file to change targeting.
+- `PAGE-TRACKER.tsv`: measured columns plus statuses.
+- Refresh after any content change: `npm run build && npm run seo:baseline && npm run seo:keywords`. `seo:keywords` applies the map, adds volume/KD from the exports (shown as `keyword (volume/KDn)`) and recomputes statuses from the measured columns and the built HTML. Hubs, company and form pages are exempt from the word-count and inlink heuristics; form pages and listing hubs are `N/A` for AEO, and hubs, company pages and tools are `N/A` for GEO.
+
+## Keyword gaps for later phases
+
+The exports also show demand for regional and county terms not yet covered, such as "seo agency essex" (1,900), "seo agency hampshire" (1,300), "seo agency surrey" (1,300), "seo agency yorkshire" (1,300), "seo agency derby" (1,300), "seo agency lancashire" (1,000), "seo agency hertfordshire", "seo agency belfast", "seo agency cardiff", "seo agency leicester" and "seo agency southampton". Add a city or county page only when it can carry genuine local substance like the existing 12 city pages; never as a template with a swapped place name. "Near me" queries are mostly Maps results and need a verified Business Profile (owner input: verified address or service area).
 
 ## Workflow per page
 

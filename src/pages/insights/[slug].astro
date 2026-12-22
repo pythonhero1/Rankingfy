@@ -6,6 +6,7 @@ import CtaBand from '@/components/sections/CtaBand.astro';
 import CoverArt from '@/components/graphics/CoverArt.astro';
 import Toc from '@/components/sections/Toc.astro';
 import CardLinks from '@/components/sections/CardLinks.astro';
+import FaqList from '@/components/sections/FaqList.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('insights')).map((e) => ({ params: { slug: e.id }, props: { entry: e } }));
@@ -82,6 +83,7 @@ const schema = [{
       </div>
     </div>
   </article>
+  <FaqList faqs={d.faqs} heading="Questions about this guide" />
   {related.length > 0 && (
     <section class="section-tight" aria-labelledby="rel-h">
       <div class="wrap">

@@ -1,10 +1,10 @@
 ---
 title: SEO migration checklist
-metaTitle: SEO migration checklist for redesigns and re-platforms
+metaTitle: "SEO migration checklist for website redesigns"
 description: A practical SEO migration checklist covering benchmarking, URL mapping, redirects, staging QA, launch day and post-launch monitoring.
 answer: To protect search visibility in a migration, benchmark current performance, map every important old URL to its closest new equivalent with a 301 redirect, QA the new site on staging, check redirects and robots on launch day, then monitor index coverage and traffic against the benchmark for several weeks.
 kind: checklist
-reviewed: 2026-12-01
+reviewed: 2026-12-22
 readingMinutes: 8
 related: [technical-seo-audit-checklist, shopify-seo-checklist]
 sources:
@@ -15,6 +15,13 @@ sources:
 nextAction:
   label: Talk to us about a migration
   href: /services/seo-migrations/
+faqs:
+  - q: "How long does it take for rankings to recover after a migration?"
+    a: "A well-planned migration may show only small, short-lived fluctuations. Poorly planned ones can lose traffic for months. Monitor closely for the first few weeks and fix issues as soon as they appear."
+  - q: "Should I use 301 or 302 redirects in a migration?"
+    a: "Use permanent (301 or 308) redirects for URLs that have moved for good. Temporary redirects are for genuinely temporary changes."
+  - q: "Do I need to keep redirects forever?"
+    a: "Keep them for as long as possible, and at least a year. Links and bookmarks to old URLs keep arriving long after launch."
 ---
 
 ## Planning

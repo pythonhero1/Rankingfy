@@ -2,6 +2,8 @@
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import FaqList from '@/components/sections/FaqList.astro';
 import FeatureGrid from '@/components/sections/FeatureGrid.astro';
 const principles = [
   ['Method before promises', 'We explain what we will do and how we will measure it. We never guarantee rankings or AI citations.'],
@@ -10,10 +12,11 @@ const principles = [
   ['Search as a whole', 'Organic results, Maps and AI answers planned together, because customers move between them.'],
 ];
 ---
-<Base title="About Rankingfy" description="Rankingfy is an SEO and AI search agency for businesses in London, across the UK and worldwide. How we work, what we believe and how engagements run."
+<Base title="About Rankingfy, a UK SEO company" description="Rankingfy is an SEO and AI search agency for businesses in London, across the UK and worldwide. How we work, what we believe and how engagements run."
   breadcrumbs={[{ label: 'About', href: '/about/' }]}>
   <PageHero eyebrow="About" title="An SEO agency that shows its working"
     lede="Rankingfy helps businesses in London, across the UK and worldwide be found in search and cited in answers. We combine technical SEO, content and AI search work in one plan, measured against the outcomes that matter to you." />
+  <AnswerBox question="Who is Rankingfy?" answer="Rankingfy is a UK SEO and AI search agency working with businesses in London, across the UK and internationally. We plan technical SEO, content, authority, local search and AI search together, explain our method openly and report against enquiries and sales rather than rankings alone." />
   <section class="surface-white section" aria-labelledby="pr-h">
     <div class="wrap">
       <div class="flex flex-wrap items-end justify-between gap-6">
@@ -47,6 +50,12 @@ const principles = [
       </dl>
     </div>
   </section>
+  <FaqList faqs={[
+    { q: 'What kind of SEO company is Rankingfy?', a: 'Rankingfy is a UK SEO and AI search agency working with businesses in London, across the UK and internationally. We plan technical SEO, content, authority, local search and AI search together and report against business outcomes.' },
+    { q: 'Where is Rankingfy based?', a: 'We serve London, the rest of the UK and international clients, and deliver remotely. We publish office details only once they are verified.' },
+    { q: 'Do you guarantee results?', a: 'No. Nobody controls search rankings or AI answers. We commit to a clear method, the agreed work and honest, transparent reporting.' },
+    { q: 'How do engagements start?', a: 'With an audit request. We review your site and goals, then suggest the scope and engagement model that fits.' },
+  ]} heading='About Rankingfy: common questions' />
   <CtaBand />
 </Base>
 <style>

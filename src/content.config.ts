@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 
 const step = z.object({ title: z.string(), detail: z.string() });
 const faq = z.object({ q: z.string(), a: z.string() });
+const source = z.object({ label: z.string(), url: z.url() });
 
 const services = defineCollection({
   loader: file('src/content/services.yaml'),
@@ -25,6 +26,7 @@ const services = defineCollection({
     adjacent: z.array(z.string()),
     resources: z.array(z.string()),
     faqs: z.array(faq).default([]),
+    sources: z.array(source).default([]),
   }),
 });
 
@@ -46,6 +48,12 @@ const industries = defineCollection({
       nextStep: z.string(),
     }),
     tasks: z.array(z.object({ task: z.string(), service: z.string() })),
+    /** Direct answer to the page's main question, shown near the top (AEO). */
+    answer: z.string(),
+    /** Extra depth: what good SEO looks like in this sector. */
+    priorities: z.array(step).default([]),
+    faqs: z.array(faq).default([]),
+    sources: z.array(source).default([]),
   }),
 });
 
@@ -62,6 +70,9 @@ const platforms = defineCollection({
     examples: z.array(step),
     limits: z.array(z.string()),
     deliveryNote: z.string(),
+    answer: z.string(),
+    faqs: z.array(faq).default([]),
+    sources: z.array(source).default([]),
   }),
 });
 
@@ -78,6 +89,7 @@ const insights = defineCollection({
     related: z.array(z.string()).default([]),
     sources: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     nextAction: z.object({ label: z.string(), href: z.string() }),
+    faqs: z.array(faq).default([]),
   }),
 });
 
@@ -111,6 +123,34 @@ const topics = defineCollection({
 });
 
 /**
+ * UK city pages. Each needs genuine local substance (market, search behaviour, worked example).
+ * Rankingfy has no office in these cities: pages describe remote delivery, never a local address.
+ */
+const cities = defineCollection({
+  loader: file('src/content/cities.yaml'),
+  schema: z.object({
+    name: z.string(),
+    region: z.string(),
+    metaTitle: z.string().max(48),
+    metaDescription: z.string().min(120).max(160),
+    title: z.string(),
+    lede: z.string(),
+    answer: z.string(),
+    covers: z.string(),
+    market: z.array(step).min(3),
+    search: z.array(step).min(3),
+    example: z.object({
+      business: z.string(),
+      rows: z.array(z.object({ query: z.string(), type: z.string(), now: z.string(), fix: z.string() })).min(3),
+    }),
+    services: z.array(z.string()).min(3),
+    nearby: z.array(z.string()).default([]),
+    faqs: z.array(faq).min(3),
+    sources: z.array(source).default([]),
+  }),
+});
+
+/**
  * Case studies are publishable only with verified client approval, a baseline,
  * dates, the work done and an outcome. Entries without approval are filtered
  * out of every page and never generate a route.
@@ -130,4 +170,4 @@ const caseStudies = defineCollection({
   }),
 });
 
-export const collections = { services, industries, platforms, insights, topics, caseStudies };
+export const collections = { services, industries, platforms, insights, topics, cities, caseStudies };

@@ -2,6 +2,8 @@
 import Base from '@/layouts/Base.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import SourcesBlock from '@/components/sections/SourcesBlock.astro';
+import FaqList from '@/components/sections/FaqList.astro';
 import BarChart from '@/components/graphics/BarChart.astro';
 
 const findings = [
@@ -28,7 +30,7 @@ const roadmap = [
   { w: 'Weeks 8–12', items: ['Measure index coverage and category clicks', 'Second AI answer sample'] },
 ];
 ---
-<Base title="Sample SEO audit (illustrative)" description="An illustrative Rankingfy SEO audit of a fictional homewares retailer, showing findings, evidence, prioritisation, methodology and a 90-day roadmap."
+<Base title="SEO audit example: sample report" description="An illustrative Rankingfy SEO audit of a fictional homewares retailer, showing findings, evidence, prioritisation, methodology and a 90-day roadmap."
   breadcrumbs={[{ label: 'Results', href: '/results/' }, { label: 'Sample SEO audit', href: '/results/sample-seo-audit/' }]}>
   <section class="relative section-tight">
     <div class="wrap max-w-4xl">
@@ -110,5 +112,11 @@ const roadmap = [
       </div>
     </div>
   </section>
+  <FaqList faqs={[
+    { q: 'What does an SEO audit include?', a: 'A good SEO audit covers technical health, content and authority, with each finding backed by evidence, ranked by impact and effort, and turned into a prioritised roadmap.' },
+    { q: 'Is this a real client audit?', a: 'No. It is an illustrative example built on a fictional homewares retailer to show the format, method and level of detail.' },
+    { q: 'How long does an SEO audit take?', a: 'It depends on the size and complexity of the site. We agree the scope and timing before starting.' },
+  ]} heading='SEO audit questions' />
+  <SourcesBlock sources={[{ label: 'Google Search Central: SEO Starter Guide', url: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide' }, { label: 'Google Search Central: Get started with Search Console', url: 'https://developers.google.com/search/docs/monitor-debug/search-console-start' }]} note="This audit is illustrative: the retailer and all figures are fictional, created to show the format and method of a Rankingfy audit." />
   <CtaBand heading="Want this for your site?" body="Send us your website and goal. We’ll reply with an initial view and the scope we’d suggest for a full audit." />
 </Base>

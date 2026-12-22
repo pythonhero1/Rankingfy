@@ -1,8 +1,8 @@
 - id: ecommerce
   title: SEO for e-commerce brands
   navLabel: E-commerce
-  metaTitle: E-commerce SEO agency for online retailers
-  metaDescription: How Rankingfy approaches SEO for e-commerce, from category demand and product data to marketplaces and AI shopping answers.
+  metaTitle: "SEO for e-commerce brands: how shoppers search"
+  metaDescription: "How online retailers win search: category demand, product data, marketplaces and AI shopping answers, with SEO measured in revenue rather than traffic."
   lead: Shoppers move between search, marketplaces, social and AI assistants before they buy. Your category and product pages need to win at the moments that lead to a basket.
   discovery:
     - title: Category-led searches
@@ -32,6 +32,26 @@
     - { task: Grow category and product visibility, service: ecommerce-seo }
     - { task: Profitable shopping campaigns, service: ecommerce-ppc }
     - { task: Improve checkout and product page conversion, service: conversion-rate-optimisation }
+  answer: "E-commerce SEO makes your category and product pages the best answer for what shoppers search, then makes sure search engines can crawl and index them. For most retailers the biggest wins come from category pages, product data quality and controlling faceted navigation, measured in revenue rather than traffic."
+  priorities:
+    - title: "Category pages that sell"
+      detail: "Most commercial demand sits at category level. Category pages need clear structure, helpful buying guidance and internal links to the products people actually want."
+    - title: "Clean product data"
+      detail: "Accurate titles, attributes, prices, availability and structured data help products appear in search results, Shopping listings and AI shopping answers."
+    - title: "Controlled crawling"
+      detail: "Filters, sorting and session parameters can create endless near-duplicate URLs. Clear indexing rules keep crawl effort on the pages that earn revenue."
+  faqs:
+    - q: "What is the most important page type for e-commerce SEO?"
+      a: "Usually category pages, because they match broad commercial searches such as “women’s running shoes”. Product pages win more specific searches, and guides support research earlier in the journey."
+    - q: "How do you handle out-of-stock products?"
+      a: "It depends on whether the product is coming back. Temporarily unavailable products usually stay live with clear availability; permanently discontinued products are redirected to the closest alternative or allowed to return a 404 or 410 if nothing relevant exists."
+    - q: "Does e-commerce SEO help with Google Shopping?"
+      a: "Yes. Free product listings and Shopping ads both rely on product data. Accurate feeds and structured data support organic product visibility and paid campaigns."
+  sources:
+    - { label: "Google Search Central: E-commerce SEO guidance", url: "https://developers.google.com/search/docs/specialty/ecommerce" }
+    - { label: "Google Search Central: Managing crawling of faceted navigation URLs", url: "https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation" }
+    - { label: "Google Search Central: Product structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/product" }
+    - { label: "Google Merchant Center Help: Product data specification", url: "https://support.google.com/merchants/answer/7052112" }
 
 - id: b2b
   title: SEO for B2B companies
@@ -67,11 +87,30 @@
     - { task: Connect search to pipeline reporting, service: seo-reporting }
     - { task: Appear in AI vendor comparisons, service: geo }
     - { task: Earn industry authority, service: digital-pr }
+  answer: "B2B SEO reaches buyers during their research, long before they contact sales, with pages for each stage: the problem, the solution category, vendor comparison and validation. Success is measured in qualified pipeline through your CRM, not just traffic."
+  priorities:
+    - title: "Problem-led content"
+      detail: "Buyers search for their problem before they know your product category. Guides that diagnose the problem bring them in early."
+    - title: "Comparison and proof"
+      detail: "Shortlists form from comparison pages, reviews and AI summaries. Honest comparison content and clear evidence help you make the shortlist."
+    - title: "Pipeline measurement"
+      detail: "Long sales cycles need CRM stages connected to organic sessions, so you can see which content influences real opportunities."
+  faqs:
+    - q: "What does a B2B SEO agency do differently?"
+      a: "A B2B SEO agency plans for low-volume, high-value searches, several decision-makers and long sales cycles. It focuses on expertise, proof and pipeline reporting rather than traffic volume."
+    - q: "Is SEO worth it for B2B when search volumes are small?"
+      a: "Often, yes. A single qualified enquiry can be worth more than thousands of visits. We judge opportunities by commercial value, not volume."
+    - q: "How long does B2B SEO take?"
+      a: "Expect several months before content and authority work shows in rankings, and longer before it shows in closed revenue because of the sales cycle. We report leading indicators along the way."
+  sources:
+    - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
+    - { label: "Google Search Central: SEO Starter Guide", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" }
+    - { label: "Google Analytics Help: Recommended events (GA4)", url: "https://support.google.com/analytics/answer/9267735" }
 
 - id: saas
   title: SEO for SaaS companies
   navLabel: SaaS
-  metaTitle: SaaS SEO agency for product-led growth
+  metaTitle: "SaaS SEO agency for B2B software companies"
   metaDescription: Rankingfy’s SaaS SEO covers category creation, comparison and integration pages, documentation and JavaScript rendering, measured in sign-ups and pipeline.
   lead: SaaS buyers search for jobs to be done, alternatives and integrations. Your marketing site, docs and app pages all compete for the same attention.
   discovery:
@@ -102,11 +141,30 @@
     - { task: Build comparison and integration content, service: content-seo }
     - { task: Answer product questions directly, service: aeo }
     - { task: Tie organic to sign-ups and pipeline, service: seo-reporting }
+  answer: "SaaS SEO wins the searches software buyers make at every stage: jobs to be done, alternatives and comparisons, integrations and product questions. It joins your marketing site, documentation and app pages into one plan, measured in sign-ups and pipeline."
+  priorities:
+    - title: "Jobs-to-be-done pages"
+      detail: "Pages that solve the task your product handles, written for people who don’t yet know your category."
+    - title: "Comparison and integration pages"
+      detail: "Honest alternatives, comparison and integration pages capture high-intent searches close to sign-up."
+    - title: "Renderable, crawlable pages"
+      detail: "JavaScript frameworks and app shells can hide content from search engines. Key pages need content that renders reliably."
+  faqs:
+    - q: "What is a SaaS SEO agency?"
+      a: "A SaaS SEO agency specialises in software companies, where buyers compare tools, search for alternatives and integrations, and often sign up without speaking to sales. The work spans marketing pages, documentation and product-led content."
+    - q: "Should SaaS companies build comparison pages?"
+      a: "Yes, if they are honest and useful. Buyers search for alternatives and comparisons constantly. Fair, accurate comparisons earn trust and visibility; misleading ones damage both."
+    - q: "Can documentation help SEO?"
+      a: "Yes. Well-structured documentation answers specific questions, earns links and helps AI systems understand your product. It needs to be crawlable and linked from the main site."
+  sources:
+    - { label: "Google Search Central: JavaScript SEO basics", url: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" }
+    - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
+    - { label: "Google Search Central: Introduction to structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" }
 
 - id: professional-services
   title: SEO for professional services firms
   navLabel: Professional services
-  metaTitle: SEO for professional services and consultancies
+  metaTitle: "SEO for professional services firms"
   metaDescription: Rankingfy helps accountants, consultants and advisory firms be found for high-value services and trusted through demonstrable expertise.
   lead: Clients choose advisers on trust. Search needs to show expertise, credentials and fit before the first conversation.
   discovery:
@@ -137,12 +195,31 @@
     - { task: Win local and London searches, service: local-seo }
     - { task: Be cited for technical questions, service: aeo }
     - { task: Independent strategic advice, service: seo-consulting }
+  answer: "SEO for professional services firms shows potential clients your expertise, credentials and fit before the first conversation. It focuses on specific service pages, credible authorship, local visibility where relevant and content that answers the questions clients ask."
+  priorities:
+    - title: "Specific service pages"
+      detail: "A page for each service clients actually buy, explaining scope, process, fees guidance and who it suits."
+    - title: "Visible expertise"
+      detail: "Content written or reviewed by qualified people, with credentials shown accurately and kept up to date."
+    - title: "Trust signals"
+      detail: "Genuine reviews, case examples with permission, and clear regulatory information where your profession requires it."
+  faqs:
+    - q: "How do accountants and consultancies get more clients from search?"
+      a: "By ranking for the specific services clients search for, such as “R&D tax credits adviser” rather than just “accountant”, and by showing expertise and proof clearly on those pages."
+    - q: "Should we publish our fees?"
+      a: "Where you can, fee ranges or clear guidance help clients decide and often help pages perform better for cost-related searches. Accuracy matters more than precision."
+    - q: "Can a firm rank in several cities?"
+      a: "For organic results, yes, if you genuinely serve those cities and have something specific to say. For Maps results, you need a real office or a genuine service area in each place."
+  sources:
+    - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
+    - { label: "Google Business Profile Help: Guidelines for representing your business on Google", url: "https://support.google.com/business/answer/3038177" }
+    - { label: "Google Search Central: Do you need an SEO? Tips for hiring an SEO", url: "https://developers.google.com/search/docs/fundamentals/do-i-need-seo" }
 
 - id: legal
   title: SEO for law firms
   navLabel: Legal
-  metaTitle: SEO for law firms and legal services
-  metaDescription: Rankingfy’s legal SEO helps law firms reach people and businesses at the moment they need advice, within regulatory rules.
+  metaTitle: "Law firm SEO agency for solicitors"
+  metaDescription: "Rankingfy is a law firm SEO agency helping solicitors win practice-area searches with accurate, compliant pages, local visibility and answer-ready content."
   lead: People often search for legal help under stress and time pressure. Clear, accurate, reassuring pages matter as much as rankings.
   discovery:
     - title: Urgent needs
@@ -172,12 +249,33 @@
     - { task: Write reviewed answer content, service: content-seo }
     - { task: Answer legal questions clearly, service: aeo }
     - { task: Report on enquiries by practice area, service: seo-reporting }
+  answer: "Law firm SEO helps people find the right solicitor when they need one, through accurate practice-area pages, strong local visibility and clear answers to legal questions. Everything has to follow the SRA’s rules on publicity and price transparency."
+  priorities:
+    - title: "Practice-area depth"
+      detail: "A page for each area of law and matter type, explaining process, timescales, costs guidance and what clients need to provide."
+    - title: "Compliant transparency"
+      detail: "Price and service information where the SRA transparency rules require it, regulatory details and accurate descriptions of who does the work."
+    - title: "Local and urgent visibility"
+      detail: "Accurate Business Profiles per office and clear contact routes for urgent matters such as police station advice or injunctions."
+  faqs:
+    - q: "What does a law firm SEO agency do?"
+      a: "It helps solicitors and law firms appear for the legal services people search for, with practice-area pages, local SEO, legal guides and technical fixes, all written to meet SRA requirements."
+    - q: "Do SRA transparency rules affect SEO?"
+      a: "Yes. Firms offering certain services must publish price and service information. Clear, accessible pages that meet those rules also tend to answer what searchers want to know."
+    - q: "Can law firms use client reviews?"
+      a: "Yes, if they are genuine and handled within platform rules and consumer law. Reviews must never be bought, written by the firm or selectively edited to mislead."
+    - q: "Is legal SEO different in Scotland?"
+      a: "Yes. Scots law differs from the law of England and Wales, so legal content needs to reflect the jurisdiction your clients are in."
+  sources:
+    - { label: "SRA: Code of Conduct for Solicitors, RELs and RFLs", url: "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/" }
+    - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
+    - { label: "Google Business Profile Help: Guidelines for representing your business on Google", url: "https://support.google.com/business/answer/3038177" }
 
 - id: healthcare
   title: SEO for healthcare providers
   navLabel: Healthcare
-  metaTitle: SEO for private healthcare and clinics
-  metaDescription: Rankingfy’s healthcare SEO helps clinics and private providers be found and trusted, with clinically reviewed content and accurate local profiles.
+  metaTitle: "Healthcare SEO agency for clinics and dentists"
+  metaDescription: "Rankingfy is a healthcare SEO agency for private clinics, dentists and practitioners: accurate treatment pages, local visibility and careful, compliant claims."
   lead: Patients look for treatments, clinicians and availability. Content must be accurate, reviewed and careful about claims.
   discovery:
     - title: Treatment searches
@@ -207,12 +305,32 @@
     - { task: Clinically reviewed content, service: content-seo }
     - { task: Privacy-safe measurement, service: seo-reporting }
     - { task: Improve booking conversion, service: conversion-rate-optimisation }
+  answer: "Healthcare SEO helps patients find the right clinic, practitioner or treatment through accurate treatment pages, strong local visibility and careful, evidence-based content. Claims must follow advertising rules and professional standards, and medical content should be reviewed by qualified clinicians."
+  priorities:
+    - title: "Accurate treatment pages"
+      detail: "What the treatment involves, who it suits, risks, recovery and price guidance, reviewed by a qualified clinician."
+    - title: "Clinician credibility"
+      detail: "Clear, accurate information about practitioners and their registrations, kept current."
+    - title: "Local visibility per site"
+      detail: "Accurate Business Profiles, opening hours and accessibility information for every clinic location."
+  faqs:
+    - q: "What does a healthcare SEO agency do?"
+      a: "It helps private clinics, dentists and practitioners appear for the treatments and services patients search for, with accurate content, local SEO and technical fixes that respect healthcare advertising rules."
+    - q: "Can dental practices advertise treatments online?"
+      a: "Yes, within the rules. Dental professionals must follow GDC standards, and advertising must comply with the CAP Code. Claims need to be accurate, evidenced and not misleading."
+    - q: "Why does medical content need clinical review?"
+      a: "Health information affects people’s decisions and wellbeing. Search engines look for reliable content, and regulators expect accuracy. Clinical review protects patients and your practice."
+  sources:
+    - { label: "GDC: Standards for the dental team", url: "https://www.gdc-uk.org/standards-guidance/standards-and-guidance/standards-for-the-dental-team" }
+    - { label: "ASA: The CAP Code (non-broadcast advertising rules)", url: "https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html" }
+    - { label: "Care Quality Commission", url: "https://www.cqc.org.uk/" }
+    - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
 
 - id: property
   title: SEO for property businesses
   navLabel: Property
-  metaTitle: SEO for estate agents and property companies
-  metaDescription: Rankingfy’s property SEO helps estate agents, developers and property services compete with portals on local and specialist searches.
+  metaTitle: "Property SEO agency for estate agents"
+  metaDescription: "Rankingfy is a property SEO agency for estate agents, letting agents and developers, winning local searches with genuine area expertise portals can’t match."
   lead: Property portals dominate many searches. Independent agents and developers win where local knowledge and specialist content beat listings.
   discovery:
     - title: Area research
@@ -242,11 +360,30 @@
     - { task: Area guides and valuation content, service: content-seo }
     - { task: Handle expiring listings properly, service: technical-seo }
     - { task: Track valuations and instructions, service: seo-reporting }
+  answer: "Property SEO helps estate agents, letting agents and developers win the searches portals don’t own: area expertise, valuations, landlord services and local market questions. It combines strong local visibility with genuinely useful area and service content."
+  priorities:
+    - title: "Area expertise"
+      detail: "Pages about the areas you know, with genuine local detail on transport, schools, housing types and market conditions."
+    - title: "Valuation and landlord journeys"
+      detail: "Clear pages for sellers and landlords, the clients who choose agents, with straightforward routes to book a valuation."
+    - title: "Accurate local profiles"
+      detail: "A Business Profile per branch with correct categories for sales and lettings, plus genuine reviews."
+  faqs:
+    - q: "Can estate agents compete with Rightmove and Zoopla in search?"
+      a: "Not on every listing search, but agents can win valuation searches, area guides, landlord services and local questions, where genuine expertise beats a portal."
+    - q: "What is a property SEO agency?"
+      a: "A property SEO agency helps estate agents, letting agents and developers improve visibility for the searches that bring vendors, landlords and buyers, through local SEO, area content and technical fixes for listings."
+    - q: "Should listing pages be indexed?"
+      a: "Usually, while they are live and useful. Filter combinations and expired listings need clear rules so search engines focus on the pages that matter."
+  sources:
+    - { label: "Google Business Profile Help: Guidelines for representing your business on Google", url: "https://support.google.com/business/answer/3038177" }
+    - { label: "Google Search Central: Local business structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/local-business" }
+    - { label: "Google Search Central: Managing crawling of faceted navigation URLs", url: "https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation" }
 
 - id: fashion
   title: SEO for fashion brands
   navLabel: Fashion
-  metaTitle: SEO for fashion and apparel brands
+  metaTitle: "Fashion SEO agency for apparel brands"
   metaDescription: Rankingfy’s fashion SEO helps apparel brands capture style and category demand, manage seasonal catalogues and appear in AI shopping answers.
   lead: Fashion search is seasonal, visual and trend-driven. Category structure and timing matter as much as product pages.
   discovery:
@@ -277,6 +414,25 @@
     - { task: Seasonal content calendar, service: content-seo }
     - { task: Shopping campaigns, service: ecommerce-ppc }
     - { task: Press coverage and links, service: digital-pr }
+  answer: "Fashion SEO matches your category structure and content to how shoppers search, by product type, style, occasion and trend, and gets seasonal pages indexed before demand peaks. Product data and imagery matter as much as copy."
+  priorities:
+    - title: "Category structure"
+      detail: "Categories that reflect how people search, such as “linen trousers” or “wedding guest dresses”, rather than internal range names."
+    - title: "Seasonal timing"
+      detail: "Seasonal and trend pages kept live year round and updated before demand rises, so they keep their history."
+    - title: "Product data and images"
+      detail: "Accurate attributes, sizes, colours and descriptive images that support search and shopping results."
+  faqs:
+    - q: "What does a fashion SEO agency do?"
+      a: "It helps fashion and apparel brands appear for the category, style and product searches shoppers make, through category strategy, product data, technical fixes and content timed to the season."
+    - q: "Should seasonal pages be deleted after the season?"
+      a: "Usually not. Keeping a stable URL, such as a summer collection page, and updating it each year preserves its history and links."
+    - q: "How do we handle colour and size variants?"
+      a: "Usually with one indexable product page and variant selection on the page, unless a variant has its own distinct demand. Clear canonical rules prevent duplicates."
+  sources:
+    - { label: "Google Search Central: E-commerce SEO guidance", url: "https://developers.google.com/search/docs/specialty/ecommerce" }
+    - { label: "Google Search Central: Product structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/product" }
+    - { label: "Google Search Central: Consolidate duplicate URLs", url: "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" }
 
 - id: home-and-garden
   title: SEO for home and garden businesses
@@ -312,12 +468,31 @@
     - { task: Category optimisation, service: ecommerce-seo }
     - { task: Local services visibility, service: local-seo }
     - { task: Seasonal paid search, service: google-ads }
+  answer: "Home and garden SEO reaches people from their first idea through to purchase, with inspiration and how-to content, strong category pages and accurate product data. Projects are planned over weeks, so content needs to support research as well as buying."
+  priorities:
+    - title: "Project-led guides"
+      detail: "How-to and planning guides that answer real project questions and link to the products needed."
+    - title: "Category pages with guidance"
+      detail: "Category pages that help people choose by size, material, style and budget."
+    - title: "Seasonal readiness"
+      detail: "Garden and outdoor demand is strongly seasonal; pages need to be updated before spring."
+  faqs:
+    - q: "How do home and garden brands win search traffic?"
+      a: "By answering the questions people ask while planning projects, then making it easy to move from a guide to the right products and categories."
+    - q: "Are how-to guides worth it for e-commerce?"
+      a: "Yes, when they solve real problems and link naturally to relevant products. They build visibility earlier in the journey and earn links."
+    - q: "When should seasonal garden content be published?"
+      a: "Well before the season starts. Pages need time to be crawled and ranked, so we update spring content in late winter."
+  sources:
+    - { label: "Google Search Central: E-commerce SEO guidance", url: "https://developers.google.com/search/docs/specialty/ecommerce" }
+    - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
+    - { label: "Google Search Central: Product structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/product" }
 
 - id: trades
   title: SEO for trades and home services
   navLabel: Trades
-  metaTitle: SEO for trades and local service businesses
-  metaDescription: Rankingfy’s trades SEO helps plumbers, electricians, builders and home service businesses win local searches and calls.
+  metaTitle: "Trades and construction SEO agency"
+  metaDescription: "Rankingfy’s trades SEO helps plumbers, electricians, builders and construction firms win local searches, calls and quote requests in the areas they serve."
   lead: Trade searches are local and often urgent. Being visible, contactable and credible in Maps results decides most jobs.
   discovery:
     - title: Urgent local searches
@@ -347,3 +522,192 @@
     - { task: Service pages and cost guides, service: content-seo }
     - { task: Call and quote tracking, service: seo-reporting }
     - { task: Immediate visibility while SEO builds, service: google-ads }
+  answer: "SEO for trades and construction companies wins local, often urgent, searches through an accurate Business Profile, a page for each service you offer and genuine reviews. For larger projects, cost guides and proof of past work help people choose you."
+  priorities:
+    - title: "A page per service"
+      detail: "Separate pages for each job type, such as boiler repair, rewiring or loft conversions, rather than one page listing everything."
+    - title: "Service-area accuracy"
+      detail: "A service-area Business Profile set up correctly, with no fake addresses, and pages only for areas you genuinely cover."
+    - title: "Proof and accreditation"
+      detail: "Photos of real work, accurate accreditations and genuine reviews, because trust decides most trade enquiries."
+  faqs:
+    - q: "How do construction companies get more leads from SEO?"
+      a: "By ranking for the specific projects clients search for, showing proof of past work and accreditations, and making it easy to request a quote. Commercial construction also benefits from capability and sector pages."
+    - q: "Do tradespeople need a website if they have a Business Profile?"
+      a: "A profile alone can bring calls, but a website with a page for each service helps you rank for more searches and gives people the detail they need to choose you."
+    - q: "Can I rank in towns where I don’t have an office?"
+      a: "In Maps, a service-area profile can show you to people in the areas you cover. For organic results, you can create pages for areas you genuinely serve, with real detail such as local projects."
+  sources:
+    - { label: "Google Business Profile Help: Guidelines for representing your business on Google", url: "https://support.google.com/business/answer/3038177" }
+    - { label: "Google Business Profile Help: Tips to improve your local ranking on Google", url: "https://support.google.com/business/answer/7091" }
+    - { label: "Google Search Central: Local business structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/local-business" }
+
+- id: automotive
+  title: "SEO for car dealers, garages and automotive businesses"
+  navLabel: "Automotive"
+  metaTitle: "Automotive SEO agency for dealers and garages"
+  metaDescription: "Rankingfy is an automotive SEO agency for car dealers, garages and automotive brands, covering stock pages, local visibility, service bookings and AI answers."
+  lead: "Car buyers and drivers research models, prices, finance and local servicing across search, marketplaces and AI assistants. Your stock, service and location pages need to be the clearest answer."
+  discovery:
+    - title: "Model and stock research"
+      detail: "Searches for specific makes, models, trims and “used [model] near me” lead to stock pages and marketplaces."
+    - title: "Servicing and repair"
+      detail: "“MOT near me”, “car service cost” and fault-specific searches are local and often urgent."
+    - title: "Finance and part-exchange questions"
+      detail: "Buyers research finance options, part-exchange values and running costs before visiting."
+  conversions: [Test drive booking, Vehicle enquiry, Service or MOT booking, Finance application, Phone call]
+  constraints:
+    - title: "Fast-changing stock"
+      detail: "Vehicles sell quickly, so stock pages appear and disappear daily and need consistent handling."
+    - title: "Marketplace competition"
+      detail: "Large listing sites dominate many vehicle searches; dealers win on local service, brand and specialist content."
+    - title: "Finance promotion rules"
+      detail: "Car finance is regulated, so finance content and representative examples must follow FCA rules."
+  example:
+    business: "Fictional independent dealer with a service centre"
+    finding: "Stock pages were indexed with tracking parameters while the service centre had no dedicated pages."
+    rows:
+      - { query: "used hybrid suv near me", intent: "Stock search", page: "filtered stock URL with parameters", gap: "Duplicates outrank the main stock page" }
+      - { query: "mot near me", intent: "Local service", page: "none", gap: "No MOT page; profile lacks services" }
+      - { query: "car finance bad credit", intent: "Finance research", page: "none", gap: "No compliant finance guidance" }
+    nextStep: "Clean stock URLs, add service and MOT pages, and publish FCA-compliant finance guidance."
+  tasks:
+    - { task: "Local visibility for showrooms and service centres", service: local-seo }
+    - { task: "Stock page indexing and structured data", service: technical-seo }
+    - { task: "Model, finance and ownership guides", service: content-seo }
+    - { task: "Paid search while organic visibility builds", service: google-ads }
+  answer: "Automotive SEO helps dealers, garages and automotive brands appear when people research vehicles, servicing and finance. The priorities are clean, crawlable stock pages, strong local visibility for showrooms and service centres, and helpful model and ownership content, with finance content kept compliant."
+  priorities:
+    - title: "Stock pages that index cleanly"
+      detail: "Consistent URLs, vehicle details and structured data for live stock, with clear handling when vehicles sell."
+    - title: "Service and MOT visibility"
+      detail: "Dedicated service, MOT and repair pages plus an accurate Business Profile for each site."
+    - title: "Helpful ownership content"
+      detail: "Model comparisons, running costs and finance explainers that answer real buyer questions accurately."
+  faqs:
+    - q: "What does an automotive SEO agency do?"
+      a: "It helps car dealers, garages and automotive businesses appear for vehicle, servicing and finance searches through stock page optimisation, local SEO, content and technical fixes."
+    - q: "How should dealers handle sold vehicles in search?"
+      a: "Sold vehicle pages should be handled consistently, for example by showing similar stock or returning a clear status, rather than leaving dead pages or redirecting everything to the homepage."
+    - q: "Can garages rank for MOT and servicing near me?"
+      a: "Yes. An accurate Business Profile with the right categories and services, a dedicated MOT and servicing page and genuine reviews give the best chance of appearing in local results."
+    - q: "Are there rules for promoting car finance?"
+      a: "Yes. Car finance promotions are regulated by the FCA and must be clear, fair and not misleading, including representative examples where required."
+  sources:
+    - { label: "Google Search Central: Vehicle listing structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/vehicle-listing" }
+    - { label: "Schema.org: AutoDealer", url: "https://schema.org/AutoDealer" }
+    - { label: "Google Business Profile Help: Guidelines for representing your business on Google", url: "https://support.google.com/business/answer/3038177" }
+    - { label: "FCA: Financial promotions and adverts", url: "https://www.fca.org.uk/firms/financial-promotions-adverts" }
+
+- id: financial-services
+  title: "SEO for financial services firms, advisers and fintechs"
+  navLabel: "Financial services"
+  metaTitle: "Financial services SEO agency for UK firms"
+  metaDescription: "Rankingfy is a financial services SEO agency for advisers, lenders, insurers and fintechs: trustworthy content, compliant promotions and AI answer readiness."
+  lead: "People research money decisions carefully and search engines hold financial content to a high standard. Your pages need to be accurate, clear, compliant and genuinely helpful."
+  discovery:
+    - title: "Product and comparison research"
+      detail: "Searches for products, rates and comparisons, often starting on comparison sites and AI summaries."
+    - title: "Adviser and provider searches"
+      detail: "“Independent financial adviser near me” or “mortgage broker [town]” lead to local and organic results."
+    - title: "Life-event questions"
+      detail: "Pensions, inheritance, buying a first home and starting a business generate detailed research questions."
+  conversions: [Consultation booking, Application started, Callback request, Calculator use, Phone call]
+  constraints:
+    - title: "Financial promotion rules"
+      detail: "Content that invites people to engage in financial activity can be a financial promotion and must meet FCA requirements."
+    - title: "Consumer Duty"
+      detail: "Firms must deliver good outcomes for retail customers, which includes clear, understandable communications."
+    - title: "High trust threshold"
+      detail: "Financial content affects people’s wellbeing, so accuracy, authorship and review processes matter."
+  example:
+    business: "Fictional independent financial adviser with two offices"
+    finding: "Service pages were generic and guidance articles had no named reviewer or review date."
+    rows:
+      - { query: "independent financial adviser near me", intent: "Local", page: "homepage", gap: "Profiles not verified for the second office" }
+      - { query: "pension advice for business owners", intent: "Service research", page: "none", gap: "No page for this client group" }
+      - { query: "how much do i need to retire", intent: "Life-event question", page: "2019 blog post", gap: "Outdated and no compliance review date" }
+    nextStep: "Verify both profiles, build client-group service pages and add review dates and compliance sign-off to guides."
+  tasks:
+    - { task: "Compliant, expert-reviewed content", service: content-seo }
+    - { task: "Local visibility for adviser offices", service: local-seo }
+    - { task: "Readiness for AI-generated answers", service: geo }
+    - { task: "Lead and pipeline reporting", service: seo-reporting }
+  answer: "Financial services SEO helps advisers, lenders, insurers and fintechs earn visibility for the money decisions people research, with content that is accurate, clearly reviewed and compliant with FCA rules on financial promotions and the Consumer Duty. Trust signals and careful claims matter as much as keywords."
+  priorities:
+    - title: "Accuracy and review"
+      detail: "Every guide carries a review date and is checked by a qualified person, with compliance sign-off where it is a promotion."
+    - title: "Clear, specific service pages"
+      detail: "Pages for each client group and service, explaining who it suits, how it works and how fees are charged."
+    - title: "Answer-ready guidance"
+      detail: "Direct answers to common money questions, with sources, so pages are useful in search results and AI answers."
+  faqs:
+    - q: "What does a financial services SEO agency do?"
+      a: "It helps financial firms appear for the products, services and questions their clients search for, with technical SEO, compliant content, local visibility and measurement tied to enquiries."
+    - q: "Does SEO content count as a financial promotion?"
+      a: "It can. Content that invites or induces people to engage in financial activity may be a financial promotion under FCA rules. We build sign-off into the workflow so your compliance team approves relevant content."
+    - q: "Can independent financial advisers rank locally?"
+      a: "Yes. Each genuine office can have a verified Business Profile, and service pages can explain the areas and client groups you serve."
+    - q: "How does the Consumer Duty affect website content?"
+      a: "The Consumer Duty expects firms to communicate in a way customers can understand and to support good outcomes. Clear, accurate, plain-English pages help meet that standard and usually serve searchers better too."
+  sources:
+    - { label: "FCA: Financial promotions and adverts", url: "https://www.fca.org.uk/firms/financial-promotions-adverts" }
+    - { label: "FCA: Consumer Duty", url: "https://www.fca.org.uk/firms/consumer-duty" }
+    - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
+
+- id: hospitality
+  title: "SEO for hotels, restaurants, venues and tourism businesses"
+  navLabel: "Hospitality"
+  metaTitle: "Hospitality SEO agency for hotels and venues"
+  metaDescription: "Rankingfy is a hospitality SEO agency for hotels, restaurants, venues and tourism businesses, winning local searches, direct bookings and AI answers."
+  lead: "Guests choose where to stay, eat and visit from Maps, search results, booking platforms and AI suggestions. Accurate information and genuinely useful pages win the booking."
+  discovery:
+    - title: "Near-me and destination searches"
+      detail: "“Restaurants near me” or “hotel near [landmark]” are decided largely in Maps."
+    - title: "Occasion and experience searches"
+      detail: "Weddings, private dining, afternoon tea and events lead to detailed research."
+    - title: "Practical questions"
+      detail: "Parking, accessibility, dietary needs, dog-friendliness and opening hours before booking."
+  conversions: [Direct booking, Table reservation, Event enquiry, Phone call, Directions request]
+  constraints:
+    - title: "Booking platform competition"
+      detail: "Online travel agents and booking platforms dominate many searches; direct visibility needs strong profiles and pages."
+    - title: "Information accuracy"
+      detail: "Menus, hours, prices and availability change often and must stay consistent everywhere."
+    - title: "Allergen and safety information"
+      detail: "Food businesses must provide allergen information, and inaccurate claims carry real risk."
+  example:
+    business: "Fictional restaurant with private dining rooms"
+    finding: "The menu was a PDF, special hours were missing and private dining had no page."
+    rows:
+      - { query: "private dining room [city]", intent: "Occasion", page: "none", gap: "No private dining page" }
+      - { query: "restaurants near me", intent: "Near me", page: "Business Profile", gap: "Hours wrong on bank holidays" }
+      - { query: "vegan restaurant [area]", intent: "Dietary", page: "menu PDF", gap: "Menu not readable as HTML" }
+    nextStep: "HTML menu with dietary labels, a private dining page and accurate special hours."
+  tasks:
+    - { task: "Maps visibility and profile accuracy", service: local-seo }
+    - { task: "Menus, rooms and event pages", service: content-seo }
+    - { task: "Booking engine and indexing fixes", service: technical-seo }
+    - { task: "Coverage in guides and local media", service: digital-pr }
+  answer: "Hospitality SEO helps hotels, restaurants, venues and tourism businesses win near-me and destination searches and more direct bookings. The priorities are an accurate, complete Business Profile, HTML pages for menus, rooms and events, and practical information guests look for before they book."
+  priorities:
+    - title: "Accurate profiles everywhere"
+      detail: "Hours, special hours, menus, booking links and attributes kept consistent across your profile, website and listings."
+    - title: "Pages for each occasion"
+      detail: "Separate pages for rooms, private dining, weddings and events with capacity, pricing guidance and real photos."
+    - title: "Practical guest information"
+      detail: "Parking, accessibility, dietary and pet policies written clearly in HTML, not hidden in PDFs."
+  faqs:
+    - q: "What does a hospitality SEO agency do?"
+      a: "It helps hotels, restaurants, venues and attractions appear in Maps, search results and AI suggestions, and turns that visibility into direct bookings and enquiries."
+    - q: "How can restaurants rank higher in Google Maps?"
+      a: "Keep your Business Profile accurate and complete, choose the right categories, add your menu and photos, set special hours, and ask guests for reviews consistently and within the rules."
+    - q: "Should menus be PDFs?"
+      a: "Ideally not. HTML menus are easier for search engines and AI systems to read, load faster on mobile and can label dietary options clearly. Keep a PDF only as an extra."
+    - q: "Can SEO increase direct hotel bookings?"
+      a: "It can help. Strong room and location pages, accurate profiles and a fast booking journey give guests a reason to book direct rather than through a platform."
+  sources:
+    - { label: "Google Business Profile Help: Tips to improve your local ranking on Google", url: "https://support.google.com/business/answer/7091" }
+    - { label: "Google Business Profile Help: Guidelines for representing your business on Google", url: "https://support.google.com/business/answer/3038177" }
+    - { label: "Food Standards Agency: Allergen guidance for food businesses", url: "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses" }
+    - { label: "Google Search Central: Local business structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/local-business" }

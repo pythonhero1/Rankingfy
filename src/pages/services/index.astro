@@ -3,16 +3,19 @@ import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
 import CardLinks from '@/components/sections/CardLinks.astro';
 import { SERVICE_GROUP_LABELS } from '@/data/site';
 const services = await getCollection('services');
 const groups = ['organic', 'local-international', 'authority', 'growth'] as const;
 ---
-<Base title="SEO services" description="Rankingfy’s SEO services: technical SEO, audits, local and international SEO, e-commerce, content, link building, digital PR, paid search, CRO and reporting."
+<Base title="SEO services for UK businesses" description="Rankingfy’s SEO services: technical SEO, audits, local and international SEO, e-commerce, content, link building, digital PR, paid search, CRO and reporting."
   breadcrumbs={[{ label: 'Services', href: '/services/' }]}>
-  <PageHero eyebrow="Services" title="Search services, joined up around your goals"
+  <PageHero eyebrow="Services" title="SEO services, joined up around your goals"
     lede="Pick a single service or combine them into one campaign. Every engagement starts from your business goals and ends with measurable outputs." />
-  <section class="section pt-4">
+  <AnswerBox question="What SEO services does Rankingfy offer?" answer="Rankingfy offers SEO services across technical SEO, audits, content, local and international SEO, e-commerce SEO, link building, digital PR and reporting, plus Google Ads and conversion rate optimisation. You can buy one service or combine them into a single campaign planned around your goals." />
+  <section class="section">
     <div class="wrap space-y-20">
       {groups.map((g, gi) => (
         <div>
@@ -36,5 +39,11 @@ const groups = ['organic', 'local-international', 'authority', 'growth'] as cons
       </div>
     </div>
   </section>
+  <FaqList faqs={[
+    { q: 'Which SEO service do I need?', a: 'Start with an SEO audit if you are not sure. It shows what is holding your site back and which services would make the biggest difference, so you don’t pay for work you don’t need.' },
+    { q: 'Can I combine several services?', a: 'Yes. Most campaigns combine technical, content and authority work under one plan with one point of contact and one report.' },
+    { q: 'Do you offer SEO services for small businesses?', a: 'Yes. Our small business SEO service focuses on the few things most likely to pay back, sized to your budget.' },
+    { q: 'Do your SEO services include AI search?', a: 'Yes. Answer engine optimisation, generative engine optimisation and AI visibility audits sit alongside our SEO services and build on the same foundations.' },
+  ]} heading="SEO services: common questions" />
   <CtaBand />
 </Base>

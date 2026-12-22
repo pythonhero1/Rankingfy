@@ -177,3 +177,12 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 - Screen-reader walkthrough (VoiceOver/NVDA) beyond automated name and role checks.
 - Homepage walkthrough video (placeholder until recorded).
 - Hosting and deployment target; the build runs anywhere Node 22 runs.
+
+## Keyword research mapped and SEO/AEO/GEO pass (2026-12-22)
+
+- Owner keyword exports saved in `docs/seo/keywords/`; every launch page has one target keyword in `docs/seo/KEYWORD-MAP.tsv`, applied to `docs/seo/PAGE-TRACKER.tsv` by `npm run seo:keywords`.
+- **New pages (17):** 12 UK city pages (`/locations/<city>/`: Manchester, Birmingham, Leeds, Bristol, Nottingham, Newcastle, Liverpool, Sheffield, Edinburgh, Glasgow, Oxford, Cambridge), each with its own market, search behaviour, worked example and FAQs and a plain "no office in this city" statement; industries Automotive, Financial services and Hospitality; service Small business SEO; guide "How to choose the best SEO agency in the UK".
+- **Site-wide:** keyword-led titles (≤60 characters including the suffix) and meta descriptions (120–160) on all pages; "Short answer" boxes; FAQ sections with FAQPage markup on services, industries, platforms, guides, cities, hubs and company pages; verified source lists with a visible review date and "Rankingfy editorial team" on service, industry, platform, location and AI search pages; contextual links between services, sectors, platforms and cities. All cited source URLs were checked to return 200 on 2026-12-22.
+- **Navigation:** Locations menu lists the 12 cities; Industries menu adds the three sectors; footer links Manchester and Birmingham; the homepage links every city.
+- **Status:** SEO Done 88/88; AEO Done 83, N/A 5 (form pages and listing hubs); GEO Done 70, N/A 18 (hubs, company, form and tool pages). Checks after the change: astro check 0 errors, verify-build passed (95 pages, 8,093 internal links), Playwright 31/31, a11y and overflow scans clean on 95 routes.
+- **Still needed to rank:** production deployment on the real domain (separate approval), Search Console and Bing verification, a verified Business Profile for "near me" and Maps queries, and approved case studies.

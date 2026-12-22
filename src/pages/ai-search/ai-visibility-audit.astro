@@ -4,6 +4,8 @@ import TopicChips from '@/components/sections/TopicChips.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import SourcesBlock from '@/components/sections/SourcesBlock.astro';
 import FaqList from '@/components/sections/FaqList.astro';
 
 const sample = [
@@ -13,10 +15,11 @@ const sample = [
   { group: 'Brand questions', prompts: 10, mentioned: 10, cited: 6 },
 ];
 ---
-<Base title="AI visibility audit: baseline your AI citations" description="Rankingfy’s AI visibility audit records how often your brand is mentioned or cited across a defined prompt set, platforms and locales, then recommends what to improve."
+<Base title="AI visibility audit: baseline your AI citations" description="Rankingfy’s AI visibility audit records how often your brand is mentioned or cited across a fixed prompt set, platforms and locales, then sets priorities."
   breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }, { label: 'AI visibility audit', href: '/ai-search/ai-visibility-audit/' }]}>
   <PageHero eyebrow="AI visibility audit" title="Know where your brand appears in AI answers today"
     lede="A documented baseline: a fixed set of prompts, run on agreed platforms and locales, recording where you are mentioned, cited or absent. Then the content and evidence gaps behind it." />
+  <AnswerBox question="What is an AI visibility audit?" answer="An AI visibility audit samples a fixed set of prompts across named AI platforms and locales on recorded dates, records whether your brand is mentioned, cited or absent, shows which sources are cited instead, and sets priorities for improving your citation readiness." />
 
   <PageNav items={[{ id: 'base-h', label: 'Baseline summary' }, { id: 'inc-h', label: 'What’s included' }, { id: 'faq-h', label: 'Questions' }]} />
   <section class="surface-paper section" aria-labelledby="base-h">
@@ -63,8 +66,12 @@ const sample = [
   </section>
   <section class="section-tight pt-0"><div class="wrap"><TopicChips service="ai-visibility-audit" /></div></section>
   <FaqList faqs={[
+    { q: 'What does an AI visibility audit include?', a: 'A defined prompt set based on how your customers ask questions, sampled across named AI platforms and locales on recorded dates. For each prompt we record whether your brand is mentioned, cited with a link or absent, which sources are cited instead, and what would make your content easier to cite.' },
+    { q: 'Which AI platforms do you sample?', a: 'We agree the platforms with you based on where your customers are likely to ask, such as Google’s AI features and widely used chat assistants. Every report names the platforms, locales and dates sampled.' },
+    { q: 'How often should we repeat the audit?', a: 'Quarterly suits most businesses, or monthly during an active GEO campaign. Using the same prompts and method each time makes changes meaningful.' },
     { q: 'How is this different from an SEO audit?', a: 'An SEO audit looks at how your site performs in search results. The AI visibility audit samples generated answers and analyses which sources they rely on. Many fixes overlap, so we often run them together.' },
     { q: 'Can we repeat the baseline later?', a: 'Yes. Because the method is recorded, we can rerun the same prompt set to compare like for like.' },
   ]} heading="Questions about the AI visibility audit" />
+  <SourcesBlock sources={[{ label: 'Google Search Central: AI features and your website', url: 'https://developers.google.com/search/docs/appearance/ai-features' }, { label: 'Google Search Central: Creating helpful, reliable, people-first content', url: 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content' }]} />
   <CtaBand heading="Request your AI visibility baseline" secondary={{ label: 'Try the self-check first', href: '/tools/ai-visibility-checklist/' }} />
 </Base>

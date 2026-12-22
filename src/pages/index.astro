@@ -11,8 +11,19 @@ import ServiceBento from '@/components/home/ServiceBento.astro';
 import SnippetLab from '@/components/home/SnippetLab.astro';
 import ProcessScroll from '@/components/home/ProcessScroll.astro';
 import MarketsGlobe from '@/components/home/MarketsGlobe.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import { getCollection } from 'astro:content';
 import { SITE, SECONDARY_CTA } from '@/data/site';
 
+const cities = (await getCollection('cities')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const faqs = [
+  { q: 'What does an SEO agency do?', a: 'An SEO agency improves how visible your website is in search engines. That covers technical fixes so pages can be crawled and indexed, content that answers what customers search for, and authority from relevant links and mentions. Rankingfy also covers AI search, so your brand is easier for AI answers to find and cite.' },
+  { q: 'How much does SEO cost in the UK?', a: 'It depends on your site, your competition and how much your team can implement. We scope before we quote and offer audits, monthly campaigns, projects and consulting. Our pricing page explains each model.' },
+  { q: 'How long does SEO take to work?', a: 'Technical fixes can change crawling and indexing within weeks. Rankings and traffic for competitive searches usually take several months. We forecast in ranges after a baseline review and report progress monthly.' },
+  { q: 'Do you only work with London businesses?', a: 'No. We work with businesses in London, across the UK and internationally, delivering remotely. Our location pages explain how search works in cities such as Manchester, Birmingham, Leeds and Edinburgh.' },
+  { q: 'Can you guarantee first-page rankings or AI mentions?', a: 'No, and you should be wary of anyone who does. Nobody controls search rankings or AI answers. We commit to a clear method, the agreed work and honest reporting.' },
+];
 const resources = [
   { title: 'SEO vs AEO vs GEO', href: '/insights/seo-vs-aeo-vs-geo/', meta: 'Comparison', body: 'What each discipline covers and where they overlap.' },
   { title: 'Technical SEO audit checklist', href: '/insights/technical-seo-audit-checklist/', meta: 'Checklist', body: 'The checks we run before recommending anything.' },
@@ -22,15 +33,14 @@ const resources = [
   { title: 'AI visibility self-check', href: '/tools/ai-visibility-checklist/', meta: 'Tool', body: 'A quick checklist for answer readiness.' },
 ];
 ---
-<Base title="Rankingfy · SEO and AI search agency for London, the UK and worldwide"
-  description="Rankingfy plans and delivers SEO and AI search campaigns for businesses in London, across the UK and worldwide. Be found in search. Be cited in answers.">
+<Base title="SEO agency UK for search and AI answers | Rankingfy"
+  description="Rankingfy is a UK SEO agency planning SEO and AI search campaigns for businesses in London, across the UK and worldwide. Be found in search, cited in answers.">
 
   <!-- 1. Hero -->
   <section class="relative overflow-x-clip">
     <div class="wrap relative grid-12 gap-y-14 pt-10 pb-10 md:pt-16 md:pb-14 items-center">
       <div class="col-span-4 md:col-span-8 lg:col-span-6">
-        <p class="eyebrow">SEO &amp; AI search agency · London, UK &amp; worldwide</p>
-        <h1 class="display-xl mt-7">Be found in search.<br /><span class="text-grad">Be cited in answers.</span></h1>
+        <h1><span class="eyebrow">UK SEO &amp; AI search agency · London &amp; worldwide</span><span class="display-xl block mt-7">Be found in search.<br /><span class="text-grad">Be cited in answers.</span></span></h1>
         <p class="lede mt-6">{SITE.support}</p>
         <form action="/seo-audit/" method="get" class="hero-launch mt-9 flex flex-col sm:flex-row gap-2 rounded-[1.5rem] sm:rounded-full bg-white p-2 max-w-xl">
           <label for="hero-site" class="visually-hidden">Domain to review</label>
@@ -66,6 +76,7 @@ const resources = [
   <Marquee />
 
   <!-- 2. Services bento -->
+  <AnswerBox question="What is Rankingfy?" answer="Rankingfy is a UK SEO and AI search agency. We help businesses in London, across the UK and worldwide be found in search results and cited in AI answers, through technical SEO, content, authority, local search and AI visibility work planned together and reported against enquiries and sales." />
   <section class="section pt-12" aria-labelledby="services-h">
     <div class="wrap">
       <div class="grid lg:grid-cols-2 gap-6 items-end mb-12">
@@ -155,6 +166,14 @@ const resources = [
         <h2 id="markets-h" class="display-l mt-5">London-led, UK-wide, ready for new markets</h2>
       </div>
       <MarketsGlobe />
+      <nav aria-labelledby="cities-h" class="mt-10">
+        <h3 id="cities-h" class="text-lg">SEO services across UK cities</h3>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          <li><a href="/locations/london/" class="inline-flex rounded-full bg-white border border-[var(--color-line-light)] px-4 py-2 text-sm font-medium hover:border-[var(--color-electric)]">London</a></li>
+          {cities.map((c) => <li><a href={`/locations/${c.id}/`} class="inline-flex rounded-full bg-white border border-[var(--color-line-light)] px-4 py-2 text-sm font-medium hover:border-[var(--color-electric)]">{c.data.name}</a></li>)}
+          <li><a href="/locations/" class="inline-flex rounded-full px-4 py-2 text-sm font-semibold text-[var(--color-electric-ink)]">All locations →</a></li>
+        </ul>
+      </nav>
     </div>
   </section>
 
@@ -172,6 +191,7 @@ const resources = [
     </div>
   </section>
 
+  <FaqList faqs={faqs} heading="SEO agency questions" />
   <CtaBand />
 </Base>
 

@@ -2,8 +2,8 @@
   title: SEO services built around the pages that earn revenue
   navLabel: SEO
   group: organic
-  metaTitle: SEO services for London, UK and international businesses
-  metaDescription: Rankingfy plans and delivers SEO campaigns that combine technical fixes, useful content and earned authority, measured against qualified enquiries and sales.
+  metaTitle: "SEO marketing agency: organic search services"
+  metaDescription: "Rankingfy is an SEO marketing agency combining technical fixes, useful content and earned authority, measured against qualified enquiries and sales."
   outcome: More of the right people finding you in organic search, landing on pages that answer their question and convert.
   definition: Search engine optimisation is the practice of making a website easier to crawl, understand and trust, so it can appear for searches that matter to the business. It covers technical health, content relevance and the signals of authority that come from other sites.
   graphic: pipeline
@@ -43,20 +43,28 @@
     - Index coverage of pages that should rank
     - Share of priority queries with a top-ten result (tracked sample)
   limits: Organic results respond over months, not days, and depend on competition and on how quickly changes are implemented. We forecast in ranges and explain the assumptions.
-  adjacent: [technical-seo, content-seo, link-building, seo-reporting]
-  resources: [/insights/technical-seo-audit-checklist/, /insights/seo-vs-aeo-vs-geo/, /tools/seo-roi-calculator/]
+  adjacent: [technical-seo, content-seo, link-building, seo-reporting, small-business-seo]
+  resources: [/insights/choosing-an-seo-agency-uk/, /insights/technical-seo-audit-checklist/, /insights/seo-vs-aeo-vs-geo/, /tools/seo-roi-calculator/]
   faqs:
     - q: How long before SEO shows results?
       a: Technical fixes can change crawling and indexing within weeks. Ranking and traffic changes for competitive queries usually take several months. We set expectations per page group after the baseline.
     - q: Do you guarantee first-page rankings?
       a: No. Nobody controls search engine rankings. We commit to the work, the method and transparent reporting.
+    - q: "What do SEO services include?"
+      a: "Most SEO campaigns combine three strands: technical work so search engines can crawl and index your pages, content that answers what customers search for, and authority from relevant links and mentions. We agree the mix after a baseline review, based on what is holding your site back."
+    - q: "How much do SEO services cost?"
+      a: "It depends on the size of your site, the competition and how much of the work your team can implement. We scope before quoting and explain each engagement model on our pricing page, so you know what you are paying for before you commit."
+  sources:
+    - { label: "Google Search Central: SEO Starter Guide", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" }
+    - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
+    - { label: "Google Search Central: Do you need an SEO? Tips for hiring an SEO", url: "https://developers.google.com/search/docs/fundamentals/do-i-need-seo" }
 
 - id: technical-seo
   title: Technical SEO that makes every important page eligible to rank
   navLabel: Technical SEO
   group: organic
-  metaTitle: Technical SEO services and audits
-  metaDescription: Technical SEO from Rankingfy covers crawling, rendering, indexing and eligibility, with fixes prioritised by the revenue of the pages they affect.
+  metaTitle: "Technical SEO agency: audits and fixes"
+  metaDescription: "Technical SEO from Rankingfy covers crawling, indexing, rendering, speed and structured data, with every fix tied to the pages and revenue it affects."
   outcome: Search engines can find, render and keep the pages you care about, and waste less effort on the ones you don’t.
   definition: Technical SEO is the work that lets search engines discover, render, index and correctly interpret a website. It includes site architecture, internal linking, status codes, canonicalisation, structured data, performance and JavaScript rendering.
   graphic: technical
@@ -102,13 +110,22 @@
       a: Not always. We can write tickets for your team, but read access to a staging site makes QA much faster.
     - q: Do you work with JavaScript frameworks?
       a: Yes. We test rendered output template by template and recommend server or static rendering where it matters for discovery.
+    - q: "What does a technical SEO agency do?"
+      a: "A technical SEO agency makes sure search engines can discover, render and index your important pages, then fixes the issues that stop them ranking or displaying well, such as crawl waste, slow templates, broken structured data or duplicate URLs."
+    - q: "Do you implement technical fixes or just recommend them?"
+      a: "Either. We can work directly in your CMS or write developer tickets with acceptance criteria and the expected impact, then check the fix once it is live."
+  sources:
+    - { label: "Google Search Central: Managing crawl budget for large sites", url: "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget" }
+    - { label: "Google Search Central: JavaScript SEO basics", url: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" }
+    - { label: "Google Search Central: Understanding page experience", url: "https://developers.google.com/search/docs/appearance/page-experience" }
+    - { label: "Google Search Central: Introduction to structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" }
 
 - id: seo-audit
   title: An SEO audit that tells you what to fix first
   navLabel: SEO audit
   group: organic
-  metaTitle: SEO audit service, scope and deliverables
-  metaDescription: What a Rankingfy SEO audit covers, what you receive, what we need from you and how findings are prioritised.
+  metaTitle: "SEO audit agency: prioritised SEO audits"
+  metaDescription: "An SEO audit from Rankingfy reviews technical health, content and authority, then ranks every fix by impact and effort so your team knows what comes first."
   outcome: A clear, prioritised view of what is holding your search visibility back, and the order to fix it in.
   definition: An SEO audit is a structured review of a website’s technical health, content and authority against the searches its customers make. A useful audit ends with a prioritised plan, not a long list of warnings.
   graphic: audit
@@ -146,20 +163,28 @@
     - Fixes shipped within the agreed period
     - Change in index coverage and organic clicks for affected page groups
   limits: An audit identifies and prioritises. Results come from implementing the changes, which we can help with or hand over.
-  adjacent: [technical-seo, seo-consulting, seo-migrations, seo-reporting]
+  adjacent: [technical-seo, seo-consulting, seo-migrations, seo-reporting, small-business-seo]
   resources: [/results/sample-seo-audit/, /insights/technical-seo-audit-checklist/, /seo-audit/]
   faqs:
     - q: Is the initial audit request free?
       a: We review every request and reply with an initial view and the scope we’d suggest. Commercial terms for a full audit are agreed before any paid work starts.
     - q: What does an audit look like?
       a: See our illustrative sample audit. It uses a fictional site but shows the structure and depth of the real deliverable.
+    - q: "What does an SEO audit agency deliver?"
+      a: "A prioritised report covering technical health, content and authority, with evidence for each finding, the pages affected, the likely impact and the effort to fix. You can act on it with us or with your own team."
+    - q: "How long does an SEO audit take?"
+      a: "It depends on the size and complexity of your site. We agree the scope and timing before we start."
+  sources:
+    - { label: "Google Search Central: SEO Starter Guide", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" }
+    - { label: "Google Search Central: Get started with Search Console", url: "https://developers.google.com/search/docs/monitor-debug/search-console-start" }
+    - { label: "Google Search Central: Spam policies for Google web search", url: "https://developers.google.com/search/docs/essentials/spam-policies" }
 
 - id: local-seo
   title: Local SEO for Maps and organic visibility near your customers
   navLabel: Local SEO
   group: local-international
-  metaTitle: Local SEO services for Maps and local organic results
-  metaDescription: Local SEO from Rankingfy improves Maps and local organic visibility through accurate profiles, useful location pages, reviews practice and local relevance.
+  metaTitle: "Local SEO agency for Maps and local search"
+  metaDescription: "Rankingfy is a local SEO agency improving Business Profiles, location pages, reviews and local links so nearby customers can find and choose you."
   outcome: Nearby customers find an accurate, credible listing and a useful page, then call, visit or book.
   definition: Local SEO improves how a business appears for searches with local intent, in both the Maps results and the standard organic results. Google says local results are mainly based on relevance, distance and prominence.
   graphic: local
@@ -197,20 +222,28 @@
     - Sampled local ranking grid for priority searches
     - Organic clicks to location pages
   limits: Distance from the searcher is outside anyone’s control. We never create addresses or listings a business is not eligible for.
-  adjacent: [seo, content-seo, seo-reporting]
+  adjacent: [seo, content-seo, seo-reporting, small-business-seo]
   resources: [/insights/local-seo-checklist/, /locations/london/, /locations/uk/]
   faqs:
     - q: Can you get us into the Maps results without an address?
       a: Service-area businesses can be listed without showing an address if they meet the platform’s guidelines. We never create virtual offices or false addresses.
     - q: What’s the difference between Maps and organic results?
       a: Maps results draw on business profile data and proximity. Organic results rank web pages. Both matter, and they need different work.
+    - q: "What does a local SEO agency do?"
+      a: "A local SEO agency improves how you appear in Maps and local organic results through your Business Profile, location and service pages, reviews, local links and consistent business information."
+    - q: "Can a service-area business rank without a shopfront?"
+      a: "Yes. Service-area businesses can hide their address and set the areas they serve in their Business Profile. Pages for the areas you genuinely cover support your organic visibility."
+  sources:
+    - { label: "Google Business Profile Help: Tips to improve your local ranking on Google", url: "https://support.google.com/business/answer/7091" }
+    - { label: "Google Business Profile Help: Guidelines for representing your business on Google", url: "https://support.google.com/business/answer/3038177" }
+    - { label: "Google Search Central: Local business structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/local-business" }
 
 - id: ecommerce-seo
   title: E-commerce SEO for categories, products and the long tail
   navLabel: E-commerce SEO
   group: local-international
-  metaTitle: E-commerce SEO services for online retailers
-  metaDescription: Rankingfy’s e-commerce SEO improves category and product visibility with clean faceted navigation, product data and content that helps buyers compare.
+  metaTitle: "E-commerce SEO agency for online retailers"
+  metaDescription: "Rankingfy is an e-commerce SEO agency for online retailers, covering category demand, product data, faceted navigation and AI shopping answers."
   outcome: More category and product pages found for buying searches, without crawl waste from filters and variants.
   definition: E-commerce SEO adapts search optimisation to catalogue sites, where templates, filters, variants, stock changes and product data decide what search engines can find and how results display.
   graphic: commerce
@@ -252,13 +285,22 @@
   faqs:
     - q: Which platforms do you work with?
       a: Our platform guides cover Shopify, WooCommerce, WordPress, Wix, Magento (Adobe Commerce) and BigCommerce. We confirm specific integrations during scoping.
+    - q: "How long does e-commerce SEO take to show results?"
+      a: "Technical fixes such as indexing rules can take effect within weeks. Category and product visibility usually builds over several months, depending on competition and how quickly changes go live."
+    - q: "What does an e-commerce SEO agency do?"
+      a: "An e-commerce SEO agency grows organic revenue for online retailers through category and product page optimisation, faceted navigation and indexing control, product data and structured data, and content that supports buying decisions."
+  sources:
+    - { label: "Google Search Central: E-commerce SEO guidance", url: "https://developers.google.com/search/docs/specialty/ecommerce" }
+    - { label: "Google Search Central: Managing crawling of faceted navigation URLs", url: "https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation" }
+    - { label: "Google Search Central: Product structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/product" }
+    - { label: "Google Merchant Center Help: Product data specification", url: "https://support.google.com/merchants/answer/7052112" }
 
 - id: international-seo
   title: International SEO that works market by market
   navLabel: International SEO
   group: local-international
-  metaTitle: International SEO, localisation and hreflang
-  metaDescription: International SEO from Rankingfy covers market selection, localisation, URL strategy, hreflang QA and per-market measurement.
+  metaTitle: "International SEO agency for global growth"
+  metaDescription: "Rankingfy is an international SEO agency covering market selection, localisation, URL strategy, hreflang QA and reporting for each market you enter."
   outcome: Each target market sees a page written for it, in the right language, and search engines know which version to show.
   definition: International SEO helps search engines serve the right language or regional version of a site to the right audience. It combines market research, URL structure, localisation and hreflang annotations.
   graphic: international
@@ -297,13 +339,25 @@
   limits: We only add hreflang where genuine alternate versions exist, and we recommend native review of all localised content.
   adjacent: [technical-seo, content-seo, enterprise-seo, seo-reporting]
   resources: [/locations/uk/, /insights/technical-seo-audit-checklist/]
+  faqs:
+    - q: "What does an international SEO agency do?"
+      a: "An international SEO agency helps you decide which markets to target, structures your site so each language or country version can be found, localises content and metadata, and validates hreflang so search engines show the right version to the right audience."
+    - q: "Should we use country domains, subdomains or subfolders?"
+      a: "Each can work. Subfolders are usually simplest to manage and build authority on one domain; country domains send the clearest local signal but cost more to run. We recommend a structure based on your markets, resources and existing domains."
+    - q: "Is translation enough for international SEO?"
+      a: "No. People in different markets use different words, compare different competitors and expect local prices, delivery and payment details. Localisation with native review usually performs better than direct translation."
+    - q: "Do you need hreflang if we only target English-speaking countries?"
+      a: "Often, yes. If you have separate UK, US or Australian pages that are very similar, hreflang helps search engines show the right regional version. If you have one English site for everyone, you don’t need it."
+  sources:
+    - { label: "Google Search Central: Tell Google about localised versions of your page", url: "https://developers.google.com/search/docs/specialty/international/localized-versions" }
+    - { label: "Google Search Central: Managing multi-regional and multilingual sites", url: "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites" }
 
 - id: enterprise-seo
   title: Enterprise SEO that fits your governance and release cycles
   navLabel: Enterprise SEO
   group: organic
-  metaTitle: Enterprise SEO for large and complex websites
-  metaDescription: Enterprise SEO from Rankingfy for large sites, with template-level fixes, release QA, stakeholder reporting and governance that survives team changes.
+  metaTitle: "Enterprise SEO agency for large websites"
+  metaDescription: "Rankingfy is an enterprise SEO agency for large, complex websites, working within your governance, release cycles and analytics to scale organic growth."
   outcome: Search requirements built into how large teams plan, build and release, so improvements stick.
   definition: Enterprise SEO is SEO for organisations whose sites span many templates, teams, brands or markets. The work is as much about process and governance as about individual fixes.
   graphic: pipeline
@@ -341,13 +395,26 @@
     - Organic performance by template and market
   adjacent: [technical-seo, international-seo, seo-migrations, seo-reporting]
   resources: [/insights/seo-migration-checklist/, /insights/technical-seo-audit-checklist/]
+  faqs:
+    - q: "What is enterprise SEO?"
+      a: "Enterprise SEO is SEO for large or complex websites, typically with many thousands of pages, several teams and formal release processes. The work is the same in principle, but prioritisation, governance and change management matter far more."
+    - q: "How do you work with our developers and product teams?"
+      a: "We write tickets in your format, with acceptance criteria and the expected search impact, then join planning and QA at the points that affect search. We fit your release cycle rather than asking you to change it."
+    - q: "How do you prioritise SEO on a very large site?"
+      a: "By page templates and groups rather than individual URLs. One template fix can improve thousands of pages, so we score opportunities by reach, likely impact, effort and dependency."
+    - q: "Can you support a site migration or replatform?"
+      a: "Yes. Migrations are one of the biggest risks to organic traffic on large sites. Our SEO migration service covers redirect mapping, staging QA and post-launch monitoring."
+  sources:
+    - { label: "Google Search Central: Managing crawl budget for large sites", url: "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget" }
+    - { label: "Google Search Central: JavaScript SEO basics", url: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" }
+    - { label: "Google Search Central: Site moves with URL changes", url: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" }
 
 - id: seo-consulting
   title: SEO consulting for teams that want to do it in-house
   navLabel: SEO consulting
   group: organic
-  metaTitle: SEO consulting and advisory
-  metaDescription: Rankingfy SEO consulting gives in-house teams strategy, reviews and second opinions, without handing the work to an agency.
+  metaTitle: "SEO consultancy UK: strategy and advice"
+  metaDescription: "Rankingfy’s SEO consultancy gives UK teams independent strategy reviews, prioritised advice and training, so you can run SEO in-house with confidence."
   outcome: Your team makes better SEO decisions faster, with expert review when it matters.
   definition: SEO consulting is advisory support. We help your team set strategy, review plans and changes and solve specific problems, while your team does the implementation.
   graphic: report
@@ -378,15 +445,86 @@
     - Decisions made and acted on
     - Team confidence and capability (self-assessed)
     - Outcomes of the changes reviewed
-  adjacent: [seo-audit, seo-reporting, technical-seo]
-  resources: [/insights/london-seo-agency-selection/, /approach/]
+  adjacent: [seo-audit, seo-reporting, technical-seo, white-label-seo]
+  resources: [/insights/choosing-an-seo-agency-uk/, /insights/london-seo-agency-selection/, /approach/]
+  faqs:
+    - q: "What is the difference between an SEO consultancy and an SEO agency?"
+      a: "A consultancy advises and your team does the work; an agency usually delivers the work as well. Our consulting suits teams with in-house writers or developers who want a clear strategy, prioritised advice and someone to check their decisions."
+    - q: "What does an SEO consultant do?"
+      a: "An SEO consultant reviews your site and data, explains what is holding it back, sets priorities and helps your team carry them out through workshops, documentation and regular reviews."
+    - q: "Do you offer SEO training for in-house teams?"
+      a: "Yes. Training is tailored to your site and your team’s roles, such as briefing content for writers or crawl and indexing checks for developers, so it applies directly to your work."
+    - q: "Can we start with a one-off consultation?"
+      a: "Yes. A one-off strategy review is a good way to get an independent view before committing to an ongoing engagement."
+  sources:
+    - { label: "Google Search Central: Do you need an SEO? Tips for hiring an SEO", url: "https://developers.google.com/search/docs/fundamentals/do-i-need-seo" }
+    - { label: "Google Search Central: SEO Starter Guide", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" }
+
+- id: small-business-seo
+  title: SEO for small businesses, focused on the work that pays back first
+  navLabel: Small business SEO
+  group: organic
+  metaTitle: "SEO for small businesses: focused SEO plans"
+  metaDescription: "Small business SEO from Rankingfy: a focused plan for your Business Profile, key service pages and reviews, sized to your budget and the time you have."
+  outcome: A short, prioritised plan that gets your business found by local and national customers without paying for work you don’t need.
+  definition: Small business SEO is search engine optimisation sized for businesses with limited time and budget. It focuses on the few things that usually matter most, such as an accurate Business Profile, strong pages for your main services, technical basics and genuine reviews, before anything more ambitious.
+  graphic: local
+  whoNeeds:
+    - Owner-run businesses whose customers search for what they sell
+    - Local service businesses that want more calls and enquiries from Maps and organic results
+    - Small online shops competing against larger retailers on specific products
+    - Businesses that have been burned by vague monthly SEO retainers
+  deliverables:
+    - title: Quick-win review
+      detail: The handful of fixes most likely to make a difference, in priority order, with the reasoning written down.
+    - title: Business Profile tidy-up
+      detail: Categories, services, hours, photos and a simple routine for asking for and replying to reviews.
+    - title: Core page plan
+      detail: Which service or product pages to improve or create, with briefs you can write from or we can write for you.
+    - title: Technical basics
+      detail: Indexing, speed, mobile usability and broken pages checked and fixed or ticketed for your web developer.
+    - title: Simple monthly report
+      detail: Calls, enquiries, clicks and the pages that earned them, in plain English.
+  process:
+    - title: Review
+      detail: A short call, read access to Search Console and your Business Profile, and a look at the competitors you actually lose to.
+    - title: Prioritise
+      detail: We agree a small number of jobs for the first 90 days, sized to your budget.
+    - title: Fix
+      detail: We make the changes or hand them to you as clear instructions, whichever suits your time and budget.
+    - title: Review again
+      detail: Monthly check-ins on what moved, what didn’t and whether the next job is worth doing.
+  clientProvides:
+    - Access to your website, Business Profile and Search Console (we can help set these up)
+    - Knowledge of your best customers and most profitable services
+    - Photos and details only you can supply, such as real projects and team-approved descriptions
+  measures:
+    - Calls, direction requests and website clicks from your Business Profile
+    - Enquiries and sales from organic search
+    - Visibility for your priority services in the places you serve
+  limits: Small budgets go further when the scope is tight. We will say plainly if SEO is unlikely to pay back for your business, or if another channel would serve you better first.
+  adjacent: [local-seo, seo-audit, content-seo, technical-seo]
+  resources: [/insights/local-seo-checklist/, /pricing/, /tools/seo-roi-calculator/]
+  faqs:
+    - q: "Is SEO worth it for a small business?"
+      a: "Often, if your customers search for what you sell. Local service businesses usually see the clearest return from an accurate Business Profile, strong service pages and genuine reviews. If very few people search for your service, we will tell you."
+    - q: "How much does small business SEO cost?"
+      a: "We size the scope to your budget and quote after a short review, so you only pay for work that is likely to matter. Our pricing page explains the engagement models."
+    - q: "Can I do some of the SEO myself?"
+      a: "Yes. Many small businesses handle reviews, photos and some writing themselves. We can give you clear instructions and check your work, which keeps costs down."
+    - q: "What should a small business do first for SEO?"
+      a: "Make sure your Business Profile is accurate and complete, your main services each have a clear page, your site works well on mobile, and you ask happy customers for reviews. Our local SEO checklist walks through the basics."
+  sources:
+    - { label: "Google Search Central: SEO Starter Guide", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" }
+    - { label: "Google Business Profile Help: Tips to improve your local ranking on Google", url: "https://support.google.com/business/answer/7091" }
+    - { label: "Google Search Central: Do you need an SEO? Tips for hiring an SEO", url: "https://developers.google.com/search/docs/fundamentals/do-i-need-seo" }
 
 - id: seo-migrations
   title: SEO migrations planned so rankings move with you
   navLabel: SEO migrations
   group: organic
-  metaTitle: SEO migration planning and QA
-  metaDescription: Rankingfy plans and checks website migrations, from URL mapping and redirects to launch-day QA and post-launch monitoring.
+  metaTitle: "SEO migration services for site moves"
+  metaDescription: "Rankingfy plans and checks website migrations for SEO: redirect mapping, pre-launch QA and post-launch monitoring, so rankings and revenue move with you."
   outcome: A redesign, re-platform or domain change that keeps the search visibility you have earned.
   definition: An SEO migration is any significant change to URLs, platform, domain, structure or templates. Without planning, search engines can lose track of pages and visibility can fall.
   graphic: migration
@@ -425,13 +563,25 @@
   limits: Some short-term fluctuation is normal after a migration. Planning reduces risk but cannot remove it.
   adjacent: [technical-seo, enterprise-seo, ecommerce-seo]
   resources: [/insights/seo-migration-checklist/, /insights/technical-seo-audit-checklist/]
+  faqs:
+    - q: "Will a website migration affect our rankings?"
+      a: "Any migration that changes URLs, templates or content carries risk, and short-term fluctuation is common. Careful redirect mapping, pre-launch QA and monitoring after launch reduce the risk of lasting losses."
+    - q: "When should SEO be involved in a migration?"
+      a: "As early as possible, ideally when the new site is being scoped. Fixing URL structures, templates and content decisions before development is far cheaper than repairing traffic after launch."
+    - q: "What is a redirect map?"
+      a: "A list that pairs every important old URL with its most relevant new URL, implemented as permanent (301) redirects. It passes visitors and search signals to the new pages."
+    - q: "How long should we monitor after launch?"
+      a: "Closely for the first few weeks, then at regular intervals for several months. We track crawl errors, indexing, rankings for priority pages and conversions against the pre-launch baseline."
+  sources:
+    - { label: "Google Search Central: Site moves with URL changes", url: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" }
+    - { label: "Google Search Central: Consolidate duplicate URLs", url: "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" }
 
 - id: content-seo
   title: Content SEO that answers what your customers ask
   navLabel: Content SEO
   group: organic
-  metaTitle: Content SEO strategy, briefs and optimisation
-  metaDescription: Content SEO from Rankingfy covers topic research, briefs, page improvements and editorial standards that help pages earn rankings and citations.
+  metaTitle: "SEO content agency: strategy and copywriting"
+  metaDescription: "Rankingfy is an SEO content agency: research, briefs, copywriting and optimisation for pages that answer real customer questions and earn visibility."
   outcome: Pages that match search intent, show real expertise and give people a reason to choose you.
   definition: Content SEO is planning, writing and improving pages so they answer real questions better than the alternatives. It connects keyword research with editorial quality and your actual expertise.
   graphic: content
@@ -469,13 +619,27 @@
     - Citations in sampled AI answers for target questions
   adjacent: [seo, link-building, digital-pr]
   resources: [/insights/seo-vs-aeo-vs-geo/, /ai-search/aeo/]
+  faqs:
+    - q: "What does an SEO content agency do?"
+      a: "An SEO content agency researches what your customers search for, plans the pages you need, writes briefs or copy, and optimises existing pages so they answer the question behind each search clearly."
+    - q: "Do you write the content or just the briefs?"
+      a: "Either. We can brief your writers or specialists, write the copy ourselves with your experts’ input, or edit and optimise what you already have."
+    - q: "Is AI-written content bad for SEO?"
+      a: "Google’s guidance focuses on whether content is helpful and reliable, not how it was produced. Content created mainly to manipulate rankings breaks its spam policies. We use expert input and editorial review on everything we publish."
+    - q: "How do you decide which content to create first?"
+      a: "By commercial value and gap: searches that lead to enquiries or sales, where you have no strong page yet or an existing page underperforms."
+  sources:
+    - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
+    - { label: "Google Search Central: Influencing your title links", url: "https://developers.google.com/search/docs/appearance/title-link" }
+    - { label: "Google Search Central: Controlling your snippets", url: "https://developers.google.com/search/docs/appearance/snippet" }
+    - { label: "Google Search Central: Spam policies for Google web search", url: "https://developers.google.com/search/docs/essentials/spam-policies" }
 
 - id: link-building
   title: Link building that earns references worth having
   navLabel: Link building
   group: authority
-  metaTitle: Link building services that follow search guidelines
-  metaDescription: Rankingfy link building earns relevant, editorial links through useful assets and outreach, following search engine spam policies.
+  metaTitle: "Link building agency: earned, relevant links"
+  metaDescription: "Rankingfy is a link building agency that earns relevant links and mentions through useful assets and outreach, within Google’s spam policies on links."
   outcome: Relevant sites reference you because you have something worth citing.
   definition: Link building is the work of earning links from other websites. Search engines treat editorial links as signals of trust, and their spam policies prohibit buying links or schemes designed to manipulate rankings.
   graphic: authority
@@ -511,13 +675,25 @@
   limits: We don’t buy links, use private networks or promise a fixed number of links.
   adjacent: [digital-pr, content-seo, seo]
   resources: [/insights/seo-vs-aeo-vs-geo/]
+  faqs:
+    - q: "What does a link building agency do?"
+      a: "A link building agency earns links to your site from other relevant websites, usually by creating something worth referencing and promoting it to the people who run those sites."
+    - q: "Do you buy links?"
+      a: "No. Buying or exchanging links to manipulate rankings breaks Google’s spam policies and can lead to lost visibility. We earn links through useful assets, expertise and outreach."
+    - q: "How many links do we need?"
+      a: "There is no fixed number. Relevance and quality matter far more than volume. We compare your link profile with the sites outranking you for priority searches and plan from there."
+    - q: "How long does link building take to work?"
+      a: "Earned links accumulate over months, and their effect on rankings builds gradually. We report links earned, where they came from and the pages they support."
+  sources:
+    - { label: "Google Search Central: Spam policies for Google web search", url: "https://developers.google.com/search/docs/essentials/spam-policies" }
+    - { label: "Google Search Central: Qualify your outbound links", url: "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links" }
 
 - id: digital-pr
   title: Digital PR that builds authority and brand demand
   navLabel: Digital PR
   group: authority
-  metaTitle: Digital PR for SEO and brand visibility
-  metaDescription: Digital PR from Rankingfy creates stories, data and expert commentary that earn coverage, links and mentions that AI answers can cite.
+  metaTitle: "Digital PR agency for SEO and authority"
+  metaDescription: "Rankingfy’s digital PR earns coverage and links from relevant publications through original stories and expert commentary, building authority and demand."
   outcome: Coverage in publications your customers read, earning links and mentions that support search and AI visibility.
   definition: Digital PR earns online coverage through newsworthy stories, original data and expert commentary. For search, its value comes from relevant links, brand mentions and growing brand search.
   graphic: authority
@@ -553,13 +729,25 @@
   limits: Journalists decide what they cover. We set expectations campaign by campaign.
   adjacent: [link-building, content-seo, geo]
   resources: [/ai-search/geo/]
+  faqs:
+    - q: "How is digital PR different from link building?"
+      a: "Digital PR earns coverage in publications through stories and expert commentary. Links often follow, but it also builds brand awareness and searches for your name. Link building focuses more narrowly on earning links to specific pages."
+    - q: "What makes a good digital PR story?"
+      a: "Something genuinely new and relevant to a publication’s readers, such as original data, a useful tool or expert insight on a current topic. We never invent data or quotes."
+    - q: "Do you guarantee coverage?"
+      a: "No. Journalists decide what to publish. We plan realistic targets, report every pitch and result, and learn from what lands."
+    - q: "Can digital PR help AI search visibility?"
+      a: "It can help indirectly. AI answers often draw on well-known, frequently cited sources, so coverage on respected sites can strengthen the signals that make a brand easier to recognise and cite. We measure it rather than promise it."
+  sources:
+    - { label: "Google Search Central: Spam policies for Google web search", url: "https://developers.google.com/search/docs/essentials/spam-policies" }
+    - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
 
 - id: white-label-seo
   title: White label SEO delivery for agencies
   navLabel: White label SEO
   group: growth
-  metaTitle: White label SEO for agencies
-  metaDescription: Rankingfy provides white label SEO delivery for agencies, with clear scopes, your branding on deliverables and transparent processes.
+  metaTitle: "White label SEO agency for agency partners"
+  metaDescription: "Rankingfy provides white label SEO for agencies: audits, technical fixes, content and reporting delivered under your brand, with clear scopes and handover."
   outcome: Your agency offers dependable SEO to clients without building a full in-house team.
   definition: White label SEO is SEO work delivered by one agency under another agency’s brand. Your agency owns the client relationship and we deliver agreed work behind the scenes.
   graphic: report
@@ -593,13 +781,29 @@
     - Client outcomes per agreed KPIs
   adjacent: [seo-audit, seo-reporting, technical-seo]
   resources: [/approach/, /pricing/]
+  faqs:
+    - q: "What is white label SEO?"
+      a: "White label SEO is SEO delivered by one agency and presented to clients under another agency’s brand. You keep the client relationship; we do the agreed work behind the scenes."
+    - q: "Is Rankingfy an SEO reseller programme?"
+      a: "We work as a delivery partner rather than a packaged reseller programme. Each client gets a scoped plan, so you can resell SEO with confidence about what is actually being done."
+    - q: "Will our clients know you are involved?"
+      a: "Only if you want them to. Reports and documents can carry your branding, and we can join calls as part of your team if that suits you."
+    - q: "What can you deliver under our brand?"
+      a: "Audits, technical SEO, content briefs and copy, local SEO, link building and monthly reporting, scoped per client."
+    - q: "How do white label SEO reports work?"
+      a: "We prepare monthly reports in your branding, covering the work done, visibility, traffic and conversions for each client, ready for you to send or present."
+    - q: "What do you need from us to start?"
+      a: "A brief for each client, access to their analytics, Search Console and website, and a named contact on your side who manages the relationship."
+  sources:
+    - { label: "Google Search Central: Do you need an SEO? Tips for hiring an SEO", url: "https://developers.google.com/search/docs/fundamentals/do-i-need-seo" }
+    - { label: "Google Search Central: Google Search Essentials", url: "https://developers.google.com/search/docs/essentials" }
 
 - id: google-ads
   title: Google Ads management that works with your SEO
   navLabel: Google Ads
   group: growth
-  metaTitle: Google Ads management alongside SEO
-  metaDescription: Rankingfy manages Google Ads with SEO in mind, using paid data to test messages and cover queries organic search cannot yet reach.
+  metaTitle: "Google Ads agency working with your SEO"
+  metaDescription: "Rankingfy manages Google Ads alongside SEO, so paid and organic search share keyword data, landing pages and reporting, with spend tied to conversions."
   outcome: Paid search that captures demand now, informs SEO priorities and avoids paying for clicks you already win organically.
   definition: Google Ads is Google’s paid advertising platform. Managed alongside SEO, it fills gaps while organic visibility grows and gives fast data on what messages convert.
   graphic: paid
@@ -636,13 +840,24 @@
   limits: Budgets and targeting are always approved by you. Ad spend is billed directly to your account.
   adjacent: [ecommerce-ppc, conversion-rate-optimisation, seo-reporting]
   resources: [/tools/seo-roi-calculator/]
+  faqs:
+    - q: "Should we run SEO and Google Ads together?"
+      a: "Often, yes. Ads give fast visibility and test which messages and pages convert, while SEO builds lasting organic visibility. Sharing data between them avoids paying for clicks you would win organically."
+    - q: "Do you need access to our Google Ads account?"
+      a: "Yes, admin or standard access on your own account. You keep ownership of the account and its data."
+    - q: "How do you measure Google Ads performance?"
+      a: "Against conversions and the value of those conversions, not clicks. We check conversion tracking first, because bidding is only as good as the data it learns from."
+    - q: "Is there a minimum ad budget?"
+      a: "It depends on your market and goals. We will tell you if a budget is too small to produce useful learning, rather than take a fee for spend that cannot work."
+  sources:
+    - { label: "Google Ads Help: Your guide to Google Ads", url: "https://support.google.com/google-ads/answer/6146252" }
 
 - id: ecommerce-ppc
   title: E-commerce PPC for profitable product search
   navLabel: E-commerce PPC
   group: growth
-  metaTitle: E-commerce PPC and shopping campaign management
-  metaDescription: Rankingfy manages e-commerce PPC with feed quality, margin-aware bidding and reporting tied to revenue, working alongside your SEO.
+  metaTitle: "E-commerce PPC agency for Shopping ads"
+  metaDescription: "Rankingfy manages e-commerce PPC: Shopping and Performance Max campaigns, product feed quality and bidding tied to margin, informed by your SEO data."
   outcome: Paid product visibility that pays for itself, informed by margins and organic coverage.
   definition: E-commerce PPC covers paid search and shopping campaigns for online stores. Results depend on product feed quality, bidding strategy and landing page experience.
   graphic: paid
@@ -676,13 +891,29 @@
     - New versus returning customer revenue
   adjacent: [google-ads, ecommerce-seo, conversion-rate-optimisation]
   resources: [/industries/ecommerce/, /insights/shopify-seo-checklist/]
+  faqs:
+    - q: "What is e-commerce PPC?"
+      a: "E-commerce PPC is paid search for online retailers, mainly Google Shopping and Performance Max campaigns driven by your product feed, plus search ads for brand and category terms."
+    - q: "Why does product feed quality matter?"
+      a: "Shopping ads are built from your product data. Clear titles, accurate attributes, good images and correct prices decide which searches your products appear for and how often people click."
+    - q: "Do you bid to revenue or to profit?"
+      a: "Where you can share margin data, we bid towards profit rather than revenue, so best-selling but low-margin products don’t swallow the budget."
+    - q: "How does e-commerce PPC help SEO?"
+      a: "Paid search data shows which products, terms and landing pages convert. We feed that into category and product page priorities for SEO."
+    - q: "Should we run Performance Max or standard Shopping campaigns?"
+      a: "It depends on your catalogue, data and how much control you need. Many retailers use both, with Performance Max for scale and standard Shopping where tighter control over products and search terms matters."
+    - q: "Can you work with our existing product feed?"
+      a: "Yes. We audit the feed first, fix titles, attributes and errors in Merchant Center, and improve the data your platform sends over time."
+  sources:
+    - { label: "Google Merchant Center Help: Product data specification", url: "https://support.google.com/merchants/answer/7052112" }
+    - { label: "Google Ads Help: Your guide to Google Ads", url: "https://support.google.com/google-ads/answer/6146252" }
 
 - id: conversion-rate-optimisation
   title: Conversion rate optimisation for the traffic you already have
   navLabel: Conversion rate optimisation
   group: growth
-  metaTitle: Conversion rate optimisation (CRO) services
-  metaDescription: Rankingfy CRO uses research and testing to turn more search visitors into enquiries and sales, without hurting SEO.
+  metaTitle: "Conversion rate optimisation (CRO) agency"
+  metaDescription: "Rankingfy’s conversion rate optimisation improves the pages your search traffic lands on, using research, analytics and testing to grow enquiries and sales."
   outcome: More enquiries and sales from the same visitors, with changes proven before rollout.
   definition: Conversion rate optimisation is the practice of increasing the share of visitors who take a valuable action, through research, design changes and controlled tests.
   graphic: cro
@@ -718,13 +949,25 @@
   limits: Low-traffic pages may not support statistically reliable tests. We recommend research-led changes instead where that’s the case.
   adjacent: [google-ads, ecommerce-seo, seo-reporting]
   resources: [/tools/seo-roi-calculator/]
+  faqs:
+    - q: "What is conversion rate optimisation?"
+      a: "Conversion rate optimisation (CRO) is the process of improving a website so more visitors complete a valuable action, such as an enquiry or purchase. It uses research, analytics and testing rather than opinion."
+    - q: "Does CRO help SEO?"
+      a: "Indirectly. Better pages convert more of the traffic SEO brings, which improves the return on your search investment. Clear, fast, helpful pages also tend to serve searchers better."
+    - q: "Do we need a lot of traffic for A/B testing?"
+      a: "For reliable tests, yes. With lower traffic we focus on research-led fixes, such as clearer forms, better calls to action and fewer errors, then measure before and after."
+    - q: "What do you need from us to start?"
+      a: "Access to analytics and, ideally, your testing or tag tool, plus a view of your sales or enquiry process so we optimise for outcomes that matter."
+  sources:
+    - { label: "Google Analytics Help: Recommended events (GA4)", url: "https://support.google.com/analytics/answer/9267735" }
+    - { label: "Google Search Central: Understanding page experience", url: "https://developers.google.com/search/docs/appearance/page-experience" }
 
 - id: seo-reporting
   title: SEO reporting that shows what changed and why
   navLabel: SEO reporting
   group: growth
-  metaTitle: SEO reporting and dashboards
-  metaDescription: Rankingfy builds SEO reporting that connects organic, local and sampled AI visibility to enquiries and pipeline, with honest commentary.
+  metaTitle: "SEO reporting services tied to revenue"
+  metaDescription: "Rankingfy’s SEO reporting connects Search Console, analytics and CRM data, so each month you can see what changed, why it changed and what it earned."
   outcome: A report you can read in five minutes that explains performance, the work done and the next decision.
   definition: SEO reporting turns search and business data into decisions. Good reports separate signal from noise and explain context such as seasonality, algorithm updates and tracking changes.
   graphic: report
@@ -757,5 +1000,19 @@
     - Reports delivered on schedule
     - Decisions taken from reporting
     - Data accuracy issues found and fixed
-  adjacent: [seo, seo-consulting, ai-visibility-audit]
+  adjacent: [seo, seo-consulting, ai-visibility-audit, white-label-seo]
   resources: [/insights/ai-search-measurement/, /results/sample-seo-audit/]
+  faqs:
+    - q: "What should a good SEO report include?"
+      a: "What changed in visibility, traffic and conversions for your priority page groups, the work done, why results moved, and what happens next. It should connect to business outcomes, not just rankings."
+    - q: "Can you connect SEO to leads in our CRM?"
+      a: "Yes, where your CRM and analytics allow it. We map organic sessions to enquiries and, where possible, to qualified leads and revenue."
+    - q: "Do you build dashboards?"
+      a: "Yes, using tools you already have where possible, such as Looker Studio connected to Search Console and analytics, so you own the dashboard."
+    - q: "Can agencies use your reporting for their own clients?"
+      a: "Yes. Our white label service includes reporting under your brand."
+    - q: "How often should SEO be reported?"
+      a: "Monthly suits most businesses, with a short written summary and a dashboard for anyone who wants detail. Larger sites may also need weekly monitoring of technical issues."
+  sources:
+    - { label: "Google Search Central: Get started with Search Console", url: "https://developers.google.com/search/docs/monitor-debug/search-console-start" }
+    - { label: "Google Analytics Help: Recommended events (GA4)", url: "https://support.google.com/analytics/answer/9267735" }

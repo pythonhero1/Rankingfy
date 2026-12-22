@@ -5,17 +5,23 @@ import PageNav from '@/components/sections/PageNav.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import FaqList from '@/components/sections/FaqList.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import SourcesBlock from '@/components/sections/SourcesBlock.astro';
+import CardLinks from '@/components/sections/CardLinks.astro';
+import { getCollection } from 'astro:content';
+const cities = (await getCollection('cities')).sort((a, b) => a.data.name.localeCompare(b.data.name));
 const models = [
   { t: 'National, no locations', d: 'Online businesses and B2B firms selling UK-wide. One strong page per service, no city pages needed.', pages: 'Service pages · guides', e: 'SaaS, e-commerce, B2B' },
   { t: 'National with regional demand', d: 'Searches that include a place even though you serve everywhere. City pages only where you have distinct content and proof.', pages: 'Service pages · selected region pages', e: 'Professional services, training' },
   { t: 'Multi-location', d: 'Several physical sites or teams. Each location gets an accurate profile and a genuinely useful page.', pages: 'Location pages · profiles per site', e: 'Clinics, franchises, trades' },
 ];
 ---
-<Base title="UK SEO agency: nationwide and multi-location search" description="Rankingfy plans UK-wide SEO for businesses capturing national organic demand and managing multiple locations, without thin city pages."
+<Base title="UK SEO company for nationwide and multi-site SEO" description="Rankingfy is a UK SEO company planning nationwide and multi-location SEO: national organic demand, city-level visibility and consistent local profiles."
   breadcrumbs={[{ label: 'Locations', href: '/locations/' }, { label: 'United Kingdom', href: '/locations/uk/' }]}>
   <PageHero eyebrow="United Kingdom" title="UK-wide SEO, planned around how your customers search"
     lede="Whether you sell nationally from one site or run teams across the country, we match your page structure to real demand: national where demand is national, local where location changes the answer." />
-  <PageNav items={[{ id: 'm-h', label: 'Search models' }, { id: 'ml-h', label: 'Multi-location planning' }, { id: 'faq-h', label: 'Questions' }]} />
+  <PageNav items={[{ id: 'm-h', label: 'Search models' }, { id: 'ml-h', label: 'Multi-location planning' }, { id: 'cty-h', label: 'UK cities' }, { id: 'faq-h', label: 'Questions' }]} />
+  <AnswerBox question="What does a UK SEO company do for national businesses?" answer="A UK SEO company helps businesses win search demand across the country: national service and category pages where location doesn’t change the answer, genuine local pages and accurate profiles where it does, and reporting that shows performance by region. Rankingfy plans that structure first, so you build only the pages that earn their place." />
   <section class="surface-white section" aria-labelledby="m-h">
     <div class="wrap">
       <h2 id="m-h" class="display-m max-w-2xl">Three UK search models</h2>
@@ -48,6 +54,13 @@ const models = [
       </ol>
     </div>
   </section>
+  <section class="section-tight" aria-labelledby="cty-h">
+    <div class="wrap">
+      <h2 id="cty-h" class="display-m">SEO for businesses in UK cities</h2>
+      <p class="lede mt-4 max-w-3xl">These pages explain local search patterns and what an audit would look for in each city. We work remotely everywhere and don’t claim local offices.</p>
+      <div class="mt-8"><CardLinks cols={4} items={cities.map((c) => ({ title: c.data.name, href: `/locations/${c.id}/`, meta: c.data.region }))} /></div>
+    </div>
+  </section>
   <section class="surface-paper section-tight">
     <div class="wrap grid md:grid-cols-3 gap-4">
       <a href="/locations/london/" class="card p-6 hover:border-[var(--color-electric)]"><span class="eyebrow">City</span><span class="block text-xl font-semibold mt-2">SEO for London businesses</span></a>
@@ -57,8 +70,11 @@ const models = [
   </section>
   <section class="section-tight pt-0"><div class="wrap"><TopicChips ids={['hreflang', 'crawl-and-index', 'core-web-vitals', 'google-business-profile']} /></div></section>
   <FaqList faqs={[
-    { q: 'Will you create pages for every UK city?', a: 'Only where there is distinct demand, something genuinely useful to say and, ideally, local proof. Bulk city pages with swapped names are a spam risk and rarely help.' },
+    { q: 'Will you create pages for every UK city?', a: 'Only where there is distinct demand and something genuinely useful and local to say. Bulk city pages with swapped names are a spam risk and rarely help, for us or for clients.' },
+    { q: 'How do you work with businesses across the UK?', a: 'Remotely, by video call and shared documents, with a single point of contact who owns the plan and the reporting. Location rarely limits SEO work; access to your site, data and decision-makers matters more.' },
+    { q: 'Are you one of the top SEO companies in the UK?', a: 'We would rather you judged that from evidence than from a claim. Our guide to choosing an SEO agency in the UK sets out what to compare, and our sample audit shows how we work.' },
     { q: 'Do you work with businesses outside London?', a: 'Yes. We work with businesses across the UK and internationally. Most delivery is remote.' },
   ]} heading="UK SEO questions" />
+  <SourcesBlock sources={[{ label: 'Google Search Central: Spam policies (doorway abuse)', url: 'https://developers.google.com/search/docs/essentials/spam-policies' }, { label: 'Google Business Profile Help: Guidelines for representing your business on Google', url: 'https://support.google.com/business/answer/3038177' }, { label: 'Google Search Central: Managing multi-regional and multilingual sites', url: 'https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites' }]} />
   <CtaBand />
 </Base>

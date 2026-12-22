@@ -14,7 +14,8 @@ import Stepper from '@/components/sections/Stepper.astro';
 import SplitLists from '@/components/sections/SplitLists.astro';
 import AudienceList from '@/components/sections/AudienceList.astro';
 import CardLinks from '@/components/sections/CardLinks.astro';
-import { serviceHref, RESOURCE_TITLES } from '@/lib/links';
+import SourcesBlock from '@/components/sections/SourcesBlock.astro';
+import { serviceHref, RESOURCE_TITLES, SERVICE_SECTORS } from '@/lib/links';
 import { SECONDARY_CTA } from '@/data/site';
 
 export async function getStaticPaths() {
@@ -25,6 +26,8 @@ interface Props { service: CollectionEntry<'services'> }
 const { service } = Astro.props;
 const s = service.data;
 const all = await getCollection('services');
+const industries = await getCollection('industries');
+const sectors = (SERVICE_SECTORS[service.id] ?? []).map((id) => industries.find((i) => i.id === id)).filter(Boolean) as CollectionEntry<'industries'>[];
 const AI_LABELS: Record<string, string> = { aeo: 'Answer engine optimisation', geo: 'Generative engine optimisation', 'ai-visibility-audit': 'AI visibility audit' };
 const adjacent = s.adjacent.map((id) => ({ id, label: all.find((x) => x.id === id)?.data.navLabel ?? AI_LABELS[id] ?? id, href: serviceHref(id) }));
 const schema = [{
@@ -90,6 +93,13 @@ const schema = [{
       </div>
       <CardLinks items={adjacent.map((a) => ({ title: a.label, href: a.href, meta: 'Service' }))} cols={adjacent.length >= 4 ? 4 : 3} />
       <div class="mt-12"><TopicChips service={service.id} heading={`SEO topics in ${s.navLabel}`} /></div>
+      {sectors.length > 0 && (
+        <nav class="mt-5 flex flex-wrap items-center gap-2" aria-label={`Sectors for ${s.navLabel}`}>
+          <span class="text-sm font-semibold mr-2">{s.navLabel} by sector:</span>
+          {sectors.map((i) => <a href={`/industries/${i.id}/`} class="inline-flex rounded-full bg-white border border-[var(--color-line-light)] px-3.5 py-1.5 text-sm font-medium hover:border-[var(--color-electric)]">{i.data.navLabel}</a>)}
+          <a href="/industries/" class="inline-flex px-3 py-1.5 text-sm font-semibold text-[var(--color-electric-ink)]">All industries →</a>
+        </nav>
+      )}
       <div class="mt-5 rounded-[1.75rem] bg-white border border-[var(--color-line-light)] p-6 sm:p-8 grid md:grid-cols-[14rem_1fr] gap-6">
         <h2 class="text-xl">Useful resources</h2>
         <ul class="divide-y divide-[var(--color-line-light)]">{s.resources.map((r) => (
@@ -100,5 +110,6 @@ const schema = [{
   </section>
 
   <FaqList faqs={s.faqs} heading={`${s.navLabel}: common questions`} />
+  <SourcesBlock sources={s.sources} />
   <CtaBand heading={`Talk to us about ${s.navLabel}`} />
 </Base>

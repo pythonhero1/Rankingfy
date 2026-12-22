@@ -4,6 +4,7 @@ import TopicChips from '@/components/sections/TopicChips.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import SourcesBlock from '@/components/sections/SourcesBlock.astro';
 import FaqList from '@/components/sections/FaqList.astro';
 import AnswerDiagram from '@/components/graphics/AnswerDiagram.astro';
 
@@ -20,7 +21,7 @@ const faqs = [
   { q: 'How do you measure AEO?', a: 'We track question coverage, featured snippet and People Also Ask appearances for a tracked set of queries, and sampled appearances in AI answers, alongside clicks and conversions.' },
 ];
 ---
-<Base title="Answer engine optimisation (AEO) services" description="AEO from Rankingfy improves answer readiness: direct question coverage, extractable answers and clear source attribution for search features and AI answers."
+<Base title="AEO agency: answer engine optimisation" description="Rankingfy is an AEO agency improving answer readiness: direct question coverage, extractable answers and clear sourcing for search features and AI answers."
   breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }, { label: 'AEO', href: '/ai-search/aeo/' }]}>
   <PageHero eyebrow="Answer engine optimisation" title="Answer the question before anyone else does"
     lede="AEO makes your pages the clearest available answer to the questions your customers ask: a direct answer first, then definitions, steps, examples and sources.">
@@ -99,5 +100,6 @@ const faqs = [
   </section>
   <section class="section-tight pt-0"><div class="wrap"><TopicChips service="aeo" /></div></section>
   <FaqList faqs={faqs} heading="AEO questions" />
+  <SourcesBlock sources={[{ label: 'Google Search Central: Controlling your snippets', url: 'https://developers.google.com/search/docs/appearance/snippet' }, { label: 'Google Search Central: AI features and your website', url: 'https://developers.google.com/search/docs/appearance/ai-features' }, { label: 'Google Search Central: Introduction to structured data', url: 'https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data' }]} />
   <CtaBand heading="Find the questions you’re not answering yet" />
 </Base>

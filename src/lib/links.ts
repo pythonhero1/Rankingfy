@@ -10,6 +10,8 @@ export const RESOURCE_TITLES: Record<string, string> = {
   '/insights/local-seo-checklist/': 'Local SEO checklist',
   '/insights/ai-search-measurement/': 'How to measure AI search visibility',
   '/insights/london-seo-agency-selection/': 'Choosing a London SEO agency',
+  '/insights/choosing-an-seo-agency-uk/': 'How to choose an SEO agency in the UK',
+  '/services/small-business-seo/': 'SEO for small businesses',
   '/tools/seo-roi-calculator/': 'SEO ROI scenario calculator',
   '/tools/ai-visibility-checklist/': 'AI visibility checklist',
   '/results/sample-seo-audit/': 'Sample SEO audit (illustrative)',
@@ -30,6 +32,45 @@ export const RESOURCE_TITLES: Record<string, string> = {
   '/topics/core-web-vitals/': 'Core Web Vitals',
   '/topics/hreflang/': 'Hreflang',
   '/topics/internal-linking/': 'Internal linking',
+};
+
+/** Industries most relevant to each service, used for contextual "sectors" links on service pages. */
+export const SERVICE_SECTORS: Record<string, string[]> = {
+  seo: ['b2b', 'professional-services', 'ecommerce'],
+  'technical-seo': ['ecommerce', 'saas', 'automotive'],
+  'seo-audit': ['ecommerce', 'professional-services', 'hospitality'],
+  'local-seo': ['trades', 'healthcare', 'hospitality', 'legal'],
+  'ecommerce-seo': ['ecommerce', 'fashion', 'home-and-garden'],
+  'international-seo': ['saas', 'ecommerce', 'b2b'],
+  'enterprise-seo': ['financial-services', 'ecommerce', 'saas'],
+  'seo-consulting': ['b2b', 'saas', 'professional-services'],
+  'small-business-seo': ['trades', 'hospitality', 'healthcare'],
+  'seo-migrations': ['ecommerce', 'saas', 'financial-services'],
+  'content-seo': ['legal', 'financial-services', 'b2b'],
+  'link-building': ['b2b', 'saas', 'home-and-garden'],
+  'digital-pr': ['fashion', 'financial-services', 'hospitality'],
+  'white-label-seo': ['trades', 'professional-services', 'ecommerce'],
+  'google-ads': ['automotive', 'trades', 'legal'],
+  'ecommerce-ppc': ['ecommerce', 'fashion', 'home-and-garden'],
+  'conversion-rate-optimisation': ['ecommerce', 'financial-services', 'saas'],
+  'seo-reporting': ['b2b', 'saas', 'financial-services'],
+};
+
+/** Related sectors shown on each industry page. */
+export const RELATED_SECTORS: Record<string, string[]> = {
+  ecommerce: ['fashion', 'home-and-garden', 'automotive'],
+  b2b: ['saas', 'professional-services', 'financial-services'],
+  saas: ['b2b', 'financial-services', 'ecommerce'],
+  'professional-services': ['legal', 'financial-services', 'b2b'],
+  legal: ['professional-services', 'financial-services', 'property'],
+  healthcare: ['professional-services', 'hospitality', 'trades'],
+  property: ['trades', 'legal', 'home-and-garden'],
+  fashion: ['ecommerce', 'home-and-garden', 'hospitality'],
+  'home-and-garden': ['ecommerce', 'trades', 'property'],
+  trades: ['home-and-garden', 'property', 'automotive'],
+  automotive: ['trades', 'ecommerce', 'financial-services'],
+  'financial-services': ['professional-services', 'legal', 'b2b'],
+  hospitality: ['healthcare', 'fashion', 'property'],
 };
 
 export const topicHref = (id: string) => `/topics/${id}/`;

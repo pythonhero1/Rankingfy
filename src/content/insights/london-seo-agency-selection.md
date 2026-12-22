@@ -1,12 +1,12 @@
 ---
 title: How to choose a London SEO agency
-metaTitle: "How to choose a London SEO agency: questions to ask"
+metaTitle: "Best SEO agency in London? How to choose one"
 description: A practical buying guide for London businesses choosing an SEO agency, with the questions to ask, red flags and what a good proposal includes.
 answer: Choose a London SEO agency that starts from your commercial goals, explains its method and measurement before pricing, shows verifiable work, and never promises rankings. Ask how they will separate Maps and organic work, who does the work, and what you will own at the end.
 kind: guide
-reviewed: 2026-12-01
+reviewed: 2026-12-22
 readingMinutes: 7
-related: [local-seo-checklist, technical-seo-audit-checklist]
+related: [choosing-an-seo-agency-uk, local-seo-checklist, technical-seo-audit-checklist]
 sources:
   - label: Google Search Central, “Do you need an SEO?”
     url: https://developers.google.com/search/docs/fundamentals/do-i-need-seo
@@ -15,6 +15,13 @@ sources:
 nextAction:
   label: Request an SEO audit
   href: /seo-audit/
+faqs:
+  - q: "What is the best SEO agency in London?"
+    a: "There isn’t one best agency for every business. The right agency for you understands your market, explains its method and measurement before pricing, shows work you can verify and never promises rankings. Use the questions in this guide to compare agencies fairly."
+  - q: "How much does a London SEO agency cost?"
+    a: "Fees vary widely with scope, competition and how much work your team does in-house. Ask for a scoped proposal that shows what you get for the fee, rather than comparing headline monthly prices."
+  - q: "Should I choose an agency based in London?"
+    a: "Location matters less than expertise and fit. A London agency may know local competition well, but most SEO work runs remotely. What matters is whether they understand your market and how Maps and organic results work for your searches."
 ---
 
 ## Start with what you need, not what they sell

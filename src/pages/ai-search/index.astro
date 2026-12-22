@@ -2,16 +2,19 @@
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
 const cols = [
   { k: 'SEO', t: 'Search engine optimisation', goal: 'Rank and earn the click', unit: 'Pages and queries', measure: 'Clicks, rankings, conversions', href: '/services/seo/' },
   { k: 'AEO', t: 'Answer engine optimisation', goal: 'Be the extracted answer', unit: 'Questions and passages', measure: 'Snippets, answer appearances', href: '/ai-search/aeo/' },
   { k: 'GEO', t: 'Generative engine optimisation', goal: 'Be cited in generated answers', unit: 'Sources and entities', measure: 'Sampled mentions and citations', href: '/ai-search/geo/' },
 ];
 ---
-<Base title="AI search optimisation: AEO, GEO and AI visibility" description="Rankingfy helps brands appear in AI-generated answers through answer engine optimisation, generative engine optimisation and sampled AI visibility audits."
+<Base title="AI SEO agency: AEO, GEO and AI visibility" description="Rankingfy is an AI SEO agency helping brands appear in AI-generated answers through answer engine optimisation, GEO and sampled AI visibility audits."
   breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }]}>
-  <PageHero eyebrow="AI search" title="Search now answers back. Make sure it quotes you."
+  <PageHero eyebrow="AI search" title="An AI SEO agency for the answers your customers read"
     lede="AI features summarise, compare and recommend. We help your pages be the clearest answer and the most citable source, built on the SEO foundations those systems still rely on." />
+  <AnswerBox question="What does an AI SEO agency do?" answer="An AI SEO agency helps your brand appear in AI-generated answers, such as Google’s AI features and chat assistants, as well as in classic search results. Rankingfy does this through answer engine optimisation (clear, extractable answers), generative engine optimisation (citable sources and consistent entity information) and AI visibility audits that sample where you appear today." />
   <section class="surface-white section" aria-labelledby="cmp-h">
     <div class="wrap">
       <h2 id="cmp-h" class="display-m">Three disciplines, one foundation</h2>
@@ -38,5 +41,11 @@ const cols = [
       <a href="/tools/ai-visibility-checklist/" class="card p-7 hover:border-[var(--color-electric)]"><span class="eyebrow">Free tool</span><span class="block text-2xl font-semibold mt-2">AI visibility self-check</span><span class="block muted mt-2">Twelve questions to gauge how ready your site is for AI answers.</span></a>
     </div>
   </section>
+  <FaqList faqs={[
+    { q: 'Is AI SEO different from normal SEO?', a: 'It builds on the same foundations. AI systems still rely on pages they can crawl, understand and trust. AI SEO adds a focus on direct answers, clear sourcing, consistent brand information and measuring mentions and citations.' },
+    { q: 'Can you get my business mentioned in ChatGPT or Google’s AI answers?', a: 'We improve the factors that make content easier to find and cite, and we measure sampled appearances. Nobody can control or guarantee what an AI system says, so treat any guarantee as a red flag.' },
+    { q: 'How do you measure AI search visibility?', a: 'By sampling a fixed set of prompts on named platforms and locales at recorded dates, and noting whether your brand is mentioned, cited or absent. Our AI search measurement guide explains the method.' },
+    { q: 'Do you work with UK businesses on AI search?', a: 'Yes. We work with businesses in London, across the UK and internationally, alongside or as part of an SEO campaign.' },
+  ]} heading="AI SEO: common questions" />
   <CtaBand />
 </Base>

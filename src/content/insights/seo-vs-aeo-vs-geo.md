@@ -4,7 +4,7 @@ metaTitle: "SEO vs AEO vs GEO: what's the difference?"
 description: Clear definitions of SEO, answer engine optimisation and generative engine optimisation, how they overlap and how to measure each.
 answer: SEO helps pages rank and earn clicks in search results. AEO structures content so a direct answer can be extracted for snippets, voice and AI answers. GEO makes your brand and evidence easy for AI systems to cite when they compose answers. AEO and GEO build on SEO rather than replacing it.
 kind: comparison
-reviewed: 2026-12-01
+reviewed: 2026-12-22
 readingMinutes: 6
 related: [ai-search-measurement, technical-seo-audit-checklist]
 sources:
@@ -15,6 +15,13 @@ sources:
 nextAction:
   label: Try the AI visibility checklist
   href: /tools/ai-visibility-checklist/
+faqs:
+  - q: "Is AEO replacing SEO?"
+    a: "No. AEO and GEO build on SEO. Pages still need to be crawlable, indexed and trustworthy before they can be extracted as answers or cited by AI systems."
+  - q: "What is generative engine optimisation in simple terms?"
+    a: "GEO means making your brand, facts and evidence easy for AI systems to find, understand and cite when they write answers, mainly through clear, sourced, consistent content and a strong reputation across the web."
+  - q: "Can you guarantee a mention in AI answers?"
+    a: "No. Nobody controls what AI systems say. We improve the factors that make content citable and measure sampled appearances honestly."
 ---
 
 ## Definitions

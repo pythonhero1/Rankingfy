@@ -2,6 +2,8 @@
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import FaqList from '@/components/sections/FaqList.astro';
 const stages = [
   { s: 'Discover', w: 'Weeks 1–2', d: 'Goals, markets, competitors and data access. We record the baseline before changing anything.', out: ['Agreed brief and KPIs', 'Baseline snapshot', 'Access checklist'] },
   { s: 'Diagnose', w: 'Weeks 2–4', d: 'Technical, content, local and AI-answer analysis against real search demand.', out: ['Findings with evidence', 'Opportunity sizing', 'Risks and constraints'] },
@@ -10,10 +12,11 @@ const stages = [
   { s: 'Measure', w: 'Monthly', d: 'Organic, local and sampled AI visibility reported against enquiries and pipeline.', out: ['Monthly report', 'Review call', 'Quarterly strategy review'] },
 ];
 ---
-<Base title="Our approach to SEO and AI search" description="How Rankingfy runs SEO and AI search campaigns: discover, diagnose, plan, implement and measure, with clear outputs at every stage."
+<Base title="Our SEO process: how campaigns run" description="How Rankingfy runs SEO and AI search campaigns: discover, diagnose, plan, implement and measure, with clear outputs you keep at every stage."
   breadcrumbs={[{ label: 'Approach', href: '/approach/' }]}>
   <PageHero eyebrow="Our approach" title="A clear process with outputs you keep"
     lede="Five stages, each ending in something concrete. You always know what we’re working on, why it matters and how we’ll know if it worked." />
+  <AnswerBox question="How does Rankingfy run an SEO campaign?" answer="In five stages: discover your goals and data, diagnose what is holding your site back, plan the work in priority order, implement it in sprints through your CMS or developers, and measure results monthly against agreed KPIs. Every stage produces something you keep." />
   <section class="surface-white section" aria-labelledby="st-h">
     <div class="wrap">
       <h2 id="st-h" class="visually-hidden">Stages</h2>
@@ -66,6 +69,12 @@ const stages = [
       </div>
     </div>
   </section>
+  <FaqList faqs={[
+    { q: 'What is the SEO process?', a: 'A good SEO process moves from discovery (goals, data and access) to diagnosis (what is holding the site back), a prioritised plan, implementation in sprints and monthly measurement against agreed KPIs.' },
+    { q: 'How long before we see a plan?', a: 'The first prioritised plan follows the discovery and diagnosis stages, once we have access to your data. The timing depends on the size of the site, and we agree it at the start.' },
+    { q: 'Who implements the changes?', a: 'Either us, your team or both. We work through your CMS or developers and never change anything without your approval.' },
+    { q: 'What do we keep if we stop working together?', a: 'Everything we produced for you: reports, plans, briefs, content and dashboards, plus all access stays in your accounts.' },
+  ]} heading='SEO process questions' />
   <CtaBand secondary={{ label: 'See pricing models', href: '/pricing/' }} />
 </Base>
 <style>

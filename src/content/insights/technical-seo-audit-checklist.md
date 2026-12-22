@@ -1,10 +1,10 @@
 ---
 title: Technical SEO audit checklist
-metaTitle: "Technical SEO audit checklist: crawl to eligibility"
+metaTitle: "Technical SEO audit checklist: step by step"
 description: A step-by-step technical SEO audit checklist organised by crawling, rendering, indexing and eligibility, with what to check and how.
 answer: A technical SEO audit checks four stages in order. Can search engines discover your URLs? Does the content appear once rendered? Is the right version indexed? Can it display well in results? Work through each stage with evidence from a crawl, Search Console and, ideally, server logs.
 kind: checklist
-reviewed: 2026-12-01
+reviewed: 2026-12-22
 readingMinutes: 9
 related: [seo-migration-checklist, shopify-seo-checklist]
 sources:
@@ -17,6 +17,13 @@ sources:
 nextAction:
   label: See a sample audit
   href: /results/sample-seo-audit/
+faqs:
+  - q: "How long does a technical SEO audit take?"
+    a: "It depends on the site’s size and complexity. A small site can be audited in days; large sites with many templates take longer. The output should be a prioritised list, not a long export of warnings."
+  - q: "What tools do you need for a technical SEO audit?"
+    a: "A crawler, Google Search Console, analytics and, for larger sites, server logs. Tools find symptoms; judgement decides which ones matter."
+  - q: "How often should you run a technical audit?"
+    a: "A full audit once a year for most sites, plus checks after major releases, redesigns or migrations. Larger sites benefit from ongoing monitoring."
 ---
 
 ## Before you start

@@ -1,6 +1,8 @@
 ---
 import Base from '@/layouts/Base.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import FaqList from '@/components/sections/FaqList.astro';
 const groups = [
   { g: 'Foundations', items: [
     ['crawl', 'Important pages are crawlable and indexed in search engines.'],
@@ -25,7 +27,7 @@ const groups = [
 ];
 const total = groups.reduce((n, g) => n + g.items.length, 0);
 ---
-<Base title="AI visibility checklist: a self-guided readiness check" description="Twelve questions to check how ready your website is to be found, quoted and cited in AI search answers, with practical next steps."
+<Base title="AI visibility checklist: readiness check" description="Twelve questions to check how ready your website is to be found, quoted and cited in AI search answers, with practical next steps."
   breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }, { label: 'AI visibility checklist', href: '/tools/ai-visibility-checklist/' }]}>
   <section class="relative section-tight">
     <div class="wrap max-w-4xl">
@@ -34,6 +36,7 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
       <p class="lede mt-5">Twelve questions about the foundations AI search relies on. Tick what’s true today. Your answers stay in your browser and are never sent to us.</p>
     </div>
   </section>
+  <AnswerBox question="How ready is your site for AI search?" answer="Work through the twelve checks below to see how easy your website is for AI systems to find, understand and cite. Each unticked item comes with a practical next step, and your answers stay in your browser." />
   <section class="surface-paper section-tight">
     <div class="wrap grid-12 gap-y-8 items-start">
       <form class="col-span-4 md:col-span-8 lg:col-span-7 space-y-6" data-avc>
@@ -62,6 +65,11 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
       </aside>
     </div>
   </section>
+  <FaqList faqs={[
+    { q: 'What does this AI visibility checklist measure?', a: 'How ready your website is to be found, understood and cited in AI search answers, across content clarity, sourcing, entity consistency and technical access. It is a self-assessment, not a measurement of where you appear today.' },
+    { q: 'How do I find out where my brand appears in AI answers?', a: 'By sampling a fixed set of prompts on named platforms and recording mentions and citations. Our AI visibility audit does this with a documented method.' },
+    { q: 'Is my checklist data sent anywhere?', a: 'No. Your ticks are saved only in your own browser so you can come back to them; nothing you tick is sent to Rankingfy.' },
+  ]} heading="AI visibility checklist questions" />
   <CtaBand />
 </Base>
 <script>

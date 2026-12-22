@@ -3,9 +3,15 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
-import { serviceHref } from '@/lib/links';
+import { serviceHref, RELATED_SECTORS } from '@/lib/links';
+import CardLinks from '@/components/sections/CardLinks.astro';
 import Stepper from '@/components/sections/Stepper.astro';
 import NumberedTiles from '@/components/sections/NumberedTiles.astro';
+import PageNav from '@/components/sections/PageNav.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import SourcesBlock from '@/components/sections/SourcesBlock.astro';
+import FeatureGrid from '@/components/sections/FeatureGrid.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('industries')).map((i) => ({ params: { slug: i.id }, props: { industry: i } }));
@@ -14,11 +20,19 @@ interface Props { industry: CollectionEntry<'industries'> }
 const { industry } = Astro.props;
 const d = industry.data;
 const services = await getCollection('services');
+const allIndustries = await getCollection('industries');
+const related = (RELATED_SECTORS[industry.id] ?? []).map((id) => allIndustries.find((i) => i.id === id)).filter(Boolean) as CollectionEntry<'industries'>[];
 const label = (id: string) => services.find((s) => s.id === id)?.data.navLabel ?? ({ aeo: 'AEO', geo: 'GEO', 'ai-visibility-audit': 'AI visibility audit' } as Record<string, string>)[id] ?? id;
 ---
 <Base title={d.metaTitle} description={d.metaDescription}
   breadcrumbs={[{ label: 'Industries', href: '/industries/' }, { label: d.navLabel, href: `/industries/${industry.id}/` }]}>
   <PageHero eyebrow={`Industry · ${d.navLabel}`} title={d.title} lede={d.lead} />
+  <PageNav items={[
+    { id: 'disc-h', label: 'How customers search' }, ...(d.priorities.length ? [{ id: 'pri-h', label: 'What good looks like' }] : []),
+    { id: 'con-h', label: 'Constraints' }, { id: 'ex-h', label: 'Example' }, { id: 'task-h', label: 'Services' },
+    ...(d.faqs.length ? [{ id: 'faq-h', label: 'Questions' }] : []),
+  ]} />
+  <AnswerBox question={`How does ${d.navLabel.toLowerCase() === 'b2b' || d.navLabel === 'SaaS' ? d.navLabel : d.navLabel.toLowerCase()} SEO work?`} answer={d.answer} />
 
   <section class="section" aria-labelledby="disc-h">
     <div class="wrap">
@@ -30,6 +44,16 @@ const label = (id: string) => services.find((s) => s.id === id)?.data.navLabel ?
       </div>
     </div>
   </section>
+
+  {d.priorities.length > 0 && (
+    <section class="section-tight" aria-labelledby="pri-h">
+      <div class="wrap">
+        <p class="eyebrow">Priorities</p>
+        <h2 id="pri-h" class="display-m mt-5 mb-10 max-w-3xl">What good {d.navLabel === 'B2B' || d.navLabel === 'SaaS' ? d.navLabel : d.navLabel.toLowerCase()} SEO looks like</h2>
+        <FeatureGrid items={d.priorities} cols={d.priorities.length === 4 ? 2 : 3} />
+      </div>
+    </section>
+  )}
 
   <section class="surface-tint section-tight" aria-labelledby="con-h">
     <div class="wrap">
@@ -70,5 +94,18 @@ const label = (id: string) => services.find((s) => s.id === id)?.data.navLabel ?
       </ul>
     </div>
   </section>
+  {related.length > 0 && (
+    <section class="section-tight" aria-labelledby="rel-ind-h">
+      <div class="wrap">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <h2 id="rel-ind-h" class="display-s">Related sectors</h2>
+          <a href="/industries/" class="link font-semibold">All industries →</a>
+        </div>
+        <CardLinks cols={3} items={related.map((r) => ({ title: `SEO for ${r.data.navLabel === 'B2B' || r.data.navLabel === 'SaaS' ? r.data.navLabel : r.data.navLabel.toLowerCase()}`, href: `/industries/${r.id}/`, body: r.data.lead, meta: 'Industry' }))} />
+      </div>
+    </section>
+  )}
+  <FaqList faqs={d.faqs} heading={`${d.navLabel} SEO: common questions`} />
+  <SourcesBlock sources={d.sources} />
   <CtaBand heading={`Request an SEO audit for your ${d.navLabel.toLowerCase()} business`} />
 </Base>
