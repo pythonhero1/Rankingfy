@@ -23,7 +23,7 @@ const featureFor = (href: string) => FEATURES[href] ?? { title: 'Rankingfy', bod
           <li data-dd>
             <div class={`nav-item flex items-center rounded-full ${isActive(item.href) ? 'is-active' : ''}`}>
               <a href={item.href}
-                 class="pl-3.5 pr-0.5 py-2 text-[0.92rem] font-medium"
+                 class="pl-3 2xl:pl-3.5 pr-0.5 py-2 text-[0.92rem] font-medium whitespace-nowrap"
                  aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
               <button type="button" class="dd-toggle grid place-items-center w-7 h-8 rounded-full"
                 aria-expanded="false" aria-controls={`dd-${i}`} aria-label={`${item.label} menu`}>
@@ -66,11 +66,17 @@ const featureFor = (href: string) => FEATURES[href] ?? { title: 'Rankingfy', bod
             </div>
           </li>
         ))}
+        {[{ label: 'About', href: '/about/' }, { label: 'Contact', href: '/contact/' }].map((l) => (
+          <li>
+            <div class={`nav-item flex items-center rounded-full ${isActive(l.href) ? 'is-active' : ''}`}>
+              <a href={l.href} class="px-3 2xl:px-3.5 py-2 text-[0.92rem] font-medium whitespace-nowrap" aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+            </div>
+          </li>
+        ))}
       </ul>
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href="/contact/" class="hidden 2xl:inline-flex text-[0.92rem] font-medium px-3 py-2 text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]">Contact</a>
       <a href={PRIMARY_CTA.href} class="btn btn-primary btn-sm hidden sm:inline-flex">{PRIMARY_CTA.label} <span class="arrow" aria-hidden="true">→</span></a>
       <a href="#footer-nav" class="xl:hidden btn btn-ghost btn-sm" data-menu-open aria-haspopup="dialog">
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h10M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -108,6 +114,7 @@ const featureFor = (href: string) => FEATURES[href] ?? { title: 'Rankingfy', bod
         </details>
       ))}
       <ul class="py-4 space-y-1">
+        <li><a class="block py-2" href="/about/">About Rankingfy</a></li>
         <li><a class="block py-2" href="/approach/">Our approach</a></li>
         <li><a class="block py-2" href="/pricing/">Pricing</a></li>
         <li><a class="block py-2" href="/contact/">Contact</a></li>
