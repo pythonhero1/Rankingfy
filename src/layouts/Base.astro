@@ -31,7 +31,7 @@ const org = {
   '@id': `${site.origin}/#organization`,
   name: SITE.name,
   url: `${site.origin}/`,
-  logo: `${site.origin}/logo.svg`,
+  logo: `${site.origin}/brand/rankingfy-icon-512.png`,
   description: SITE.support,
   // areaServed describes delivery coverage only. No address until verified by the owner.
   areaServed: [{ '@type': 'City', name: 'London' }, { '@type': 'Country', name: 'United Kingdom' }],
@@ -58,7 +58,9 @@ const jsonLd = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#F6F8FC" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
