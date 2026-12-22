@@ -1,110 +1,180 @@
 ---
 /**
  * Instant website snapshot on /seo-audit/, shown under the audit request form. The website the visitor
- * enters in that form (or hands over from an audit launcher elsewhere as ?website=) is checked by /api/snapshot/: on-page SEO, technical basics, marketing
- * tags (page part) and Google PageSpeed Insights for mobile and desktop (speed part: scores, Core Web
- * Vitals, screenshots). Everything is rendered with textContent; nothing from the checked site is
- * injected as HTML. Results are automated, labelled as such, and never stored unless the visitor
- * then submits the audit form (a short summary travels with the request).
+ * enters in that form (or hands over from an audit launcher elsewhere as ?website=) is checked by
+ * /api/snapshot/: on-page SEO, technical basics, marketing tags (page part) and Google PageSpeed Insights
+ * for mobile and desktop (speed part: scores, Core Web Vitals, screenshots).
+ *
+ * Layout: a dark report cover (site, device toggle, four Lighthouse scores, checks passed, real-user
+ * Core Web Vitals), then the website preview beside the priorities list, then tabbed detail panels.
+ * Everything is rendered with textContent; nothing from the checked site is injected as HTML. Results
+ * are automated, labelled as such, and only stored if the visitor submits the form (as a short summary).
  */
+const SCORES = [['performance', 'Performance'], ['seo', 'SEO'], ['accessibility', 'Accessibility'], ['bestPractices', 'Best practices']] as const;
+const TABS = [['seo', 'On-page SEO'], ['technical', 'Technical'], ['speed', 'Speed'], ['tags', 'Tracking tags'], ['previews', 'Search & social']] as const;
 ---
-<section class="relative overflow-hidden" aria-label="Instant website snapshot" data-snapshot>
-  <div class="wrap relative py-14 md:py-16" id="snapshot" data-snap-report hidden tabindex="-1">
-    <div class="snap-head flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p class="eyebrow">Instant snapshot</p>
-        <h2 class="display-m mt-4 break-all" data-snap-host>yourcompany.co.uk</h2>
-        <p class="mt-2 text-sm text-[var(--color-ink-soft)]" data-snap-meta aria-live="polite">Checking…</p>
+<section class="relative" aria-label="Instant website snapshot" data-snapshot>
+  <div class="wrap relative py-14 md:py-20" id="snapshot" data-snap-report hidden tabindex="-1">
+
+    <!-- Report cover -->
+    <div class="snap-cover relative overflow-hidden rounded-[2rem] text-white p-6 sm:p-10">
+      <div class="absolute inset-0 snap-cover-grid" aria-hidden="true"></div>
+      <div class="absolute -right-24 -top-24 size-[26rem] rounded-full bg-[#568AFF]/25 blur-3xl" aria-hidden="true"></div>
+      <div class="absolute -left-20 bottom-[-10rem] size-[22rem] rounded-full bg-[#61E3BA]/15 blur-3xl" aria-hidden="true"></div>
+      <div class="relative grid lg:grid-cols-[minmax(0,1fr)_auto] gap-8 lg:gap-12 items-end">
+        <div class="min-w-0">
+          <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-[0.12em] uppercase text-[#A9C2FF]">
+            <span class="size-1.5 rounded-full bg-[#61E3BA]" aria-hidden="true"></span>Instant SEO snapshot
+          </p>
+          <h2 class="mt-5 text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] break-all" data-snap-host>yourcompany.co.uk</h2>
+          <p class="mt-3 text-sm text-white/65 break-all" data-snap-meta aria-live="polite">Checking…</p>
+          <ul class="mt-5 flex flex-wrap gap-2 text-xs" data-snap-chips></ul>
+        </div>
+        <div class="flex flex-wrap gap-3 lg:justify-end">
+          <a href="#request" class="btn btn-primary">Request the full audit <span class="arrow" aria-hidden="true">→</span></a>
+          <button type="button" class="btn snap-btn-ghost" data-snap-again>Check a different site</button>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-3">
-        <a href="#request" class="btn btn-primary">Request the full audit <span class="arrow" aria-hidden="true">→</span></a>
-        <button type="button" class="btn btn-ghost" data-snap-again>Check a different site</button>
+
+      <div class="relative mt-10 pt-8 border-t border-white/10 grid xl:grid-cols-[minmax(0,1fr)_17rem] gap-8 items-center">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-sm font-semibold text-white/80">Google PageSpeed scores <span class="font-normal text-white/50" data-speed-status aria-live="polite">· running…</span></p>
+            <div class="inline-flex rounded-full bg-white/[0.08] p-1 text-sm border border-white/10" role="group" aria-label="Device">
+              <button type="button" class="snap-device px-3.5 py-1 rounded-full" data-strategy="mobile" aria-pressed="true">Mobile</button>
+              <button type="button" class="snap-device px-3.5 py-1 rounded-full" data-strategy="desktop" aria-pressed="false">Desktop</button>
+            </div>
+          </div>
+          <ul class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-6" data-scores>
+            {SCORES.map(([k, l]) => (
+              <li class="text-center" data-score={k}>
+                <svg viewBox="0 0 100 100" class="mx-auto w-[6.5rem] h-[6.5rem]" aria-hidden="true">
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7" />
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" transform="rotate(-90 50 50)" class="snap-ring" />
+                  <text x="50" y="58" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">–</text>
+                </svg>
+                <span class="block mt-2 text-sm font-semibold text-white/85">{l}</span>
+                <span class="visually-hidden" data-score-sr>Not yet measured</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-white/55">Snapshot checks</p>
+          <p class="mt-2 text-3xl font-semibold tabular-nums" data-tally-big>–</p>
+          <div class="mt-3 flex h-2 rounded-full overflow-hidden bg-white/10" aria-hidden="true" data-tally-bar></div>
+          <p class="mt-3 text-sm text-white/70" data-tally>Checking the page…</p>
+        </div>
+      </div>
+
+      <div class="relative mt-8" data-field hidden>
+        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-white/55">Core Web Vitals from real Chrome users <span class="normal-case tracking-normal font-normal" data-field-scope></span></p>
+        <dl class="mt-3 grid sm:grid-cols-3 gap-3" data-field-list></dl>
       </div>
     </div>
 
-    <div class="mt-8 grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-6 items-start">
-      <!-- Preview -->
-      <figure class="card p-5 sm:p-6">
-        <figcaption class="flex items-center justify-between gap-3 text-sm font-semibold">Website preview <span class="text-xs font-normal text-[var(--color-ink-soft)]" data-preview-note>Loading screenshots…</span></figcaption>
-        <div class="relative mt-4 pb-10 sm:pr-16">
-          <div class="rounded-2xl border border-[var(--color-line-light)] overflow-hidden bg-white shadow-lg shadow-[#19253a]/5">
-            <div class="flex items-center gap-1.5 px-3 py-2 border-b border-[var(--color-line-light)] bg-[var(--color-paper-2)]">
+    <!-- Preview + priorities -->
+    <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <figure class="min-w-0 lg:col-span-7 snap-card p-6 sm:p-7 flex flex-col">
+        <figcaption class="flex items-center justify-between gap-3">
+          <span class="snap-kicker">Website preview</span>
+          <span class="text-xs text-[var(--color-ink-soft)]" data-preview-note>Loading screenshots…</span>
+        </figcaption>
+        <div class="relative mt-5 flex-1 pb-8 pr-10 sm:pr-20">
+          <div class="rounded-xl border border-[var(--color-line-light)] overflow-hidden bg-white shadow-[0_24px_48px_-24px_rgba(25,37,58,.35)]">
+            <div class="flex items-center gap-1.5 px-3 py-2.5 border-b border-[var(--color-line-light)] bg-[#F4F7FC]">
               <span class="size-2.5 rounded-full bg-[#ff5f57]"></span><span class="size-2.5 rounded-full bg-[#febc2e]"></span><span class="size-2.5 rounded-full bg-[#28c840]"></span>
-              <span class="ml-3 flex-1 truncate rounded-full bg-white px-3 py-0.5 text-xs text-[var(--color-ink-soft)]" data-preview-url></span>
+              <span class="ml-3 min-w-0 flex-1 truncate rounded-md bg-white border border-[var(--color-line-light)] px-3 py-1 text-xs text-[var(--color-ink-soft)]" data-preview-url></span>
             </div>
-            <div class="relative aspect-[16/10] bg-[var(--color-paper-2)]" data-shot="desktop"><span class="snap-shimmer absolute inset-0"></span></div>
+            <div class="relative aspect-[16/10] bg-[#F4F7FC]" data-shot="desktop"><span class="snap-shimmer absolute inset-0"></span></div>
           </div>
-          <div class="absolute right-0 bottom-0 w-[24%] min-w-[5.5rem] rounded-[1.1rem] border-4 border-[#19253a] bg-[#19253a] shadow-xl overflow-hidden">
-            <div class="relative aspect-[9/19] bg-[var(--color-paper-2)] rounded-[0.7rem] overflow-hidden" data-shot="mobile"><span class="snap-shimmer absolute inset-0"></span></div>
+          <div class="absolute right-0 bottom-0 w-[23%] min-w-[5.5rem] rounded-[1.3rem] bg-[#0E1A33] p-1.5 shadow-[0_24px_48px_-16px_rgba(25,37,58,.55)]">
+            <div class="relative aspect-[9/19] bg-[#F4F7FC] rounded-[1rem] overflow-hidden" data-shot="mobile"><span class="snap-shimmer absolute inset-0"></span></div>
           </div>
         </div>
-        <div class="mt-2 text-sm text-[var(--color-ink-soft)]" data-preview-fallback hidden></div>
+        <p class="text-sm text-[var(--color-ink-soft)]" data-preview-fallback hidden></p>
       </figure>
 
-      <!-- Scores -->
-      <div class="card p-5 sm:p-6">
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="text-lg">Google PageSpeed scores</h3>
-          <div class="inline-flex rounded-full bg-[var(--color-paper-2)] p-1 text-sm" role="group" aria-label="Device">
-            <button type="button" class="snap-tab px-3 py-1 rounded-full" data-strategy="mobile" aria-pressed="true">Mobile</button>
-            <button type="button" class="snap-tab px-3 py-1 rounded-full" data-strategy="desktop" aria-pressed="false">Desktop</button>
+      <div class="min-w-0 lg:col-span-5 snap-card p-6 sm:p-7 flex flex-col">
+        <p class="snap-kicker">What to fix first</p>
+        <h3 class="mt-2 text-xl font-semibold">Priorities from this snapshot</h3>
+        <ol class="mt-5 space-y-4 flex-1" data-priorities><li class="snap-line"></li><li class="snap-line"></li><li class="snap-line"></li></ol>
+        <a href="#request" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-electric-ink)] hover:underline">Get these fixed properly: request the full audit <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <!-- Detail tabs -->
+    <div class="mt-6 snap-card overflow-hidden">
+      <div class="border-b border-[var(--color-line-light)] px-3 sm:px-5 overflow-x-auto">
+        <div class="flex gap-1 min-w-max" role="tablist" aria-label="Snapshot details">
+          {TABS.map(([k, l], i) => (
+            <button type="button" role="tab" id={`snap-tab-${k}`} aria-controls={`snap-panel-${k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+              class="snap-tab relative flex items-center gap-2 px-4 py-4 text-sm font-semibold whitespace-nowrap" data-tab={k}>
+              {l}<span class="snap-count rounded-full px-2 py-0.5 text-[0.7rem] font-semibold tabular-nums" data-count={k} hidden></span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div role="tabpanel" id="snap-panel-seo" aria-labelledby="snap-tab-seo" tabindex="0">
+          <ul class="snap-checks" data-checks="seo"><li class="snap-line"></li><li class="snap-line"></li><li class="snap-line"></li></ul>
+        </div>
+        <div role="tabpanel" id="snap-panel-technical" aria-labelledby="snap-tab-technical" tabindex="0" hidden>
+          <ul class="snap-checks" data-checks="technical"><li class="snap-line"></li><li class="snap-line"></li></ul>
+        </div>
+        <div role="tabpanel" id="snap-panel-speed" aria-labelledby="snap-tab-speed" tabindex="0" hidden>
+          <p class="text-sm text-[var(--color-ink-soft)]">Lab measurements from Google’s <span data-lab-label>mobile</span> test.</p>
+          <dl class="mt-5 grid sm:grid-cols-2 lg:grid-cols-5 gap-3" data-lab><div class="snap-line"></div><div class="snap-line"></div></dl>
+          <div class="mt-8 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-6">
+            <div class="rounded-2xl bg-[#F4F7FC] p-5" data-weight hidden>
+              <p class="snap-kicker">Page weight</p>
+              <p class="mt-2 text-2xl font-semibold tabular-nums" data-weight-value></p>
+              <p class="mt-1 text-sm text-[var(--color-ink-soft)]">Everything the page downloads on first load.</p>
+            </div>
+            <div data-opps hidden>
+              <p class="snap-kicker">Biggest speed opportunities</p>
+              <ul class="mt-3 space-y-3" data-opps-list></ul>
+            </div>
           </div>
         </div>
-        <ul class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center" data-scores>
-          {[['performance', 'Performance'], ['seo', 'SEO'], ['accessibility', 'Accessibility'], ['bestPractices', 'Best practices']].map(([k, l]) => (
-            <li data-score={k}>
-              <svg viewBox="0 0 80 80" class="mx-auto w-20 h-20" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="#EEF3FC" stroke-width="8" /><circle cx="40" cy="40" r="34" fill="none" stroke="#B8C4DA" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" transform="rotate(-90 40 40)" class="snap-ring" /><text x="40" y="47" text-anchor="middle" font-size="20" font-weight="700" fill="#19253a">–</text></svg>
-              <span class="block mt-2 text-sm font-semibold">{l}</span>
-              <span class="visually-hidden" data-score-sr>Not yet measured</span>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-4 text-sm text-[var(--color-ink-soft)]" data-speed-status aria-live="polite">Running Google’s speed test (mobile and desktop). This usually takes 20 to 60 seconds.</p>
-        <div class="mt-5 border-t border-[var(--color-line-light)] pt-5" data-field hidden>
-          <h4 class="text-sm font-semibold">Core Web Vitals from real Chrome users <span class="font-normal text-[var(--color-ink-soft)]" data-field-scope></span></h4>
-          <dl class="mt-3 grid grid-cols-3 gap-3 text-sm" data-field-list></dl>
+        <div role="tabpanel" id="snap-panel-tags" aria-labelledby="snap-tab-tags" tabindex="0" hidden>
+          <p class="text-sm text-[var(--color-ink-soft)]">Analytics, ad pixels and other marketing tags we could see on the page.</p>
+          <ul class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3" data-tags><li class="snap-line"></li><li class="snap-line"></li></ul>
+          <div class="mt-5 flex gap-3 items-start rounded-2xl bg-[#F4F7FC] p-4 text-sm" data-consent-box hidden>
+            <span class="grid place-items-center size-6 shrink-0 rounded-full text-xs font-bold" data-consent-icon aria-hidden="true"></span>
+            <p data-snap-consent></p>
+          </div>
+          <p class="mt-4 text-xs text-[var(--color-ink-soft)]">Found in the page source, or seen loading during Google’s test. Tags fired later by a tag manager, or only after cookie consent, may not appear here.</p>
         </div>
-        <div class="mt-5 border-t border-[var(--color-line-light)] pt-5">
-          <h4 class="text-sm font-semibold">Snapshot checks</h4>
-          <div class="mt-3 flex h-2.5 rounded-full overflow-hidden bg-[var(--color-paper-2)]" aria-hidden="true" data-tally-bar></div>
-          <p class="mt-2 text-sm" data-tally>Checking the page…</p>
+        <div role="tabpanel" id="snap-panel-previews" aria-labelledby="snap-tab-previews" tabindex="0" hidden>
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div>
+              <p class="snap-kicker">Google search result</p>
+              <div class="mt-3 rounded-2xl border border-[var(--color-line-light)] bg-white p-5">
+                <p class="text-xs text-[var(--color-ink-soft)] truncate" data-serp-url></p>
+                <p class="mt-1.5 text-[1.15rem] leading-snug text-[#1a0dab] line-clamp-2" data-serp-title></p>
+                <p class="mt-1.5 text-sm text-[#4d5156] line-clamp-3" data-serp-desc></p>
+              </div>
+            </div>
+            <div>
+              <p class="snap-kicker">Social share card</p>
+              <div class="mt-3 rounded-2xl border border-[var(--color-line-light)] overflow-hidden bg-white">
+                <div class="aspect-[1.91/1] bg-[#F4F7FC] grid place-items-center text-xs text-[var(--color-ink-soft)]" data-og-img>No share image set</div>
+                <div class="p-4 border-t border-[var(--color-line-light)]"><p class="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]" data-og-host></p><p class="mt-1 text-sm font-semibold line-clamp-2" data-og-title></p></div>
+              </div>
+            </div>
+          </div>
+          <ul class="snap-checks mt-6" data-checks="social"></ul>
         </div>
       </div>
     </div>
 
-    <div class="mt-6 grid md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
-      <div class="card p-5 sm:p-6"><h3 class="text-lg">On-page SEO</h3><ul class="mt-4 space-y-3" data-checks="seo"><li class="snap-line"></li><li class="snap-line"></li><li class="snap-line"></li></ul></div>
-      <div class="card p-5 sm:p-6"><h3 class="text-lg">Technical SEO</h3><ul class="mt-4 space-y-3" data-checks="technical"><li class="snap-line"></li><li class="snap-line"></li><li class="snap-line"></li></ul></div>
-      <div class="card p-5 sm:p-6">
-        <h3 class="text-lg">Page speed <span class="text-sm font-normal text-[var(--color-ink-soft)]" data-lab-label>(mobile)</span></h3>
-        <dl class="mt-4 space-y-2.5 text-sm" data-lab><div class="snap-line"></div><div class="snap-line"></div><div class="snap-line"></div></dl>
-        <div class="mt-5" data-opps hidden><h4 class="text-sm font-semibold">Biggest speed opportunities</h4><ul class="mt-2 space-y-1.5 text-sm" data-opps-list></ul></div>
-      </div>
-      <div class="card p-5 sm:p-6 xl:col-span-2">
-        <h3 class="text-lg">Marketing and tracking tags</h3>
-        <p class="mt-1 text-sm text-[var(--color-ink-soft)]">Analytics, ad pixels and other tags we could see on the page.</p>
-        <ul class="mt-4 grid sm:grid-cols-2 gap-3" data-tags><li class="snap-line"></li><li class="snap-line"></li></ul>
-        <p class="mt-4 text-sm" data-snap-consent></p>
-        <p class="mt-2 text-xs text-[var(--color-ink-soft)]">Found in the page source, or seen loading during Google’s test. Tags fired later by a tag manager, or only after cookie consent, may not appear here.</p>
-      </div>
-      <div class="card p-5 sm:p-6">
-        <h3 class="text-lg">How the page may appear</h3>
-        <div class="mt-4 rounded-xl border border-[var(--color-line-light)] p-4" aria-label="Search result preview">
-          <p class="text-xs text-[var(--color-ink-soft)] truncate" data-serp-url></p>
-          <p class="mt-1 text-[1.05rem] leading-snug text-[#1a0dab] line-clamp-2" data-serp-title></p>
-          <p class="mt-1 text-sm text-[var(--color-ink-soft)] line-clamp-3" data-serp-desc></p>
-        </div>
-        <div class="mt-4 rounded-xl border border-[var(--color-line-light)] overflow-hidden" aria-label="Social share preview">
-          <div class="aspect-[1.91/1] bg-[var(--color-paper-2)] grid place-items-center text-xs text-[var(--color-ink-soft)]" data-og-img>No share image set</div>
-          <div class="p-3"><p class="text-xs uppercase text-[var(--color-ink-soft)]" data-og-host></p><p class="text-sm font-semibold line-clamp-2" data-og-title></p></div>
-        </div>
-        <ul class="mt-4 space-y-3" data-checks="social"></ul>
-      </div>
-    </div>
-
-    <div class="mt-6 card p-6 sm:p-8 grid lg:grid-cols-[minmax(0,1.4fr)_auto] gap-6 items-center bg-[var(--color-paper-2)]">
+    <!-- Close -->
+    <div class="mt-6 snap-card p-6 sm:p-8 grid lg:grid-cols-[minmax(0,1.5fr)_auto] gap-6 items-center">
       <div>
-        <h3 class="text-xl">What the full audit adds</h3>
+        <p class="snap-kicker">Beyond the snapshot</p>
+        <h3 class="mt-2 text-xl font-semibold">What the full audit adds</h3>
         <p class="mt-2 text-[var(--color-ink-soft)]">This snapshot is automated and looks at one page. The full audit is done by a person: we crawl the whole site, review your Search Console data, check competitors and AI answers, and give you a prioritised plan with the reasoning written down.</p>
         <p class="mt-3 text-xs text-[var(--color-ink-soft)]">Scores come from Google PageSpeed Insights (Lighthouse) and vary a little between runs. Field data comes from the Chrome UX Report where Google has enough real-user data. Checks reflect the page as our tool received it at the time shown.</p>
       </div>
@@ -114,15 +184,32 @@
 </section>
 
 <style>
+  .snap-cover { background: radial-gradient(120% 140% at 0% 0%, #17295A 0%, #0D1834 45%, #0A1228 100%); box-shadow: 0 40px 80px -40px rgb(10 18 40 / .6); }
+  .snap-cover-grid { background-image: linear-gradient(rgb(255 255 255 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .045) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(80% 90% at 70% 0%, #000 30%, transparent 80%); }
+  .snap-btn-ghost { color: #fff; border: 1px solid rgb(255 255 255 / .22); background: rgb(255 255 255 / .04); }
+  .snap-btn-ghost:hover { background: rgb(255 255 255 / .1); }
+  .snap-device { color: rgb(255 255 255 / .7); }
+  .snap-device[aria-pressed='true'] { background: #fff; color: #0D1834; font-weight: 600; }
+  .snap-card { background: #fff; border: 1px solid var(--color-line-light); border-radius: 1.75rem; box-shadow: 0 1px 2px rgb(25 37 58 / .04), 0 18px 40px -28px rgb(25 37 58 / .25); }
+  .snap-kicker { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-electric-ink); }
+  .snap-tab { color: var(--color-ink-soft); }
+  .snap-tab:hover { color: var(--color-ink); }
+  .snap-tab[aria-selected='true'] { color: var(--color-ink); }
+  .snap-tab[aria-selected='true']::after { content: ''; position: absolute; left: .75rem; right: .75rem; bottom: -1px; height: 2px; border-radius: 2px; background: var(--color-electric); }
+  .snap-count { background: #EEF3FC; color: var(--color-electric-ink); }
+  .snap-count.is-good { background: #E8FBF4; color: #0F7A5A; }
+  .snap-count.is-mixed { background: #FEF4DC; color: #8A5A00; }
+  .snap-count.is-bad { background: #FDE7E4; color: #B42318; }
+  .snap-checks { display: grid; gap: 0; }
+  @media (min-width: 1024px) { .snap-checks { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; } }
   .snap-shimmer, .snap-line { background: linear-gradient(90deg, #eef3fc 0%, #f7f9fd 40%, #eef3fc 80%); background-size: 200% 100%; }
-  .snap-line { display: block; height: 0.85rem; border-radius: 999px; }
+  .snap-line { display: block; height: .9rem; border-radius: 999px; margin: .6rem 0; }
   .snap-line:nth-child(2) { width: 80%; } .snap-line:nth-child(3) { width: 60%; }
   @media (prefers-reduced-motion: no-preference) {
     .snap-shimmer, .snap-line { animation: snap-sh 1.4s linear infinite; }
-    .snap-ring { transition: stroke-dashoffset 1s ease-out, stroke .3s; }
+    .snap-ring { transition: stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1), stroke .3s; }
   }
   @keyframes snap-sh { to { background-position: -200% 0; } }
-  .snap-tab[aria-pressed='true'] { background: #fff; font-weight: 600; box-shadow: 0 1px 3px rgb(25 37 58 / .12); }
   [data-shot] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 </style>
 
@@ -133,9 +220,10 @@
   interface Check { id: string; group: string; label: string; status: Status; detail: string }
   interface Tag { id: string; name: string; category: string; ids: string[]; via: string }
   interface Metric { value: number | null; display: string | null; score: number | null }
+  interface FieldMetric { p75: number; category: string }
   interface Speed {
     strategy: 'mobile' | 'desktop'; scores: Record<string, number | null>;
-    lab: Record<string, Metric>; field: { scope: string; lcp?: { p75: number; category: string }; inp?: { p75: number; category: string }; cls?: { p75: number; category: string } } | null;
+    lab: Record<string, Metric>; field: { scope: string; lcp?: FieldMetric; inp?: FieldMetric; cls?: FieldMetric } | null;
     screenshot: string | null; weightBytes: number | null; requests: number | null; opportunities: { title: string; savingsMs: number }[]; runtimeTags: Tag[];
   }
   interface Page {
@@ -166,6 +254,13 @@
       try { const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`); return u.hostname.includes('.') ? u.href : null; } catch { return null; }
     };
     const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tone = (v: number) => (v >= 90 ? '#2BD9A0' : v >= 50 ? '#FFB547' : '#FF6B5E');
+    const toneInk = (v: number) => (v >= 90 ? '#0F7A5A' : v >= 50 ? '#8A5A00' : '#B42318');
+    const PILL: Record<Status, [string, string, string]> = {
+      pass: ['Passed', 'bg-[#E8FBF4] text-[#0F7A5A]', '✓'], warn: ['To improve', 'bg-[#FEF4DC] text-[#8A5A00]', '!'],
+      fail: ['Issue', 'bg-[#FDE7E4] text-[#B42318]', '✕'], info: ['Info', 'bg-[#EEF3FC] text-[#2556CC]', 'i'],
+    };
+
     const setStatus = (lead: string, linkText: string | null) => {
       if (!statusEl) return;
       statusEl.hidden = false;
@@ -187,11 +282,31 @@
       input.scrollIntoView({ block: 'center', behavior: reduce() ? 'auto' : 'smooth' });
       input.focus({ preventScroll: true });
     });
-    root.querySelectorAll<HTMLButtonElement>('.snap-tab').forEach((b) => b.addEventListener('click', () => {
+    root.querySelectorAll<HTMLButtonElement>('.snap-device').forEach((b) => b.addEventListener('click', () => {
       current = b.dataset.strategy as 'mobile' | 'desktop';
-      root.querySelectorAll<HTMLButtonElement>('.snap-tab').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      root.querySelectorAll<HTMLButtonElement>('.snap-device').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       renderSpeed();
     }));
+
+    // Tabs (WAI-ARIA pattern: arrow keys, Home/End).
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (t: HTMLButtonElement, focus = false) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        root.querySelector<HTMLElement>(`#${x.getAttribute('aria-controls')}`)!.hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        const next = k === 'ArrowRight' ? tabs[(i + 1) % tabs.length] : k === 'ArrowLeft' ? tabs[(i - 1 + tabs.length) % tabs.length] : k === 'Home' ? tabs[0] : k === 'End' ? tabs[tabs.length - 1] : null;
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
 
     // Hand-off from audit launchers elsewhere on the site (?website=), via the URL or the audit form's event.
     const handOff = (v: string | null | undefined) => {
@@ -230,8 +345,9 @@
       }).catch((e: Error) => {
         if (id !== runId) return;
         $('[data-snap-meta]').textContent = e.message;
-        ['seo', 'technical', 'social'].forEach((g) => { const ul = $(`[data-checks="${g}"]`); ul.replaceChildren(el('li', 'text-sm text-[var(--color-ink-soft)]', 'Not available for this site.')); });
+        ['seo', 'technical', 'social'].forEach((g) => $(`[data-checks="${g}"]`).replaceChildren(el('li', 'py-3 text-sm text-[var(--color-ink-soft)]', 'Not available for this site.')));
         $('[data-tags]').replaceChildren(el('li', 'text-sm text-[var(--color-ink-soft)]', 'Not available for this site.'));
+        $('[data-priorities]').replaceChildren(el('li', 'text-sm text-[var(--color-ink-soft)]', e.message));
         $('[data-tally]').textContent = e.message;
       });
       const speedPromises = (['mobile', 'desktop'] as const).map((s) => get(url, 'speed', s).then((d: Speed) => {
@@ -249,47 +365,63 @@
     }
 
     function resetUi() {
-      const shimmer = () => { const s = el('span', 'snap-shimmer absolute inset-0'); return s; };
-      root.querySelectorAll<HTMLElement>('[data-shot]').forEach((n) => n.replaceChildren(shimmer()));
+      root.querySelectorAll<HTMLElement>('[data-shot]').forEach((n) => n.replaceChildren(el('span', 'snap-shimmer absolute inset-0')));
       $('[data-preview-note]').textContent = 'Loading screenshots…';
       $('[data-preview-fallback]').hidden = true;
       ['seo', 'technical'].forEach((g) => $(`[data-checks="${g}"]`).replaceChildren(...[0, 1, 2].map(() => el('li', 'snap-line'))));
       $('[data-checks="social"]').replaceChildren();
+      $('[data-priorities]').replaceChildren(...[0, 1, 2].map(() => el('li', 'snap-line')));
       $('[data-tags]').replaceChildren(el('li', 'snap-line'), el('li', 'snap-line'));
-      $('[data-lab]').replaceChildren(...[0, 1, 2].map(() => el('div', 'snap-line')));
-      $('[data-opps]').hidden = true;
-      $('[data-field]').hidden = true;
-      $('[data-snap-consent]').textContent = '';
+      $('[data-lab]').replaceChildren(el('div', 'snap-line'), el('div', 'snap-line'));
+      $('[data-opps]').hidden = true; $('[data-weight]').hidden = true; $('[data-field]').hidden = true; $('[data-consent-box]').hidden = true;
+      $('[data-snap-chips]').replaceChildren();
+      root.querySelectorAll<HTMLElement>('[data-count]').forEach((c) => { c.hidden = true; });
       $('[data-tally]').textContent = 'Checking the page…';
+      $('[data-tally-big]').textContent = '–';
       $('[data-tally-bar]').replaceChildren();
-      $('[data-speed-status]').textContent = 'Running Google’s speed test (mobile and desktop). This usually takes 20 to 60 seconds.';
+      $('[data-speed-status]').textContent = '· running Google’s test (20–60 seconds)';
       renderScores(null);
     }
 
-    const icon = (s: Status) => ({ pass: ['✓', 'bg-[#E8FBF4] text-[#0F7A5A]', 'Passed'], warn: ['!', 'bg-[#FEF4DC] text-[#8A5A00]', 'To improve'], fail: ['✕', 'bg-[#FDE7E4] text-[#B42318]', 'Issue'], info: ['i', 'bg-[#EEF3FC] text-[#2556CC]', 'For information'] }[s]);
+    const chip = (text: string) => el('li', 'rounded-full border border-white/[0.12] bg-white/[0.06] px-3 py-1 text-white/80', text);
+
+    function checkRow(c: Check) {
+      const [label, cls, sym] = PILL[c.status];
+      const li = el('li', 'flex gap-4 py-4 border-b border-[var(--color-line-light)]');
+      const ic = el('span', `grid place-items-center size-8 shrink-0 rounded-xl text-sm font-bold ${cls}`, sym);
+      ic.setAttribute('aria-hidden', 'true');
+      const body = el('div', 'min-w-0 flex-1');
+      const top = el('div', 'flex items-start justify-between gap-3');
+      top.append(el('p', 'font-semibold', c.label), el('span', `shrink-0 rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold ${cls}`, label));
+      body.append(top, el('p', 'mt-1 text-sm text-[var(--color-ink-soft)] break-words', c.detail));
+      li.append(ic, body);
+      return li;
+    }
+
+    function setCount(group: string, checks: Check[]) {
+      const c = root.querySelector<HTMLElement>(`[data-count="${group}"]`);
+      if (!c) return;
+      const scored = checks.filter((x) => x.status !== 'info');
+      const passed = scored.filter((x) => x.status === 'pass').length;
+      c.hidden = false;
+      c.textContent = `${passed}/${scored.length}`;
+      c.className = `snap-count rounded-full px-2 py-0.5 text-[0.7rem] font-semibold tabular-nums ${scored.some((x) => x.status === 'fail') ? 'is-bad' : passed === scored.length ? 'is-good' : 'is-mixed'}`;
+    }
 
     function renderPage() {
       if (!page) return;
       const when = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-      $('[data-snap-meta]').textContent = `Checked ${when}${page.platform ? ` · Built with ${page.platform}` : ''} · Automated check of ${page.finalUrl}`;
+      $('[data-snap-meta]').textContent = `Automated check of ${page.finalUrl}`;
+      const chips = [`Checked ${when}`, '1 page checked'];
+      if (page.platform) chips.splice(1, 0, `Built with ${page.platform}`);
+      $('[data-snap-chips]').replaceChildren(...chips.map(chip));
       $('[data-preview-url]').textContent = page.finalUrl;
       for (const g of ['seo', 'technical', 'social']) {
-        const ul = $(`[data-checks="${g}"]`);
-        ul.replaceChildren(...page.checks.filter((c) => c.group === g).map((c) => {
-          const [sym, cls, sr] = icon(c.status);
-          const li = el('li', 'flex gap-3');
-          const badge = el('span', `grid place-items-center size-6 shrink-0 rounded-full text-xs font-bold ${cls}`, sym);
-          badge.setAttribute('aria-hidden', 'true');
-          const body = el('div', 'min-w-0');
-          const title = el('p', 'text-sm font-semibold', c.label);
-          title.append(el('span', 'visually-hidden', `: ${sr}`));
-          body.append(title, el('p', 'text-sm text-[var(--color-ink-soft)] break-words', c.detail));
-          li.append(badge, body);
-          return li;
-        }));
+        const list = page.checks.filter((c) => c.group === g);
+        $(`[data-checks="${g}"]`).replaceChildren(...list.map(checkRow));
+        if (g !== 'social') setCount(g, list);
       }
       renderTags();
-      // Search and social previews
       const host = new URL(page.finalUrl).hostname.replace(/^www\./, '');
       $('[data-serp-url]').textContent = page.finalUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
       $('[data-serp-title]').textContent = page.seo.title || host;
@@ -304,9 +436,38 @@
         img.src = page.seo.ogImage;
         ogBox.replaceChildren(img);
       } else ogBox.replaceChildren(document.createTextNode('No share image set'));
+      setCount('previews', page.checks.filter((c) => c.group === 'social' || c.id === 'description' || c.id === 'title'));
+      renderPriorities();
       renderShots();
     }
 
+    function renderPriorities() {
+      if (!page) return;
+      type P = { sev: number; title: string; detail: string };
+      const items: P[] = page.checks.filter((c) => c.status === 'fail' || c.status === 'warn')
+        .map((c) => ({ sev: c.status === 'fail' ? 0 : 2, title: c.label, detail: c.detail }));
+      const m = speed.mobile;
+      const perf = m && 'scores' in m ? m.scores.performance : null;
+      if (perf !== null && perf < 50) items.push({ sev: 1, title: 'Mobile speed', detail: `Google scores mobile performance ${perf}/100. Slow pages lose visitors and rankings.` });
+      else if (perf !== null && perf < 90) items.push({ sev: 3, title: 'Mobile speed', detail: `Mobile performance is ${perf}/100: there is room to load faster.` });
+      if (page.tags.some((t) => t.category !== 'Tag manager') && !page.consentTool) items.push({ sev: 1, title: 'Cookie consent', detail: 'Tracking tags found but no known consent tool detected.' });
+      items.sort((a, b) => a.sev - b.sev);
+      const list = $('[data-priorities]');
+      if (!items.length) { list.replaceChildren(el('li', 'text-sm text-[var(--color-ink-soft)]', 'No major issues in this automated check. The full audit looks much deeper, across the whole site.')); return; }
+      list.replaceChildren(...items.slice(0, 5).map((p, i) => {
+        const li = el('li', 'flex gap-3.5 items-start');
+        const n = el('span', `grid place-items-center size-7 shrink-0 rounded-full text-xs font-bold ${p.sev <= 1 ? 'bg-[#FDE7E4] text-[#B42318]' : 'bg-[#FEF4DC] text-[#8A5A00]'}`, String(i + 1));
+        n.setAttribute('aria-hidden', 'true');
+        const b = el('div', 'min-w-0');
+        b.append(el('p', 'text-sm font-semibold', p.title), el('p', 'mt-0.5 text-sm text-[var(--color-ink-soft)] line-clamp-2', p.detail));
+        li.append(n, b);
+        return li;
+      }));
+      if (items.length > 5) list.append(el('li', 'text-xs text-[var(--color-ink-soft)] pl-10', `+ ${items.length - 5} more in the details below`));
+      else list.append(el('li', 'text-sm text-[var(--color-ink-soft)] pl-10 pt-1', 'Everything else in this snapshot passed or is for information. The details are in the tabs below.'));
+    }
+
+    const CAT_ICON: Record<string, string> = { Analytics: 'A', 'Ads pixel': 'Ad', 'Tag manager': 'TM', 'Behaviour analytics': 'B', 'Marketing automation': 'M' };
     function renderTags() {
       if (!page) return;
       const merged = new Map<string, Tag & { vias: Set<string> }>();
@@ -319,35 +480,43 @@
       page.tags.forEach(add);
       (['mobile', 'desktop'] as const).forEach((s) => { const d = speed[s]; if (d && 'runtimeTags' in d) d.runtimeTags.forEach(add); });
       const list = $('[data-tags]');
+      const cnt = root.querySelector<HTMLElement>('[data-count="tags"]')!;
+      cnt.hidden = false; cnt.textContent = String(merged.size);
+      cnt.className = 'snap-count rounded-full px-2 py-0.5 text-[0.7rem] font-semibold tabular-nums';
       if (!merged.size) {
-        list.replaceChildren(el('li', 'text-sm text-[var(--color-ink-soft)] sm:col-span-2', 'No common analytics or ad tags found. Without analytics, it is hard to measure what search brings in.'));
+        list.replaceChildren(el('li', 'text-sm text-[var(--color-ink-soft)] sm:col-span-2 lg:col-span-3', 'No common analytics or ad tags found. Without analytics, it is hard to measure what search brings in.'));
       } else {
         list.replaceChildren(...[...merged.values()].map((t) => {
-          const li = el('li', 'rounded-xl border border-[var(--color-line-light)] p-3');
-          const top = el('div', 'flex items-start justify-between gap-2');
-          top.append(el('p', 'text-sm font-semibold', t.name), el('span', 'shrink-0 rounded-full bg-[var(--color-paper-2)] px-2 py-0.5 text-[0.7rem] font-semibold', t.category));
-          li.append(top);
-          if (t.ids.length) li.append(el('p', 'mt-1 text-xs font-mono text-[var(--color-ink-soft)] break-all', t.ids.join(', ')));
-          li.append(el('p', 'mt-1 text-xs text-[var(--color-ink-soft)]', [...t.vias].map((v) => (v === 'source' ? 'In page source' : 'Loaded during speed test')).join(' · ')));
+          const li = el('li', 'rounded-2xl border border-[var(--color-line-light)] p-4 flex gap-3.5');
+          const ic = el('span', 'grid place-items-center size-10 shrink-0 rounded-xl bg-[#EEF3FC] text-xs font-bold text-[var(--color-electric-ink)]', CAT_ICON[t.category] ?? '•');
+          ic.setAttribute('aria-hidden', 'true');
+          const b = el('div', 'min-w-0');
+          b.append(el('p', 'font-semibold leading-snug', t.name), el('p', 'text-xs font-semibold text-[var(--color-electric-ink)] mt-0.5', t.category));
+          if (t.ids.length) b.append(el('p', 'mt-1.5 text-xs font-mono text-[var(--color-ink-soft)] break-all', t.ids.join(', ')));
+          b.append(el('p', 'mt-1 text-xs text-[var(--color-ink-soft)]', [...t.vias].map((v) => (v === 'source' ? 'In page source' : 'Loaded during speed test')).join(' · ')));
+          li.append(ic, b);
           return li;
         }));
       }
-      const ads = [...merged.values()].some((t) => t.category === 'Ads pixel' || t.category === 'Analytics' || t.category === 'Behaviour analytics');
-      $('[data-snap-consent]').textContent = page.consentTool
-        ? `Consent tool detected: ${page.consentTool}.`
-        : ads ? 'We didn’t detect a known cookie consent tool. In the UK, non-essential tracking generally needs consent first, so this is worth checking.' : '';
+      const tracking = [...merged.values()].some((t) => t.category !== 'Tag manager');
+      const box = $('[data-consent-box]');
+      const icon = $('[data-consent-icon]');
+      if (page.consentTool) {
+        box.hidden = false; icon.textContent = '✓'; icon.className = 'grid place-items-center size-6 shrink-0 rounded-full text-xs font-bold bg-[#E8FBF4] text-[#0F7A5A]';
+        $('[data-snap-consent]').textContent = `Consent tool detected: ${page.consentTool}.`;
+      } else if (tracking) {
+        box.hidden = false; icon.textContent = '!'; icon.className = 'grid place-items-center size-6 shrink-0 rounded-full text-xs font-bold bg-[#FEF4DC] text-[#8A5A00]';
+        $('[data-snap-consent]').textContent = 'We didn’t detect a known cookie consent tool. In the UK, non-essential tracking generally needs consent first, so this is worth checking.';
+      } else box.hidden = true;
     }
 
-    function ringColour(v: number) { return v >= 90 ? '#0F9D6B' : v >= 50 ? '#E8A400' : '#D93025'; }
     function renderScores(s: Record<string, number | null> | null) {
       root.querySelectorAll<HTMLElement>('[data-score]').forEach((li) => {
-        const k = li.dataset.score!;
-        const v = s?.[k] ?? null;
+        const v = s?.[li.dataset.score!] ?? null;
         const ring = li.querySelector<SVGCircleElement>('.snap-ring')!;
-        const text = li.querySelector('text')!;
-        ring.style.strokeDashoffset = String(v === null ? 213.6 : 213.6 * (1 - v / 100));
-        ring.style.stroke = v === null ? '#B8C4DA' : ringColour(v);
-        text.textContent = v === null ? '–' : String(v);
+        ring.style.strokeDashoffset = String(v === null ? 263.9 : 263.9 * (1 - v / 100));
+        ring.style.stroke = v === null ? 'rgba(255,255,255,.25)' : tone(v);
+        li.querySelector('text')!.textContent = v === null ? '–' : String(v);
         li.querySelector('[data-score-sr]')!.textContent = v === null ? 'Not measured' : `${v} out of 100`;
       });
     }
@@ -355,56 +524,73 @@
     function renderSpeed() {
       const d = speed[current];
       const status = $('[data-speed-status]');
-      $('[data-lab-label]').textContent = `(${current})`;
-      if (!d) { renderScores(null); status.textContent = `Running Google’s ${current} speed test. This usually takes 20 to 60 seconds.`; return; }
+      $('[data-lab-label]').textContent = current;
+      const sc = root.querySelector<HTMLElement>('[data-count="speed"]')!;
+      if (!d) { renderScores(null); status.textContent = `· running Google’s ${current} test (20–60 seconds)`; return; }
       if ('error' in d) {
-        renderScores(null); status.textContent = d.error;
-        $('[data-lab]').replaceChildren(el('p', 'text-[var(--color-ink-soft)]', d.error));
-        $('[data-opps]').hidden = true; $('[data-field]').hidden = true;
+        renderScores(null); status.textContent = `· ${d.error}`;
+        $('[data-lab]').replaceChildren(el('p', 'text-sm text-[var(--color-ink-soft)] sm:col-span-2 lg:col-span-5', d.error));
+        $('[data-opps]').hidden = true; $('[data-weight]').hidden = true; $('[data-field]').hidden = true;
         return;
       }
       renderScores(d.scores);
-      status.textContent = `Lighthouse ${current} test, run just now by Google PageSpeed Insights.`;
-      const rows: [string, Metric | undefined, string][] = [
-        ['Largest Contentful Paint', d.lab.lcp, 'When the main content appears'], ['First Contentful Paint', d.lab.fcp, 'When anything first appears'],
-        ['Total Blocking Time', d.lab.tbt, 'How long the page is unresponsive'], ['Cumulative Layout Shift', d.lab.cls, 'How much the layout jumps'],
-        ['Speed Index', d.lab.si, 'How quickly the page fills in'],
-      ];
-      const dl = $('[data-lab]');
-      dl.replaceChildren(...rows.map(([label, m, hint]) => {
-        const row = el('div', 'flex items-baseline justify-between gap-3 border-b border-[var(--color-line-light)] pb-2');
-        const dt = el('dt'); dt.append(el('span', 'block font-medium', label), el('span', 'block text-xs text-[var(--color-ink-soft)]', hint));
-        const sc = m?.score ?? null;
-        const dd = el('dd', 'font-semibold tabular-nums', m?.display ?? '–');
-        if (sc !== null) dd.style.color = ringColour(sc * 100);
-        row.append(dt, dd);
-        return row;
-      }));
-      if (d.weightBytes) {
-        const row = el('div', 'flex justify-between gap-3 pt-1');
-        row.append(el('dt', 'font-medium', 'Page weight'), el('dd', 'font-semibold tabular-nums', `${(d.weightBytes / 1_000_000).toFixed(1)} MB${d.requests ? ` · ${d.requests} requests` : ''}`));
-        dl.append(row);
+      status.textContent = `· Lighthouse ${current} test, run just now`;
+      if (d.scores.performance !== null) {
+        sc.hidden = false; sc.textContent = String(d.scores.performance);
+        sc.className = `snap-count rounded-full px-2 py-0.5 text-[0.7rem] font-semibold tabular-nums ${d.scores.performance >= 90 ? 'is-good' : d.scores.performance >= 50 ? 'is-mixed' : 'is-bad'}`;
       }
-      const opps = $('[data-opps]');
-      opps.hidden = !d.opportunities.length;
+      const rows: [string, Metric | undefined, string][] = [
+        ['Largest Contentful Paint', d.lab.lcp, 'Main content appears'], ['First Contentful Paint', d.lab.fcp, 'Anything first appears'],
+        ['Total Blocking Time', d.lab.tbt, 'Page is unresponsive'], ['Cumulative Layout Shift', d.lab.cls, 'Layout jumps'],
+        ['Speed Index', d.lab.si, 'Page fills in'],
+      ];
+      $('[data-lab]').replaceChildren(...rows.map(([label, m, hint]) => {
+        const box = el('div', 'rounded-2xl border border-[var(--color-line-light)] p-4 flex flex-col');
+        const s = m?.score ?? null;
+        const dt = el('dt', 'flex-1'); dt.append(el('span', 'block text-sm font-semibold leading-snug', label), el('span', 'block text-xs text-[var(--color-ink-soft)]', hint));
+        const v = el('dd', 'mt-3 text-2xl font-semibold tabular-nums', m?.display ?? '–');
+        if (s !== null) v.style.color = toneInk(s * 100);
+        const bar = el('dd', 'mt-3 h-1.5 rounded-full bg-[#EEF3FC] overflow-hidden');
+        if (s !== null) { const f = el('span', 'block h-full rounded-full'); f.style.width = `${Math.max(6, s * 100)}%`; f.style.background = tone(s * 100); bar.append(f); }
+        box.append(dt, v, bar);
+        return box;
+      }));
+      $('[data-weight]').hidden = !d.weightBytes;
+      if (d.weightBytes) $('[data-weight-value]').textContent = `${(d.weightBytes / 1_000_000).toFixed(1)} MB${d.requests ? ` · ${d.requests} requests` : ''}`;
+      $('[data-opps]').hidden = !d.opportunities.length;
+      const max = Math.max(1, ...d.opportunities.map((o) => o.savingsMs));
       $('[data-opps-list]').replaceChildren(...d.opportunities.map((o) => {
-        const li = el('li', 'flex justify-between gap-3'); li.append(el('span', '', o.title), el('span', 'shrink-0 text-[var(--color-ink-soft)] tabular-nums', `~${(o.savingsMs / 1000).toFixed(1)} s`)); return li;
+        const li = el('li');
+        const top = el('div', 'flex justify-between gap-3 text-sm');
+        top.append(el('span', 'font-medium', o.title), el('span', 'shrink-0 text-[var(--color-ink-soft)] tabular-nums', `save ~${(o.savingsMs / 1000).toFixed(1)} s`));
+        const bar = el('div', 'mt-1.5 h-1.5 rounded-full bg-[#EEF3FC] overflow-hidden');
+        const f = el('span', 'block h-full rounded-full bg-[var(--color-electric)]'); f.style.width = `${(o.savingsMs / max) * 100}%`; bar.append(f);
+        li.append(top, bar);
+        return li;
       }));
       const field = $('[data-field]');
       if (d.field) {
         field.hidden = false;
-        $('[data-field-scope]').textContent = d.field.scope === 'origin' ? '(whole site, last 28 days)' : '(this page, last 28 days)';
+        $('[data-field-scope]').textContent = d.field.scope === 'origin' ? '· whole site, last 28 days' : '· this page, last 28 days';
         const label = (c: string) => ({ FAST: 'Good', AVERAGE: 'Needs improvement', SLOW: 'Poor' }[c] ?? c);
-        const items: [string, { p75: number; category: string } | undefined, (v: number) => string][] = [
-          ['LCP', d.field.lcp, (v) => `${(v / 1000).toFixed(1)} s`], ['INP', d.field.inp, (v) => `${v} ms`], ['CLS', d.field.cls, (v) => (v / 100).toFixed(2)],
+        const col = (c: string) => ({ FAST: '#2BD9A0', AVERAGE: '#FFB547', SLOW: '#FF6B5E' }[c] ?? '#fff');
+        const items: [string, string, FieldMetric | undefined, (v: number) => string][] = [
+          ['LCP', 'Loading', d.field.lcp, (v) => `${(v / 1000).toFixed(1)} s`], ['INP', 'Responsiveness', d.field.inp, (v) => `${v} ms`], ['CLS', 'Visual stability', d.field.cls, (v) => (v / 100).toFixed(2)],
         ];
-        $('[data-field-list]').replaceChildren(...items.filter(([, m]) => m).map(([k, m, f]) => {
-          const box = el('div', 'rounded-xl bg-[var(--color-paper-2)] p-3');
-          box.append(el('dt', 'text-xs font-semibold', k), el('dd', 'mt-1 text-base font-semibold tabular-nums', f(m!.p75)), el('dd', 'text-xs text-[var(--color-ink-soft)]', label(m!.category)));
+        $('[data-field-list]').replaceChildren(...items.filter(([, , m]) => m).map(([k, hint, m, f]) => {
+          const box = el('div', 'flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3');
+          const left = el('dt'); left.append(el('span', 'block text-sm font-semibold', k), el('span', 'block text-xs text-white/55', hint));
+          const right = el('dd', 'text-right');
+          const cat = el('span', 'inline-flex items-center gap-1.5 text-xs text-white/70');
+          const dot = el('span', 'size-2 rounded-full'); dot.style.background = col(m!.category);
+          cat.append(dot, document.createTextNode(label(m!.category)));
+          right.append(el('span', 'block text-lg font-semibold tabular-nums', f(m!.p75)), cat);
+          box.append(left, right);
           return box;
         }));
       } else field.hidden = true;
       renderTags();
+      renderPriorities();
     }
 
     function renderShots() {
@@ -417,9 +603,8 @@
           if (!box.querySelector('img')) { const img = new Image(); img.alt = `${s === 'mobile' ? 'Mobile' : 'Desktop'} screenshot of the checked website`; img.src = d.screenshot; box.replaceChildren(img); }
         } else if (d) box.replaceChildren();
       });
-      const note = $('[data-preview-note]');
       const done = speed.mobile && speed.desktop;
-      note.textContent = any ? 'Screenshots taken during Google’s test' : done ? 'Screenshots unavailable' : 'Loading screenshots…';
+      $('[data-preview-note]').textContent = any ? 'Captured during Google’s test' : done ? 'Screenshots unavailable' : 'Loading screenshots…';
       const fb = $('[data-preview-fallback]');
       if (done && !any) {
         fb.hidden = false;
@@ -432,8 +617,9 @@
       const n = { pass: 0, warn: 0, fail: 0, info: 0 };
       page.checks.forEach((c) => n[c.status]++);
       const total = n.pass + n.warn + n.fail;
+      $('[data-tally-big]').textContent = `${n.pass}/${total} passed`;
       $('[data-tally]').textContent = `${n.pass} passed · ${n.warn} to improve · ${n.fail} ${n.fail === 1 ? 'issue' : 'issues'}`;
-      $('[data-tally-bar]').replaceChildren(...([['pass', '#0F9D6B'], ['warn', '#E8A400'], ['fail', '#D93025']] as const).map(([k, c]) => {
+      $('[data-tally-bar]').replaceChildren(...([['pass', '#2BD9A0'], ['warn', '#FFB547'], ['fail', '#FF6B5E']] as const).map(([k, c]) => {
         const s = el('span'); s.style.width = `${total ? (n[k] / total) * 100 : 0}%`; s.style.background = c; return s;
       }));
       // Short summary for the audit request (sent only if the visitor submits the form).

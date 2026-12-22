@@ -231,3 +231,13 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 - /seo-audit/ now opens with the request form section: content on the left, form on the right, H1 "Request an SEO audit". The snapshot results follow underneath. The separate snapshot hero and its own input were removed.
 - The snapshot starts straight away when a website is handed over (?website=). Without one, it starts once the visitor enters a usable website in the form's Website field, when they leave the field or press "Continue to contact details", before they submit. A status note under the intro links down to the results. The same address is never re-checked twice in a row.
 - Tested: Playwright 36/36 (fixture server on :4323), including a new test for the no-hand-off case; verify-build passed; a11y clean on 95 routes plus the open report; overflow clean on 95 routes × 3 widths.
+
+### Snapshot report redesign (2026-12-22)
+
+- The results are now laid out as one report:
+  1. a dark report cover with the site, check date, platform, Mobile/Desktop toggle, the four Lighthouse score rings, a "checks passed" panel and real-user Core Web Vitals
+  2. the website preview beside a "What to fix first" priorities list (issues first, then items to improve, plus mobile speed and consent where relevant)
+  3. a tabbed details card (On-page SEO, Technical, Speed, Tracking tags, Search & social), each tab with a pass count
+  4. a closing "What the full audit adds" card
+- The tabs follow the WAI-ARIA pattern: arrow keys and Home/End move between tabs.
+- Tested: Playwright 36/36; a11y clean on 95 routes plus the open report; overflow clean on 95 routes × 3 widths and on the open report at 360–1440 px; verify-build passed.

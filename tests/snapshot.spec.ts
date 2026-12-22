@@ -39,7 +39,7 @@ test('audit page runs a handed-over snapshot and sends its summary with the requ
   await expect(page.locator('h1')).toHaveText('Request an SEO audit');
   await expect(page.locator('[data-snap-status]')).toContainText('good.snapshot-fixture.dev');
   await expect(report.getByRole('heading', { name: 'good.snapshot-fixture.dev' })).toBeVisible();
-  await expect(report.locator('[data-snap-meta]')).toContainText('Built with Shopify');
+  await expect(report.locator('[data-snap-chips]')).toContainText('Built with Shopify');
   await expect(report.locator('[data-score="performance"] text')).toHaveText('62');
   await report.getByRole('button', { name: 'Desktop' }).click();
   await expect(report.locator('[data-score="performance"] text')).toHaveText('89');
