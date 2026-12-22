@@ -1,4 +1,5 @@
 ---
+import Dial from '@/components/graphics/Dial.astro';
 /** One illustrated scene per campaign stage (decorative). */
 interface Props { i: number; class?: string }
 const { i, class: cls = '' } = Astro.props;
@@ -11,7 +12,8 @@ const uid = `ps${i}-${Math.random().toString(36).slice(2, 7)}`;
   {i === 0 && (
     <g>
       {[110, 80, 50].map((r, k) => <circle cx="210" cy="150" r={r} fill={k === 2 ? `url(#${uid}g)` : 'none'} fill-opacity={k === 2 ? 0.95 : 1} stroke={k === 2 ? 'none' : '#C9D7F5'} stroke-width="1.5" stroke-dasharray={k === 0 ? '4 6' : undefined} class={k === 0 ? 'spin-slow' : undefined}/>)}
-      <circle cx="210" cy="150" r="18" fill="#fff"/><circle cx="210" cy="150" r="7" fill="#2556CC"/>
+      <Dial x={210} y={150} radius={66} />
+        <circle cx="210" cy="150" r="18" fill="#fff"/><circle cx="210" cy="150" r="7" fill="#2556CC"/>
       {([['Goals', 70, 70], ['Markets', 300, 78], ['Baseline', 312, 226], ['Access', 60, 222]] as [string, number, number][]).map(([t, x, y], k) => (
         <g transform={`translate(${x} ${y})`}><g class="float-y" style={`animation-delay:${-k * 1.4}s`}>
           <rect x="-44" y="-17" width="88" height="34" rx="17" fill="#fff" stroke="#C9D7F5"/>
@@ -23,7 +25,7 @@ const uid = `ps${i}-${Math.random().toString(36).slice(2, 7)}`;
   )}
   {i === 1 && (
     <g>
-      <rect x="60" y="40" width="250" height="220" rx="18" fill="#fff" stroke="#C9D7F5" stroke-width="1.5"/>
+      <rect class="art-paper" x="60" y="40" width="250" height="220" rx="18" fill="#fff" stroke="#C9D7F5" stroke-width="1.5"/>
       {[0, 1, 2, 3, 4, 5].map((k) => (
         <g transform={`translate(80 ${66 + k * 32})`}>
           <rect width="16" height="16" rx="5" fill={k === 1 || k === 4 ? '#FDECEC' : '#DDF8EF'}/>
@@ -40,7 +42,7 @@ const uid = `ps${i}-${Math.random().toString(36).slice(2, 7)}`;
   )}
   {i === 2 && (
     <g>
-      <rect x="30" y="40" width="360" height="220" rx="18" fill="#fff" stroke="#C9D7F5" stroke-width="1.5"/>
+      <rect class="art-paper" x="30" y="40" width="360" height="220" rx="18" fill="#fff" stroke="#C9D7F5" stroke-width="1.5"/>
       {['M1', 'M2', 'M3'].map((m, k) => <text x={150 + k * 90} y="66" font-size="11" fill="#46536B" font-family="Inter, sans-serif" font-weight="600">{m}</text>)}
       {[120, 210, 300].map((x) => <path d={`M${x} 52 V240`} stroke="#E3ECFF" stroke-width="1.5"/>)}
       {([['Fix indexing', 120, 90, '#2556CC'], ['Category pages', 170, 110, '#8A7BFF'], ['Content briefs', 200, 140, '#568AFF'], ['Digital PR', 250, 110, '#0F7A5A'], ['Review', 330, 46, '#19253A']] as [string, number, number, string][]).map(([t, x, w, c], k) => (
@@ -56,7 +58,7 @@ const uid = `ps${i}-${Math.random().toString(36).slice(2, 7)}`;
     <g>
       {[0, 1, 2].map((k) => (
         <g transform={`translate(${60 + k * 22} ${50 + k * 22})`}>
-          <rect width="250" height="150" rx="16" fill="#fff" stroke="#C9D7F5" stroke-width="1.5"/>
+          <rect class="art-paper" width="250" height="150" rx="16" fill="#fff" stroke="#C9D7F5" stroke-width="1.5"/>
           {k === 2 && <>
             <rect x="20" y="20" width="70" height="20" rx="10" fill="#DDF8EF"/><text x="55" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F7A5A" font-family="Inter, sans-serif">Shipped</text>
             <rect x="20" y="54" width="180" height="10" rx="5" fill="#19253A" fill-opacity=".8"/>
@@ -70,13 +72,14 @@ const uid = `ps${i}-${Math.random().toString(36).slice(2, 7)}`;
   )}
   {i === 4 && (
     <g>
-      <rect x="30" y="40" width="360" height="220" rx="18" fill="#fff" stroke="#C9D7F5" stroke-width="1.5"/>
+      <rect class="art-paper" x="30" y="40" width="360" height="220" rx="18" fill="#fff" stroke="#C9D7F5" stroke-width="1.5"/>
       <rect x="52" y="60" width="96" height="10" rx="5" fill="#19253A" fill-opacity=".8"/>
       <rect x="300" y="56" width="70" height="20" rx="10" fill="#FFF3CD"/><text x="335" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5C4400" font-family="Inter, sans-serif">SAMPLE</text>
       {[0, 1, 2, 3].map((k) => <path d={`M52 ${220 - k * 34} H368`} stroke="#E3ECFF" stroke-width="1.2"/>)}
       <path d="M52 214 L100 206 L148 210 L196 184 L244 176 L292 146 L340 128 L368 112 V220 H52Z" fill={`url(#${uid}g)`} fill-opacity=".14"/>
       <path d="M52 214 L100 206 L148 210 L196 184 L244 176 L292 146 L340 128 L368 112" fill="none" stroke="#2556CC" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
       <path d="M52 218 L100 216 L148 214 L196 206 L244 200 L292 190 L340 182 L368 176" fill="none" stroke="#0F7A5A" stroke-width="2.5" stroke-dasharray="5 5"/>
+      <circle class="art-halo" cx="368" cy="112" r="15" fill="#2556cc" opacity=".14"/>
       <circle cx="368" cy="112" r="6" fill="#fff" stroke="#2556CC" stroke-width="3"/>
       <g font-family="Inter, sans-serif" font-size="10.5" fill="#46536B"><circle cx="58" cy="96" r="4" fill="#2556CC"/><text x="68" y="100">Organic visits</text><circle cx="160" cy="96" r="4" fill="#0F7A5A"/><text x="170" y="100">Enquiries</text></g>
     </g>

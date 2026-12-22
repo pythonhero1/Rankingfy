@@ -13,6 +13,7 @@ const ratio = { 'ai-orbit': '1 / 1', 'audit-scan': '4 / 3', growth: '4 / 3', 'lo
   <div class="lottie-fallback absolute inset-0">
     {name === 'ai-orbit' && (
       <svg viewBox="0 0 400 400" class="w-full h-full">
+        <circle cx="200" cy="200" r="47" fill="#8a7bff" fill-opacity=".18" stroke="#61e3ba" stroke-dasharray="2 10" stroke-width="3"/>
         <g fill="none" stroke-width="1.6" stroke-dasharray="3 7">
           <ellipse cx="200" cy="200" rx="170" ry="66" stroke="#568AFF" stroke-opacity=".45" transform="rotate(-18 200 200)" />
           <ellipse cx="200" cy="200" rx="130" ry="50" stroke="#8A7BFF" stroke-opacity=".45" transform="rotate(24 200 200)" />
@@ -26,7 +27,7 @@ const ratio = { 'ai-orbit': '1 / 1', 'audit-scan': '4 / 3', growth: '4 / 3', 'lo
       <svg viewBox="0 0 400 300" class="w-full h-full">
         <rect x="40" y="40" width="320" height="220" rx="18" fill="#fff" stroke="#C9D7F5" stroke-width="2" />
         <circle cx="70" cy="52" r="4" fill="#FF8A80" /><circle cx="84" cy="52" r="4" fill="#FFD166" /><circle cx="98" cy="52" r="4" fill="#61E3BA" />
-        {[[110, 230], [146, 180], [182, 210], [218, 150]].map(([y, w]) => <g><rect x="37" y={y - 13} width="26" height="26" rx="7" fill="#E3ECFF" /><rect x="80" y={y - 6} width={w} height="12" rx="6" fill="#568AFF" /><circle cx="318" cy={y} r="11" fill="#0F7A5A" /></g>)}
+        {[[110, 230], [146, 180], [182, 210], [218, 150]].map(([y, w]) => <g><rect x="58" y={y-15} width="284" height="30" rx="9" fill="#f2f7ff"/><rect x="37" y={y - 13} width="26" height="26" rx="7" fill="#E3ECFF" /><rect x="80" y={y - 6} width={w} height="12" rx="6" fill="#568AFF" /><circle cx="318" cy={y} r="11" fill="#0F7A5A" /></g>)}
       </svg>
     )}
     {name === 'growth' && (
@@ -34,14 +35,17 @@ const ratio = { 'ai-orbit': '1 / 1', 'audit-scan': '4 / 3', growth: '4 / 3', 'lo
         {[0, 1, 2, 3].map((i) => <path d={`M30 ${240 - i * 50}H370`} stroke="#C9D7F5" stroke-dasharray="4 6" />)}
         {[[70, 40], [120, 58], [170, 50], [220, 84], [270, 98], [320, 132]].map(([x, h], i) => <rect x={x - 13} y={240 - h} width="26" height={h} rx="6" fill={i === 5 ? '#8A7BFF' : '#E3ECFF'} />)}
         <path d="M60 220L110 205L160 212L210 176L260 160L310 118L350 84" fill="none" stroke="#2556CC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        {[[110,205],[160,212],[210,176],[260,160],[310,118]].map(([x,y]) => <circle cx={x} cy={y} r="4.5" fill="white" stroke="#2556cc" stroke-width="2.5"/>)}
         <circle cx="350" cy="84" r="6.5" fill="#fff" stroke="#2556CC" stroke-width="3.5" />
       </svg>
     )}
     {name === 'local-pin' && (
       <svg viewBox="0 0 320 300" class="w-full h-full">
         <rect width="320" height="300" rx="28" fill="#EEF3FB" />
+        {[46,128,198,282].map(x => [50,160,254].map(y => <rect x={x-25} y={y-26} width="50" height="52" rx="7" fill={x===198 || y===254 ? '#cbeee4' : '#d8e4f8'}/>))}
         <path d="M0 270 L120 190 L320 170" stroke="#E3ECFF" stroke-width="22" fill="none" />
         <path d="M0 110H320M0 210H320M90 0V300M250 0V300" stroke="#fff" stroke-width="12" />
+        <path d="M60 220L100 190H150L160 164" fill="none" stroke="#2556cc" stroke-width="3" stroke-dasharray="2 8"/>
         <ellipse cx="160" cy="172" rx="40" ry="14" fill="none" stroke="#61E3BA" stroke-width="2.5" />
         <path d="M160 102c13.8 0 25 11.2 25 25 0 16-25 43-25 43s-25-27-25-43c0-13.8 11.2-25 25-25z" fill="#0F7A5A" /><circle cx="160" cy="127" r="8" fill="#fff" />
         <circle cx="60" cy="220" r="6" fill="#2556CC" stroke="#fff" stroke-width="3" />

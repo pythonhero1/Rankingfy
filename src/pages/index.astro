@@ -59,6 +59,9 @@ const resources = [
       <div class="col-span-4 md:col-span-8 lg:col-span-6 lg:pl-4">
         <div class="hero-scene relative" data-parallax>
           <svg class="absolute -inset-10 w-[calc(100%+5rem)] h-[calc(100%+5rem)] pointer-events-none" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="#6385ff" opacity=".5">
+              {[35,145,215,325].map(angle => <circle transform={`rotate(${angle} 300 300)`} cx="590" cy="300" r="4" stroke="white" stroke-width="2"/>)}
+            </g>
             <ellipse cx="300" cy="300" rx="290" ry="250" fill="none" stroke="#2556CC" stroke-opacity=".12" stroke-dasharray="3 9" class="spin-slow"/>
             <ellipse cx="300" cy="300" rx="240" ry="290" fill="none" stroke="#8A7BFF" stroke-opacity=".12"/>
           </svg>

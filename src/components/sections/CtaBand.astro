@@ -1,4 +1,5 @@
 ---
+import Dial from '@/components/graphics/Dial.astro';
 /**
  * Audit launcher: a light, illustrated closing section with a website field that hands off to the
  * audit funnel (/seo-audit/?website=…), where the value pre-fills step one. Works without JavaScript.
@@ -17,6 +18,7 @@ const {
     <div class="cta relative overflow-hidden rounded-[2.5rem] px-6 py-10 sm:px-12 sm:py-14" data-spot>
       <div class="absolute inset-0 line-grid opacity-70" aria-hidden="true"></div>
       <svg class="absolute -left-24 -bottom-32 w-[30rem] opacity-60 spin-slow" viewBox="0 0 400 400" aria-hidden="true">
+        <Dial x={200} y={200} radius={171} count={64} />
         <circle cx="200" cy="200" r="190" fill="none" stroke="#2556CC" stroke-opacity=".18" stroke-dasharray="2 10"/>
         <circle cx="200" cy="200" r="140" fill="none" stroke="#8A7BFF" stroke-opacity=".25"/>
         <circle cx="340" cy="200" r="6" fill="#8A7BFF"/>

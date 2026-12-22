@@ -65,6 +65,10 @@ function aiOrbit() {
     group([el(58, 58), fill(C.white, 18)], { p: [-8, -8], s: [60, 60] }),
     group([path([[-11, 1], [-3, 9], [12, -7]]), stroke(C.white, 5)]),
   ], { p: st([cx, cy, 0]), s: anim([[0, [100, 100, 100]], [60, [108, 108, 100]], [120, [100, 100, 100]], [180, [108, 108, 100]], [240, [100, 100, 100]], [300, [108, 108, 100]], [OP, [100, 100, 100]]]) }, OP));
+  layers.push(layer('source dial', [
+    group([el(94, 94), stroke(C.mint, 3, 65, [2, 10])]),
+    group([el(78, 78), fill(C.violet, 18)]),
+  ], { p: st([cx, cy, 0]) }, OP));
   // Ripples
   [0, 120, 240].forEach((t0) => layers.push(layer('ripple', [group([el(60, 60), stroke(C.electric, 2)])], {
     p: st([cx, cy, 0]),
@@ -133,6 +137,7 @@ function auditScan() {
   });
   // Browser window
   layers.push(layer('window', [
+    ...[110, 146, 182, 218].map(y => group([rc(284, 30, 9, [0, y-150]), fill(C.sky, 45)])),
     group([el(8, 8), fill('#FF8A80')], { p: [-130, -98] }),
     group([el(8, 8), fill('#FFD166')], { p: [-116, -98] }),
     group([el(8, 8), fill(C.mint)], { p: [-102, -98] }),
@@ -160,6 +165,9 @@ function growth() {
     { p: st([350, 84, 0]), s: anim([[130, [0, 0, 100]], [150, [120, 120, 100]], [160, [100, 100, 100]], [280, [100, 100, 100]], [298, [0, 0, 100]]]) }, OP));
   // Line (trim path)
   const v = pts.map(([x, y]) => [x - 200, y - 150]);
+  layers.push(layer('trend points', v.slice(1, -1).map(point =>
+    group([el(9, 9, point), fill(C.white), stroke(C.ink, 2.5)])
+  ), { p: st([200, 150, 0]), o: anim([[0, 0], [110, 0], [145, 100], [270, 100], [285, 0]]) }, OP));
   layers.push(layer('line', [group([path(v), stroke(C.ink, 5), trim(anim([[30, 0], [140, 100], [280, 100], [298, 0]]))])], { p: st([200, 150, 0]) }, OP));
   // Area under the line
   layers.push(layer('area', [group([path([...v, [150, 90], [-140, 90]], true), fill(C.electric, anim([[60, 0], [150, 16], [280, 16], [298, 0]]))])], { p: st([200, 150, 0]) }, OP));
@@ -211,6 +219,11 @@ function localPin() {
     group([path([[-70, -150], [-70, 150]]), stroke(C.white, 12)]),
     group([path([[90, -150], [90, 150]]), stroke(C.white, 8)]),
     group([path([[-160, 120], [-40, 40], [160, 20]]), stroke(C.sky, 22, 100)]),
+  ], { p: st([160, 150, 0]) }, OP));
+  layers.push(layer('city blocks', [
+    ...[-114, -32, 38, 122].flatMap(x => [-100, 10, 104].map(y =>
+      group([rc(50, 52, 7, [x, y]), fill(x === 38 || y === 104 ? '#cbeee4' : '#d8e4f8')])
+    )),
   ], { p: st([160, 150, 0]) }, OP));
   layers.push(layer('ground', [group([rc(320, 300, 28), fill('#EEF3FB')])], { p: st([160, 150, 0]) }, OP));
   return doc('Rankingfy local pin', W, H, OP, layers);

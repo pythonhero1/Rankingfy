@@ -62,18 +62,22 @@ const others = places.filter((p) => !p.hub).map((p) => p.name);
     <defs>
       <pattern id={`${titleId}-grid`} width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2556CC" stroke-opacity=".07" /></pattern>
       <radialGradient id={`${titleId}-glow`}><stop offset="0" stop-color="#568AFF" stop-opacity=".35" /><stop offset="1" stop-color="#568AFF" stop-opacity="0" /></radialGradient>
+      <linearGradient id={`${titleId}-area`} x2="1" y2="1">
+        <stop stop-color="#826aff"/><stop offset=".55" stop-color="#568aff"/><stop offset="1" stop-color="#00ba93"/>
+      </linearGradient>
     </defs>
     <rect width={W} height={H} fill="#F7F9FD" />
     <rect width={W} height={H} fill={`url(#${titleId}-grid)`} />
-    <path d={hullPath} fill="#568AFF" stroke="#568AFF" stroke-width="64" stroke-linejoin="round" opacity=".14" />
+    <path d={hullPath} fill={`url(#${titleId}-area)`} stroke={`url(#${titleId}-area)`} stroke-width="64" stroke-linejoin="round" opacity=".14" />
     <path d={hullPath} fill="none" stroke="#2556CC" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 6" stroke-linejoin="round" transform-origin="center" class="sam-edge" />
     {labels.filter((p) => !p.hub).map((p) => {
       const hub = labels.find((h) => h.hub)!;
-      return <line x1={hub.x} y1={hub.y} x2={p.x} y2={p.y} stroke="#2556CC" stroke-opacity=".12" stroke-width="1" />;
+      return <line x1={hub.x} y1={hub.y} x2={p.x} y2={p.y} stroke="#2556CC" stroke-opacity=".26" stroke-dasharray="2 4" stroke-width="1.5" />;
     })}
     {labels.map((p) => p.hub ? (
       <g>
         <circle cx={p.x} cy={p.y} r="46" fill={`url(#${titleId}-glow)`} class="sam-pulse" />
+        <circle cx={p.x} cy={p.y} r="18" fill="none" stroke="#2556cc" stroke-opacity=".26"/>
         <circle cx={p.x} cy={p.y} r="9" fill="#fff" stroke="#2556CC" stroke-width="3" />
         <circle cx={p.x} cy={p.y} r="3.5" fill="#2556CC" />
       </g>

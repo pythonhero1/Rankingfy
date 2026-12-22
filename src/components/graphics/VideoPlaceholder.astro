@@ -27,6 +27,7 @@ const { title, summary, chapters = [], src, id = 'video', tone = 'light' } = Ast
         {[0, 1, 2].map((k) => <g transform={`translate(${20 + k * 124} 56)`}><rect width="112" height="70" rx="12" fill={['#E3ECFF', '#F0EDFF', '#DDF8EF'][k]}/><rect x="14" y="16" width="44" height="8" rx="4" fill="#46536B" fill-opacity=".5"/><rect x="14" y="34" width="64" height="18" rx="6" fill={['#2556CC', '#5A3FD0', '#0F7A5A'][k]}/></g>)}
         <path d="M20 236 L80 222 L140 228 L200 196 L260 188 L320 160 L380 146" fill="none" stroke="#2556CC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M20 236 L80 222 L140 228 L200 196 L260 188 L320 160 L380 146 V250 H20Z" fill="#568AFF" fill-opacity=".12"/>
+        {[[80,222],[140,228],[200,196],[260,188],[320,160],[380,146]].map(([x,y]) => <circle cx={x} cy={y} r="5" fill="white" stroke="#2556cc" stroke-width="3"/>)}
         <rect x="20" y="146" width="160" height="8" rx="4" fill="#E3ECFF"/>
       </g>
       <!-- Floating annotation -->

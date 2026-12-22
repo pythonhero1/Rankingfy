@@ -46,6 +46,7 @@ const local: L[] = [['Local SEO', '/services/local-seo/'], ['London', '/location
   <!-- Content -->
   <article class="tile spot md:col-span-2 lg:col-span-4 p-7" data-spot data-reveal>
     <svg viewBox="0 0 240 120" class="w-full h-28" aria-hidden="true">
+      <rect x="27" y="14" width="150" height="104" rx="12" fill="#dfe9ff"/>
       <rect x="20" y="8" width="150" height="104" rx="12" fill="#fff" stroke="#C9D7F5" stroke-width="1.5"/>
       <rect x="36" y="24" width="80" height="9" rx="4.5" fill="#19253A"/>
       <rect x="36" y="42" width="118" height="6" rx="3" fill="#E3ECFF"/><rect x="36" y="54" width="104" height="6" rx="3" fill="#E3ECFF"/>
@@ -64,6 +65,8 @@ const local: L[] = [['Local SEO', '/services/local-seo/'], ['London', '/location
     <svg viewBox="0 0 240 120" class="w-full h-28" aria-hidden="true">
       <g stroke="#8A7BFF" stroke-width="1.5" class="dash-flow" fill="none"><path d="M120 60 L40 26"/><path d="M120 60 L52 98"/><path d="M120 60 L200 22"/><path d="M120 60 L206 92"/><path d="M120 60 L150 110"/><path d="M120 60 L90 12"/></g>
       <g fill="#fff" stroke="#C9D7F5" stroke-width="1.5"><circle cx="40" cy="26" r="11"/><circle cx="52" cy="98" r="9"/><circle cx="200" cy="22" r="10"/><circle cx="206" cy="92" r="12"/><circle cx="150" cy="110" r="7"/><circle cx="90" cy="12" r="7"/></g>
+      {[[40,26],[52,98],[200,22],[206,92],[150,110],[90,12]].map(([x,y],i) => <circle cx={x} cy={y} r="4" fill={['#3071fc','#16ae91','#8862eb'][i%3]}/>)}
+      <circle class="art-halo" cx="120" cy="60" r="34" fill="#8a7bff" opacity=".14"/>
       <circle cx="120" cy="60" r="24" fill="#E3ECFF"/><circle cx="120" cy="60" r="16" fill="url(#bnt-g)"/>
       <path d="M114 60h12M120 54v12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
       <defs><linearGradient id="bnt-g" x1="0" x2="1"><stop offset="0" stop-color="#2556CC"/><stop offset="1" stop-color="#8A7BFF"/></linearGradient></defs>
@@ -80,6 +83,10 @@ const local: L[] = [['Local SEO', '/services/local-seo/'], ['London', '/location
         <g transform={`translate(${16 + i * 54} ${i % 2 ? 22 : 12})`}>
           <rect width="46" height="80" rx="9" fill="#fff" stroke={i === 2 ? '#0F7A5A' : '#C9D7F5'} stroke-width={i === 2 ? 2 : 1.5}/>
           <rect x="6" y="6" width="34" height="34" rx="6" fill={['#E3ECFF', '#F0EDFF', '#DDF8EF', '#E3ECFF'][i]}/>
+          <g fill="none" stroke={i===2?'#00785a':'#4d60ba'} stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d={['M13 24v-2a10 10 0 0 1 20 0v6h-5v-7h5M13 21h5v7h-5z','M15 18h16l2 14H13zM19 20v-4a4 4 0 1 1 8 0v4','M13 18l10-5 10 5v10l-10 5-10-5zM13 18l10 5 10-5M23 23v10M18 15.5l10 5','M13 16h20v14H13zM18 16v-3h5v3'][i]}/>
+            {i===3 && <circle cx="23" cy="23" r="4"/>}
+          </g>
           <rect x="6" y="48" width="28" height="5" rx="2.5" fill="#19253A" fill-opacity=".7"/><rect x="6" y="58" width="18" height="5" rx="2.5" fill="#2556CC"/>
         </g>
       ))}

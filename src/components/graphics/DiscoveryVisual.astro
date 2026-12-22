@@ -4,6 +4,8 @@
  * changes the illustration and the explanatory copy together and plays one data pulse.
  * No automatic rotation. Without JavaScript all three panels render stacked.
  */
+const demand = [57, 50, 54, 39, 44, 32, 36, 24, 30, 18, 22, 10];
+const trend = demand.map((y, i) => i === 0 ? `M10 ${y}` : `c16 0 20 ${y - demand[i - 1]} 36 ${y - demand[i - 1]}`).join(' ');
 const modes = [
   {
     id: 'search', label: 'Google Search',
@@ -68,12 +70,30 @@ const modes = [
                 </ol>
                 <div class="rounded-xl bg-[var(--color-canvas)] p-3">
                   <div class="flex justify-between text-[0.72rem] text-[var(--color-ink-soft)]"><span>Search demand · 12 months</span><span class="text-[var(--color-mint-ink)] font-semibold">trend rising</span></div>
-                  <svg viewBox="0 0 300 56" class="w-full h-12 mt-1" aria-hidden="true">
-                    <defs><linearGradient id="dv-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#568AFF" stop-opacity=".28"/><stop offset="1" stop-color="#568AFF" stop-opacity="0"/></linearGradient></defs>
-                    <path d="M0 44 L27 42 L55 45 L82 38 L109 40 L136 33 L164 35 L191 27 L218 29 L245 20 L273 22 L300 14 V56 H0Z" fill="url(#dv-area)"/>
-                    <path d="M0 44 L27 42 L55 45 L82 38 L109 40 L136 33 L164 35 L191 27 L218 29 L245 20 L273 22 L300 14" fill="none" stroke="#568AFF" stroke-width="2" stroke-linejoin="round"/>
-                    <path class="dv-pulse" pathLength="100" d="M0 44 L27 42 L55 45 L82 38 L109 40 L136 33 L164 35 L191 27 L218 29 L245 20 L273 22 L300 14" fill="none" stroke="#2556CC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="296" cy="15" r="4" fill="#fff" stroke="#2556CC" stroke-width="2.5"/>
+                  <svg viewBox="0 0 416 72" class="w-full mt-1" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="dv-line">
+                        <stop stop-color="#8060ed"/><stop offset=".62" stop-color="#285cf6"/><stop offset="1" stop-color="#009e92"/>
+                      </linearGradient>
+                      <linearGradient id="dv-area" x2="0" y2="1">
+                        <stop stop-color="#608aff" stop-opacity=".42"/><stop offset="1" stop-color="#608aff" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M10 13H406M10 39H406M10 65H406" stroke="#d2ddec" stroke-dasharray="2 4"/>
+                    <path d={trend + ' V72 H10Z'} fill="url(#dv-area)"/>
+                    {demand.map((y,i) => (
+                      <g transform={`translate(${10+i*36} ${y})`}>
+                        <path d={`M0 0V${65-y}`} stroke="#a3bbed" stroke-dasharray="2 3"/>
+                        <circle r="4" fill="#dee8ff"/>
+                      </g>
+                    ))}
+                    <path d={trend} fill="none" stroke="#cad9ff" stroke-width="3"/>
+                    <path class="dv-pulse" pathLength="100" d={trend} fill="none" stroke="url(#dv-line)" stroke-width="3" stroke-linecap="round"/>
+                    {demand.map((y,i) => <circle cx={10+i*36} cy={y} r="1.8" fill="white"/>)}
+                    <g transform="translate(406 10)">
+                      <circle class="dv-arrival" r="10" fill="#19cfaa" opacity=".22"/>
+                      <circle r="5" fill="#00a485" stroke="white" stroke-width="2"/>
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -83,16 +103,30 @@ const modes = [
               <div class="grid grid-cols-5 gap-3">
                 <div class="col-span-5 sm:col-span-3 relative rounded-xl overflow-hidden aspect-[4/3] bg-[#eef3fb] mt-6 sm:mt-0">
                   <svg viewBox="0 0 240 180" class="absolute inset-0 w-full h-full" aria-hidden="true">
-                    <path d="M0 150 C 60 120, 90 160, 140 118 S 220 90, 240 70" stroke="#CFE0FF" stroke-width="16" fill="none"/>
-                    <g stroke="#fff" stroke-width="8"><path d="M0 60h240M0 128h240M70 0v180M168 0v180"/></g>
-                    <g stroke="#fff" stroke-width="3"><path d="M0 22h240M0 96h240M0 158h240M28 0v180M118 0v180M206 0v180"/></g>
-                    <rect x="182" y="70" width="36" height="22" rx="4" fill="#DDF8EF"/><rect x="84" y="140" width="26" height="14" rx="3" fill="#DDF8EF"/>
-                    <circle cx="132" cy="92" r="44" fill="#61E3BA" fill-opacity=".12" stroke="#0F7A5A" stroke-opacity=".35" stroke-dasharray="3 4"/>
-                    <path class="dv-pulse" pathLength="100" d="M40 150 L70 128 L118 128 L132 100" fill="none" stroke="#2556CC" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5"/>
-                    <circle cx="40" cy="150" r="11" fill="#568AFF" fill-opacity=".2"/><circle cx="40" cy="150" r="5" fill="#2556CC" stroke="#fff" stroke-width="2"/>
-                    <g fill="#8A9BB8"><circle cx="190" cy="40" r="4"/><circle cx="96" cy="34" r="4"/><circle cx="210" cy="140" r="4"/></g>
-                    <path d="M132 74c-7 0-12 5-12 11 0 9 12 19 12 19s12-10 12-19c0-6-5-11-12-11z" fill="#0F7A5A"/>
-                    <circle cx="132" cy="85" r="4" fill="#fff"/>
+                    <defs>
+                      <pattern id="dv-blocks" width="42" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+                        <rect width="42" height="30" fill="white"/>
+                        <rect width="39" height="27" rx="3" fill="#e4ebf7"/>
+                        <path d="M5 6h16v5H5zM25 6h9v15h-9zM5 15h11v6H5z" fill="#d5e0f1"/>
+                      </pattern>
+                      <linearGradient id="dv-pin" x2=".8" y2="1"><stop stop-color="#2cd1ac"/><stop offset="1" stop-color="#006956"/></linearGradient>
+                    </defs>
+                    <rect width="240" height="180" fill="url(#dv-blocks)"/>
+                    <path d="M0 15L45 2L57 41L0 58ZM177 125l32-9 9 30-33 9z" fill="#bcebd8"/>
+                    <path d="M-10 160C62 105 100 178 162 102S213 68 256 26" stroke="#acd9ff" stroke-width="17" fill="none"/>
+                    <path d="M0 95L240 26M36 180L87 0M116 0L168 180M0 131L240 62" fill="none" stroke="white" stroke-width="7"/>
+                    <circle cx="142" cy="90" r="49" fill="#61E3BA" fill-opacity=".14" stroke="#269b89" stroke-dasharray="3 4"/>
+                    <g fill="#859aba" stroke="white" stroke-width="2"><circle cx="190" cy="40" r="5"/><circle cx="93" cy="34" r="5"/><circle cx="210" cy="140" r="5"/></g>
+                    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M30 139L50 133L60 114L142 90" stroke="white" stroke-width="7"/>
+                      <path class="dv-pulse" pathLength="100" d="M30 139L50 133L60 114L142 90" stroke="#315df6" stroke-width="4"/>
+                    </g>
+                    <circle cx="30" cy="139" r="12" fill="#568AFF" fill-opacity=".25"/><circle cx="30" cy="139" r="6" fill="#2556CC" stroke="#fff" stroke-width="2"/>
+                    <g transform="translate(142 90)">
+                      <ellipse class="dv-arrival" rx="15" ry="5" fill="#006956" opacity=".25"/>
+                      <path d="M0 0Q-17 -16 -17 -26a17 17 0 1 1 34 0Q17 -16 0 0Z" fill="url(#dv-pin)" stroke="white" stroke-width="2"/>
+                      <circle cy="-26" r="7" fill="white"/>
+                    </g>
                   </svg>
                   <span class="absolute left-2 bottom-2 text-[0.68rem] text-[var(--color-ink)] bg-white/85 rounded px-1.5 py-0.5">Searcher → nearby options</span>
                 </div>
@@ -120,7 +154,25 @@ const modes = [
                   <span class="grid place-items-center size-7 rounded-md bg-[var(--color-mint-ink)] text-white font-bold text-xs shrink-0">1</span>
                   <span class="min-w-0"><span class="block font-semibold truncate">yourcompany.co.uk/guides/product-data</span><span class="block text-[var(--color-ink-soft)] text-[0.72rem]">Cited passage · answers the question directly</span></span>
                 </div>
-                <svg viewBox="0 0 300 20" class="w-full h-4" aria-hidden="true"><path class="dv-pulse" pathLength="100" d="M10 10 H290" stroke="#0F7A5A" stroke-width="2.5" stroke-linecap="round"/><circle cx="290" cy="10" r="4" fill="#0F7A5A"/></svg>
+                <svg viewBox="0 0 360 52" class="w-full" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="dv-flow" gradientUnits="userSpaceOnUse" x1="17" x2="340"><stop stop-color="#9280fa"/><stop offset=".5" stop-color="#315df6"/><stop offset="1" stop-color="#089779"/></linearGradient>
+                  </defs>
+                  <g fill="none" stroke-width="2">
+                    <path d="M17 7C100 7 94 26 170 26M17 45C100 45 94 26 170 26" stroke="#c7d6f9"/>
+                    <path d="M17 26H340" stroke="#e2eafb"/>
+                    <path class="dv-pulse" pathLength="100" d="M17 26H340" stroke="url(#dv-flow)" stroke-width="3"/>
+                  </g>
+                  {[7,26,45].map(y => <circle cx="17" cy={y} r="5" fill={y===26?'#8060ed':'#d3dffa'} stroke="white"/>)}
+                  <circle cx="170" cy="26" r="22" fill="#edf0ff"/>
+                  <circle cx="170" cy="26" r="17" fill="#504eda"/>
+                  <path d="M170 14Q171 25 181 26Q171 27 170 38Q169 27 159 26Q169 25 170 14" fill="white"/>
+                  <g transform="translate(338 26)">
+                    <circle class="dv-arrival" r="21" fill="#d5f8ef"/>
+                    <circle r="16" fill="#08795f"/>
+                    <path d="M-6 6L6 -6M-4 -6H6V4" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+                </svg>
                 <p class="text-[0.75rem] text-[var(--color-ink-soft)] -mt-1">Next step: the reader opens the source and enquires</p>
               </div>
             )}
@@ -153,6 +205,10 @@ const modes = [
   .dv-panel.is-playing .dv-pulse { animation: dv-draw 1.3s var(--ease-out-soft) both; }
   .dv-panel.is-playing .dv-hit { animation: dv-glow 1.6s var(--ease-out-soft) 0.5s both; }
   .dv-panel.is-active .dv-card { animation: dv-in 0.5s var(--ease-out-soft); }
+  @media (prefers-reduced-motion: no-preference) {
+    .dv-panel.is-playing .dv-arrival { animation: dv-arrive .75s ease-out .85s both; }
+  }
+  @keyframes dv-arrive { from { transform: scale(.4); } 55% { transform: scale(1.2); } to { transform: scale(1); } }
   @keyframes dv-in { from { transform: translateY(8px) scale(0.99); opacity: 0.6; } to { transform: none; opacity: 1; } }
   @keyframes dv-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
   @keyframes dv-glow { 0% { box-shadow: 0 0 0 0 rgb(15 122 90 / 0.35); } 100% { box-shadow: 0 0 0 14px rgb(15 122 90 / 0); } }

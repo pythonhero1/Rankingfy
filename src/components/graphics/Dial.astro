@@ -1,0 +1,11 @@
+---
+/** Tick marks around an existing circular illustration, in its own SVG coordinates. */
+interface Props { x: number; y: number; radius: number; color?: string; count?: number }
+const { x, y, radius, color = '#4168dc', count = 48 } = Astro.props;
+const ticks = Array.from({length: count}, (_, i) => {
+  const angle = i * Math.PI * 2 / count;
+  const point = (r: number) => [Math.cos(angle), Math.sin(angle)].map(n => +(n * r).toFixed(2)).join(' ');
+  return `M${point(radius)}L${point(radius * (i % 4 ? .974 : .93))}`;
+}).join('');
+---
+<path transform={`translate(${x} ${y})`} d={ticks} stroke={color} stroke-opacity=".5" stroke-width={Math.max(.85, radius / 95)} stroke-linecap="round"/>

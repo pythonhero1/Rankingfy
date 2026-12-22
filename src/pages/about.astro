@@ -1,4 +1,5 @@
 ---
+import Dial from '@/components/graphics/Dial.astro';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
@@ -33,7 +34,8 @@ const principles = [
         <p class="mt-4 muted">Every engagement has one accountable point of contact who owns the plan and the reporting, drawing on technical SEO, content, AI search and measurement expertise as the work requires.</p>
         <svg viewBox="0 0 320 200" class="plan-orbit hidden lg:block w-full max-w-sm mt-10" aria-hidden="true">
           <defs><linearGradient id="to-g" x1="0" x2="1"><stop offset="0" stop-color="#2556cc"/><stop offset="1" stop-color="#4a3fd0"/></linearGradient></defs>
-          <ellipse cx="160" cy="100" rx="130" ry="70" fill="none" stroke="#2556cc" stroke-opacity=".18" stroke-dasharray="3 6"/>
+          <Dial x={160} y={100} radius={60} />
+        <ellipse cx="160" cy="100" rx="130" ry="70" fill="none" stroke="#2556cc" stroke-opacity=".18" stroke-dasharray="3 6"/>
           <ellipse cx="160" cy="100" rx="80" ry="42" fill="none" stroke="#0f7a5a" stroke-opacity=".2"/>
           {[[30, 100, '#E3ECFF', 'SEO'], [290, 100, '#DDF8EF', 'AI'], [160, 30, '#EEE9FF', 'CMS'], [160, 170, '#E3ECFF', 'Data']].map(([x, y, f, l]) => (
             <g><line x1="160" y1="100" x2={x} y2={y} stroke="#2556cc" stroke-opacity=".25" class="dash-flow"/>

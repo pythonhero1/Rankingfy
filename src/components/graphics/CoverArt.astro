@@ -1,4 +1,5 @@
 ---
+import Dial from '@/components/graphics/Dial.astro';
 /**
  * Deterministic generative cover art. The same seed always produces the same composition, so
  * every service, guide and resource gets its own original illustration without stock imagery.
@@ -19,27 +20,37 @@ const palettes = [
   ['#0F7A5A', '#568AFF', '#C3B9FF'],
 ];
 const [a, b, c] = palettes[(h >>> 3) % palettes.length];
-const id = `ca${(h >>> 0).toString(36)}`;
+const id = `ca${crypto.randomUUID()}`;
 const bg = dark ? '#0F1B31' : '#F3F6FD';
 const r = (min: number, max: number) => +(min + rand() * (max - min)).toFixed(1);
 ---
-<svg viewBox="0 0 400 260" class={cls} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<svg data-cover viewBox="0 0 400 260" class={cls} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color={a} /><stop offset=".55" stop-color={b} /><stop offset="1" stop-color={c} /></linearGradient>
     <radialGradient id={`${id}r`} cx=".7" cy=".3" r=".8"><stop offset="0" stop-color={b} stop-opacity=".35" /><stop offset="1" stop-color={b} stop-opacity="0" /></radialGradient>
     <pattern id={`${id}d`} width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill={dark ? '#ffffff' : '#19253A'} fill-opacity=".12" /></pattern>
+    <radialGradient id={`${id}orb`} cx=".32" cy=".22" r=".8">
+      <stop stop-color="white"/><stop offset=".28" stop-color={c}/><stop offset=".72" stop-color={b}/><stop offset="1" stop-color={a}/>
+    </radialGradient>
+    <linearGradient id={`${id}shade`} x2="0" y2="1">
+      <stop stop-color={a} stop-opacity=".38"/><stop offset="1" stop-color={b} stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <rect width="400" height="260" fill={bg} />
   <rect width="400" height="260" fill={`url(#${id}r)`} />
   <rect width="400" height="260" fill={`url(#${id}d)`} />
 
   {variant === 'orbit' && (
-    <g transform={`translate(${r(230, 290)} ${r(110, 150)})`}>
+    <g transform={`translate(${r(180, 224)} ${r(110, 150)})`}>
       {[110, 80, 52].map((rad, i) => (
         <ellipse rx={rad} ry={rad * 0.42} fill="none" stroke={`url(#${id}g)`} stroke-opacity={0.35 + i * 0.2} stroke-width="1.5" transform={`rotate(${-18 + i * 14})`} />
       ))}
-      <circle r="26" fill={`url(#${id}g)`} />
-      <circle r="26" fill="#fff" fill-opacity=".18" />
+      <g class="art-turn">
+        <circle r="102" stroke={a} stroke-opacity=".32" stroke-dasharray="2 7" fill="none"/>
+        <circle cy="-102" r="6" fill={a} stroke="white" stroke-width="2"/>
+      </g>
+      <circle r="40" fill={b} opacity=".13"/>
+      <circle r="29" fill={`url(#${id}orb)`} />
       <circle cx={r(-100, -70)} cy={r(-20, 10)} r="7" fill={c} />
       <circle cx={r(60, 90)} cy={r(20, 40)} r="5" fill={a} />
       <circle cx={r(10, 40)} cy={r(-55, -40)} r="4" fill={b} />
@@ -48,10 +59,11 @@ const r = (min: number, max: number) => +(min + rand() * (max - min)).toFixed(1)
 
   {variant === 'waves' && (
     <g fill="none" stroke-linecap="round">
-      {Array.from({ length: 7 }, (_, i) => {
-        const y = 70 + i * 22; const amp = r(14, 30);
-        return <path d={`M-10 ${y} C 90 ${y - amp}, 150 ${y + amp}, 230 ${y} S 360 ${y - amp}, 410 ${y}`} stroke={`url(#${id}g)`} stroke-width={i === 3 ? 4 : 1.6} stroke-opacity={i === 3 ? 1 : 0.25 + i * 0.06} />;
+      {Array.from({ length: 13 }, (_, i) => {
+        const y = 40 + i * 16; const amp = 42 + 22 * Math.sin(i / 3);
+        return <path d={`M-10 ${y} C 90 ${y - amp}, 150 ${y + amp}, 230 ${y} S 360 ${y - amp}, 410 ${y}`} stroke={`url(#${id}g)`} stroke-width={i === 6 ? 4 : 1.4} stroke-opacity={i === 6 ? 1 : .65 - Math.abs(i - 6) * .08} />;
       })}
+      <circle class="art-halo" cx="230" cy="136" r="22" fill={a} opacity=".18"/>
       <circle cx="230" cy="136" r="8" fill="#fff" stroke={a} stroke-width="3" />
     </g>
   )}
@@ -62,9 +74,12 @@ const r = (min: number, max: number) => +(min + rand() * (max - min)).toFixed(1)
         const hi = i === 2;
         return (
           <g transform={`translate(${x} ${i % 2 ? -18 : 0})`}>
+            <path d="M-26 0L0 13 26 0 56 -15 4 -15Z" fill={a} opacity=".1"/>
             <path d={`M-26 0 L0 13 L0 ${13 - H} L-26 ${-H}Z`} fill={hi ? a : '#DDE7FB'} />
             <path d={`M0 13 L26 0 L26 ${-H} L0 ${13 - H}Z`} fill={hi ? b : '#C9D7F5'} />
             <path d={`M-26 ${-H} L0 ${-H - 13} L26 ${-H} L0 ${13 - H}Z`} fill={hi ? c : '#fff'} stroke={a} stroke-opacity=".2" />
+            <path d={`M0 12V${13-H}L26 ${-H}`} fill="none" stroke="white" stroke-opacity=".58"/>
+            <path d={`M-18 ${-H+18}l10 5m-10 5 10 5`} stroke="white" stroke-width="3" stroke-linecap="round"/>
           </g>
         );
       })}
@@ -73,21 +88,23 @@ const r = (min: number, max: number) => +(min + rand() * (max - min)).toFixed(1)
   )}
 
   {variant === 'rings' && (
-    <g transform={`translate(${r(240, 300)} 130)`}>
+    <g transform={`translate(${r(180, 224)} 130)`}>
       {[120, 95, 70, 45].map((rad, i) => (
         <circle r={rad} fill="none" stroke={`url(#${id}g)`} stroke-width={i === 1 ? 10 : 2} stroke-opacity={i === 1 ? 0.9 : 0.3} stroke-dasharray={i === 1 ? `${r(180, 380)} 600` : i === 2 ? '3 7' : undefined} transform="rotate(-90)" stroke-linecap="round" />
       ))}
-      <circle r="18" fill={c} />
+      <Dial x={0} y={0} radius={109} />
+        <circle r="32" fill={b} opacity=".18"/>
+      <circle r="23" fill={`url(#${id}orb)`} />
     </g>
   )}
 
   {variant === 'peaks' && (
     <g>
       {(() => {
-        const pts = Array.from({ length: 9 }, (_, i) => [i * 50, 200 - i * r(6, 14) - r(0, 30)]);
-        const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ');
+        const pts = Array.from({ length: 9 }, (_, i) => [16 + i * 46, 200 - i * r(6, 14) - r(0, 30)]);
+        const d = pts.map(([x, y], i) => i ? `C${x-23} ${pts[i-1][1]} ${x-23} ${y} ${x} ${y}` : `M${x} ${y}`).join(' ');
         return <>
-          <path d={`${d} L400 260 L0 260Z`} fill={`url(#${id}g)`} fill-opacity=".16" />
+          <path d={`${d} V260 H16Z`} fill={`url(#${id}shade)`} />
           <path d={d} fill="none" stroke={`url(#${id}g)`} stroke-width="4" stroke-linejoin="round" />
           {pts.filter((_, i) => i % 2 === 0).map(([x, y]) => <circle cx={x} cy={y} r="5" fill="#fff" stroke={a} stroke-width="2.5" />)}
         </>;
@@ -101,9 +118,17 @@ const r = (min: number, max: number) => +(min + rand() * (max - min)).toFixed(1)
       {Array.from({ length: 6 }, (_, i) => (
         <rect x={40 + (i % 3) * 112} y={40 + Math.floor(i / 3) * 96} width="96" height="78" rx="12" fill="#fff" fill-opacity={dark ? 0.06 : 1} stroke={a} stroke-opacity=".2" />
       ))}
+      {Array.from({ length: 6 }, (_, i) => (
+        <g transform={`translate(${54 + i%3*112} ${56 + Math.floor(i/3)*96})`}>
+          <circle cx="6" cy="6" r="6" fill={i === 1 ? '#009c81' : b}/>
+          <path d="M21 6h36M0 26h64M0 39h41" stroke={a} stroke-width="5" stroke-opacity=".24" stroke-linecap="round"/>
+        </g>
+      ))}
       <rect x="152" y="40" width="96" height="78" rx="12" fill="none" stroke={c} stroke-width="3" />
-      <rect x="30" y={r(90, 130)} width="340" height="3" rx="1.5" fill={`url(#${id}g)`} />
-      <rect x="30" y={r(70, 100)} width="340" height="40" fill={`url(#${id}g)`} fill-opacity=".08" />
+      <g class="art-scan">
+      <rect x="30" y="112" width="340" height="3" rx="1.5" fill={`url(#${id}g)`} />
+      <rect x="30" y="72" width="340" height="40" fill={`url(#${id}g)`} fill-opacity=".08" />
+      </g>
     </g>
   )}
 </svg>

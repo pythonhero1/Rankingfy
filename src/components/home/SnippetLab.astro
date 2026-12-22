@@ -1,4 +1,5 @@
 ---
+import Dial from '@/components/graphics/Dial.astro';
 /**
  * Snippet lab: an interactive, client-side preview of how a page could appear in a search result
  * and as a cited source in an AI answer. Pixel widths are estimated with canvas text metrics.
@@ -67,7 +68,8 @@ const d = {
       </div>
       <div class="rounded-2xl bg-white p-5 border border-[var(--color-line-light)] flex sm:flex-col items-center gap-4 sm:w-44">
         <svg viewBox="0 0 80 80" class="size-20 shrink-0 -rotate-90" aria-hidden="true">
-          <circle cx="40" cy="40" r="32" fill="none" stroke="#E3ECFF" stroke-width="8" />
+          <Dial x={40} y={40} radius={26} count={32} />
+        <circle cx="40" cy="40" r="32" fill="none" stroke="#E3ECFF" stroke-width="8" />
           <circle cx="40" cy="40" r="32" fill="none" stroke="url(#lab-ring)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" data-lab-ring />
           <defs><linearGradient id="lab-ring"><stop offset="0" stop-color="#2556CC"/><stop offset="1" stop-color="#0F7A5A"/></linearGradient></defs>
         </svg>

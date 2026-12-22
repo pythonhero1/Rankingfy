@@ -462,3 +462,27 @@ h2[id], h3[id], section[id] { scroll-margin-top: 9.5rem; }
 
 /* Used for one frame when jumping to an in-page anchor so revealed content has no transition. */
 .fx-instant .fx-rise, .fx-instant [data-reveal], .fx-instant .split-words .w { transition: none !important; }
+
+/* Illustration finishes. Keep transforms local to the artwork and out of the page layout. */
+.art-paper { filter: drop-shadow(0 4px 4px rgb(38 63 134 / .09)); }
+:where(header, main, footer) svg[width]:not([width*="%"]) path[stroke="currentColor"] {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art-halo, .art-turn { transform-box: fill-box; transform-origin: center; }
+  .art-halo { animation: art-ping 1.6s ease-out; }
+  .art-turn { animation: art-rotate 3.2s ease-out; }
+  .art-scan { animation: art-pass 2.4s ease-in-out; }
+  :is(a,button,summary) svg[width]:not([width*="%"]) { transition: filter .22s ease; }
+  :is(a,button,summary):is(:hover,:focus-visible) svg[width]:not([width*="%"]) {
+    filter: drop-shadow(0 2px 3px rgb(65 98 221 / .28));
+  }
+  :is(a, [data-tilt]):is(:hover, :focus-within) [data-cover] .art-turn { animation-name: art-orbit; }
+  :is(a, [data-tilt]):is(:hover, :focus-within) [data-cover] .art-scan { animation-name: art-rescan; }
+}
+@keyframes art-ping { from { transform: scale(.35); } 60% { transform: scale(1.16); } }
+@keyframes art-rotate { from { transform: rotate(-80deg); } }
+@keyframes art-orbit { to { transform: rotate(360deg); } }
+@keyframes art-pass { from { transform: translateY(-55px); } 60% { transform: translateY(82px); } }
+@keyframes art-rescan { 50% { transform: translateY(87px); } }
