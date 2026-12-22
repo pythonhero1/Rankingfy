@@ -9,7 +9,7 @@ import CardLinks from '@/components/sections/CardLinks.astro';
 import FaqList from '@/components/sections/FaqList.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import TopicChips from '@/components/sections/TopicChips.astro';
-import CoverArt from '@/components/graphics/CoverArt.astro';
+import HeroArt from '@/components/graphics/HeroArt.astro';
 import { serviceHref, RESOURCE_TITLES, CATEGORY_ICON } from '@/lib/links';
 
 export async function getStaticPaths() {
@@ -53,16 +53,7 @@ const schema = [{
   breadcrumbs={[{ label: 'SEO topics', href: '/topics/' }, { label: t.navLabel, href: `/topics/${topic.id}/` }]}>
   <PageHero eyebrow={`SEO topic · ${t.category}`} title={t.title} lede={t.lede}>
     <div slot="aside" class="relative" aria-hidden="true">
-      <div class="glass rounded-[2rem] p-2.5" data-tilt="4">
-        <div class="relative aspect-[5/4] rounded-[1.5rem] overflow-hidden">
-          <CoverArt seed={`/topics/${topic.id}/`} class="absolute inset-0 w-full h-full" />
-          <div class="absolute inset-0 grid place-items-center">
-            <span class="grid place-items-center size-24 rounded-[1.75rem] bg-white/85 backdrop-blur shadow-xl shadow-[#19253a]/15 text-[var(--color-electric-ink)] float-y">
-              <svg width="44" height="44" viewBox="0 0 16 16"><path d={CATEGORY_ICON[t.category]} fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </div>
-        </div>
-      </div>
+      <HeroArt seed={t.title} />
       <div class="absolute -bottom-5 -left-4 sm:-left-8 rounded-2xl bg-white border border-[var(--color-line-light)] shadow-xl shadow-[#19253a]/10 px-4 py-3 text-sm">
         <span class="block text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-ink-soft)]">At a glance</span>
         <span class="block font-semibold mt-0.5">{t.checks.length} checks · {t.problems.length} common problems · {t.sources.length} sources</span>

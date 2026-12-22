@@ -1,25 +1,62 @@
 ---
-/** Layered decorative hero scene: generated cover art in a glass frame with floating parallax chips. */
-import CoverArt from './CoverArt.astro';
-interface Props { seed: string }
-const { seed } = Astro.props;
+/**
+ * Shared page-hero illustration: a premium interface scene chosen from the page's path, in a glass frame
+ * with floating parallax chips. Labels are descriptive, never claims or figures.
+ */
+import PremiumScene, { type SceneVariant } from './PremiumScene.astro';
+interface Props { seed: string; variant?: SceneVariant }
+const path = Astro.url.pathname;
+
+const pick = (): SceneVariant => {
+  const has = (...keys: string[]) => keys.some((k) => path.includes(k));
+  if (has('citation-sampling', 'ai-search-measurement', 'seo-vs-aeo')) return 'ai';
+  if (has('google-business-profile', 'local-seo-checklist')) return 'local';
+  if (has('shopify-seo-checklist')) return 'commerce';
+  if (has('core-web-vitals', 'crawl-and-index', 'structured-data', 'hreflang', 'migration', 'audit-checklist')) return 'technical';
+  if (has('choosing-an-seo-agency', 'agency-selection')) return 'search';
+  if (has('internal-linking')) return 'content';
+  if (path.startsWith('/ai-search/ai-visibility-audit')) return 'technical';
+  if (path.startsWith('/ai-search')) return 'ai';
+  if (has('technical-seo', 'seo-audit', 'seo-migrations', '/platforms/wordpress', '/platforms/wix', '/platforms/')) {
+    if (has('shopify', 'woocommerce', 'magento', 'bigcommerce')) return 'commerce';
+    return 'technical';
+  }
+  if (has('ecommerce', 'shopify', 'woocommerce', 'magento', 'bigcommerce', '/industries/fashion')) return 'commerce';
+  if (has('local-seo', 'small-business-seo', '/locations', '/industries/trades', '/industries/home-and-garden', '/industries/property', '/industries/automotive', '/industries/hospitality')) return 'local';
+  if (has('link-building', 'digital-pr', 'white-label', 'international-seo')) return 'links';
+  if (has('google-ads', 'conversion-rate', 'seo-reporting', '/results', '/pricing', '/industries/saas', '/industries/b2b', '/industries/financial-services')) return 'growth';
+  if (has('/insights', '/topics', '/guides', 'content-seo', '/glossary')) return 'content';
+  return 'search';
+};
+const variant = Astro.props.variant ?? pick();
+
+const CHIPS: Record<SceneVariant, [string, string]> = {
+  search: ['Crawlable', 'Intent matched'],
+  technical: ['Indexable', 'Fast on mobile'],
+  ai: ['Entity clear', 'Answer-ready'],
+  commerce: ['Rich results', 'Feed checked'],
+  growth: ['Tracked', 'Tied to revenue'],
+  links: ['Relevant', 'Earned coverage'],
+  local: ['Maps visibility', 'Near-me searches'],
+  content: ['Topic cluster', 'Answer-ready'],
+};
+const [top, bottom] = CHIPS[variant];
 ---
-<div class="relative mx-auto w-full max-w-[34rem] py-6" data-parallax aria-hidden="true">
-  <div class="absolute inset-10 rounded-full bg-[var(--color-electric)]/20 blur-3xl"></div>
-  <div class="relative glass rounded-[2rem] p-2.5" data-tilt="4">
-    <div class="relative aspect-[5/4] overflow-hidden rounded-[1.5rem]">
-      <CoverArt seed={seed} class="absolute inset-0 w-full h-full" />
+<div class="relative mx-auto w-full max-w-[35rem] py-6" data-parallax aria-hidden="true">
+  <div class="absolute inset-8 rounded-full bg-[var(--color-electric)]/30 blur-3xl"></div>
+  <div class="absolute inset-x-6 bottom-0 h-16 rounded-full bg-[var(--color-violet)]/20 blur-3xl"></div>
+  <div class="relative rounded-[1.9rem] p-[1px] bg-gradient-to-br from-white/90 via-[var(--color-electric)]/40 to-[var(--color-violet)]/50 shadow-[0_40px_80px_-30px_rgba(10,19,36,0.55)]" data-tilt="4">
+    <div class="rounded-[calc(1.9rem-1px)] bg-white/60 p-2 backdrop-blur">
+      <div class="relative aspect-[520/420] overflow-hidden rounded-[1.4rem] ring-1 ring-black/5">
+        <PremiumScene variant={variant} class="absolute inset-0 w-full h-full" />
+      </div>
     </div>
   </div>
-  <div class="absolute -left-4 sm:-left-10 top-[18%] glass rounded-2xl px-3.5 py-3 flex items-center gap-3" data-depth="3">
-    <span class="grid place-items-center size-9 rounded-xl bg-[var(--color-sky)] text-[var(--color-electric-ink)]"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-    <svg width="74" height="26" viewBox="0 0 74 26"><path d="M2 22Q9 16 18 19T36 13T51 13T69 5" fill="none" stroke="#2556CC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="69" cy="5" r="4" fill="#00977d" stroke="white" stroke-width="1.5"/></svg>
-  </div>
-  <div class="absolute -right-2 sm:-right-6 bottom-[14%] glass rounded-full pl-2 pr-4 py-2 flex items-center gap-2 text-sm font-semibold" data-depth="4">
+  <div class="absolute right-4 sm:right-8 -bottom-1 glass rounded-full pl-2 pr-4 py-2 flex items-center gap-2 text-sm font-semibold shadow-lg" data-depth="4">
     <span class="grid place-items-center size-7 rounded-full bg-[var(--color-mint-ink)] text-white"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5 9.5 3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-    Answer-ready
+    {bottom}
   </div>
-  <div class="absolute right-[12%] -top-1 glass rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5" data-depth="2">
-    <span class="size-2 rounded-full bg-[var(--color-violet)]"></span>Crawlable
+  <div class="absolute right-[10%] top-1 glass rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 shadow-md" data-depth="2">
+    <span class="size-2 rounded-full bg-[var(--color-violet)]"></span>{top}
   </div>
 </div>

@@ -241,3 +241,11 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
   4. a closing "What the full audit adds" card
 - The tabs follow the WAI-ARIA pattern: arrow keys and Home/End move between tabs.
 - Tested: Playwright 36/36; a11y clean on 95 routes plus the open report; overflow clean on 95 routes × 3 widths and on the open report at 360–1440 px; verify-build passed.
+
+## Premium hero illustrations (design/premium-svg)
+
+- New `src/components/graphics/PremiumScene.astro`: dark glass "app window" scenes with layered interface cards, glows and gentle motion (motion is off when reduced motion is set). Eight compositions: search, technical, ai, commerce, growth, links, local, content. All labels are generic and illustrative, with no figures, names, ratings or platform logos.
+- `HeroArt` picks the scene from the page path. It now covers service, industry, platform, AI search, hub, topic and insight heroes. Topic and insight pages now use `HeroArt` in place of the plain cover art.
+- `CoverArt` (cards, menu, resource rails) now defaults to a dark gradient base with glows and a grid.
+- `HeroScene` (cities, London, GEO, tools, sample audit, 404, thank-you) uses the same premium gradient frame.
+- Checks: astro check 0 errors; build complete; verify:routes passed (95 pages); scan:overflow clean (95 routes × 3 widths); scan:a11y no issues; Playwright 36/36. One form test needed a longer timeout because the machine's load average was about 390 at the time.

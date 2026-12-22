@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import TopicChips from '@/components/sections/TopicChips.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
-import CoverArt from '@/components/graphics/CoverArt.astro';
+import HeroArt from '@/components/graphics/HeroArt.astro';
 import Toc from '@/components/sections/Toc.astro';
 import CardLinks from '@/components/sections/CardLinks.astro';
 import FaqList from '@/components/sections/FaqList.astro';
@@ -43,9 +43,7 @@ const schema = [{
           <div class="meta-pill"><dt class="visually-hidden">Author</dt><dd>Rankingfy editorial team</dd></div>
         </dl>
         </div>
-        <div class="hidden lg:block relative glass rounded-[2rem] p-2.5" data-tilt="4" aria-hidden="true">
-          <div class="relative aspect-[16/10] rounded-[1.5rem] overflow-hidden"><CoverArt seed={`/insights/${entry.id}/`} class="absolute inset-0 w-full h-full" /></div>
-        </div>
+        <div class="hidden lg:block relative"><HeroArt seed={d.title} /></div>
       </div>
     </header>
     <div class="surface-white">
