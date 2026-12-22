@@ -1,17 +1,21 @@
 ---
 import Base from '@/layouts/Base.astro';
+import HeroScene from '@/components/graphics/HeroScene.astro';
 ---
 <Base title="Thank you" description="Thank you for contacting Rankingfy. Your request has been received and a person will review it and reply by email." noindex>
   <section class="surface-paper section">
-    <div class="wrap max-w-2xl text-center">
-      <svg class="mx-auto" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#61E3BA" fill-opacity=".2"/><path d="M20 33l8 8 16-17" fill="none" stroke="#0F7A5A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="wrap grid-12 gap-y-10 items-center">
+      <div class="col-span-4 md:col-span-8 lg:col-span-6">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#61E3BA" fill-opacity=".2"/><path d="M20 33l8 8 16-17" fill="none" stroke="#0F7A5A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h1 class="display-l mt-6" data-ty-title>Thank you. We’ve received your request.</h1>
-      <p class="lede mt-5 mx-auto" data-ty-body>A person will review it and reply by email. If anything is urgent, mention it when we reply.</p>
+      <p class="lede mt-5" data-ty-body>A person will review it and reply by email. If anything is urgent, mention it when we reply.</p>
       <p class="mt-4 text-sm muted" data-ty-ref hidden>Reference: <code></code></p>
-      <div class="flex flex-wrap justify-center gap-3 mt-8">
+      <div class="flex flex-wrap gap-3 mt-8">
         <a href="/" class="btn btn-primary">Return to homepage</a>
         <a href="/results/sample-seo-audit/" class="btn btn-ghost">Read the sample audit</a>
       </div>
+      </div>
+      <div class="hidden md:block col-span-4 md:col-span-8 lg:col-span-6 lg:pl-8"><HeroScene variant="received" /></div>
     </div>
   </section>
 </Base>

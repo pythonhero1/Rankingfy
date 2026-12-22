@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import HeroScene from '@/components/graphics/HeroScene.astro';
 import TopicChips from '@/components/sections/TopicChips.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
@@ -26,12 +27,13 @@ const faqs = [
   <section class="relative overflow-hidden">
     <div class="absolute inset-0 line-grid opacity-70" aria-hidden="true"></div>
     <div class="wrap relative py-14 md:py-20">
-      <div class="max-w-3xl">
+      <div class="grid-12 gap-y-10 items-center"><div class="col-span-4 md:col-span-8 lg:col-span-6">
         <p class="eyebrow">Generative engine optimisation</p>
         <h1 class="display-l mt-5">Become a source generated answers can cite</h1>
         <p class="lede mt-5">GEO prepares your content and wider presence to be selected and attributed when AI systems compose an answer, and measures where that happens through transparent sampling.</p>
         <div class="flex flex-wrap gap-3 mt-8"><a href={PRIMARY_CTA.href} class="btn btn-primary">{PRIMARY_CTA.label}</a><a href="/ai-search/ai-visibility-audit/" class="btn btn-ghost">See the AI visibility audit</a></div>
       </div>
+      <div class="hidden md:block col-span-4 md:col-span-8 lg:col-span-6 lg:pl-8"><HeroScene variant="geo" /></div></div>
       <div class="mt-12"><CitationMonitor /></div>
     </div>
   </section>

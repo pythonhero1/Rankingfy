@@ -6,6 +6,7 @@
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import HeroScene from '@/components/graphics/HeroScene.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import AnswerBox from '@/components/sections/AnswerBox.astro';
 import Stepper from '@/components/sections/Stepper.astro';
@@ -62,21 +63,19 @@ const sources = [
   breadcrumbs={[{ label: 'Locations', href: '/locations/' }, { label: d.name, href: `/locations/${city.id}/` }]} schema={schema}>
   <section class="relative overflow-hidden" data-hero-fx>
     <div class="hero-fx" aria-hidden="true"><div class="hero-lit"></div></div>
-    <svg class="absolute right-0 top-0 h-full w-2/3 opacity-30 hidden lg:block" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <path d="M0 200 C 70 150, 110 230, 170 180 S 250 110, 300 160 S 370 210, 400 150" stroke="#568AFF" stroke-width="16" fill="none" opacity=".3"/>
-      <g stroke="#2556CC" stroke-opacity=".1"><path d="M0 60h400M0 120h400M0 240h400M80 0v300M160 0v300M240 0v300M320 0v300"/></g>
-      <g fill="#61E3BA"><circle cx="210" cy="130" r="5"/><circle cx="280" cy="95" r="3"/><circle cx="130" cy="150" r="3"/><circle cx="320" cy="215" r="3"/></g>
-    </svg>
-    <div class="wrap relative z-[1] py-14 md:py-24">
+    <div class="wrap relative z-[1] grid-12 gap-y-10 items-center py-14 md:py-24">
+      <div class="col-span-4 md:col-span-8 lg:col-span-6">
       <p class="eyebrow">{d.name} · {d.region}</p>
-      <h1 class="display-l mt-5 max-w-3xl">{d.title}</h1>
-      <p class="lede mt-5 max-w-3xl">{d.lede}</p>
-      <dl class="mt-8 grid sm:grid-cols-3 gap-4 max-w-3xl text-sm">
-        <div class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-4"><dt class="text-[var(--color-ink-soft)]">Area we cover</dt><dd class="font-semibold mt-1">{d.covers}</dd></div>
+      <h1 class="display-l mt-5">{d.title}</h1>
+      <p class="lede mt-5">{d.lede}</p>
+      <dl class="mt-8 grid sm:grid-cols-2 gap-3 text-sm">
+        <div class="sm:col-span-2 rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-4"><dt class="text-[var(--color-ink-soft)]">Area we cover</dt><dd class="font-semibold mt-1">{d.covers}</dd></div>
         <div class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-4"><dt class="text-[var(--color-ink-soft)]">How we work</dt><dd class="font-semibold mt-1">Remote delivery, video calls and shared documents</dd></div>
         <div class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-4"><dt class="text-[var(--color-ink-soft)]">Local office</dt><dd class="font-semibold mt-1">None in {d.name}; we say so plainly</dd></div>
       </dl>
       <div class="flex flex-wrap gap-3 mt-8"><a href="#audit-form" class="btn btn-primary">Request a {d.name} SEO review</a><a href="/services/local-seo/" class="btn btn-ghost">Local SEO</a></div>
+      </div>
+      <div class="hidden md:block col-span-4 md:col-span-8 lg:col-span-6 lg:pl-8"><HeroScene variant="local" area={d.name} /></div>
     </div>
   </section>
 

@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import HeroScene from '@/components/graphics/HeroScene.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import SourcesBlock from '@/components/sections/SourcesBlock.astro';
@@ -33,13 +34,16 @@ const roadmap = [
 <Base title="SEO audit example: sample report" description="An illustrative Rankingfy SEO audit of a fictional homewares retailer, showing findings, evidence, prioritisation, methodology and a 90-day roadmap."
   breadcrumbs={[{ label: 'Results', href: '/results/' }, { label: 'Sample SEO audit', href: '/results/sample-seo-audit/' }]}>
   <section class="relative section-tight">
-    <div class="wrap max-w-4xl">
+    <div class="wrap grid-12 gap-y-10 items-center">
+      <div class="col-span-4 md:col-span-8 lg:col-span-6">
       <span class="tag-illustrative">Illustrative sample · fictional company</span>
       <h1 class="display-l mt-5">Sample SEO audit: a fictional homewares retailer</h1>
       <p class="lede mt-5">This sample shows the structure, evidence and prioritisation of a Rankingfy audit. The company and all figures are invented for illustration. It is not a client result.</p>
-      <dl class="mt-8 grid sm:grid-cols-4 gap-3 text-sm">
+      <dl class="mt-8 grid grid-cols-2 gap-3 text-sm">
         {[['Site', 'Fictional UK homewares store'], ['Platform', 'Hosted e-commerce'], ['Scope', 'Technical, content, AI answers'], ['Data window', '12 months (fictional)']].map(([k, v]) => <div class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-4"><dt class="text-[var(--color-ink-soft)]">{k}</dt><dd class="font-semibold mt-1">{v}</dd></div>)}
       </dl>
+      </div>
+      <div class="hidden md:block col-span-4 md:col-span-8 lg:col-span-6 lg:pl-8"><HeroScene variant="audit" /></div>
     </div>
   </section>
 

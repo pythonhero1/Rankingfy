@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import HeroScene from '@/components/graphics/HeroScene.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import AnswerBox from '@/components/sections/AnswerBox.astro';
 import FaqList from '@/components/sections/FaqList.astro';
@@ -30,10 +31,13 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
 <Base title="AI visibility checklist: readiness check" description="Twelve questions to check how ready your website is to be found, quoted and cited in AI search answers, with practical next steps."
   breadcrumbs={[{ label: 'AI Search', href: '/ai-search/' }, { label: 'AI visibility checklist', href: '/tools/ai-visibility-checklist/' }]}>
   <section class="relative section-tight">
-    <div class="wrap max-w-4xl">
+    <div class="wrap grid-12 gap-y-10 items-center">
+      <div class="col-span-4 md:col-span-8 lg:col-span-6">
       <p class="eyebrow">Self-check</p>
       <h1 class="display-l mt-5">AI visibility checklist</h1>
       <p class="lede mt-5">Twelve questions about the foundations AI search relies on. Tick what’s true today. Your answers stay in your browser and are never sent to us.</p>
+      </div>
+      <div class="hidden md:block col-span-4 md:col-span-8 lg:col-span-6 lg:pl-8"><HeroScene variant="checklist" /></div>
     </div>
   </section>
   <AnswerBox question="How ready is your site for AI search?" answer="Work through the twelve checks below to see how easy your website is for AI systems to find, understand and cite. Each unticked item comes with a practical next step, and your answers stay in your browser." />

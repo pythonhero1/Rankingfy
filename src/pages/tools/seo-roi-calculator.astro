@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import HeroScene from '@/components/graphics/HeroScene.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import FaqList from '@/components/sections/FaqList.astro';
 const fields = [
@@ -13,10 +14,13 @@ const fields = [
 <Base title="SEO ROI scenario calculator" description="Estimate scenario-based return on SEO using your own traffic, conversion and margin figures. Every assumption is visible and editable."
   breadcrumbs={[{ label: 'Insights', href: '/insights/' }, { label: 'SEO ROI calculator', href: '/tools/seo-roi-calculator/' }]}>
   <section class="relative section-tight">
-    <div class="wrap max-w-4xl">
+    <div class="wrap grid-12 gap-y-10 items-center">
+      <div class="col-span-4 md:col-span-8 lg:col-span-6">
       <p class="eyebrow">Tool</p>
       <h1 class="display-l mt-5">SEO ROI scenario calculator</h1>
       <p class="lede mt-5">Explore what different growth scenarios would mean for your business. These are scenarios built from your inputs, not forecasts or promises.</p>
+      </div>
+      <div class="hidden md:block col-span-4 md:col-span-8 lg:col-span-6 lg:pl-8"><HeroScene variant="roi" /></div>
     </div>
   </section>
   <section class="surface-paper section-tight">

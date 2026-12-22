@@ -192,3 +192,10 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 - Each of the 12 `/locations/<city>/` pages now has an "Area we cover" section with a schematic map (`src/components/graphics/ServiceAreaMap.astro`, inline SVG, with no Google embed, third-party requests or cookies). Town positions come from `src/data/city-areas.ts`, and the build fails if a city has no entry there. The city is marked as the "city centre (not an office)" and never with a pin, because Rankingfy has no office in these cities. Swap in a real map only for a city where a verified office and Business Profile exist.
 - The closing CTA band is replaced by the audit form on the page (`#audit-form`). The goal defaults to local and the market to a UK region. Leads are recorded with source `city:<id>`. The hero and map buttons scroll to the form. Live delivery still needs the LEADS KV or webhook.
 - Tested: astro check 0 errors; verify-build passed; Playwright 32/32, including a new Manchester map and form submission test; a11y and overflow scans clean on 95 routes; seo:keywords unchanged (SEO 88, AEO 83, GEO 70).
+
+## Two-column heroes on every page (2026-12-22)
+
+- Every page hero now has the content on the left and an illustration on the right. On phones the illustration is hidden and the content stacks, as with the shared PageHero.
+- Pages on PageHero already had this layout. The seven custom heroes now use `src/components/graphics/HeroScene.astro`, which draws a topic-specific SVG for each: `local` (London and the 12 cities: a searcher's view of Maps results, not an office), `geo`, `roi`, `checklist`, `audit`, `received` (thank-you) and `notfound` (404).
+- Form pages (contact, SEO audit request, newsletter, campaign landing pages) keep the form in the right column, because the form is the page's main action.
+- Tested: astro check 0 errors; verify-build passed; Playwright 32/32; a11y and overflow scans clean on 95 routes × 3 widths.
