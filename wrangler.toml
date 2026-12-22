@@ -1,6 +1,6 @@
 # Cloudflare Pages configuration (read automatically by Pages Git builds).
 # Build command in the Pages dashboard: npm run build
-# The static site is emitted to dist/client; functions/ provides POST /api/lead/.
+# The static site is emitted to dist/client; functions/ provides POST /api/lead/ and GET /api/snapshot/.
 name = "rankingfy"
 pages_build_output_dir = "./dist/client"
 compatibility_date = "2026-12-01"
@@ -11,5 +11,6 @@ compatibility_date = "2026-12-01"
 # binding = "LEADS"
 # id = "<your-kv-namespace-id>"
 
+# For the instant snapshot on /seo-audit/, set PAGESPEED_API_KEY as an encrypted environment variable.
 # For production, set LEAD_WEBHOOK_URL and LEAD_WEBHOOK_TOKEN as encrypted
 # environment variables in the Pages dashboard (never commit them here).

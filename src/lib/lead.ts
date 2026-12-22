@@ -37,6 +37,8 @@ export interface LeadInput {
   message?: string;
   consent: boolean;
   attribution?: string;
+  /** Optional JSON summary of the instant website snapshot the visitor ran. */
+  snapshot?: string;
   startedAt?: number;
   /** honeypot */
   fax?: string;

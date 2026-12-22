@@ -79,6 +79,7 @@ function setup(form: HTMLFormElement) {
       formType, leadId: g('leadId'), source: g('source'), website: g('website'), goal: g('goal'),
       details: g('details'), name: g('name'), email: g('email'), company: g('company'), market: g('market'),
       message: g('message'), consent: g('consent') === 'yes', fax: g('fax'), startedAt: Number(g('startedAt')),
+      snapshot: g('snapshot') || undefined,
     };
   }
 

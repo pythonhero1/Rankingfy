@@ -13,6 +13,8 @@ export interface LeadRecord {
   receivedAt: string;
   fields: Record<string, string | boolean | undefined>;
   attribution: unknown;
+  /** Summary of the instant snapshot the visitor ran before requesting an audit, if any. */
+  snapshot?: unknown;
 }
 
 export interface LeadStore {
@@ -55,7 +57,7 @@ async function parse(request: Request): Promise<{ data: Partial<LeadInput>; want
       formType: get('formType') as FormType, leadId: get('leadId'), source: get('source'),
       website: get('website'), goal: get('goal'), details: get('details'), name: get('name'),
       email: get('email'), company: get('company'), market: get('market'), message: get('message'),
-      consent: get('consent') === 'yes', attribution: get('attribution'),
+      consent: get('consent') === 'yes', attribution: get('attribution'), snapshot: get('snapshot') || undefined,
       startedAt: Number(get('startedAt')) || undefined, fax: get('fax'),
     },
   };
@@ -124,6 +126,8 @@ export async function handleLead(request: Request, opts: HandlerOptions): Promis
 
   let attribution: unknown = null;
   try { attribution = data.attribution ? JSON.parse(String(data.attribution).slice(0, 4000)) : null; } catch { attribution = null; }
+  let snapshot: unknown;
+  try { snapshot = data.snapshot && String(data.snapshot).length <= 6000 ? JSON.parse(String(data.snapshot)) : undefined; } catch { snapshot = undefined; }
 
   const record: LeadRecord = {
     leadId,
@@ -143,6 +147,7 @@ export async function handleLead(request: Request, opts: HandlerOptions): Promis
       consent: true,
     },
     attribution,
+    ...(snapshot ? { snapshot } : {}),
   };
 
   try {

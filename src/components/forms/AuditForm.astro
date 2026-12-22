@@ -41,6 +41,7 @@ const f = (k: string) => `${id}-${k}`;
   <input type="hidden" name="leadId" value="" />
   <input type="hidden" name="startedAt" value="" />
   <input type="hidden" name="attribution" value="" />
+  <input type="hidden" name="snapshot" value="" />
   <div class="visually-hidden" aria-hidden="true">
     <label for={f('fax')}>Leave this field empty</label>
     <input id={f('fax')} name="fax" type="text" tabindex="-1" autocomplete="off" />
@@ -128,6 +129,8 @@ const f = (k: string) => `${id}-${k}`;
   const handed = url.searchParams.get('website');
   if (handed) {
     document.querySelectorAll<HTMLInputElement>('form[data-lead-form] input[name="website"]').forEach((i) => { if (!i.value) i.value = handed.slice(0, 200); });
+    document.documentElement.dataset.handedWebsite = handed.slice(0, 200);
+    document.dispatchEvent(new CustomEvent('rf:website', { detail: handed.slice(0, 200) }));
     url.searchParams.delete('website');
     history.replaceState(history.state, '', url.pathname + (url.search || '') + url.hash);
   }

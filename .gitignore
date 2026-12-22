@@ -21,3 +21,6 @@ credentials*.json
 
 # Cloudflare local state
 .wrangler/
+
+# Ad-hoc screenshots must never land in the repository root
+/*.png

@@ -5,7 +5,7 @@ const FIXTURE = '.data/leads.jsonl';
 const leads = () => (existsSync(FIXTURE) ? readFileSync(FIXTURE, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 
 async function fillStep1(page: Page, website = 'example-shop.co.uk') {
-  await page.getByLabel('Website').fill(website);
+  await page.getByLabel('Website', { exact: true }).fill(website);
   await page.getByLabel('Main goal').selectOption('sales');
 }
 async function fillStep2(page: Page, email: string) {
@@ -29,9 +29,9 @@ test('audit funnel: step validation, step 2, success, server record with attribu
   // Field errors on step 1
   await page.getByRole('button', { name: /Continue to contact details/ }).click();
   await expect(form.locator('[data-error-for="website"]')).toHaveText(/Enter your website address/);
-  await expect(page.getByLabel('Website')).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.getByLabel('Website')).toBeFocused();
-  await page.getByLabel('Website').fill('not a site');
+  await expect(page.getByLabel('Website', { exact: true })).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByLabel('Website', { exact: true })).toBeFocused();
+  await page.getByLabel('Website', { exact: true }).fill('not a site');
   await page.getByRole('button', { name: /Continue to contact details/ }).click();
   await expect(form.locator('[data-error-for="website"]')).toHaveText(/doesn’t look like a website/);
 
@@ -42,7 +42,7 @@ test('audit funnel: step validation, step 2, success, server record with attribu
 
   // Back keeps answers
   await page.getByRole('button', { name: /Back/ }).click();
-  await expect(page.getByLabel('Website')).toHaveValue('example-shop.co.uk');
+  await expect(page.getByLabel('Website', { exact: true })).toHaveValue('example-shop.co.uk');
   await page.getByRole('button', { name: /Continue to contact details/ }).click();
 
   // Step 2 errors
@@ -106,7 +106,7 @@ test('denied consent: click IDs are not stored and no analytics events', async (
   const persisted = await page.evaluate(() => localStorage.getItem('rf_attr_persist'));
   expect(persisted).toBeNull();
   await page.goto('/seo-audit/');
-  await page.getByLabel('Website').focus();
+  await page.getByLabel('Website', { exact: true }).focus();
   expect(await page.evaluate(() => (window.dataLayer ?? []).length)).toBe(0);
   await ctx.close();
 });
@@ -236,7 +236,7 @@ test('city page: service-area map and on-page audit form record the city as the 
   await expect(page).toHaveURL(/#audit-form$/);
   const form = page.locator('#audit-form');
   await expect(form.getByLabel('Main goal')).toHaveValue('local');
-  await form.getByLabel('Website').fill('example-salford.co.uk');
+  await form.getByLabel('Website', { exact: true }).fill('example-salford.co.uk');
   await form.getByRole('button', { name: /Continue to contact details/ }).click();
   await expect(form.getByLabel('Main market')).toHaveValue('uk-region');
   const email = uniq();

@@ -1,17 +1,23 @@
 ---
 import Base from '@/layouts/Base.astro';
 import AuditForm from '@/components/forms/AuditForm.astro';
+import SiteSnapshot from '@/components/audit/SiteSnapshot.astro';
+import HeroScene from '@/components/graphics/HeroScene.astro';
 ---
-<Base title="Request an SEO audit" description="Request an SEO audit from Rankingfy. Tell us your website and goal, then your contact details and market. A person reviews every request." breadcrumbs={[{ label: 'Request an SEO audit', href: '/seo-audit/' }]}>
-  <section class="relative relative overflow-hidden">
-    <div class="absolute inset-0 line-grid opacity-60" aria-hidden="true"></div>
+<Base title="Request an SEO audit and free site snapshot" description="Request an SEO audit from Rankingfy. Start with a free instant snapshot of your site's SEO, speed and tracking tags, then a person reviews your request."
+  breadcrumbs={[{ label: 'Request an SEO audit', href: '/seo-audit/' }]}>
+  <SiteSnapshot>
+    <HeroScene slot="art" variant="audit" />
+  </SiteSnapshot>
+
+  <section class="relative overflow-hidden surface-paper" id="request" aria-labelledby="rq-h">
     <div class="wrap relative grid-12 gap-y-10 py-12 md:py-20 items-start">
       <div class="col-span-4 md:col-span-8 lg:col-span-5">
-        <p class="eyebrow">SEO audit request</p>
-        <h1 class="display-l mt-5">Request an SEO audit</h1>
+        <p class="eyebrow">Full SEO audit</p>
+        <h2 id="rq-h" class="display-m mt-5">Request the full audit</h2>
         <p class="lede mt-5">Two short steps: your website and goal, then how to reach you. We review every request and reply with an initial view and the next step that makes sense.</p>
         <ol class="mt-8 space-y-5">
-          {[['You tell us', 'Website, goal and anything we should know.'], ['We review', 'A person looks at your site, search visibility and market.'], ['We reply', 'Initial observations and a suggested scope, or questions if we need them.']].map(([t, d], i) => (
+          {[['You tell us', 'Website, goal and anything we should know. If you ran the snapshot, a short summary comes with your request.'], ['We review', 'A person looks at your site, search visibility and market.'], ['We reply', 'Initial observations and a suggested scope, or questions if we need them.']].map(([t, d], i) => (
             <li class="flex gap-4"><span class="grid place-items-center size-9 shrink-0 rounded-full border border-[var(--color-electric)] font-semibold">{i + 1}</span><span><span class="block font-semibold">{t}</span><span class="block text-[var(--color-ink-soft)] text-sm">{d}</span></span></li>
           ))}
         </ol>

@@ -199,3 +199,29 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 - Pages on PageHero already had this layout. The seven custom heroes now use `src/components/graphics/HeroScene.astro`, which draws a topic-specific SVG for each: `local` (London and the 12 cities: a searcher's view of Maps results, not an office), `geo`, `roi`, `checklist`, `audit`, `received` (thank-you) and `notfound` (404).
 - Form pages (contact, SEO audit request, newsletter, campaign landing pages) keep the form in the right column, because the form is the page's main action.
 - Tested: astro check 0 errors; verify-build passed; Playwright 32/32; a11y and overflow scans clean on 95 routes × 3 widths.
+
+## Instant website snapshot on /seo-audit/ (2026-12-22)
+
+- A visitor who submits their website from any audit launcher (or types it on /seo-audit/) gets an automated snapshot before the request form. It shows:
+  - desktop and mobile screenshots
+  - Google PageSpeed scores (Performance, SEO, Accessibility, Best practices) for mobile and desktop
+  - Core Web Vitals from the Chrome UX Report, where Google has data
+  - lab speed metrics, page weight and the biggest speed opportunities
+  - 20 on-page, technical and social checks
+  - a search result preview and a share preview
+  - the marketing and analytics tags found (GA4, GTM, Google Ads, Meta, TikTok, LinkedIn, Microsoft UET, Pinterest, Snap, X, Reddit, Hotjar, Clarity, HubSpot, Klaviyo and others), with IDs and whether a cookie consent tool was detected
+  - the CMS or platform
+- The request form follows underneath. If the visitor sends it, a short summary (URL, scores, failing check IDs, tag IDs) is stored with the lead as `snapshot`. Nothing is stored otherwise.
+- Code:
+  - `src/lib/snapshot-core.ts` (shared)
+  - `src/pages/api/snapshot.ts` (Node; adds a DNS check against private addresses)
+  - `functions/api/snapshot/index.ts` (Cloudflare)
+  - `src/components/audit/SiteSnapshot.astro` (page UI)
+- Safety:
+  - only public http(s) hosts on default ports are checked; IP literals and internal names are refused, and every redirect is re-checked
+  - fetches are time- and size-limited, and only derived facts are returned, never the fetched HTML
+  - page text is rendered with textContent, and there are no live iframes of visitor sites
+  - per-IP rate limit (`SNAPSHOT_RATE_MAX`) and a 15-minute cache
+- **Owner input needed:** a free Google PageSpeed Insights API key, set as `PAGESPEED_API_KEY` (encrypted variable in Cloudflare Pages; `.env` locally). Without it, Google's shared keyless quota is usually exhausted, as it was during testing. The speed panel then says the speed test is busy, and the preview falls back to a text note. The on-page, technical and tag checks work without a key.
+- Tests: `tests/snapshot.spec.ts` uses fixtures in `tests/fixtures/snapshot/`, served when `SNAPSHOT_FIXTURES=true` (set by the Playwright web server). On this machine, port 4322 is used by another project, so the suite was run with `PW_BASE_URL=http://localhost:4323` against a fixture-mode server: 36/36 passed. astro check 0 errors; verify-build passed; a11y clean on 95 routes plus the open report; overflow clean on 95 routes × 3 widths. A real-site check of rankingfy.pages.dev returned correct findings (preview noindex and robots block-all, as configured).
+- Also removed 17 test screenshots that had been committed to the repository root by mistake, and added a `.gitignore` rule for them.

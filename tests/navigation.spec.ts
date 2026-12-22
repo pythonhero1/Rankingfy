@@ -114,7 +114,7 @@ test.describe('no JavaScript', () => {
     await expect(page.getByRole('heading', { name: /Maps: be a credible nearby choice/ })).toBeVisible();
     await expect(page.getByRole('heading', { name: /AI answers: be the source/ })).toBeVisible();
     await page.goto('/seo-audit/');
-    await expect(page.getByLabel('Website')).toBeVisible();
+    await expect(page.getByLabel('Website', { exact: true })).toBeVisible();
     await expect(page.getByLabel('Work email')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Submit audit request' })).toBeVisible();
   });

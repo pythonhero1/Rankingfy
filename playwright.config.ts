@@ -16,6 +16,6 @@ export default defineConfig({
     command: 'node dist/server/entry.mjs',
     port: 4322,
     reuseExistingServer: false,
-    env: { LEAD_RATE_MAX: '1000', PORT: '4322', HOST: 'localhost' },
+    env: { LEAD_RATE_MAX: '1000', SNAPSHOT_RATE_MAX: '1000', SNAPSHOT_FIXTURES: 'true', PORT: '4322', HOST: 'localhost' },
   },
 });

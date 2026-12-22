@@ -9,7 +9,7 @@ test('audit launcher hands the website to step one and removes it from the URL',
   await page.locator('#hero-site').fill('launch-test.co.uk');
   await page.locator('#hero-site').press('Enter');
   await page.waitForURL(/\/seo-audit\//);
-  await expect(page.getByLabel('Website')).toHaveValue('launch-test.co.uk');
+  await expect(page.getByLabel('Website', { exact: true })).toHaveValue('launch-test.co.uk');
   expect(new URL(page.url()).searchParams.get('website')).toBeNull();
 });
 

@@ -1,0 +1,467 @@
+---
+/**
+ * Instant website snapshot on /seo-audit/. A visitor's website (typed here, or handed over from an
+ * audit launcher as ?website=) is checked by /api/snapshot/: on-page SEO, technical basics, marketing
+ * tags (page part) and Google PageSpeed Insights for mobile and desktop (speed part: scores, Core Web
+ * Vitals, screenshots). Everything is rendered with textContent; nothing from the checked site is
+ * injected as HTML. Results are automated, labelled as such, and never stored unless the visitor
+ * then submits the audit form (a short summary travels with the request).
+ */
+---
+<section class="relative overflow-hidden" aria-labelledby="snap-h" data-snapshot>
+  <div class="absolute inset-0 line-grid opacity-60" aria-hidden="true"></div>
+  <div class="wrap relative pt-10 pb-6 md:pt-16">
+    <div class="grid-12 gap-y-10 items-center">
+      <div class="col-span-4 md:col-span-8 lg:col-span-6">
+        <p class="eyebrow">Free SEO snapshot</p>
+        <h1 id="snap-h" class="display-l mt-5">Request an SEO audit, starting with a free snapshot</h1>
+        <p class="lede mt-5">Enter your website to see an instant automated check: a preview of your site, Google speed scores, on-page SEO, technical basics and the marketing tags it loads. Then request the full audit, which a person carries out.</p>
+        <form class="snap-launch mt-8 flex flex-col sm:flex-row gap-2 rounded-[1.5rem] sm:rounded-full bg-white p-2 border border-[var(--color-line-light)] shadow-xl shadow-[#19253a]/5" action="/seo-audit/" method="get" data-snap-form novalidate>
+          <label for="snap-url" class="visually-hidden">Your website</label>
+          <input id="snap-url" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.co.uk" required
+            class="flex-1 min-w-0 rounded-full px-5 py-3 text-base outline-none bg-transparent" />
+          <button type="submit" class="btn btn-primary" data-snap-run>Run free snapshot <span class="arrow" aria-hidden="true">→</span></button>
+        </form>
+        <p class="mt-3 text-sm text-[var(--color-ink-soft)]" data-snap-hint>Checks one page, takes up to a minute, and nothing is saved unless you send a request.</p>
+        <p class="mt-3 text-sm text-[#b42318]" role="alert" data-snap-error hidden></p>
+        <p class="mt-6 text-sm"><a href="#request" class="link font-semibold">Skip to the audit request form ↓</a></p>
+      </div>
+      <div class="hidden md:block col-span-4 md:col-span-8 lg:col-span-6 lg:pl-8" data-snap-art><slot name="art" /></div>
+    </div>
+  </div>
+
+  <div class="wrap relative pb-16" id="snapshot" data-snap-report hidden tabindex="-1">
+    <div class="snap-head flex flex-wrap items-end justify-between gap-4 border-t border-[var(--color-line-light)] pt-10">
+      <div>
+        <p class="eyebrow">Instant snapshot</p>
+        <h2 class="display-m mt-4 break-all" data-snap-host>yourcompany.co.uk</h2>
+        <p class="mt-2 text-sm text-[var(--color-ink-soft)]" data-snap-meta aria-live="polite">Checking…</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="#request" class="btn btn-primary">Request the full audit <span class="arrow" aria-hidden="true">→</span></a>
+        <button type="button" class="btn btn-ghost" data-snap-again>Check another site</button>
+      </div>
+    </div>
+
+    <div class="mt-8 grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-6 items-start">
+      <!-- Preview -->
+      <figure class="card p-5 sm:p-6">
+        <figcaption class="flex items-center justify-between gap-3 text-sm font-semibold">Website preview <span class="text-xs font-normal text-[var(--color-ink-soft)]" data-preview-note>Loading screenshots…</span></figcaption>
+        <div class="relative mt-4 pb-10 sm:pr-16">
+          <div class="rounded-2xl border border-[var(--color-line-light)] overflow-hidden bg-white shadow-lg shadow-[#19253a]/5">
+            <div class="flex items-center gap-1.5 px-3 py-2 border-b border-[var(--color-line-light)] bg-[var(--color-paper-2)]">
+              <span class="size-2.5 rounded-full bg-[#ff5f57]"></span><span class="size-2.5 rounded-full bg-[#febc2e]"></span><span class="size-2.5 rounded-full bg-[#28c840]"></span>
+              <span class="ml-3 flex-1 truncate rounded-full bg-white px-3 py-0.5 text-xs text-[var(--color-ink-soft)]" data-preview-url></span>
+            </div>
+            <div class="relative aspect-[16/10] bg-[var(--color-paper-2)]" data-shot="desktop"><span class="snap-shimmer absolute inset-0"></span></div>
+          </div>
+          <div class="absolute right-0 bottom-0 w-[24%] min-w-[5.5rem] rounded-[1.1rem] border-4 border-[#19253a] bg-[#19253a] shadow-xl overflow-hidden">
+            <div class="relative aspect-[9/19] bg-[var(--color-paper-2)] rounded-[0.7rem] overflow-hidden" data-shot="mobile"><span class="snap-shimmer absolute inset-0"></span></div>
+          </div>
+        </div>
+        <div class="mt-2 text-sm text-[var(--color-ink-soft)]" data-preview-fallback hidden></div>
+      </figure>
+
+      <!-- Scores -->
+      <div class="card p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="text-lg">Google PageSpeed scores</h3>
+          <div class="inline-flex rounded-full bg-[var(--color-paper-2)] p-1 text-sm" role="group" aria-label="Device">
+            <button type="button" class="snap-tab px-3 py-1 rounded-full" data-strategy="mobile" aria-pressed="true">Mobile</button>
+            <button type="button" class="snap-tab px-3 py-1 rounded-full" data-strategy="desktop" aria-pressed="false">Desktop</button>
+          </div>
+        </div>
+        <ul class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center" data-scores>
+          {[['performance', 'Performance'], ['seo', 'SEO'], ['accessibility', 'Accessibility'], ['bestPractices', 'Best practices']].map(([k, l]) => (
+            <li data-score={k}>
+              <svg viewBox="0 0 80 80" class="mx-auto w-20 h-20" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="#EEF3FC" stroke-width="8" /><circle cx="40" cy="40" r="34" fill="none" stroke="#B8C4DA" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" transform="rotate(-90 40 40)" class="snap-ring" /><text x="40" y="47" text-anchor="middle" font-size="20" font-weight="700" fill="#19253a">–</text></svg>
+              <span class="block mt-2 text-sm font-semibold">{l}</span>
+              <span class="visually-hidden" data-score-sr>Not yet measured</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-sm text-[var(--color-ink-soft)]" data-speed-status aria-live="polite">Running Google’s speed test (mobile and desktop). This usually takes 20 to 60 seconds.</p>
+        <div class="mt-5 border-t border-[var(--color-line-light)] pt-5" data-field hidden>
+          <h4 class="text-sm font-semibold">Core Web Vitals from real Chrome users <span class="font-normal text-[var(--color-ink-soft)]" data-field-scope></span></h4>
+          <dl class="mt-3 grid grid-cols-3 gap-3 text-sm" data-field-list></dl>
+        </div>
+        <div class="mt-5 border-t border-[var(--color-line-light)] pt-5">
+          <h4 class="text-sm font-semibold">Snapshot checks</h4>
+          <div class="mt-3 flex h-2.5 rounded-full overflow-hidden bg-[var(--color-paper-2)]" aria-hidden="true" data-tally-bar></div>
+          <p class="mt-2 text-sm" data-tally>Checking the page…</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 grid md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
+      <div class="card p-5 sm:p-6"><h3 class="text-lg">On-page SEO</h3><ul class="mt-4 space-y-3" data-checks="seo"><li class="snap-line"></li><li class="snap-line"></li><li class="snap-line"></li></ul></div>
+      <div class="card p-5 sm:p-6"><h3 class="text-lg">Technical SEO</h3><ul class="mt-4 space-y-3" data-checks="technical"><li class="snap-line"></li><li class="snap-line"></li><li class="snap-line"></li></ul></div>
+      <div class="card p-5 sm:p-6">
+        <h3 class="text-lg">Page speed <span class="text-sm font-normal text-[var(--color-ink-soft)]" data-lab-label>(mobile)</span></h3>
+        <dl class="mt-4 space-y-2.5 text-sm" data-lab><div class="snap-line"></div><div class="snap-line"></div><div class="snap-line"></div></dl>
+        <div class="mt-5" data-opps hidden><h4 class="text-sm font-semibold">Biggest speed opportunities</h4><ul class="mt-2 space-y-1.5 text-sm" data-opps-list></ul></div>
+      </div>
+      <div class="card p-5 sm:p-6 xl:col-span-2">
+        <h3 class="text-lg">Marketing and tracking tags</h3>
+        <p class="mt-1 text-sm text-[var(--color-ink-soft)]">Analytics, ad pixels and other tags we could see on the page.</p>
+        <ul class="mt-4 grid sm:grid-cols-2 gap-3" data-tags><li class="snap-line"></li><li class="snap-line"></li></ul>
+        <p class="mt-4 text-sm" data-snap-consent></p>
+        <p class="mt-2 text-xs text-[var(--color-ink-soft)]">Found in the page source, or seen loading during Google’s test. Tags fired later by a tag manager, or only after cookie consent, may not appear here.</p>
+      </div>
+      <div class="card p-5 sm:p-6">
+        <h3 class="text-lg">How the page may appear</h3>
+        <div class="mt-4 rounded-xl border border-[var(--color-line-light)] p-4" aria-label="Search result preview">
+          <p class="text-xs text-[var(--color-ink-soft)] truncate" data-serp-url></p>
+          <p class="mt-1 text-[1.05rem] leading-snug text-[#1a0dab] line-clamp-2" data-serp-title></p>
+          <p class="mt-1 text-sm text-[var(--color-ink-soft)] line-clamp-3" data-serp-desc></p>
+        </div>
+        <div class="mt-4 rounded-xl border border-[var(--color-line-light)] overflow-hidden" aria-label="Social share preview">
+          <div class="aspect-[1.91/1] bg-[var(--color-paper-2)] grid place-items-center text-xs text-[var(--color-ink-soft)]" data-og-img>No share image set</div>
+          <div class="p-3"><p class="text-xs uppercase text-[var(--color-ink-soft)]" data-og-host></p><p class="text-sm font-semibold line-clamp-2" data-og-title></p></div>
+        </div>
+        <ul class="mt-4 space-y-3" data-checks="social"></ul>
+      </div>
+    </div>
+
+    <div class="mt-6 card p-6 sm:p-8 grid lg:grid-cols-[minmax(0,1.4fr)_auto] gap-6 items-center bg-[var(--color-paper-2)]">
+      <div>
+        <h3 class="text-xl">What the full audit adds</h3>
+        <p class="mt-2 text-[var(--color-ink-soft)]">This snapshot is automated and looks at one page. The full audit is done by a person: we crawl the whole site, review your Search Console data, check competitors and AI answers, and give you a prioritised plan with the reasoning written down.</p>
+        <p class="mt-3 text-xs text-[var(--color-ink-soft)]">Scores come from Google PageSpeed Insights (Lighthouse) and vary a little between runs. Field data comes from the Chrome UX Report where Google has enough real-user data. Checks reflect the page as our tool received it at the time shown.</p>
+      </div>
+      <a href="#request" class="btn btn-primary">Request the full audit <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .snap-shimmer, .snap-line { background: linear-gradient(90deg, #eef3fc 0%, #f7f9fd 40%, #eef3fc 80%); background-size: 200% 100%; }
+  .snap-line { display: block; height: 0.85rem; border-radius: 999px; }
+  .snap-line:nth-child(2) { width: 80%; } .snap-line:nth-child(3) { width: 60%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .snap-shimmer, .snap-line { animation: snap-sh 1.4s linear infinite; }
+    .snap-ring { transition: stroke-dashoffset 1s ease-out, stroke .3s; }
+  }
+  @keyframes snap-sh { to { background-position: -200% 0; } }
+  .snap-tab[aria-pressed='true'] { background: #fff; font-weight: 600; box-shadow: 0 1px 3px rgb(25 37 58 / .12); }
+  [data-shot] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .snap-launch:focus-within { outline: 2px solid var(--color-electric); outline-offset: 2px; }
+</style>
+
+<script>
+  import { track } from '@/lib/analytics';
+
+  type Status = 'pass' | 'warn' | 'fail' | 'info';
+  interface Check { id: string; group: string; label: string; status: Status; detail: string }
+  interface Tag { id: string; name: string; category: string; ids: string[]; via: string }
+  interface Metric { value: number | null; display: string | null; score: number | null }
+  interface Speed {
+    strategy: 'mobile' | 'desktop'; scores: Record<string, number | null>;
+    lab: Record<string, Metric>; field: { scope: string; lcp?: { p75: number; category: string }; inp?: { p75: number; category: string }; cls?: { p75: number; category: string } } | null;
+    screenshot: string | null; weightBytes: number | null; requests: number | null; opportunities: { title: string; savingsMs: number }[]; runtimeTags: Tag[];
+  }
+  interface Page {
+    url: string; finalUrl: string; platform: string | null; checks: Check[]; tags: Tag[]; consentTool: string | null;
+    seo: { title: string | null; description: string | null; ogTitle: string | null; ogImage: string | null };
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-snapshot]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const form = $<HTMLFormElement>('[data-snap-form]');
+    const input = $<HTMLInputElement>('#snap-url');
+    const report = $('[data-snap-report]');
+    const errorEl = $('[data-snap-error]');
+    let runId = 0;
+    let page: Page | null = null;
+    const speed: Partial<Record<'mobile' | 'desktop', Speed | { error: string }>> = {};
+    let current: 'mobile' | 'desktop' = 'mobile';
+
+    const el = (tag: string, cls = '', text?: string) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+    const normalise = (raw: string) => {
+      const v = raw.trim();
+      if (!v) return null;
+      try { const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`); return u.hostname.includes('.') ? u.href : null; } catch { return null; }
+    };
+    const fail = (msg: string) => { errorEl.textContent = msg; errorEl.hidden = false; };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = normalise(input.value);
+      if (!url) { fail('Enter your website address, such as yourcompany.co.uk.'); input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      input.removeAttribute('aria-invalid');
+      run(url, true);
+    });
+    $('[data-snap-again]').addEventListener('click', () => { input.value = ''; input.focus(); input.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    root.querySelectorAll<HTMLButtonElement>('.snap-tab').forEach((b) => b.addEventListener('click', () => {
+      current = b.dataset.strategy as 'mobile' | 'desktop';
+      root.querySelectorAll<HTMLButtonElement>('.snap-tab').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      renderSpeed();
+    }));
+
+    // Hand-off from audit launchers elsewhere on the site (?website=), via the URL or the audit form's event.
+    let started = false;
+    const handOff = (v: string | null | undefined) => {
+      if (started || !v) return;
+      const url = normalise(v);
+      if (!url) return;
+      started = true;
+      input.value = v;
+      run(url, true);
+    };
+    handOff(new URL(location.href).searchParams.get('website') ?? document.documentElement.dataset.handedWebsite);
+    document.addEventListener('rf:website', (e) => handOff((e as CustomEvent<string>).detail));
+
+    async function get(url: string, part: string, strategy?: string) {
+      const q = new URLSearchParams({ url, part });
+      if (strategy) q.set('strategy', strategy);
+      const res = await fetch(`/api/snapshot/?${q}`, { headers: { accept: 'application/json' } });
+      const body = await res.json().catch(() => ({ ok: false, message: 'The check failed. Please try again.' }));
+      if (!body.ok) throw new Error(body.message || 'The check failed.');
+      return body.data;
+    }
+
+    function run(url: string, scroll: boolean) {
+      const id = ++runId;
+      started = true;
+      errorEl.hidden = true;
+      page = null; delete speed.mobile; delete speed.desktop;
+      const host = new URL(url).hostname.replace(/^www\./, '');
+      report.hidden = false;
+      $('[data-snap-host]').textContent = host;
+      $('[data-snap-meta]').textContent = 'Checking the page…';
+      $('[data-preview-url]').textContent = url;
+      resetUi();
+      // Keep the audit form in step with the site being checked.
+      document.querySelectorAll<HTMLInputElement>('form[data-lead-form] input[name="website"]').forEach((i) => { i.value = input.value.trim().slice(0, 200); });
+      const btn = $<HTMLButtonElement>('[data-snap-run]');
+      btn.disabled = true;
+      if (scroll) setTimeout(() => { report.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); report.focus({ preventScroll: true }); }, 150);
+      track('snapshot_start');
+
+      const pagePromise = get(url, 'page').then((d: Page) => {
+        if (id !== runId) return;
+        page = d; renderPage(); summarise();
+      }).catch((e: Error) => {
+        if (id !== runId) return;
+        $('[data-snap-meta]').textContent = e.message;
+        ['seo', 'technical', 'social'].forEach((g) => { const ul = $(`[data-checks="${g}"]`); ul.replaceChildren(el('li', 'text-sm text-[var(--color-ink-soft)]', 'Not available for this site.')); });
+        $('[data-tags]').replaceChildren(el('li', 'text-sm text-[var(--color-ink-soft)]', 'Not available for this site.'));
+        $('[data-tally]').textContent = e.message;
+      });
+      const speedPromises = (['mobile', 'desktop'] as const).map((s) => get(url, 'speed', s).then((d: Speed) => {
+        if (id !== runId) return;
+        speed[s] = d; renderSpeed(); renderShots(); summarise();
+      }).catch((e: Error) => {
+        if (id !== runId) return;
+        speed[s] = { error: e.message }; renderSpeed(); renderShots();
+      }));
+      Promise.allSettled([pagePromise, ...speedPromises]).then(() => {
+        if (id !== runId) return;
+        btn.disabled = false;
+        track('snapshot_done', { page_ok: !!page, speed_ok: !!(speed.mobile && 'scores' in speed.mobile) });
+      });
+    }
+
+    function resetUi() {
+      const shimmer = () => { const s = el('span', 'snap-shimmer absolute inset-0'); return s; };
+      root.querySelectorAll<HTMLElement>('[data-shot]').forEach((n) => n.replaceChildren(shimmer()));
+      $('[data-preview-note]').textContent = 'Loading screenshots…';
+      $('[data-preview-fallback]').hidden = true;
+      ['seo', 'technical'].forEach((g) => $(`[data-checks="${g}"]`).replaceChildren(...[0, 1, 2].map(() => el('li', 'snap-line'))));
+      $('[data-checks="social"]').replaceChildren();
+      $('[data-tags]').replaceChildren(el('li', 'snap-line'), el('li', 'snap-line'));
+      $('[data-lab]').replaceChildren(...[0, 1, 2].map(() => el('div', 'snap-line')));
+      $('[data-opps]').hidden = true;
+      $('[data-field]').hidden = true;
+      $('[data-snap-consent]').textContent = '';
+      $('[data-tally]').textContent = 'Checking the page…';
+      $('[data-tally-bar]').replaceChildren();
+      $('[data-speed-status]').textContent = 'Running Google’s speed test (mobile and desktop). This usually takes 20 to 60 seconds.';
+      renderScores(null);
+    }
+
+    const icon = (s: Status) => ({ pass: ['✓', 'bg-[#E8FBF4] text-[#0F7A5A]', 'Passed'], warn: ['!', 'bg-[#FEF4DC] text-[#8A5A00]', 'To improve'], fail: ['✕', 'bg-[#FDE7E4] text-[#B42318]', 'Issue'], info: ['i', 'bg-[#EEF3FC] text-[#2556CC]', 'For information'] }[s]);
+
+    function renderPage() {
+      if (!page) return;
+      const when = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      $('[data-snap-meta]').textContent = `Checked ${when}${page.platform ? ` · Built with ${page.platform}` : ''} · Automated check of ${page.finalUrl}`;
+      $('[data-preview-url]').textContent = page.finalUrl;
+      for (const g of ['seo', 'technical', 'social']) {
+        const ul = $(`[data-checks="${g}"]`);
+        ul.replaceChildren(...page.checks.filter((c) => c.group === g).map((c) => {
+          const [sym, cls, sr] = icon(c.status);
+          const li = el('li', 'flex gap-3');
+          const badge = el('span', `grid place-items-center size-6 shrink-0 rounded-full text-xs font-bold ${cls}`, sym);
+          badge.setAttribute('aria-hidden', 'true');
+          const body = el('div', 'min-w-0');
+          const title = el('p', 'text-sm font-semibold', c.label);
+          title.append(el('span', 'visually-hidden', `: ${sr}`));
+          body.append(title, el('p', 'text-sm text-[var(--color-ink-soft)] break-words', c.detail));
+          li.append(badge, body);
+          return li;
+        }));
+      }
+      renderTags();
+      // Search and social previews
+      const host = new URL(page.finalUrl).hostname.replace(/^www\./, '');
+      $('[data-serp-url]').textContent = page.finalUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      $('[data-serp-title]').textContent = page.seo.title || host;
+      $('[data-serp-desc]').textContent = page.seo.description || 'No meta description: Google would choose text from the page to show here.';
+      $('[data-og-host]').textContent = host;
+      $('[data-og-title]').textContent = page.seo.ogTitle || page.seo.title || host;
+      const ogBox = $('[data-og-img]');
+      if (page.seo.ogImage) {
+        const img = new Image();
+        img.alt = ''; img.referrerPolicy = 'no-referrer'; img.loading = 'lazy'; img.className = 'w-full h-full object-cover';
+        img.onerror = () => { ogBox.replaceChildren(document.createTextNode('Share image could not be loaded')); };
+        img.src = page.seo.ogImage;
+        ogBox.replaceChildren(img);
+      } else ogBox.replaceChildren(document.createTextNode('No share image set'));
+      renderShots();
+    }
+
+    function renderTags() {
+      if (!page) return;
+      const merged = new Map<string, Tag & { vias: Set<string> }>();
+      const add = (t: Tag) => {
+        const m = merged.get(t.id) ?? { ...t, ids: [], vias: new Set<string>() };
+        t.ids.forEach((i) => { if (!m.ids.includes(i)) m.ids.push(i); });
+        m.vias.add(t.via);
+        merged.set(t.id, m);
+      };
+      page.tags.forEach(add);
+      (['mobile', 'desktop'] as const).forEach((s) => { const d = speed[s]; if (d && 'runtimeTags' in d) d.runtimeTags.forEach(add); });
+      const list = $('[data-tags]');
+      if (!merged.size) {
+        list.replaceChildren(el('li', 'text-sm text-[var(--color-ink-soft)] sm:col-span-2', 'No common analytics or ad tags found. Without analytics, it is hard to measure what search brings in.'));
+      } else {
+        list.replaceChildren(...[...merged.values()].map((t) => {
+          const li = el('li', 'rounded-xl border border-[var(--color-line-light)] p-3');
+          const top = el('div', 'flex items-start justify-between gap-2');
+          top.append(el('p', 'text-sm font-semibold', t.name), el('span', 'shrink-0 rounded-full bg-[var(--color-paper-2)] px-2 py-0.5 text-[0.7rem] font-semibold', t.category));
+          li.append(top);
+          if (t.ids.length) li.append(el('p', 'mt-1 text-xs font-mono text-[var(--color-ink-soft)] break-all', t.ids.join(', ')));
+          li.append(el('p', 'mt-1 text-xs text-[var(--color-ink-soft)]', [...t.vias].map((v) => (v === 'source' ? 'In page source' : 'Loaded during speed test')).join(' · ')));
+          return li;
+        }));
+      }
+      const ads = [...merged.values()].some((t) => t.category === 'Ads pixel' || t.category === 'Analytics' || t.category === 'Behaviour analytics');
+      $('[data-snap-consent]').textContent = page.consentTool
+        ? `Consent tool detected: ${page.consentTool}.`
+        : ads ? 'We didn’t detect a known cookie consent tool. In the UK, non-essential tracking generally needs consent first, so this is worth checking.' : '';
+    }
+
+    function ringColour(v: number) { return v >= 90 ? '#0F9D6B' : v >= 50 ? '#E8A400' : '#D93025'; }
+    function renderScores(s: Record<string, number | null> | null) {
+      root.querySelectorAll<HTMLElement>('[data-score]').forEach((li) => {
+        const k = li.dataset.score!;
+        const v = s?.[k] ?? null;
+        const ring = li.querySelector<SVGCircleElement>('.snap-ring')!;
+        const text = li.querySelector('text')!;
+        ring.style.strokeDashoffset = String(v === null ? 213.6 : 213.6 * (1 - v / 100));
+        ring.style.stroke = v === null ? '#B8C4DA' : ringColour(v);
+        text.textContent = v === null ? '–' : String(v);
+        li.querySelector('[data-score-sr]')!.textContent = v === null ? 'Not measured' : `${v} out of 100`;
+      });
+    }
+
+    function renderSpeed() {
+      const d = speed[current];
+      const status = $('[data-speed-status]');
+      $('[data-lab-label]').textContent = `(${current})`;
+      if (!d) { renderScores(null); status.textContent = `Running Google’s ${current} speed test. This usually takes 20 to 60 seconds.`; return; }
+      if ('error' in d) {
+        renderScores(null); status.textContent = d.error;
+        $('[data-lab]').replaceChildren(el('p', 'text-[var(--color-ink-soft)]', d.error));
+        $('[data-opps]').hidden = true; $('[data-field]').hidden = true;
+        return;
+      }
+      renderScores(d.scores);
+      status.textContent = `Lighthouse ${current} test, run just now by Google PageSpeed Insights.`;
+      const rows: [string, Metric | undefined, string][] = [
+        ['Largest Contentful Paint', d.lab.lcp, 'When the main content appears'], ['First Contentful Paint', d.lab.fcp, 'When anything first appears'],
+        ['Total Blocking Time', d.lab.tbt, 'How long the page is unresponsive'], ['Cumulative Layout Shift', d.lab.cls, 'How much the layout jumps'],
+        ['Speed Index', d.lab.si, 'How quickly the page fills in'],
+      ];
+      const dl = $('[data-lab]');
+      dl.replaceChildren(...rows.map(([label, m, hint]) => {
+        const row = el('div', 'flex items-baseline justify-between gap-3 border-b border-[var(--color-line-light)] pb-2');
+        const dt = el('dt'); dt.append(el('span', 'block font-medium', label), el('span', 'block text-xs text-[var(--color-ink-soft)]', hint));
+        const sc = m?.score ?? null;
+        const dd = el('dd', 'font-semibold tabular-nums', m?.display ?? '–');
+        if (sc !== null) dd.style.color = ringColour(sc * 100);
+        row.append(dt, dd);
+        return row;
+      }));
+      if (d.weightBytes) {
+        const row = el('div', 'flex justify-between gap-3 pt-1');
+        row.append(el('dt', 'font-medium', 'Page weight'), el('dd', 'font-semibold tabular-nums', `${(d.weightBytes / 1_000_000).toFixed(1)} MB${d.requests ? ` · ${d.requests} requests` : ''}`));
+        dl.append(row);
+      }
+      const opps = $('[data-opps]');
+      opps.hidden = !d.opportunities.length;
+      $('[data-opps-list]').replaceChildren(...d.opportunities.map((o) => {
+        const li = el('li', 'flex justify-between gap-3'); li.append(el('span', '', o.title), el('span', 'shrink-0 text-[var(--color-ink-soft)] tabular-nums', `~${(o.savingsMs / 1000).toFixed(1)} s`)); return li;
+      }));
+      const field = $('[data-field]');
+      if (d.field) {
+        field.hidden = false;
+        $('[data-field-scope]').textContent = d.field.scope === 'origin' ? '(whole site, last 28 days)' : '(this page, last 28 days)';
+        const label = (c: string) => ({ FAST: 'Good', AVERAGE: 'Needs improvement', SLOW: 'Poor' }[c] ?? c);
+        const items: [string, { p75: number; category: string } | undefined, (v: number) => string][] = [
+          ['LCP', d.field.lcp, (v) => `${(v / 1000).toFixed(1)} s`], ['INP', d.field.inp, (v) => `${v} ms`], ['CLS', d.field.cls, (v) => (v / 100).toFixed(2)],
+        ];
+        $('[data-field-list]').replaceChildren(...items.filter(([, m]) => m).map(([k, m, f]) => {
+          const box = el('div', 'rounded-xl bg-[var(--color-paper-2)] p-3');
+          box.append(el('dt', 'text-xs font-semibold', k), el('dd', 'mt-1 text-base font-semibold tabular-nums', f(m!.p75)), el('dd', 'text-xs text-[var(--color-ink-soft)]', label(m!.category)));
+          return box;
+        }));
+      } else field.hidden = true;
+      renderTags();
+    }
+
+    function renderShots() {
+      let any = false;
+      (['desktop', 'mobile'] as const).forEach((s) => {
+        const box = root.querySelector<HTMLElement>(`[data-shot="${s}"]`)!;
+        const d = speed[s];
+        if (d && 'screenshot' in d && d.screenshot) {
+          any = true;
+          if (!box.querySelector('img')) { const img = new Image(); img.alt = `${s === 'mobile' ? 'Mobile' : 'Desktop'} screenshot of the checked website`; img.src = d.screenshot; box.replaceChildren(img); }
+        } else if (d) box.replaceChildren();
+      });
+      const note = $('[data-preview-note]');
+      const done = speed.mobile && speed.desktop;
+      note.textContent = any ? 'Screenshots taken during Google’s test' : done ? 'Screenshots unavailable' : 'Loading screenshots…';
+      const fb = $('[data-preview-fallback]');
+      if (done && !any) {
+        fb.hidden = false;
+        fb.textContent = `Live screenshots aren’t available right now${page?.seo.title ? `. Page title: “${page.seo.title}”` : ''}.`;
+      } else fb.hidden = true;
+    }
+
+    function summarise() {
+      if (!page) return;
+      const n = { pass: 0, warn: 0, fail: 0, info: 0 };
+      page.checks.forEach((c) => n[c.status]++);
+      const total = n.pass + n.warn + n.fail;
+      $('[data-tally]').textContent = `${n.pass} passed · ${n.warn} to improve · ${n.fail} ${n.fail === 1 ? 'issue' : 'issues'}`;
+      $('[data-tally-bar]').replaceChildren(...([['pass', '#0F9D6B'], ['warn', '#E8A400'], ['fail', '#D93025']] as const).map(([k, c]) => {
+        const s = el('span'); s.style.width = `${total ? (n[k] / total) * 100 : 0}%`; s.style.background = c; return s;
+      }));
+      // Short summary for the audit request (sent only if the visitor submits the form).
+      const sp = (s: 'mobile' | 'desktop') => { const d = speed[s]; return d && 'scores' in d ? d.scores : null; };
+      const summary = {
+        url: page.finalUrl, checkedAt: new Date().toISOString(), platform: page.platform,
+        mobile: sp('mobile'), desktop: sp('desktop'),
+        issues: page.checks.filter((c) => c.status === 'fail' || c.status === 'warn').map((c) => `${c.status}:${c.id}`),
+        tags: page.tags.map((t) => t.id), consentTool: page.consentTool,
+      };
+      document.querySelectorAll<HTMLInputElement>('form[data-lead-form] input[name="snapshot"]').forEach((i) => { i.value = JSON.stringify(summary).slice(0, 5900); });
+    }
+  }
+</script>
