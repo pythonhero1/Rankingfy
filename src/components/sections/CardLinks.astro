@@ -17,7 +17,7 @@ const feature = cols === 3 && items.length >= 4 && (items.length + 1) % 3 === 0;
       <li class={big ? 'lg:col-span-2' : ''} data-reveal style={`--d:${i % 3}`}>
         <a href={it.href} class={`lt group spot relative flex h-full rounded-[1.75rem] bg-white p-2.5 ${big ? 'flex-col sm:flex-row' : 'flex-col'}`} data-spot>
           <span class={`lt-art relative block overflow-hidden rounded-[1.35rem] ${big ? 'sm:w-1/2 aspect-[16/10] sm:aspect-auto sm:min-h-[15rem]' : 'aspect-[16/9]'}`}>
-            <CardArt path={it.href} seed={it.href + it.title} class="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-[1.06]" />
+            <CardArt badge={!!it.meta} path={it.href} seed={it.href + it.title} class="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-[1.06]" />
             {it.meta && <span class="absolute left-3 top-3 rounded-full bg-white/90 backdrop-blur px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-electric-ink)]">{it.meta}</span>}
           </span>
           <span class={`flex flex-col flex-1 ${big ? 'p-5 sm:p-7 justify-center' : 'px-3.5 pt-4 pb-3'}`}>
