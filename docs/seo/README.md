@@ -13,12 +13,19 @@ Goal: every indexable page targets one clear search intent and is optimised for 
 
 ## Files and commands
 
-- `keywords/*.csv`: the owner's keyword exports (1,075 unique keywords).
+- `keywords/*.csv`: the owner's keyword exports. `seo-agency-*` (2026-12-22, 1,075 unique keywords) and `seo-service-*` (2026-12-23, "SEO services" research for the hub). Volumes with thousands separators ("2,900") are parsed correctly.
 - `KEYWORD-MAP.tsv`: one target keyword per page, secondary keywords, questions and notes. Edit this file to change targeting.
 - `PAGE-TRACKER.tsv`: measured columns plus statuses.
 - Refresh after any content change: `npm run build && npm run seo:baseline && npm run seo:keywords`. `seo:keywords` applies the map, adds volume/KD from the exports (shown as `keyword (volume/KDn)`) and recomputes statuses from the measured columns and the built HTML. Hubs, company and form pages are exempt from the word-count and inlink heuristics; form pages and listing hubs are `N/A` for AEO, and hubs, company pages and tools are `N/A` for GEO.
 
 ## Keyword gaps for later phases
+
+From the `seo-service-*` exports (2026-12-23), not targeted yet:
+- Web design plus SEO ("web design and seo services" and similar, about 10k combined). Rankingfy doesn't offer web design today: owner decision before any page.
+- County and town "seo services {place}" terms (Essex, Southampton, Leicester and others): same rule as below, only with genuine local substance.
+- Competitor brand names, Amazon and YouTube SEO, and "cheap" or "guaranteed" SEO: not targeted. The hub and cost guide answer the guarantee and cheap-SEO questions honestly.
+- "mobile seo services" (about 1,200): recorded as a technical SEO secondary; worth a section on that page later.
+- "seo services near me" (1,900): answered on the hub with the remote service area. Ranking in Maps needs a verified Business Profile.
 
 The exports also show demand for regional and county terms not yet covered, such as "seo agency essex" (1,900), "seo agency hampshire" (1,300), "seo agency surrey" (1,300), "seo agency yorkshire" (1,300), "seo agency derby" (1,300), "seo agency lancashire" (1,000), "seo agency hertfordshire", "seo agency belfast", "seo agency cardiff", "seo agency leicester" and "seo agency southampton". Add a city or county page only when it can carry genuine local substance like the existing 12 city pages; never as a template with a swapped place name. "Near me" queries are mostly Maps results and need a verified Business Profile (owner input: verified address or service area).
 

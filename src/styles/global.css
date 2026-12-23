@@ -486,3 +486,6 @@ h2[id], h3[id], section[id] { scroll-margin-top: 9.5rem; }
 @keyframes art-orbit { to { transform: rotate(360deg); } }
 @keyframes art-pass { from { transform: translateY(-55px); } 60% { transform: translateY(82px); } }
 @keyframes art-rescan { 50% { transform: translateY(87px); } }
+
+/* A "jump to" bar that follows a short-answer box needs its own breathing room. */
+section.answer-sec + nav.pnav { margin-top: 2.5rem; }

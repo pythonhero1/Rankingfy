@@ -3,10 +3,10 @@ import Logo from './Logo.astro';
 import CoverArt from './graphics/CoverArt.astro';
 import { NAV, PRIMARY_CTA } from '@/data/site';
 const path = Astro.url.pathname;
-const isActive = (href: string) => href !== '/' && path.startsWith(href);
+const isActive = (href: string) => href !== '/' && (path.startsWith(href) || (href === '/seo-services/' && path.startsWith('/services/')));
 // Feature column copy for each mega menu (descriptive, no claims).
 const FEATURES: Record<string, { title: string; body: string; seed: string; variant: 'orbit' | 'waves' | 'blocks' | 'rings' | 'peaks' | 'scan' }> = {
-  '/services/': { title: 'Search services', body: 'Technical foundations, content and authority planned as one programme.', seed: 'nav-services', variant: 'blocks' },
+  '/seo-services/': { title: 'Search services', body: 'Technical foundations, content and authority planned as one programme.', seed: 'nav-services', variant: 'blocks' },
   '/ai-search/': { title: 'AI search', body: 'Answer-ready pages and sampled citation monitoring.', seed: 'nav-ai', variant: 'orbit' },
   '/industries/': { title: 'Industries & platforms', body: 'Plans shaped by how your buyers actually search.', seed: 'nav-ind', variant: 'rings' },
   '/locations/': { title: 'Where we work', body: 'London service area, UK-wide and international.', seed: 'nav-loc', variant: 'waves' },

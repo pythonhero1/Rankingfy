@@ -1,9 +1,9 @@
 - id: seo
-  title: SEO services built around the pages that earn revenue
+  title: Organic SEO services built around the pages that earn revenue
   navLabel: SEO
   group: organic
-  metaTitle: "SEO marketing agency: organic search services"
-  metaDescription: "Rankingfy is an SEO marketing agency combining technical fixes, useful content and earned authority, measured against qualified enquiries and sales."
+  metaTitle: "Organic SEO services from a UK SEO agency"
+  metaDescription: "Organic SEO services from Rankingfy, a UK SEO marketing agency: technical fixes, useful content and earned authority, measured against enquiries and sales."
   outcome: More of the right people finding you in organic search, landing on pages that answer their question and convert.
   definition: Search engine optimisation is the practice of making a website easier to crawl, understand and trust, so it can appear for searches that matter to the business. It covers technical health, content relevance and the signals of authority that come from other sites.
   graphic: pipeline
@@ -43,8 +43,8 @@
     - Index coverage of pages that should rank
     - Share of priority queries with a top-ten result (tracked sample)
   limits: Organic results respond over months, not days, and depend on competition and on how quickly changes are implemented. We forecast in ranges and explain the assumptions.
-  adjacent: [technical-seo, content-seo, link-building, seo-reporting, small-business-seo]
-  resources: [/insights/choosing-an-seo-agency-uk/, /insights/technical-seo-audit-checklist/, /insights/seo-vs-aeo-vs-geo/, /tools/seo-roi-calculator/]
+  adjacent: [technical-seo, on-page-seo, content-seo, link-building, seo-reporting, small-business-seo]
+  resources: [/insights/what-are-seo-services/, /insights/seo-services-cost/, /insights/choosing-an-seo-agency-uk/, /insights/technical-seo-audit-checklist/]
   faqs:
     - q: How long before SEO shows results?
       a: Technical fixes can change crawling and indexing within weeks. Ranking and traffic changes for competitive queries usually take several months. We set expectations per page group after the baseline.
@@ -60,11 +60,11 @@
     - { label: "Google Search Central: Do you need an SEO? Tips for hiring an SEO", url: "https://developers.google.com/search/docs/fundamentals/do-i-need-seo" }
 
 - id: technical-seo
-  title: Technical SEO that makes every important page eligible to rank
+  title: Technical SEO services that make every important page eligible to rank
   navLabel: Technical SEO
   group: organic
-  metaTitle: "Technical SEO agency: audits and fixes"
-  metaDescription: "Technical SEO from Rankingfy covers crawling, indexing, rendering, speed and structured data, with every fix tied to the pages and revenue it affects."
+  metaTitle: "Technical SEO services: audits and fixes"
+  metaDescription: "Technical SEO services from Rankingfy: crawling, indexing, rendering, speed and structured data, with every fix tied to the pages and revenue it affects."
   outcome: Search engines can find, render and keep the pages you care about, and waste less effort on the ones you don’t.
   definition: Technical SEO is the work that lets search engines discover, render, index and correctly interpret a website. It includes site architecture, internal linking, status codes, canonicalisation, structured data, performance and JavaScript rendering.
   graphic: technical
@@ -103,7 +103,7 @@
     - Template-level Core Web Vitals in field data where available
     - Time from publication to indexing for new pages
   limits: Some fixes depend on platform constraints or developer capacity. We flag these early and suggest workable alternatives.
-  adjacent: [seo-audit, seo-migrations, enterprise-seo, ecommerce-seo]
+  adjacent: [seo-audit, on-page-seo, seo-migrations, enterprise-seo, ecommerce-seo]
   resources: [/insights/technical-seo-audit-checklist/, /results/sample-seo-audit/, /insights/seo-migration-checklist/]
   faqs:
     - q: Do you need developer access?
@@ -120,12 +120,73 @@
     - { label: "Google Search Central: Understanding page experience", url: "https://developers.google.com/search/docs/appearance/page-experience" }
     - { label: "Google Search Central: Introduction to structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" }
 
+- id: on-page-seo
+  title: On-page SEO services that match every page to the search behind it
+  navLabel: On-page SEO
+  group: organic
+  metaTitle: "On-page SEO services: pages that match search"
+  metaDescription: "On-page SEO services from Rankingfy: keyword targeting, titles, headings, copy, internal links and structured data for the pages that earn revenue."
+  outcome: Each important page targets one clear search intent, answers it better than the alternatives and passes authority to the pages around it.
+  definition: On-page SEO is the optimisation of content and code on individual pages so they match what people search for and are easy for search engines to understand. It covers keyword targeting, title tags, meta descriptions, headings, body copy, images, internal links and structured data. Off-page SEO, by contrast, covers signals from other websites, such as links and mentions.
+  graphic: content
+  whoNeeds:
+    - Sites with pages stuck on page two or lower for searches they should win
+    - Businesses with several pages competing for the same keyword
+    - Service and category pages written before any keyword research was done
+    - Teams adding new pages who want a repeatable on-page checklist
+  deliverables:
+    - title: Keyword-to-page map
+      detail: One primary keyword and a handful of secondary terms and questions for each priority page, so pages stop competing with each other.
+    - title: Page-level recommendations
+      detail: Rewritten title tags, meta descriptions and headings, plus copy changes that answer the search more directly.
+    - title: Internal linking plan
+      detail: Links between related pages with descriptive anchor text, so authority flows to the pages that matter.
+    - title: Structured data
+      detail: Markup for services, products, FAQs and breadcrumbs, backed by content visible on the page.
+    - title: Implementation and QA
+      detail: Changes made in your CMS or briefed to your team, then checked once they are live.
+  process:
+    - title: Map
+      detail: Research keywords and assign each one to a single page, flagging gaps and overlaps.
+    - title: Review
+      detail: Compare each priority page with the results that rank today for its main search.
+    - title: Optimise
+      detail: Update targeting, copy, headings, media, links and markup page by page.
+    - title: Measure
+      detail: Track impressions, clicks and positions per page in Search Console and refine.
+  clientProvides:
+    - Search Console access
+    - CMS access or an editor who can publish changes
+    - Sign-off on any wording that has legal or brand constraints
+  measures:
+    - Impressions and clicks per optimised page
+    - Average position for each page’s primary keyword
+    - Click-through rate after title and description changes
+    - Enquiries or sales from organic landing pages
+  limits: On-page changes cannot overcome a site that search engines struggle to crawl or a market where competitors have far more authority. If an audit shows either, we say so and recommend technical SEO or link building alongside.
+  adjacent: [technical-seo, content-seo, seo-audit, link-building]
+  resources: [/insights/what-are-seo-services/, /topics/internal-linking/, /topics/structured-data/]
+  faqs:
+    - q: What is the difference between on-page and off-page SEO?
+      a: On-page SEO covers what you control on your own pages, such as content, titles, headings, internal links and markup. Off-page SEO covers signals from elsewhere, mainly links and mentions from other websites. Most sites need both, but on-page work usually comes first because links to a weak page achieve little.
+    - q: What do on-page SEO services include?
+      a: Keyword mapping, title tag and meta description rewrites, heading and copy improvements, image optimisation, internal linking and structured data, followed by implementation and measurement in Search Console.
+    - q: How quickly do on-page SEO changes work?
+      a: Search engines need to recrawl a page before changes count, which can take days to weeks. Title and description changes can lift clicks soon after; ranking gains usually build over the following months.
+    - q: Do you offer off-page SEO services too?
+      a: Yes. Our link building and digital PR services handle off-page SEO. We plan both together so new links point at pages that are ready to rank.
+  sources:
+    - { label: "Google Search Central: SEO starter guide", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" }
+    - { label: "Google Search Central: Influencing your title links", url: "https://developers.google.com/search/docs/appearance/title-link" }
+    - { label: "Google Search Central: Control your snippets in search results", url: "https://developers.google.com/search/docs/appearance/snippet" }
+    - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
+
 - id: seo-audit
-  title: An SEO audit that tells you what to fix first
+  title: SEO audit services that tell you what to fix first
   navLabel: SEO audit
   group: organic
-  metaTitle: "SEO audit agency: prioritised SEO audits"
-  metaDescription: "An SEO audit from Rankingfy reviews technical health, content and authority, then ranks every fix by impact and effort so your team knows what comes first."
+  metaTitle: "SEO audit services: prioritised website audits"
+  metaDescription: "Website SEO audit services from Rankingfy review technical health, content and authority, then rank every fix by impact and effort so you know what comes first."
   outcome: A clear, prioritised view of what is holding your search visibility back, and the order to fix it in.
   definition: An SEO audit is a structured review of a website’s technical health, content and authority against the searches its customers make. A useful audit ends with a prioritised plan, not a long list of warnings.
   graphic: audit
@@ -163,7 +224,7 @@
     - Fixes shipped within the agreed period
     - Change in index coverage and organic clicks for affected page groups
   limits: An audit identifies and prioritises. Results come from implementing the changes, which we can help with or hand over.
-  adjacent: [technical-seo, seo-consulting, seo-migrations, seo-reporting, small-business-seo]
+  adjacent: [technical-seo, on-page-seo, seo-consulting, seo-migrations, seo-reporting, small-business-seo]
   resources: [/results/sample-seo-audit/, /insights/technical-seo-audit-checklist/, /seo-audit/]
   faqs:
     - q: Is the initial audit request free?
@@ -180,11 +241,11 @@
     - { label: "Google Search Central: Spam policies for Google web search", url: "https://developers.google.com/search/docs/essentials/spam-policies" }
 
 - id: local-seo
-  title: Local SEO for Maps and organic visibility near your customers
+  title: Local SEO services for Maps and organic visibility near your customers
   navLabel: Local SEO
   group: local-international
-  metaTitle: "Local SEO agency for Maps and local search"
-  metaDescription: "Rankingfy is a local SEO agency improving Business Profiles, location pages, reviews and local links so nearby customers can find and choose you."
+  metaTitle: "Local SEO services UK for Maps and local search"
+  metaDescription: "Local SEO services from Rankingfy, a UK local SEO agency: Business Profiles, location pages, reviews and local links so nearby customers find and choose you."
   outcome: Nearby customers find an accurate, credible listing and a useful page, then call, visit or book.
   definition: Local SEO improves how a business appears for searches with local intent, in both the Maps results and the standard organic results. Google says local results are mainly based on relevance, distance and prominence.
   graphic: local
@@ -239,11 +300,11 @@
     - { label: "Google Search Central: Local business structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/local-business" }
 
 - id: ecommerce-seo
-  title: E-commerce SEO for categories, products and the long tail
+  title: E-commerce SEO services for categories, products and the long tail
   navLabel: E-commerce SEO
   group: local-international
-  metaTitle: "E-commerce SEO agency for online retailers"
-  metaDescription: "Rankingfy is an e-commerce SEO agency for online retailers, covering category demand, product data, faceted navigation and AI shopping answers."
+  metaTitle: "E-commerce SEO services for online retailers"
+  metaDescription: "E-commerce SEO services from Rankingfy, an e-commerce SEO agency for retailers: category demand, product data, faceted navigation and AI shopping answers."
   outcome: More category and product pages found for buying searches, without crawl waste from filters and variants.
   definition: E-commerce SEO adapts search optimisation to catalogue sites, where templates, filters, variants, stock changes and product data decide what search engines can find and how results display.
   graphic: commerce
@@ -296,11 +357,11 @@
     - { label: "Google Merchant Center Help: Product data specification", url: "https://support.google.com/merchants/answer/7052112" }
 
 - id: international-seo
-  title: International SEO that works market by market
+  title: International SEO services that work market by market
   navLabel: International SEO
   group: local-international
-  metaTitle: "International SEO agency for global growth"
-  metaDescription: "Rankingfy is an international SEO agency covering market selection, localisation, URL strategy, hreflang QA and reporting for each market you enter."
+  metaTitle: "International SEO services for global growth"
+  metaDescription: "International SEO services from Rankingfy: market selection, localisation, URL strategy, hreflang QA and reporting for each market you enter."
   outcome: Each target market sees a page written for it, in the right language, and search engines know which version to show.
   definition: International SEO helps search engines serve the right language or regional version of a site to the right audience. It combines market research, URL structure, localisation and hreflang annotations.
   graphic: international
@@ -353,11 +414,11 @@
     - { label: "Google Search Central: Managing multi-regional and multilingual sites", url: "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites" }
 
 - id: enterprise-seo
-  title: Enterprise SEO that fits your governance and release cycles
+  title: Enterprise SEO services that fit your governance and release cycles
   navLabel: Enterprise SEO
   group: organic
-  metaTitle: "Enterprise SEO agency for large websites"
-  metaDescription: "Rankingfy is an enterprise SEO agency for large, complex websites, working within your governance, release cycles and analytics to scale organic growth."
+  metaTitle: "Enterprise SEO services for large websites"
+  metaDescription: "Enterprise SEO services from Rankingfy for large, complex websites, working within your governance, release cycles and analytics to scale organic growth."
   outcome: Search requirements built into how large teams plan, build and release, so improvements stick.
   definition: Enterprise SEO is SEO for organisations whose sites span many templates, teams, brands or markets. The work is as much about process and governance as about individual fixes.
   graphic: pipeline
@@ -413,8 +474,8 @@
   title: SEO consulting for teams that want to do it in-house
   navLabel: SEO consulting
   group: organic
-  metaTitle: "SEO consultancy UK: strategy and advice"
-  metaDescription: "Rankingfy’s SEO consultancy gives UK teams independent strategy reviews, prioritised advice and training, so you can run SEO in-house with confidence."
+  metaTitle: "SEO consultancy UK: consulting services"
+  metaDescription: "Rankingfy’s SEO consultancy and consulting services give UK teams independent strategy reviews, prioritised advice and training to run SEO in-house."
   outcome: Your team makes better SEO decisions faster, with expert review when it matters.
   definition: SEO consulting is advisory support. We help your team set strategy, review plans and changes and solve specific problems, while your team does the implementation.
   graphic: report
@@ -461,11 +522,11 @@
     - { label: "Google Search Central: SEO Starter Guide", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" }
 
 - id: small-business-seo
-  title: SEO for small businesses, focused on the work that pays back first
+  title: SEO services for small businesses, focused on the work that pays back first
   navLabel: Small business SEO
   group: organic
-  metaTitle: "SEO for small businesses: focused SEO plans"
-  metaDescription: "Small business SEO from Rankingfy: a focused plan for your Business Profile, key service pages and reviews, sized to your budget and the time you have."
+  metaTitle: "Small business SEO services: focused plans"
+  metaDescription: "Affordable SEO services for small businesses: a focused plan for your Business Profile, key service pages and reviews, sized to your budget and your time."
   outcome: A short, prioritised plan that gets your business found by local and national customers without paying for work you don’t need.
   definition: Small business SEO is search engine optimisation sized for businesses with limited time and budget. It focuses on the few things that usually matter most, such as an accurate Business Profile, strong pages for your main services, technical basics and genuine reviews, before anything more ambitious.
   graphic: local
@@ -504,7 +565,7 @@
     - Visibility for your priority services in the places you serve
   limits: Small budgets go further when the scope is tight. We will say plainly if SEO is unlikely to pay back for your business, or if another channel would serve you better first.
   adjacent: [local-seo, seo-audit, content-seo, technical-seo]
-  resources: [/insights/local-seo-checklist/, /pricing/, /tools/seo-roi-calculator/]
+  resources: [/insights/local-seo-checklist/, /pricing/, /insights/seo-services-cost/]
   faqs:
     - q: "Is SEO worth it for a small business?"
       a: "Often, if your customers search for what you sell. Local service businesses usually see the clearest return from an accurate Business Profile, strong service pages and genuine reviews. If very few people search for your service, we will tell you."
@@ -514,6 +575,10 @@
       a: "Yes. Many small businesses handle reviews, photos and some writing themselves. We can give you clear instructions and check your work, which keeps costs down."
     - q: "What should a small business do first for SEO?"
       a: "Make sure your Business Profile is accurate and complete, your main services each have a clear page, your site works well on mobile, and you ask happy customers for reviews. Our local SEO checklist walks through the basics."
+    - q: "How can a small business get affordable SEO services?"
+      a: "Keep the scope tight. Start with the pages and profile closest to enquiries, handle simple tasks such as reviews and photos yourself, and add more work only when the first changes pay back. We size every small business plan this way, so the fee matches what you can sensibly spend."
+    - q: "What is the difference between affordable SEO and cheap SEO?"
+      a: "Affordable SEO is a smaller scope done properly. Cheap SEO usually means the same promises at a low fee, delivered through automated reports, thin content or bought links that can breach Google’s spam policies. Ask any provider exactly what is done each month and by whom."
   sources:
     - { label: "Google Search Central: SEO Starter Guide", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" }
     - { label: "Google Business Profile Help: Tips to improve your local ranking on Google", url: "https://support.google.com/business/answer/7091" }
@@ -577,11 +642,11 @@
     - { label: "Google Search Central: Consolidate duplicate URLs", url: "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" }
 
 - id: content-seo
-  title: Content SEO that answers what your customers ask
+  title: SEO content writing services that answer what your customers ask
   navLabel: Content SEO
   group: organic
-  metaTitle: "SEO content agency: strategy and copywriting"
-  metaDescription: "Rankingfy is an SEO content agency: research, briefs, copywriting and optimisation for pages that answer real customer questions and earn visibility."
+  metaTitle: "SEO content writing and copywriting services"
+  metaDescription: "SEO content writing and copywriting services from Rankingfy: research, briefs, copy and optimisation for pages that answer real customer questions."
   outcome: Pages that match search intent, show real expertise and give people a reason to choose you.
   definition: Content SEO is planning, writing and improving pages so they answer real questions better than the alternatives. It connects keyword research with editorial quality and your actual expertise.
   graphic: content
@@ -617,7 +682,7 @@
     - Organic clicks and conversions to new or refreshed pages
     - Queries per page and coverage of priority topics
     - Citations in sampled AI answers for target questions
-  adjacent: [seo, link-building, digital-pr]
+  adjacent: [seo, on-page-seo, link-building, digital-pr]
   resources: [/insights/seo-vs-aeo-vs-geo/, /ai-search/aeo/]
   faqs:
     - q: "What does an SEO content agency do?"
@@ -635,11 +700,11 @@
     - { label: "Google Search Central: Spam policies for Google web search", url: "https://developers.google.com/search/docs/essentials/spam-policies" }
 
 - id: link-building
-  title: Link building that earns references worth having
+  title: Link building services that earn references worth having
   navLabel: Link building
   group: authority
-  metaTitle: "Link building agency: earned, relevant links"
-  metaDescription: "Rankingfy is a link building agency that earns relevant links and mentions through useful assets and outreach, within Google’s spam policies on links."
+  metaTitle: "SEO link building services: earned links"
+  metaDescription: "SEO link building services from Rankingfy earn relevant links and mentions through useful assets and outreach, within Google’s spam policies on links."
   outcome: Relevant sites reference you because you have something worth citing.
   definition: Link building is the work of earning links from other websites. Search engines treat editorial links as signals of trust, and their spam policies prohibit buying links or schemes designed to manipulate rankings.
   graphic: authority
@@ -673,7 +738,7 @@
     - Referral traffic from earned links
     - Ranking movement for pages supported
   limits: We don’t buy links, use private networks or promise a fixed number of links.
-  adjacent: [digital-pr, content-seo, seo]
+  adjacent: [digital-pr, on-page-seo, content-seo, seo]
   resources: [/insights/seo-vs-aeo-vs-geo/]
   faqs:
     - q: "What does a link building agency do?"
@@ -743,11 +808,11 @@
     - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
 
 - id: white-label-seo
-  title: White label SEO delivery for agencies
+  title: White label SEO services for agencies
   navLabel: White label SEO
   group: growth
-  metaTitle: "White label SEO agency for agency partners"
-  metaDescription: "Rankingfy provides white label SEO for agencies: audits, technical fixes, content and reporting delivered under your brand, with clear scopes and handover."
+  metaTitle: "White label SEO services for agency partners"
+  metaDescription: "White label SEO services and SEO reseller support from Rankingfy: audits, technical fixes, content and reporting delivered under your agency’s brand."
   outcome: Your agency offers dependable SEO to clients without building a full in-house team.
   definition: White label SEO is SEO work delivered by one agency under another agency’s brand. Your agency owns the client relationship and we deliver agreed work behind the scenes.
   graphic: report

@@ -1,6 +1,6 @@
 path	template	status	primary_intent	primary_action
 /	home	launch	Rankingfy SEO and AI search agency	Request an SEO audit
-/services/	hub	launch	services	Request an SEO audit
+/seo-services/	hub	launch	services	Request an SEO audit
 /ai-search/	hub	launch	ai search	Request an SEO audit
 /industries/	hub	launch	industries	Request an SEO audit
 /platforms/	hub	launch	platforms	Request an SEO audit
@@ -9,6 +9,7 @@ path	template	status	primary_intent	primary_action
 /insights/	hub	launch	insights	Request an SEO audit
 /services/seo/	service	launch	seo	Request an SEO audit
 /services/technical-seo/	service	launch	technical seo	Request an SEO audit
+/services/on-page-seo/	service	launch	Understand scope and deliverables of on-page SEO	Request an SEO audit
 /services/seo-audit/	service	launch	Understand scope and deliverables of an SEO audit	Request an SEO audit
 /services/local-seo/	service	launch	Maps and organic visibility for local businesses	Request an SEO audit
 /services/ecommerce-seo/	service	launch	ecommerce seo	Request an SEO audit
@@ -64,6 +65,8 @@ path	template	status	primary_intent	primary_action
 /results/sample-seo-audit/	proof	launch	See an illustrative deliverable with methodology	Request an SEO audit
 /insights/london-seo-agency-selection/	insight	launch	london seo agency selection	Request an SEO audit
 /insights/choosing-an-seo-agency-uk/	insight	launch	best seo agency uk	Request an SEO audit
+/insights/what-are-seo-services/	insight	launch	what are seo services	Request an SEO audit
+/insights/seo-services-cost/	insight	launch	seo services cost uk	Request an SEO audit
 /insights/technical-seo-audit-checklist/	insight	launch	technical seo audit checklist	Request an SEO audit
 /insights/seo-vs-aeo-vs-geo/	insight	launch	seo vs aeo vs geo	Request an SEO audit
 /insights/seo-migration-checklist/	insight	launch	seo migration checklist	Request an SEO audit
