@@ -3,7 +3,7 @@
 interface Props { question?: string; answer: string; label?: string }
 const { question, answer, label = 'Short answer' } = Astro.props;
 ---
-<section aria-label={label} class="section-tight pb-0">
+<section aria-label={label} class="answer-sec section-tight pb-0">
   <div class="wrap">
     <div class="answer-box relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 max-w-4xl">
       <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-electric-ink)]">{label}</p>
