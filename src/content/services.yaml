@@ -165,7 +165,7 @@
     - Enquiries or sales from organic landing pages
   limits: On-page changes cannot overcome a site that search engines struggle to crawl or a market where competitors have far more authority. If an audit shows either, we say so and recommend technical SEO or link building alongside.
   adjacent: [technical-seo, content-seo, seo-audit, link-building]
-  resources: [/insights/what-are-seo-services/, /topics/internal-linking/, /topics/structured-data/]
+  resources: [/insights/how-to-add-keywords-to-your-website/, /insights/what-are-seo-services/, /topics/internal-linking/]
   faqs:
     - q: What is the difference between on-page and off-page SEO?
       a: On-page SEO covers what you control on your own pages, such as content, titles, headings, internal links and markup. Off-page SEO covers signals from elsewhere, mainly links and mentions from other websites. Most sites need both, but on-page work usually comes first because links to a weak page achieve little.
@@ -225,7 +225,7 @@
     - Change in index coverage and organic clicks for affected page groups
   limits: An audit identifies and prioritises. Results come from implementing the changes, which we can help with or hand over.
   adjacent: [technical-seo, on-page-seo, seo-consulting, seo-migrations, seo-reporting, small-business-seo]
-  resources: [/results/sample-seo-audit/, /insights/technical-seo-audit-checklist/, /seo-audit/]
+  resources: [/results/sample-seo-audit/, /insights/seo-content-audit-checklist/, /insights/technical-seo-audit-checklist/, /seo-audit/]
   faqs:
     - q: Is the initial audit request free?
       a: We review every request and reply with an initial view and the scope we’d suggest. Commercial terms for a full audit are agreed before any paid work starts.
@@ -646,9 +646,9 @@
   navLabel: Content SEO
   group: organic
   metaTitle: "SEO content writing and copywriting services"
-  metaDescription: "SEO content writing and copywriting services from Rankingfy: research, briefs, copy and optimisation for pages that answer real customer questions."
+  metaDescription: "SEO content writing services from Rankingfy, an SEO content agency: research, briefs, copy, audits and optimisation for pages that answer real questions."
   outcome: Pages that match search intent, show real expertise and give people a reason to choose you.
-  definition: Content SEO is planning, writing and improving pages so they answer real questions better than the alternatives. It connects keyword research with editorial quality and your actual expertise.
+  definition: "Content SEO is planning, writing and improving pages so they answer real questions better than the alternatives. It connects keyword research with editorial quality and your actual expertise. SEO content writing services put that into practice: researched briefs, copy written for people first and search engines second, and regular updates to the pages that already earn traffic."
   graphic: content
   whoNeeds:
     - Teams publishing without a clear search strategy
@@ -683,7 +683,7 @@
     - Queries per page and coverage of priority topics
     - Citations in sampled AI answers for target questions
   adjacent: [seo, on-page-seo, link-building, digital-pr]
-  resources: [/insights/seo-vs-aeo-vs-geo/, /ai-search/aeo/]
+  resources: [/insights/seo-content-strategy/, /insights/how-to-write-seo-content/, /insights/seo-content-audit-checklist/, /insights/seo-vs-aeo-vs-geo/]
   faqs:
     - q: "What does an SEO content agency do?"
       a: "An SEO content agency researches what your customers search for, plans the pages you need, writes briefs or copy, and optimises existing pages so they answer the question behind each search clearly."
@@ -693,11 +693,44 @@
       a: "Google’s guidance focuses on whether content is helpful and reliable, not how it was produced. Content created mainly to manipulate rankings breaks its spam policies. We use expert input and editorial review on everything we publish."
     - q: "How do you decide which content to create first?"
       a: "By commercial value and gap: searches that lead to enquiries or sales, where you have no strong page yet or an existing page underperforms."
+    - q: "What is the difference between SEO content writing and SEO copywriting?"
+      a: "SEO content writing usually means informational pages such as guides and answers that attract searchers early. SEO copywriting usually means commercial pages, such as service and product pages, written to persuade. Most sites need both, and we plan them from the same keyword research."
+    - q: "How much do SEO content writing services cost?"
+      a: "It depends on the number of pages, their length and complexity, how much research or expert input each needs, and whether we write or brief your team. We quote after scoping, so you pay for pages that are likely to earn traffic rather than a fixed word count."
   sources:
     - { label: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" }
     - { label: "Google Search Central: Influencing your title links", url: "https://developers.google.com/search/docs/appearance/title-link" }
     - { label: "Google Search Central: Controlling your snippets", url: "https://developers.google.com/search/docs/appearance/snippet" }
     - { label: "Google Search Central: Spam policies for Google web search", url: "https://developers.google.com/search/docs/essentials/spam-policies" }
+  sections:
+    - id: write-h
+      nav: What we write
+      heading: "SEO content writing services: what we write"
+      paragraphs:
+        - "Our SEO content writing service covers every page type that earns search traffic. Each page starts from keyword research and a brief, so it targets one clear search and doesn’t compete with your other pages."
+        - "We also offer SEO copywriting services for the pages closest to revenue, and SEO-friendly content writing services for teams who publish often and want every article to follow the same standard."
+      points:
+        - "Service and landing pages written to rank and convert, supported by [on-page SEO](/services/on-page-seo/)"
+        - "Category and product copy for online shops, planned with our [e-commerce SEO services](/services/ecommerce-seo/)"
+        - "Guides, comparisons and answer pages that capture research-stage searches"
+        - "FAQ content structured so search engines and [AI answer engines](/ai-search/aeo/) can quote it"
+        - "Refreshes of existing pages that have slipped in rankings"
+    - id: mkt-h
+      nav: Content marketing
+      heading: "SEO content marketing services"
+      paragraphs:
+        - "Content marketing and SEO work best as one plan. Search tells you what people want to know; content marketing decides how to answer it, where to share it and how to turn readers into enquiries. Our SEO content marketing services connect the two, from the topic map to the report."
+        - "Some content exists to earn attention rather than rank directly, such as original research or tools. We plan those pieces with our [digital PR](/services/digital-pr/) and [link building services](/services/link-building/) so they bring in links that lift your commercial pages too. Read our [SEO content strategy guide](/insights/seo-content-strategy/) for how we structure the plan."
+    - id: hire-h
+      heading: "An SEO content writer or an SEO content agency?"
+      paragraphs:
+        - "A freelance SEO content writer can suit a business that already knows which pages it needs and only lacks writing time. An SEO content agency adds the research, strategy, briefs, editing, optimisation and measurement around the writing, which matters when you don’t yet know what to publish or why existing pages underperform."
+        - "Whichever you choose, ask to see briefs as well as finished articles. A good brief shows the target search, the questions to answer, the sources and the internal links, and it is the clearest sign of whether the writing will rank. Our guide on [how to write SEO content](/insights/how-to-write-seo-content/) shows what a strong brief covers."
+    - id: aud-h
+      heading: "SEO content audits and content gap analysis"
+      paragraphs:
+        - "Most sites already have more content than they need. An SEO content audit decides which pages to keep, improve, merge or remove, and a content gap analysis shows the searches your competitors answer that you don’t. Together they stop you paying to write pages you already have."
+        - "Use our [SEO content audit checklist](/insights/seo-content-audit-checklist/) to run a first pass yourself, or ask us to include it at the start of an engagement alongside a wider [SEO audit](/services/seo-audit/)."
 
 - id: link-building
   title: Link building services that earn references worth having

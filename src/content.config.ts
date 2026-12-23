@@ -27,6 +27,8 @@ const services = defineCollection({
     resources: z.array(z.string()),
     faqs: z.array(faq).default([]),
     sources: z.array(source).default([]),
+    /** Optional in-depth sections for keyword clusters. Paragraphs may contain [anchor](/internal/path/) links. */
+    sections: z.array(z.object({ id: z.string(), nav: z.string().optional(), heading: z.string(), paragraphs: z.array(z.string()), points: z.array(z.string()).default([]) })).default([]),
   }),
 });
 

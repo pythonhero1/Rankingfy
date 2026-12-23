@@ -17,6 +17,7 @@ import CardLinks from '@/components/sections/CardLinks.astro';
 import SourcesBlock from '@/components/sections/SourcesBlock.astro';
 import { serviceHref, RESOURCE_TITLES, SERVICE_SECTORS } from '@/lib/links';
 import { SECONDARY_CTA } from '@/data/site';
+import { inlineLinks } from '@/lib/inline-links';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -42,7 +43,7 @@ const schema = [{
 
   <PageNav items={[
     { id: 'def-h', label: `What is ${s.navLabel}` }, { id: 'who-h', label: 'Who it’s for' }, { id: 'del-h', label: 'Deliverables' },
-    { id: 'proc-h', label: 'Process' }, { id: 'rel-h', label: 'Related' }, ...(s.faqs.length ? [{ id: 'faq-h', label: 'Questions' }] : []),
+    { id: 'proc-h', label: 'Process' }, ...s.sections.filter((x) => x.nav).map((x) => ({ id: x.id, label: x.nav! })), { id: 'rel-h', label: 'Related' }, ...(s.faqs.length ? [{ id: 'faq-h', label: 'Questions' }] : []),
   ]} />
   <section class="section-tight" aria-labelledby="def-h">
     <div class="wrap grid-12 gap-y-8 items-start">
@@ -78,6 +79,18 @@ const schema = [{
       <Stepper steps={s.process} />
     </div>
   </section>
+
+  {s.sections.map((sec, i) => (
+    <section class={`section-tight ${i % 2 ? 'surface-tint' : ''}`} aria-labelledby={sec.id}>
+      <div class="wrap grid lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-14">
+        <h2 id={sec.id} class="display-s">{sec.heading}</h2>
+        <div class="space-y-4 text-[1.05rem] leading-relaxed">
+          {sec.paragraphs.map((t) => <p set:html={inlineLinks(t)} />)}
+          {sec.points.length > 0 && <ul class="mt-2 space-y-2 list-disc pl-5 muted">{sec.points.map((t) => <li set:html={inlineLinks(t)} />)}</ul>}
+        </div>
+      </div>
+    </section>
+  ))}
 
   <section class="section-tight" aria-label="Responsibilities and measurement">
     <div class="wrap">
