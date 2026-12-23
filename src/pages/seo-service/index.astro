@@ -75,24 +75,24 @@ const cities = (await getCollection('cities')).map((c) => ({ label: `SEO service
 
 const faqs = [
   { q: 'What are SEO services?', a: 'SEO services are the paid work that helps a website earn more visits from organic search results. A complete service covers technical SEO, on-page optimisation, content, off-page work such as earning links, local SEO where relevant, and reporting that connects rankings to enquiries or sales.' },
-  { q: 'How much do SEO services cost in the UK?', a: 'Cost depends on site size, competition, the number of locations or markets, how much content is needed and who implements the changes. We quote after scoping, using one of four models: a one-off audit, a monthly campaign, a fixed project or consulting. Our pricing page and cost guide explain what moves the fee.' },
-  { q: 'Are there professional SEO services near me?', a: 'Rankingfy works remotely with businesses across London and the rest of the UK. You don’t need an agency in your town to rank there: local SEO depends on your own Business Profile, location pages and reviews, which we can manage from anywhere.' },
+  { q: 'How much do SEO services cost?', a: 'Cost depends on site size, competition, the number of locations, countries or languages, how much content is needed and who implements the changes. We quote after scoping, using one of four models: a one-off audit, a monthly campaign, a fixed project or consulting. Our pricing page and cost guide explain what moves the fee.' },
+  { q: 'Are there professional SEO services near me?', a: 'Rankingfy works remotely with businesses in London, across the UK and worldwide. You don’t need an agency in your town or country to rank there: local SEO depends on your own Business Profile, location pages and reviews, which we can manage from anywhere.' },
   { q: 'Can you guarantee first-page rankings?', a: 'No, and you should be wary of anyone who does. Google says no one can guarantee a ranking. We commit to agreed work, clear reporting and honest forecasts instead.' },
   { q: 'What is included in managed monthly SEO services?', a: 'A managed monthly SEO service includes an agreed plan, technical fixes, on-page improvements, new or refreshed content, outreach where appropriate, and a monthly report. You get one point of contact and one plan rather than separate suppliers.' },
   { q: 'Do your SEO services include AI search?', a: 'Yes. Answer engine optimisation, generative engine optimisation and AI visibility audits sit alongside our SEO services and build on the same foundations. We track AI mentions and citations by sampling, and we never promise a citation.' },
 ];
 ---
-<Base title="Professional SEO services in the UK" description="Professional SEO services for UK businesses: technical, on-page, content, local and link building, managed monthly and scoped to your goals."
+<Base title="Professional SEO services, UK and worldwide" description="Professional SEO services for businesses in the UK and worldwide: technical, on-page, content, local, international and link building, scoped to your goals."
   breadcrumbs={[{ label: 'SEO services', href: '/seo-service/' }]}>
-  <PageHero eyebrow="SEO services" title="Professional SEO services for UK businesses"
+  <PageHero eyebrow="SEO services" title="Professional SEO services for businesses in the UK and worldwide"
     lede="Search engine optimisation services planned around the pages that bring in enquiries and sales. Choose one service or let us manage the whole programme each month."
     secondary={SECONDARY_CTA} />
 
-  <AnswerBox question="What are SEO services?" answer="SEO services are the work that helps your website earn more traffic from organic search. Rankingfy’s SEO services cover technical SEO, on-page optimisation, content, link building, local SEO and reporting for UK businesses. You can buy a single service, such as an audit, or a managed monthly programme. Every engagement starts from your business goals." />
+  <AnswerBox question="What are SEO services?" answer="SEO services are the work that helps your website earn more traffic from organic search. Rankingfy’s SEO services cover technical SEO, on-page optimisation, content, link building, local, international SEO and reporting for businesses in the UK and worldwide. You can buy a single service, such as an audit, or a managed monthly programme. Every engagement starts from your business goals." />
 
   <PageNav items={[
     { id: 'inc-h', label: 'What’s included' }, { id: 'all-h', label: 'All services' }, { id: 'need-h', label: 'Which do I need?' },
-    { id: 'how-h', label: 'Monthly SEO' }, { id: 'cost-h', label: 'Cost' }, { id: 'sec-h', label: 'By industry' }, { id: 'loc-h', label: 'UK coverage' }, { id: 'faq-h', label: 'Questions' },
+    { id: 'how-h', label: 'Monthly SEO' }, { id: 'cost-h', label: 'Cost' }, { id: 'sec-h', label: 'By industry' }, { id: 'loc-h', label: 'Where we work' }, { id: 'faq-h', label: 'Questions' },
   ]} />
 
   <section class="section" aria-labelledby="inc-h">
@@ -187,7 +187,7 @@ const faqs = [
         <h2 id="cost-h" class="display-m mt-4">How much do SEO services cost?</h2>
         <p class="lede mt-4">There is no honest fixed price for SEO, because two sites rarely need the same work. We scope first and quote a fee that matches the work.</p>
         <div class="flex flex-wrap gap-4 mt-6">
-          <a href="/insights/seo-services-cost/" class="link font-semibold">Read our guide to SEO services cost in the UK →</a>
+          <a href="/insights/seo-services-cost/" class="link font-semibold">Read our guide to what SEO services cost →</a>
           <a href="/pricing/" class="link font-semibold">See our SEO pricing models →</a>
         </div>
       </div>
@@ -221,13 +221,14 @@ const faqs = [
 
   <section class="section" aria-labelledby="loc-h">
     <div class="wrap">
-      <p class="eyebrow">Coverage</p>
-      <h2 id="loc-h" class="display-m mt-4">SEO services across the UK</h2>
-      <p class="lede mt-4 max-w-3xl">We work remotely with businesses in London and throughout the UK. If you were searching for “SEO services near me”, location matters less than you might think. What ranks you locally is your own Business Profile, your location pages and your reviews, and we manage those from anywhere.</p>
+      <p class="eyebrow">Where we work</p>
+      <h2 id="loc-h" class="display-m mt-4">SEO services in the UK and worldwide</h2>
+      <p class="lede mt-4 max-w-3xl">Rankingfy is based in the UK and works remotely with businesses in London, across the UK and in markets around the world. For brands selling in several countries, our <a href="/services/international-seo/" class="link">international SEO services</a> cover market selection, localisation and hreflang. If you were searching for “SEO services near me”, location matters less than you might think. What ranks you locally is your own Business Profile, your location pages and your reviews, and we manage those from anywhere.</p>
       <ul class="flex flex-wrap gap-2 mt-8">
         <li><a href="/locations/london/" class="chip hover:border-[var(--color-electric-ink)]">SEO services in London</a></li>
         {cities.map((l) => <li><a href={l.href} class="chip hover:border-[var(--color-electric-ink)]">{l.label}</a></li>)}
         <li><a href="/locations/uk/" class="chip hover:border-[var(--color-electric-ink)]">UK-wide SEO services</a></li>
+        <li><a href="/services/international-seo/" class="chip hover:border-[var(--color-electric-ink)]">International SEO services</a></li>
       </ul>
     </div>
   </section>
