@@ -11,6 +11,10 @@ export const RESOURCE_TITLES: Record<string, string> = {
   '/insights/ai-search-measurement/': 'How to measure AI search visibility',
   '/insights/london-seo-agency-selection/': 'Choosing a London SEO agency',
   '/insights/choosing-an-seo-agency-uk/': 'How to choose an SEO agency in the UK',
+  '/insights/what-are-seo-services/': 'What are SEO services?',
+  '/insights/seo-services-cost/': 'How much do SEO services cost in the UK?',
+  '/seo-service/': 'SEO services',
+  '/services/on-page-seo/': 'On-page SEO services',
   '/services/small-business-seo/': 'SEO for small businesses',
   '/tools/seo-roi-calculator/': 'SEO ROI scenario calculator',
   '/tools/ai-visibility-checklist/': 'AI visibility checklist',
@@ -38,6 +42,7 @@ export const RESOURCE_TITLES: Record<string, string> = {
 export const SERVICE_SECTORS: Record<string, string[]> = {
   seo: ['b2b', 'professional-services', 'ecommerce'],
   'technical-seo': ['ecommerce', 'saas', 'automotive'],
+  'on-page-seo': ['professional-services', 'legal', 'ecommerce'],
   'seo-audit': ['ecommerce', 'professional-services', 'hospitality'],
   'local-seo': ['trades', 'healthcare', 'hospitality', 'legal'],
   'ecommerce-seo': ['ecommerce', 'fashion', 'home-and-garden'],

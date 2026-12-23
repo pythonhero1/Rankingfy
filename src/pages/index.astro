@@ -16,6 +16,7 @@ import AnswerBox from '@/components/sections/AnswerBox.astro';
 import { getCollection } from 'astro:content';
 import { SITE, SECONDARY_CTA } from '@/data/site';
 
+const serviceCount = (await getCollection('services')).length;
 const cities = (await getCollection('cities')).sort((a, b) => a.data.name.localeCompare(b.data.name));
 const faqs = [
   { q: 'What does an SEO agency do?', a: 'An SEO agency improves how visible your website is in search engines. That covers technical fixes so pages can be crawled and indexed, content that answers what customers search for, and authority from relevant links and mentions. Rankingfy also covers AI search, so your brand is easier for AI answers to find and cite.' },
@@ -89,7 +90,7 @@ const resources = [
         </div>
         <div class="lg:justify-self-end max-w-md">
           <p class="muted">Organic, local and AI search share the same foundations: pages that are easy to crawl, worth citing and clear about who you are. We plan them together so effort compounds.</p>
-          <a href="/services/" class="link font-semibold inline-block mt-4">See all 17 services →</a>
+          <a href="/seo-service/" class="link font-semibold inline-block mt-4">See all {serviceCount} SEO services →</a>
         </div>
       </div>
       <ServiceBento />

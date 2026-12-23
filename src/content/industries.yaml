@@ -56,8 +56,8 @@
 - id: b2b
   title: SEO for B2B companies
   navLabel: B2B
-  metaTitle: B2B SEO agency for long sales cycles
-  metaDescription: Rankingfy’s B2B SEO reaches buying committees during research, with content and measurement tied to pipeline, not just traffic.
+  metaTitle: "B2B SEO services for long sales cycles"
+  metaDescription: "B2B SEO services from Rankingfy, a B2B SEO agency reaching buying committees during research, with content and measurement tied to pipeline, not traffic."
   lead: B2B buyers research for weeks across several people before they speak to sales. Search needs to support every stage and be measured in pipeline.
   discovery:
     - title: Problem-aware research
@@ -218,8 +218,8 @@
 - id: legal
   title: SEO for law firms
   navLabel: Legal
-  metaTitle: "Law firm SEO agency for solicitors"
-  metaDescription: "Rankingfy is a law firm SEO agency helping solicitors win practice-area searches with accurate, compliant pages, local visibility and answer-ready content."
+  metaTitle: "Law firm SEO services for solicitors"
+  metaDescription: "Law firm SEO services from Rankingfy help solicitors and lawyers win practice-area searches with accurate, compliant pages, local visibility and clear answers."
   lead: People often search for legal help under stress and time pressure. Clear, accurate, reassuring pages matter as much as rankings.
   discovery:
     - title: Urgent needs
@@ -274,8 +274,8 @@
 - id: healthcare
   title: SEO for healthcare providers
   navLabel: Healthcare
-  metaTitle: "Healthcare SEO agency for clinics and dentists"
-  metaDescription: "Rankingfy is a healthcare SEO agency for private clinics, dentists and practitioners: accurate treatment pages, local visibility and careful, compliant claims."
+  metaTitle: "Healthcare SEO agency and dental SEO services"
+  metaDescription: "Healthcare and dental SEO services from Rankingfy for clinics, dentists and practitioners: accurate treatment pages, local visibility and compliant claims."
   lead: Patients look for treatments, clinicians and availability. Content must be accurate, reviewed and careful about claims.
   discovery:
     - title: Treatment searches
@@ -491,8 +491,8 @@
 - id: trades
   title: SEO for trades and home services
   navLabel: Trades
-  metaTitle: "Trades and construction SEO agency"
-  metaDescription: "Rankingfy’s trades SEO helps plumbers, electricians, builders and construction firms win local searches, calls and quote requests in the areas they serve."
+  metaTitle: "Construction SEO agency and trades SEO services"
+  metaDescription: "SEO services for plumbers, roofers, electricians, builders and construction firms: win local searches, calls and quote requests in the areas you serve."
   lead: Trade searches are local and often urgent. Being visible, contactable and credible in Maps results decides most jobs.
   discovery:
     - title: Urgent local searches
@@ -602,7 +602,7 @@
 - id: financial-services
   title: "SEO for financial services firms, advisers and fintechs"
   navLabel: "Financial services"
-  metaTitle: "Financial services SEO agency for UK firms"
+  metaTitle: "SEO for financial services firms in the UK"
   metaDescription: "Rankingfy is a financial services SEO agency for advisers, lenders, insurers and fintechs: trustworthy content, compliant promotions and AI answer readiness."
   lead: "People research money decisions carefully and search engines hold financial content to a high standard. Your pages need to be accurate, clear, compliant and genuinely helpful."
   discovery:
@@ -658,8 +658,8 @@
 - id: hospitality
   title: "SEO for hotels, restaurants, venues and tourism businesses"
   navLabel: "Hospitality"
-  metaTitle: "Hospitality SEO agency for hotels and venues"
-  metaDescription: "Rankingfy is a hospitality SEO agency for hotels, restaurants, venues and tourism businesses, winning local searches, direct bookings and AI answers."
+  metaTitle: "Hospitality SEO agency: hotel and travel SEO"
+  metaDescription: "Hotel and travel SEO services from Rankingfy for hotels, restaurants, venues and tourism businesses: local searches, direct bookings and AI answers."
   lead: "Guests choose where to stay, eat and visit from Maps, search results, booking platforms and AI suggestions. Accurate information and genuinely useful pages win the booking."
   discovery:
     - title: "Near-me and destination searches"

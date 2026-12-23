@@ -1,0 +1,243 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import PageNav from '@/components/sections/PageNav.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqList from '@/components/sections/FaqList.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import CardLinks from '@/components/sections/CardLinks.astro';
+import Stepper from '@/components/sections/Stepper.astro';
+import SourcesBlock from '@/components/sections/SourcesBlock.astro';
+import { SERVICE_GROUP_LABELS, SECONDARY_CTA } from '@/data/site';
+
+const services = await getCollection('services');
+const groups = ['organic', 'local-international', 'authority', 'growth'] as const;
+const reviewed = new Date('2026-12-23');
+
+// What a professional SEO service includes. Every item links to the page that covers it in depth,
+// with descriptive anchor text.
+const included = [
+  { title: 'On-page SEO', href: '/services/on-page-seo/', anchor: 'on-page SEO services',
+    body: 'Titles, headings, copy, internal links and structured data that match what people search for on each page that earns revenue.' },
+  { title: 'Technical SEO', href: '/services/technical-seo/', anchor: 'technical SEO services',
+    body: 'Crawling, indexing, rendering, speed and site architecture, so search engines can find and keep your important pages.' },
+  { title: 'Content and copywriting', href: '/services/content-seo/', anchor: 'SEO content writing services',
+    body: 'New and refreshed pages planned from keyword research, written to answer the question behind each search.' },
+  { title: 'Off-page SEO and links', href: '/services/link-building/', anchor: 'link building services',
+    body: 'Earned mentions and links from relevant sites, plus digital PR when a story can carry them. No link packages by quantity.' },
+  { title: 'Local SEO', href: '/services/local-seo/', anchor: 'local SEO services',
+    body: 'Google Business Profile, local landing pages, reviews process and citations for businesses that serve customers in an area.' },
+  { title: 'Audits and reporting', href: '/services/seo-audit/', anchor: 'SEO audit services',
+    body: 'A prioritised audit to start, then monthly reporting that ties rankings and traffic to enquiries, sales or bookings.' },
+];
+
+// "Which SEO service do I need?": situation → starting point.
+const chooser = [
+  { situation: 'You are not sure what is holding the site back', start: 'SEO audit', href: '/services/seo-audit/', why: 'Diagnoses technical, content and authority issues before you commit to a monthly budget.' },
+  { situation: 'Pages exist but rank on page two or lower', start: 'On-page SEO', href: '/services/on-page-seo/', why: 'Often the quickest gains: better targeting, copy and internal links on pages you already have.' },
+  { situation: 'New pages are slow to appear in Google', start: 'Technical SEO', href: '/services/technical-seo/', why: 'Indexing and crawl problems stop content from counting at all.' },
+  { situation: 'You serve customers in a town or region', start: 'Local SEO', href: '/services/local-seo/', why: 'Map results and local pages drive most “near me” enquiries.' },
+  { situation: 'You sell online with hundreds of products', start: 'E-commerce SEO', href: '/services/ecommerce-seo/', why: 'Category pages, faceted navigation and product data need their own approach.' },
+  { situation: 'You want steady growth without managing it yourself', start: 'Managed SEO', href: '/services/seo/', why: 'A monthly programme across technical, content and authority work with one plan and one report.' },
+  { situation: 'Your team does the work but wants direction', start: 'SEO consulting', href: '/services/seo-consulting/', why: 'Strategy, reviews and training without handing over delivery.' },
+  { situation: 'You are an agency that needs delivery capacity', start: 'White label SEO', href: '/services/white-label-seo/', why: 'Unbranded audits, content and reporting under your agency’s name.' },
+];
+
+const steps = [
+  { title: 'Audit and scope', detail: 'We review your site, competitors and Search Console, then agree goals, scope and what success looks like.' },
+  { title: 'Plan the quarter', detail: 'A prioritised roadmap: the fixes, pages and links most likely to move enquiries or sales in the next 90 days.' },
+  { title: 'Deliver monthly', detail: 'Technical fixes, on-page changes, new content and outreach, delivered by us or briefed to your team.' },
+  { title: 'Report and adjust', detail: 'A monthly report in plain English: what changed, what it did and what we do next.' },
+];
+
+const sectors = [
+  { label: 'B2B SEO services', href: '/industries/b2b/' },
+  { label: 'SaaS SEO', href: '/industries/saas/' },
+  { label: 'SEO for financial services', href: '/industries/financial-services/' },
+  { label: 'Law firm SEO services', href: '/industries/legal/' },
+  { label: 'Healthcare and dental SEO services', href: '/industries/healthcare/' },
+  { label: 'SEO for professional services', href: '/industries/professional-services/' },
+  { label: 'Travel and hotel SEO services', href: '/industries/hospitality/' },
+  { label: 'SEO services for trades and construction', href: '/industries/trades/' },
+  { label: 'Property SEO', href: '/industries/property/' },
+  { label: 'SEO for e-commerce brands', href: '/industries/ecommerce/' },
+];
+const platforms = [
+  { label: 'Shopify SEO services', href: '/platforms/shopify/' },
+  { label: 'WordPress SEO services', href: '/platforms/wordpress/' },
+  { label: 'WooCommerce SEO services', href: '/platforms/woocommerce/' },
+  { label: 'Magento SEO services', href: '/platforms/magento/' },
+  { label: 'Wix SEO services', href: '/platforms/wix/' },
+  { label: 'BigCommerce SEO services', href: '/platforms/bigcommerce/' },
+];
+const cities = (await getCollection('cities')).map((c) => ({ label: `SEO services in ${c.data.name}`, href: `/locations/${c.id}/` }));
+
+const faqs = [
+  { q: 'What are SEO services?', a: 'SEO services are the paid work that helps a website earn more visits from organic search results. A complete service covers technical SEO, on-page optimisation, content, off-page work such as earning links, local SEO where relevant, and reporting that connects rankings to enquiries or sales.' },
+  { q: 'How much do SEO services cost in the UK?', a: 'Cost depends on site size, competition, the number of locations or markets, how much content is needed and who implements the changes. We quote after scoping, using one of four models: a one-off audit, a monthly campaign, a fixed project or consulting. Our pricing page and cost guide explain what moves the fee.' },
+  { q: 'Are there professional SEO services near me?', a: 'Rankingfy works remotely with businesses across London and the rest of the UK. You don’t need an agency in your town to rank there: local SEO depends on your own Business Profile, location pages and reviews, which we can manage from anywhere.' },
+  { q: 'Can you guarantee first-page rankings?', a: 'No, and you should be wary of anyone who does. Google says no one can guarantee a ranking. We commit to agreed work, clear reporting and honest forecasts instead.' },
+  { q: 'What is included in managed monthly SEO services?', a: 'A managed monthly SEO service includes an agreed plan, technical fixes, on-page improvements, new or refreshed content, outreach where appropriate, and a monthly report. You get one point of contact and one plan rather than separate suppliers.' },
+  { q: 'Do your SEO services include AI search?', a: 'Yes. Answer engine optimisation, generative engine optimisation and AI visibility audits sit alongside our SEO services and build on the same foundations. We track AI mentions and citations by sampling, and we never promise a citation.' },
+];
+---
+<Base title="Professional SEO services in the UK" description="Professional SEO services for UK businesses: technical, on-page, content, local and link building, managed monthly and scoped to your goals."
+  breadcrumbs={[{ label: 'SEO services', href: '/seo-service/' }]}>
+  <PageHero eyebrow="SEO services" title="Professional SEO services for UK businesses"
+    lede="Search engine optimisation services planned around the pages that bring in enquiries and sales. Choose one service or let us manage the whole programme each month."
+    secondary={SECONDARY_CTA} />
+
+  <AnswerBox question="What are SEO services?" answer="SEO services are the work that helps your website earn more traffic from organic search. Rankingfy’s SEO services cover technical SEO, on-page optimisation, content, link building, local SEO and reporting for UK businesses. You can buy a single service, such as an audit, or a managed monthly programme. Every engagement starts from your business goals." />
+
+  <PageNav items={[
+    { id: 'inc-h', label: 'What’s included' }, { id: 'all-h', label: 'All services' }, { id: 'need-h', label: 'Which do I need?' },
+    { id: 'how-h', label: 'Monthly SEO' }, { id: 'cost-h', label: 'Cost' }, { id: 'sec-h', label: 'By industry' }, { id: 'loc-h', label: 'UK coverage' }, { id: 'faq-h', label: 'Questions' },
+  ]} />
+
+  <section class="section" aria-labelledby="inc-h">
+    <div class="wrap">
+      <div class="grid lg:grid-cols-[1fr_1.2fr] gap-10 items-end">
+        <div>
+          <p class="eyebrow">What’s included</p>
+          <h2 id="inc-h" class="display-m mt-4">What our search engine optimisation services include</h2>
+        </div>
+        <p class="lede">A professional SEO service is not a single task. Rankings depend on whether search engines can reach your pages, whether those pages answer the search, and whether other sites trust you enough to mention you. We cover all three and show you which matters most for your site.</p>
+      </div>
+      <ul class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {included.map((it, i) => (
+          <li class="card p-7 flex flex-col" data-reveal style={`--d:${i % 3}`}>
+            <span class="kicker-num text-sm" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-xl mt-3">{it.title}</h3>
+            <p class="mt-2 muted text-[0.95rem] flex-1">{it.body}</p>
+            <a href={it.href} class="link font-semibold mt-4">Explore our {it.anchor} →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section surface-tint" aria-labelledby="all-h">
+    <div class="wrap space-y-20">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Service catalogue</p>
+        <h2 id="all-h" class="display-m mt-4">Every SEO service we offer</h2>
+        <p class="lede mt-4">Each service has its own page explaining who it suits, the deliverables, the process and how we measure it.</p>
+      </div>
+      {groups.map((g, gi) => (
+        <div>
+          <div class="flex items-baseline gap-4 mb-8">
+            <span class="kicker-num text-base" aria-hidden="true">0{gi + 1}</span>
+            <h3 class="display-s">{SERVICE_GROUP_LABELS[g]}</h3>
+          </div>
+          <CardLinks cols={3} items={services.filter((s) => s.data.group === g).map((s) => ({ title: s.data.navLabel, href: `/services/${s.id}/`, body: s.data.outcome }))} />
+        </div>
+      ))}
+      <div>
+        <div class="flex items-baseline gap-4 mb-8">
+          <span class="kicker-num text-base" aria-hidden="true">05</span>
+          <h3 class="display-s">AI SEO services</h3>
+        </div>
+        <CardLinks cols={3} items={[
+          { title: 'AEO', href: '/ai-search/aeo/', body: 'Answer readiness and question coverage.', meta: 'AI search' },
+          { title: 'GEO', href: '/ai-search/geo/', body: 'Citation readiness in generated answers.', meta: 'AI search' },
+          { title: 'AI visibility audit', href: '/ai-search/ai-visibility-audit/', body: 'A sampled baseline of mentions and citations.', meta: 'AI search' },
+        ]} />
+        <p class="mt-6 muted">New to this? Read <a href="/insights/seo-vs-aeo-vs-geo/" class="link">how SEO, AEO and GEO differ</a> or see our <a href="/ai-search/" class="link">AI search optimisation services</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="need-h">
+    <div class="wrap">
+      <p class="eyebrow">Choosing</p>
+      <h2 id="need-h" class="display-m mt-4">Which SEO service do I need?</h2>
+      <p class="lede mt-4 max-w-3xl">Match your situation to a starting point. If more than one row fits, start with an audit: it tells you which service will pay back first.</p>
+      <div class="mt-8 card overflow-x-auto relative">
+        <table class="w-full text-left min-w-[44rem]">
+          <caption class="visually-hidden">Which SEO service fits each situation</caption>
+          <thead class="bg-[var(--color-paper-2)] text-sm"><tr><th scope="col" class="p-4">Your situation</th><th scope="col" class="p-4">Start with</th><th scope="col" class="p-4">Why</th></tr></thead>
+          <tbody>{chooser.map((r) => (
+            <tr class="border-t border-[var(--color-line-light)] align-top">
+              <th scope="row" class="p-4 font-semibold">{r.situation}</th>
+              <td class="p-4"><a href={r.href} class="link font-semibold whitespace-nowrap">{r.start}</a></td>
+              <td class="p-4 text-sm muted">{r.why}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <p class="mt-6 muted">Running a smaller business? Our <a href="/services/small-business-seo/" class="link">small business SEO services</a> focus on the few changes most likely to pay back. Larger sites should look at <a href="/services/enterprise-seo/" class="link">enterprise SEO services</a>, and brands selling abroad at <a href="/services/international-seo/" class="link">international SEO services</a>.</p>
+    </div>
+  </section>
+
+  <section class="surface-tint section" aria-labelledby="how-h">
+    <div class="wrap">
+      <p class="eyebrow">Managed SEO</p>
+      <h2 id="how-h" class="display-m mt-5">How our managed monthly SEO services work</h2>
+      <p class="lede mt-4 max-w-3xl mb-12">SEO management services suit businesses that want progress every month without running the work themselves. Here is what a typical engagement looks like.</p>
+      <Stepper steps={steps} />
+      <p class="mt-12 muted max-w-3xl">SEO usually takes several months to show its full effect, because search engines need time to crawl changes and trust builds gradually. We set expectations in the first month, report progress against agreed measures and explain our method on the <a href="/approach/" class="link">how we work page</a>. See a <a href="/results/sample-seo-audit/" class="link">sample SEO audit</a> (illustrative) for the level of detail you can expect.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cost-h">
+    <div class="wrap grid lg:grid-cols-[1fr_1fr] gap-10">
+      <div>
+        <p class="eyebrow">Cost</p>
+        <h2 id="cost-h" class="display-m mt-4">How much do SEO services cost?</h2>
+        <p class="lede mt-4">There is no honest fixed price for SEO, because two sites rarely need the same work. We scope first and quote a fee that matches the work.</p>
+        <div class="flex flex-wrap gap-4 mt-6">
+          <a href="/insights/seo-services-cost/" class="link font-semibold">Read our guide to SEO services cost in the UK →</a>
+          <a href="/pricing/" class="link font-semibold">See our SEO pricing models →</a>
+        </div>
+      </div>
+      <ul class="space-y-4">
+        <li class="card p-6"><h3 class="text-lg">What moves the fee</h3><p class="muted mt-2 text-[0.95rem]">Site size, competition in your market, the number of locations or languages, content volume and who implements the changes.</p></li>
+        <li class="card p-6"><h3 class="text-lg">Ways to buy</h3><p class="muted mt-2 text-[0.95rem]">A one-off audit, a monthly SEO service, a fixed project such as a migration, or consulting for in-house teams.</p></li>
+        <li class="card p-6"><h3 class="text-lg">What we won’t sell</h3><p class="muted mt-2 text-[0.95rem]">“Cheap SEO” bundles, links by quantity or guaranteed rankings. They tend to cost more to undo than they saved.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section surface-tint" aria-labelledby="sec-h">
+    <div class="wrap">
+      <p class="eyebrow">Specialist SEO</p>
+      <h2 id="sec-h" class="display-m mt-4">SEO services by industry and platform</h2>
+      <p class="lede mt-4 max-w-3xl">Search behaviour differs by sector and every CMS has its own limits. These pages explain what we change for each.</p>
+      <div class="grid md:grid-cols-2 gap-10 mt-10">
+        <div>
+          <h3 class="text-xl">By industry</h3>
+          <ul class="flex flex-wrap gap-2 mt-4">{sectors.map((l) => <li><a href={l.href} class="chip bg-white hover:border-[var(--color-electric-ink)]">{l.label}</a></li>)}</ul>
+          <a href="/industries/" class="link font-semibold inline-block mt-5">All industries →</a>
+        </div>
+        <div>
+          <h3 class="text-xl">By website platform</h3>
+          <ul class="flex flex-wrap gap-2 mt-4">{platforms.map((l) => <li><a href={l.href} class="chip bg-white hover:border-[var(--color-electric-ink)]">{l.label}</a></li>)}</ul>
+          <a href="/platforms/" class="link font-semibold inline-block mt-5">All platforms →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="loc-h">
+    <div class="wrap">
+      <p class="eyebrow">Coverage</p>
+      <h2 id="loc-h" class="display-m mt-4">SEO services across the UK</h2>
+      <p class="lede mt-4 max-w-3xl">We work remotely with businesses in London and throughout the UK. If you were searching for “SEO services near me”, location matters less than you might think. What ranks you locally is your own Business Profile, your location pages and your reviews, and we manage those from anywhere.</p>
+      <ul class="flex flex-wrap gap-2 mt-8">
+        <li><a href="/locations/london/" class="chip hover:border-[var(--color-electric-ink)]">SEO services in London</a></li>
+        {cities.map((l) => <li><a href={l.href} class="chip hover:border-[var(--color-electric-ink)]">{l.label}</a></li>)}
+        <li><a href="/locations/uk/" class="chip hover:border-[var(--color-electric-ink)]">UK-wide SEO services</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <FaqList faqs={faqs} heading="SEO services: common questions" />
+
+  <SourcesBlock reviewed={reviewed} sources={[
+    { label: 'Google Search Central: Do you need an SEO?', url: 'https://developers.google.com/search/docs/fundamentals/do-i-need-seo' },
+    { label: 'Google Search Central: SEO starter guide', url: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide' },
+    { label: 'Google Search Central: Spam policies for Google web search', url: 'https://developers.google.com/search/docs/essentials/spam-policies' },
+  ]} />
+  <CtaBand />
+</Base>
