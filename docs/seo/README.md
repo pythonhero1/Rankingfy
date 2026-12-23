@@ -20,6 +20,12 @@ Goal: every indexable page targets one clear search intent and is optimised for 
 
 ## Keyword gaps for later phases
 
+From the `content-seo-*` exports (2026-12-23), not targeted yet:
+- "seo tips" (9,900, KD49) and the "how to get my website to the top of Google" family (about 2,500 combined, KD30–43). These are broad beginner guides; worth writing once the domain has some authority.
+- "seo for engineering companies" (about 450 combined): could become an engineering industry page if there's demand from real clients.
+- Web development and web design + SEO terms: same owner decision as below.
+- Off-topic rows in the export (TV guides, size guides, game guides, competitor brands) were ignored.
+
 From the `seo-service-*` exports (2026-12-23), not targeted yet:
 - Web design plus SEO ("web design and seo services" and similar, about 10k combined). Rankingfy doesn't offer web design today: owner decision before any page.
 - County and town "seo services {place}" terms (Essex, Southampton, Leicester and others): same rule as below, only with genuine local substance.

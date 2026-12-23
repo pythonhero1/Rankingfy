@@ -1,0 +1,85 @@
+---
+/**
+ * Keyword-led "in depth" sections for service pages. Left: numbered label, heading, lead
+ * paragraph and a small generated visual (sticky on large screens). Right: supporting copy in a
+ * card and points as icon tiles. Text may contain [anchor](/path/) links (see inline-links.ts).
+ */
+import CoverArt from '@/components/graphics/CoverArt.astro';
+import { inlineLinks } from '@/lib/inline-links';
+interface Section { id: string; heading: string; paragraphs: string[]; points: string[] }
+interface Props { sections: Section[]; seed: string }
+const { sections, seed } = Astro.props;
+const glyphs = [
+  'M5 10.5l3 3 7-7', // check
+  'M3 15l5-6 3 3 6-7M12 5h5v5',
+  'M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z',
+  'M6 3h6l3 3v11H6zM12 3v3h3M8 10h5M8 13h5',
+  'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM3 10h14',
+  'M4 10a6 6 0 0 1 10.4-4M16 10a6 6 0 0 1-10.4 4M14 3v3h-3M6 17v-3h3',
+];
+const variants = ['scan', 'blocks', 'waves', 'rings'] as const;
+---
+{sections.map((sec, i) => {
+  const [lead, ...rest] = sec.paragraphs;
+  return (
+    <section class={`ids section-tight ${i % 2 ? 'surface-tint' : ''}`} aria-labelledby={sec.id}>
+      <div class="wrap grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16">
+        <div class="lg:sticky lg:top-40 self-start">
+          <p class="eyebrow">In depth · {String(i + 1).padStart(2, '0')}</p>
+          <h2 id={sec.id} class="display-s mt-5">{sec.heading}</h2>
+          {lead && <p class="lede mt-5" set:html={inlineLinks(lead)} />}
+          {sec.points.length > 0 && (
+            <div class="ids-art hidden lg:block relative mt-8 aspect-[16/7] overflow-hidden rounded-[1.5rem]" aria-hidden="true">
+              <CoverArt seed={`${seed}-${sec.id}`} variant={variants[i % variants.length]} class="absolute inset-0 w-full h-full" />
+            </div>
+          )}
+        </div>
+        <div class="space-y-5">
+          {rest.length > 0 && (
+            <div class="ids-note card relative overflow-hidden" data-reveal>
+              <div class="flex gap-5 p-7 sm:p-8">
+                <span class="ids-badge grid place-items-center size-11 shrink-0 rounded-2xl" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20"><path d={glyphs[(i + 2) % glyphs.length]} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div class="space-y-4 text-[1.05rem] leading-relaxed pt-1.5">
+                  {rest.map((t) => <p set:html={inlineLinks(t)} />)}
+                </div>
+              </div>
+              {sec.points.length === 0 && (
+                <div class="relative aspect-[16/6] border-t border-[rgb(25_37_58/0.08)]" aria-hidden="true">
+                  <CoverArt seed={`${seed}-${sec.id}`} variant={variants[i % variants.length]} class="absolute inset-0 w-full h-full" />
+                </div>
+              )}
+            </div>
+          )}
+          {sec.points.length > 0 && (
+            <ul class="grid sm:grid-cols-2 gap-4">
+              {sec.points.map((t, j) => (
+                <li class={`ids-tile relative rounded-[1.4rem] bg-white p-5 flex gap-4 ${sec.points.length % 2 && j === sec.points.length - 1 ? 'sm:col-span-2' : ''}`} data-reveal style={`--d:${j % 2}`}>
+                  <span class="ids-check grid place-items-center size-9 shrink-0 rounded-xl" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 20 20"><path d={glyphs[j % glyphs.length]} fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="text-[0.98rem] leading-relaxed pt-1.5" set:html={inlineLinks(t)} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {rest.length === 0 && sec.points.length === 0 && lead && (
+            <div class="ids-art lg:hidden relative aspect-[16/7] overflow-hidden rounded-[1.5rem]" aria-hidden="true">
+              <CoverArt seed={`${seed}-${sec.id}`} variant={variants[i % variants.length]} class="absolute inset-0 w-full h-full" />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+})}
+<style>
+  .ids-art { border: 1px solid rgb(25 37 58 / 0.08); box-shadow: 0 24px 50px -40px rgb(25 37 58 / 0.5); }
+  .ids-note::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #2556cc, #8a7bff, #0f7a5a); }
+  .ids-badge { color: #fff; background: linear-gradient(135deg, #1d47c2, #4a3fd0); box-shadow: 0 12px 24px -14px rgb(37 86 204 / 0.8); }
+  .ids-tile { border: 1px solid rgb(25 37 58 / 0.08); box-shadow: 0 24px 50px -40px rgb(25 37 58 / 0.5); transition: transform 0.4s var(--ease-out-soft), box-shadow 0.4s, border-color 0.4s; }
+  .ids-tile:hover { transform: translateY(-3px); border-color: rgb(37 86 204 / 0.25); box-shadow: 0 34px 60px -38px rgb(37 86 204 / 0.45); }
+  .ids-check { color: var(--color-electric-ink); background: linear-gradient(135deg, var(--color-sky), var(--color-mint-soft)); }
+  @media (prefers-reduced-motion: reduce) { .ids-tile:hover { transform: none; } }
+</style>

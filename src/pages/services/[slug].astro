@@ -17,6 +17,7 @@ import CardLinks from '@/components/sections/CardLinks.astro';
 import SourcesBlock from '@/components/sections/SourcesBlock.astro';
 import { serviceHref, RESOURCE_TITLES, SERVICE_SECTORS } from '@/lib/links';
 import { SECONDARY_CTA } from '@/data/site';
+import InDepthSections from '@/components/sections/InDepthSections.astro';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -42,7 +43,7 @@ const schema = [{
 
   <PageNav items={[
     { id: 'def-h', label: `What is ${s.navLabel}` }, { id: 'who-h', label: 'Who it’s for' }, { id: 'del-h', label: 'Deliverables' },
-    { id: 'proc-h', label: 'Process' }, { id: 'rel-h', label: 'Related' }, ...(s.faqs.length ? [{ id: 'faq-h', label: 'Questions' }] : []),
+    { id: 'proc-h', label: 'Process' }, ...s.sections.filter((x) => x.nav).map((x) => ({ id: x.id, label: x.nav! })), { id: 'rel-h', label: 'Related' }, ...(s.faqs.length ? [{ id: 'faq-h', label: 'Questions' }] : []),
   ]} />
   <section class="section-tight" aria-labelledby="def-h">
     <div class="wrap grid-12 gap-y-8 items-start">
@@ -79,6 +80,8 @@ const schema = [{
     </div>
   </section>
 
+  <InDepthSections sections={s.sections} seed={service.id} />
+
   <section class="section-tight" aria-label="Responsibilities and measurement">
     <div class="wrap">
       <SplitLists left={{ heading: 'What we need from you', items: s.clientProvides }} right={{ heading: 'How we measure success', items: s.measures, note: 'KPIs are agreed for your business during onboarding and reported monthly.' }} />
@@ -110,6 +113,6 @@ const schema = [{
   </section>
 
   <FaqList faqs={s.faqs} heading={`${s.navLabel}: common questions`} />
-  <SourcesBlock sources={s.sources} />
+  <SourcesBlock sources={s.sources} reviewed={s.reviewed} />
   <CtaBand heading={`Talk to us about ${s.navLabel}`} />
 </Base>
