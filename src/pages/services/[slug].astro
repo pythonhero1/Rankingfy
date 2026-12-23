@@ -37,7 +37,7 @@ const schema = [{
 }];
 ---
 <Base title={s.metaTitle} description={s.metaDescription}
-  breadcrumbs={[{ label: 'SEO services', href: '/seo-service/' }, { label: s.navLabel, href: `/services/${service.id}/` }]} schema={schema}>
+  breadcrumbs={[{ label: 'SEO services', href: '/seo-services/' }, { label: s.navLabel, href: `/services/${service.id}/` }]} schema={schema}>
   <PageHero eyebrow={s.navLabel} title={s.title} lede={s.outcome} secondary={SECONDARY_CTA} />
 
   <PageNav items={[
@@ -89,7 +89,7 @@ const schema = [{
     <div class="wrap">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
         <h2 id="rel-h" class="display-s">Related services</h2>
-        <a href="/seo-service/" class="link font-semibold">All services →</a>
+        <a href="/seo-services/" class="link font-semibold">All services →</a>
       </div>
       <CardLinks items={adjacent.map((a) => ({ title: a.label, href: a.href, meta: 'Service' }))} cols={adjacent.length >= 4 ? 4 : 3} />
       <div class="mt-12"><TopicChips service={service.id} heading={`SEO topics in ${s.navLabel}`} /></div>

@@ -13,7 +13,7 @@ export const RESOURCE_TITLES: Record<string, string> = {
   '/insights/choosing-an-seo-agency-uk/': 'How to choose an SEO agency in the UK',
   '/insights/what-are-seo-services/': 'What are SEO services?',
   '/insights/seo-services-cost/': 'How much do SEO services cost in the UK?',
-  '/seo-service/': 'SEO services',
+  '/seo-services/': 'SEO services',
   '/services/on-page-seo/': 'On-page SEO services',
   '/services/small-business-seo/': 'SEO for small businesses',
   '/tools/seo-roi-calculator/': 'SEO ROI scenario calculator',

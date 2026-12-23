@@ -74,4 +74,4 @@ Our guide to [choosing an SEO agency in the UK](/insights/choosing-an-seo-agency
 
 ## Getting a quote
 
-If you want a fee for your own site, start with an [SEO audit request](/seo-audit/). We review the site and recommend the model that fits. You can also browse our [SEO services](/seo-service/) to see what each one includes, or read [what SEO services are](/insights/what-are-seo-services/) if you're new to the topic.
+If you want a fee for your own site, start with an [SEO audit request](/seo-audit/). We review the site and recommend the model that fits. You can also browse our [SEO services](/seo-services/) to see what each one includes, or read [what SEO services are](/insights/what-are-seo-services/) if you're new to the topic.

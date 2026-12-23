@@ -16,7 +16,7 @@ sources:
     url: https://developers.google.com/search/docs/fundamentals/how-search-works
 nextAction:
   label: Explore our SEO services
-  href: /seo-service/
+  href: /seo-services/
 faqs:
   - q: What is SEO service in simple terms?
     a: An SEO service is paid help to make your website easier to find in Google and other search engines. The provider fixes technical problems, improves your pages, creates content people search for and builds your site’s reputation, then reports on the enquiries or sales that result.
@@ -80,4 +80,4 @@ When you compare providers, look for a specific diagnosis of your site, a clear 
 
 ## Next step
 
-See the full range of [professional SEO services](/seo-service/) Rankingfy offers, or [request an SEO audit](/seo-audit/) to find out which ones your site needs first.
+See the full range of [professional SEO services](/seo-services/) Rankingfy offers, or [request an SEO audit](/seo-audit/) to find out which ones your site needs first.

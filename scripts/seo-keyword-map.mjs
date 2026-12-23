@@ -24,7 +24,7 @@ const [head, ...rows] = tsv(trackerPath);
 const col = (n) => head.indexOf(n);
 const today = new Date().toISOString().slice(0, 10);
 // Pages whose main job is a form or a listing: word count and inlink heuristics don't apply.
-const UTILITY = new Set(['/', '/seo-service/', '/ai-search/', '/industries/', '/platforms/', '/locations/', '/results/', '/insights/', '/topics/', '/faq/', '/contact/', '/seo-audit/', '/insights/newsletter/', '/tools/ai-visibility-checklist/', '/tools/seo-roi-calculator/', '/about/', '/approach/', '/pricing/']);
+const UTILITY = new Set(['/', '/seo-services/', '/ai-search/', '/industries/', '/platforms/', '/locations/', '/results/', '/insights/', '/topics/', '/faq/', '/contact/', '/seo-audit/', '/insights/newsletter/', '/tools/ai-visibility-checklist/', '/tools/seo-roi-calculator/', '/about/', '/approach/', '/pricing/']);
 const html = (p) => { const f = path.join(root, 'dist/client', p, 'index.html'); return existsSync(f) ? readFileSync(f, 'utf8') : ''; };
 const norm = (s) => s.toLowerCase().replace(/e-commerce/g, 'ecommerce').replace(/optimization/g, 'optimisation').replace(/&amp;/g, '&');
 const STOP = new Set(['in', 'for', 'the', 'a', 'of', 'and', 'to', 'near', 'me', 'best', 'top', 'how', 'uk']);

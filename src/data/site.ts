@@ -25,7 +25,7 @@ export type NavItem = { label: string; href: string; groups: NavGroup[] };
 
 export const NAV: NavItem[] = [
   {
-    label: 'Search Services', href: '/seo-service/',
+    label: 'Search Services', href: '/seo-services/',
     groups: [
       { heading: 'Organic search', links: [
         { label: 'SEO', href: '/services/seo/' },
@@ -170,7 +170,7 @@ export const NAV: NavItem[] = [
 
 export const FOOTER: NavGroup[] = [
   { heading: 'Services', links: [
-    { label: 'All services', href: '/seo-service/' },
+    { label: 'All services', href: '/seo-services/' },
     { label: 'Technical SEO', href: '/services/technical-seo/' },
     { label: 'Local SEO', href: '/services/local-seo/' },
     { label: 'E-commerce SEO', href: '/services/ecommerce-seo/' },
