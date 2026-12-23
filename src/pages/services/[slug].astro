@@ -17,7 +17,7 @@ import CardLinks from '@/components/sections/CardLinks.astro';
 import SourcesBlock from '@/components/sections/SourcesBlock.astro';
 import { serviceHref, RESOURCE_TITLES, SERVICE_SECTORS } from '@/lib/links';
 import { SECONDARY_CTA } from '@/data/site';
-import { inlineLinks } from '@/lib/inline-links';
+import InDepthSections from '@/components/sections/InDepthSections.astro';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -80,17 +80,7 @@ const schema = [{
     </div>
   </section>
 
-  {s.sections.map((sec, i) => (
-    <section class={`section-tight ${i % 2 ? 'surface-tint' : ''}`} aria-labelledby={sec.id}>
-      <div class="wrap grid lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-14">
-        <h2 id={sec.id} class="display-s">{sec.heading}</h2>
-        <div class="space-y-4 text-[1.05rem] leading-relaxed">
-          {sec.paragraphs.map((t) => <p set:html={inlineLinks(t)} />)}
-          {sec.points.length > 0 && <ul class="mt-2 space-y-2 list-disc pl-5 muted">{sec.points.map((t) => <li set:html={inlineLinks(t)} />)}</ul>}
-        </div>
-      </div>
-    </section>
-  ))}
+  <InDepthSections sections={s.sections} seed={service.id} />
 
   <section class="section-tight" aria-label="Responsibilities and measurement">
     <div class="wrap">
