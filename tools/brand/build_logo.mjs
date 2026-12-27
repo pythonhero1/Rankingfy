@@ -1,6 +1,7 @@
 // Builds the Rankingfy brand files into public/ and public/brand/.
-// Source: the owner-supplied "Rankingfy.com" logo (tools/brand/rankingfy-logo-source-light.png and -dark.png),
-// traced into vector layers in tools/brand/logo-paths.json (crown, R mark, wordmark, ".com"; pixel coordinates).
+// Source: the owner-supplied "Rankingfy.com" logo, where the crowned R is also the first letter of the wordmark
+// (tools/brand/rankingfy-logo-source-light.png and -dark.png), traced into vector layers in
+// tools/brand/logo-paths.json (crown, R mark, "ankingfy", ".com"; pixel coordinates).
 // Run: node tools/brand/build_logo.mjs   (PNG export needs Playwright with Chrome)
 import { readFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -10,7 +11,7 @@ const round = (d) => d.replace(/-?\d+\.\d+/g, (n) => String(Math.round(+n * 10) 
 const P = Object.fromEntries(Object.entries(L.paths).map(([k, d]) => [k, round(d)]));
 
 // Brand colours: blue and gold as recorded for the mark; ink, and the lighter blue for dark surfaces, measured from the owner's files.
-const BLUE = '#0036FA', GOLD = '#F79F01', INK = '#030E26', BLUE_ON_DARK = '#508BFC', WHITE = '#FFFFFF';
+const BLUE = '#0036FA', GOLD = '#F79F01', INK = '#041028', BLUE_ON_DARK = '#568AFF', WHITE = '#FFFFFF';
 const path = (fill, d) => `<path fill="${fill}" fill-rule="evenodd" d="${d}"/>`;
 
 const svg = (vb, body, w, h) => `<svg xmlns="http://www.w3.org/2000/svg"${w ? ` width="${w}" height="${h}"` : ''} viewBox="${vb}" role="img" aria-label="Rankingfy"><title>Rankingfy</title>${body}</svg>\n`;

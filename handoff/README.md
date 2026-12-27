@@ -293,6 +293,6 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 
 - The owner's "Rankingfy.com" logo replaces the earlier mark-plus-text logo in the header, mobile menu, campaign header, footer and Open Graph image. Favicons, the Apple touch icon and the 512px schema logo now use the crowned R from the same artwork.
 - Source PNGs: `tools/brand/rankingfy-logo-source-light.png` and `-dark.png`. They were traced into vector layers (`tools/brand/logo-paths.json`), so the logo stays sharp at every size. Rebuild with `node tools/brand/build_logo.mjs`, then `npm run og-image`.
-- The light version (ink wordmark, brand blue) is used on paper surfaces. The dark version (white wordmark, lighter blue #508BFC) is used on the footer and Open Graph card.
-- The header logo is 28px tall between 1280 and 1535px, so the full desktop menu and audit button still fit; 32–36px elsewhere.
+- The light version (ink wordmark, brand blue) is used on paper surfaces. The dark version (white wordmark, lighter blue #568AFF) is used on the footer and Open Graph card.
+- The crowned R doubles as the first letter of "Rankingfy" (owner revision, same day). The header logo is 32px tall between 1280 and 1535px, so the full desktop menu and audit button still fit; 36px from 640px up elsewhere.
 - `scripts/og-image.mjs` now embeds the site's own font files, so the card looks the same on any machine.
