@@ -1,29 +1,42 @@
-// Builds the Rankingfy brand files (crowned R mark) into public/ and public/brand/.
-// Source: the owner-supplied mark (tools/brand/rankingfy-mark-source.svg, 128×128 on a white tile).
+// Builds the Rankingfy brand files into public/ and public/brand/.
+// Source: the owner-supplied "Rankingfy.com" logo (tools/brand/rankingfy-logo-source-light.png and -dark.png),
+// traced into vector layers in tools/brand/logo-paths.json (crown, R mark, wordmark, ".com"; pixel coordinates).
 // Run: node tools/brand/build_logo.mjs   (PNG export needs Playwright with Chrome)
 import { readFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
-const BLUE = '#0036FA', GOLD = '#F79F01', INK = '#19253A', WHITE = '#FFFFFF';
-const CROWN = 'M46 37.8 41.3 24.2A3.3 3.3 0 1 1 46.3 20.4L55 24.2 60.9 14.4A3.4 3.4 0 1 1 67.1 14.4L73 24.2 81.7 20.4A3.3 3.3 0 1 1 86.7 24.2L82 37.8Q64 28.2 46 37.8Z';
-const R = 'M31.5 115V67A31.5 31.5 0 1 1 81.6 92.42L97.4 115H76.6L64.1 98.48Q56 98.8 49 95.22V115Z M82 67A19 19 0 1 0 44 67A19 19 0 1 0 82 67Z';
-const glyphs = `<path fill="${GOLD}" d="${CROWN}"/><path fill="${BLUE}" fill-rule="evenodd" d="${R}"/>`;
-const CROP = '30.5 10 68 106'; // tight box around crown + R
-const markW = (h) => +(h * 68 / 106).toFixed(2);
+const L = JSON.parse(readFileSync(new URL('./logo-paths.json', import.meta.url), 'utf8'));
+const round = (d) => d.replace(/-?\d+\.\d+/g, (n) => String(Math.round(+n * 10) / 10));
+const P = Object.fromEntries(Object.entries(L.paths).map(([k, d]) => [k, round(d)]));
 
-// Outlined "Rankingfy" wordmark (Bricolage Grotesque, from tools/brand/outline_wordmark.py), kept from the earlier lockup.
-const WORD = readFileSync(new URL('./wordmark-path.txt', import.meta.url), 'utf8').trim();
+// Brand colours: blue and gold as recorded for the mark; ink, and the lighter blue for dark surfaces, measured from the owner's files.
+const BLUE = '#0036FA', GOLD = '#F79F01', INK = '#030E26', BLUE_ON_DARK = '#508BFC', WHITE = '#FFFFFF';
+const path = (fill, d) => `<path fill="${fill}" fill-rule="evenodd" d="${d}"/>`;
 
 const svg = (vb, body, w, h) => `<svg xmlns="http://www.w3.org/2000/svg"${w ? ` width="${w}" height="${h}"` : ''} viewBox="${vb}" role="img" aria-label="Rankingfy"><title>Rankingfy</title>${body}</svg>\n`;
-const tile = (rx = 25) => `<rect width="128" height="128" rx="${rx}" fill="${WHITE}"/>`;
+
+// Full lockup (crown + R + "Rankingfy" + ".com"), tight to the artwork.
+const [x0, y0, x1, y1] = L.box;
+const LOCKUP = `${x0} ${y0} ${x1 - x0} ${y1 - y0}`;
+const lockup = (blue, word) => path(GOLD, P.gold) + path(blue, P.mark) + path(word, P.ink) + path(blue, P.dotcom);
+
+// Mark only (crown + R), tight, and centred on a 128 square for icons.
+const mb = [Math.min(L.bbox.gold[0], L.bbox.mark[0]), Math.min(L.bbox.gold[1], L.bbox.mark[1]), Math.max(L.bbox.gold[2], L.bbox.mark[2]), Math.max(L.bbox.gold[3], L.bbox.mark[3])];
+const MARK = `${mb[0]} ${mb[1]} ${mb[2] - mb[0]} ${mb[3] - mb[1]}`;
+const markGlyphs = path(GOLD, P.gold) + path(BLUE, P.mark);
+const iconBody = (bg, rx = 25, markHeight = 104) => {
+  const s = markHeight / (mb[3] - mb[1]);
+  const tx = (128 - (mb[2] - mb[0]) * s) / 2 - mb[0] * s, ty = (128 - (mb[3] - mb[1]) * s) / 2 - mb[1] * s;
+  return `${bg ? `<rect width="128" height="128"${rx ? ` rx="${rx}"` : ''} fill="${bg}"/>` : ''}<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${s.toFixed(5)})">${markGlyphs}</g>`;
+};
 
 const files = {
-  'brand/rankingfy-icon.svg': svg('0 0 128 128', tile() + glyphs),
-  'brand/rankingfy-mark.svg': svg(CROP, glyphs),
-  // Paper surfaces: bare mark + ink wordmark
-  'brand/rankingfy-logo-light.svg': svg('0 0 180.69 48', `<svg x="0" y="0" width="${markW(48)}" height="48" viewBox="${CROP}">${glyphs}</svg><path transform="translate(37.23 34.56)" fill="${INK}" d="${WORD}"/>`),
-  // Dark surfaces: mark on its white tile + white wordmark
-  'brand/rankingfy-logo-dark.svg': svg('0 0 199.46 48', `<svg x="0" y="0" width="48" height="48" viewBox="0 0 128 128">${tile()}${glyphs}</svg><path transform="translate(56 34.56)" fill="${WHITE}" d="${WORD}"/>`),
+  // Paper surfaces: ink wordmark, brand blue.
+  'brand/rankingfy-logo-light.svg': svg(LOCKUP, lockup(BLUE, INK)),
+  // Dark surfaces: white wordmark, lighter blue so the R and ".com" stay legible.
+  'brand/rankingfy-logo-dark.svg': svg(LOCKUP, lockup(BLUE_ON_DARK, WHITE)),
+  'brand/rankingfy-mark.svg': svg(MARK, markGlyphs),
+  'brand/rankingfy-icon.svg': svg('0 0 128 128', iconBody(WHITE)),
 };
 files['favicon.svg'] = files['brand/rankingfy-icon.svg'];
 files['logo.svg'] = files['brand/rankingfy-icon.svg'];
@@ -31,11 +44,11 @@ files['logo.svg'] = files['brand/rankingfy-icon.svg'];
 for (const f of readdirSync('public/brand')) if (!files[`brand/${f}`]) rmSync(`public/brand/${f}`);
 for (const [p, c] of Object.entries(files)) writeFileSync(`public/${p}`, c);
 
-// Raster fallbacks: 32px favicon, Apple touch icon (square, iOS rounds it), 512px logo for structured data.
+// Raster fallbacks: 32px favicon (mark fills more of the tile), Apple touch icon (square, iOS rounds it), 512px logo for structured data.
 const pngs = [
-  ['favicon-32.png', 32, tile() + glyphs, true],
-  ['apple-touch-icon.png', 180, `<rect width="128" height="128" fill="${WHITE}"/>` + glyphs, false],
-  ['brand/rankingfy-icon-512.png', 512, `<rect width="128" height="128" fill="${WHITE}"/>` + glyphs, false],
+  ['favicon-32.png', 32, iconBody(WHITE, 25, 112), true],
+  ['apple-touch-icon.png', 180, iconBody(WHITE, 0), false],
+  ['brand/rankingfy-icon-512.png', 512, iconBody(WHITE, 0), false],
 ];
 const b = await chromium.launch({ channel: 'chrome' });
 for (const [p, size, body, transparent] of pngs) {
