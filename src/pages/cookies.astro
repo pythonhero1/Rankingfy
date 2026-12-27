@@ -1,0 +1,24 @@
+---
+import Legal from '@/layouts/Legal.astro';
+---
+<Legal title="Cookie notice" heading="Cookie notice" label="Cookies" href="/cookies/"
+  description="What Rankingfy stores in your browser, which items are essential, which need your permission, and how to change your choice."
+  intro="This site keeps a small amount of information in your browser. We ask before storing anything that isn’t essential.">
+  <h2>What we store</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Purpose</th><th>Kept for</th></tr></thead>
+    <tbody>
+      <tr><td><code>rf_consent_v1</code></td><td>Remembers your measurement choice</td><td>Until you clear it</td></tr>
+      <tr><td><code>rf_attr</code></td><td>Holds your landing page, referring site and campaign labels so they can be sent with a form</td><td>Until you close the tab</td></tr>
+      <tr><td><code>rf_last_lead</code>, <code>rf_fired</code></td><td>Shows your reference after a form and stops it being counted twice</td><td>Until you close the tab</td></tr>
+      <tr><td><code>rf_avc_v1</code></td><td>Saves your ticks on the AI visibility checklist</td><td>Until you clear it</td></tr>
+      <tr><td><code>rf_attr_persist</code></td><td>With permission only: remembers which campaign first brought you here, including ad click IDs</td><td>Until you refuse measurement or clear it</td></tr>
+    </tbody>
+  </table>
+  <p>These use your browser’s local or session storage. Our host, Cloudflare, may also set strictly necessary security cookies.</p>
+  <h2>Analytics</h2>
+  <p>We do not currently load a third-party analytics or advertising tool. If we add one, we will list it here first, and it will run only with your permission.</p>
+  <h2>Change your choice</h2>
+  <p>Select “Cookie choices” at the bottom of any page. You can also clear stored data in your browser settings.</p>
+  <p>Our <a href="/privacy/">privacy notice</a> explains how we use personal data.</p>
+</Legal>

@@ -1,14 +1,11 @@
 ---
 ---
-<section class="consent on-light fixed bottom-3 left-3 right-3 md:left-auto md:right-5 md:bottom-5 md:max-w-md z-[60] rounded-2xl bg-white text-[var(--color-ink)] shadow-2xl shadow-black/30 border border-[var(--color-line-light)] p-5"
+<section class="consent on-light fixed bottom-3 left-3 right-3 md:left-auto md:right-5 md:bottom-5 md:max-w-md z-[60] rounded-2xl bg-white text-[var(--color-ink)] shadow-2xl shadow-black/30 border border-[var(--color-line-light)] p-4 md:p-5"
   aria-labelledby="consent-title" data-consent hidden>
-  <h2 id="consent-title" class="text-lg">Measurement choices</h2>
-  <p class="text-sm mt-2 text-[var(--color-ink-soft)]">
-    Essential storage keeps forms working. With your permission we would also measure visits and campaign sources
-    to see which pages help. Personal details you type into forms are never sent to analytics.
-  </p>
-  <div class="flex gap-2 mt-4">
-    <button type="button" class="btn btn-primary btn-sm" data-consent-choice="granted">Allow measurement</button>
+  <h2 id="consent-title" class="text-base md:text-lg">Measurement choices</h2>
+  <p class="text-sm mt-1 text-[var(--color-ink-soft)]">May we measure visits to see which pages help? Essential storage stays on. <a class="link" href="/cookies/">Details</a></p>
+  <div class="flex gap-2 mt-3">
+    <button type="button" class="btn btn-ghost btn-sm" data-consent-choice="granted">Allow measurement</button>
     <button type="button" class="btn btn-ghost btn-sm" data-consent-choice="denied">Essential only</button>
   </div>
 </section>

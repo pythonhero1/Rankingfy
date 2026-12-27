@@ -9,6 +9,7 @@ import CardLinks from '@/components/sections/CardLinks.astro';
 import FaqList from '@/components/sections/FaqList.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import TopicChips from '@/components/sections/TopicChips.astro';
+import LiveCapture from '@/components/graphics/LiveCapture.astro';
 import HeroArt from '@/components/graphics/HeroArt.astro';
 import { serviceHref, RESOURCE_TITLES, CATEGORY_ICON } from '@/lib/links';
 
@@ -86,6 +87,8 @@ const schema = [{
       </div>
     </div>
   </section>
+
+  <LiveCapture id={topic.id} />
 
   <section class="surface-tint section" aria-labelledby="chk-h">
     <div class="wrap">

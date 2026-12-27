@@ -1,0 +1,47 @@
+{
+  "crawl-and-index": {
+    "heading": "What this looks like in Search Console",
+    "body": "On this newly indexed website, 272 pages were indexed and 48 were not. Search Console lists the reason for each group, which shows where to look first. Some reasons, such as redirects, are often expected.",
+    "images": [
+      {
+        "src": "/images/live/page-indexing-reasons.webp",
+        "width": 908,
+        "height": 451,
+        "alt": "Search Console table of eight reasons pages are not indexed. The largest groups are not found (404) with 15 pages, crawled but not indexed with 14 and blocked by robots.txt with 10."
+      }
+    ],
+    "source": "Google Search Console, page indexing report for a live website, last updated 20 December 2026."
+  },
+  "core-web-vitals": {
+    "heading": "What a fast page looks like in a test",
+    "body": "This homepage scored 100 in all four PageSpeed Insights categories on mobile. It is a lab test, so it shows what the page can do in set conditions. Google had no real-visitor data for this website yet.",
+    "images": [
+      {
+        "src": "/images/live/pagespeed-scores.webp",
+        "width": 515,
+        "height": 98,
+        "alt": "PageSpeed Insights scores: performance 100, accessibility 100, best practices 100 and SEO 100."
+      },
+      {
+        "src": "/images/live/pagespeed-metrics.webp",
+        "width": 955,
+        "height": 257,
+        "alt": "Lab metrics: First Contentful Paint 1.1 seconds, Largest Contentful Paint 1.1 seconds, Total Blocking Time 0 milliseconds, Cumulative Layout Shift 0.022 and Speed Index 1.2 seconds."
+      }
+    ],
+    "source": "Google PageSpeed Insights, mobile test of a live website’s homepage, 27 December 2026. Scores can change between tests."
+  },
+  "ai-search": {
+    "heading": "What an AI answer looks like in Google",
+    "body": "For the search “what is technical seo”, Google showed an AI Overview above the usual results. Small source labels sit beside the claims they support. Those labels are the citations our work aims to earn.",
+    "images": [
+      {
+        "src": "/images/live/google-ai-overview.webp",
+        "width": 734,
+        "height": 392,
+        "alt": "Google AI Overview for the search what is technical seo, with a short definition, a list of core parts and source labels beside the text."
+      }
+    ],
+    "source": "Google Search, captured 27 December 2026. Results vary by person, place and time. The websites shown are not Rankingfy clients."
+  }
+}

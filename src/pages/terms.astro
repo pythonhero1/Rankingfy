@@ -1,0 +1,24 @@
+---
+import Legal from '@/layouts/Legal.astro';
+import { COMPANY, WHO_WE_ARE } from '@/data/company';
+---
+<Legal title="Website terms" heading="Website terms" label="Terms" href="/terms/"
+  description="The terms for using the Rankingfy website, its guides, calculators and free website snapshot. Client work is covered by a separate agreement."
+  intro="These terms cover your use of this website. Client work is covered by a separate written agreement.">
+  <h2>Who runs this site</h2>
+  <p>{WHO_WE_ARE} Contact: {COMPANY.email ? <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> : <a href="/contact/">our contact form</a>}.</p>
+  <h2>Information on this site</h2>
+  <p>Our guides, tools and examples are general information, not advice for your business. Search engines change often, so check important points before acting. Examples marked as fictional or illustrative do not describe real clients.</p>
+  <h2>Snapshot and calculators</h2>
+  <p>Automated results are estimates and may be incomplete. Calculator outputs are scenarios, not forecasts. Only use the snapshot for lawful purposes, and do not try to overload it or use it to probe systems for weaknesses.</p>
+  <h2>No guaranteed results</h2>
+  <p>Nobody controls search rankings or AI answers. We do not guarantee positions, citations, traffic or revenue.</p>
+  <h2>Our content</h2>
+  <p>The text, graphics and logo on this site belong to us or our licensors. You may share links and quote short extracts with credit. Please ask before republishing more than that.</p>
+  <h2>Links to other sites</h2>
+  <p>We link to other websites for reference and are not responsible for their content.</p>
+  <h2>Our responsibility to you</h2>
+  <p>Nothing in these terms limits liability for death or personal injury caused by negligence, for fraud, or for anything else that cannot be limited by law. Otherwise, as far as the law allows, we are not liable for business losses that arise from relying on this website’s free content.</p>
+  <h2>Governing law</h2>
+  <p>These terms are governed by the law of England and Wales. If you are a consumer elsewhere in the UK, you keep the protection of your local law and may bring a claim in your local courts.</p>
+</Legal>

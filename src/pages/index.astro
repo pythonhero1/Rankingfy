@@ -1,8 +1,9 @@
 ---
 import Base from '@/layouts/Base.astro';
 import DiscoveryVisual from '@/components/graphics/DiscoveryVisual.astro';
+import VideoPlayer from '@/components/graphics/VideoPlayer.astro';
+import LiveSearchData from '@/components/graphics/LiveSearchData.astro';
 import BarChart from '@/components/graphics/BarChart.astro';
-import VideoPlaceholder from '@/components/graphics/VideoPlaceholder.astro';
 import Lottie from '@/components/graphics/Lottie.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import ResourceRail from '@/components/sections/ResourceRail.astro';
@@ -135,7 +136,7 @@ const resources = [
         <h2 id="proof-h" class="display-l mt-5">What an audit finding looks like</h2>
         <p class="lede mt-4">We’re building our published results library with clients’ written approval. Until then, here is a <strong class="text-[var(--color-ink)]">sample audit</strong> on a fictional retailer, showing the method and depth you can expect.</p>
       </div>
-      <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-6 mt-12 items-start">
+      <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-10 lg:gap-6 mt-12 items-start">
         <div class="rounded-[2rem] bg-white border border-[var(--color-line-light)] p-6 sm:p-8 float-shadow" data-reveal>
           <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-ink-soft)]">Finding 01 · Crawl efficiency · fictional example</p>
           <p class="font-display text-[length:var(--text-step-2)] font-semibold mt-3 leading-snug">Filter parameters created 40% of crawlable URLs, competing with the category pages that earn revenue.</p>
@@ -154,13 +155,17 @@ const resources = [
           <a href="/results/sample-seo-audit/" class="btn btn-ghost mt-6">Read the sample audit <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <div data-reveal style="--d:1">
-          <VideoPlaceholder id="audit-video" title="Walkthrough: how we build an audit"
-            summary="A screen-recorded tour of the sample audit: how findings are evidenced, prioritised and turned into tickets."
+          <VideoPlayer id="audit-video" title="Walkthrough: how we build an audit" length="57 seconds"
+            summary="A short animated tour of the sample audit: how findings are evidenced, prioritised and turned into a plan."
+            src="/video/rankingfy-audit-walkthrough.mp4" poster="/video/rankingfy-audit-walkthrough.webp" captions="/video/rankingfy-audit-walkthrough.vtt"
             chapters={['Crawl', 'Evidence', 'Priority', 'Roadmap']} />
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Live search data -->
+  <section class="section" aria-labelledby="live-search-h"><div class="wrap"><LiveSearchData /></div></section>
 
   <!-- 6. Markets -->
   <section class="section relative overflow-hidden" aria-labelledby="markets-h">

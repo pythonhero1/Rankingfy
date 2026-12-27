@@ -1,0 +1,33 @@
+---
+/** Real screenshots with a source and date. Words and files come from src/data/live-captures.json. */
+import captures from '@/data/live-captures.json';
+interface Props { id: string }
+const { id } = Astro.props;
+const c = (captures as Record<string, { heading: string; body: string; source: string; images: { src: string; width: number; height: number; alt: string }[] }>)[id];
+---
+{c && (
+  <section class="section-tight" aria-labelledby="live-h">
+    <div class="wrap grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-8 lg:gap-12 items-start">
+      <div>
+        <p class="eyebrow">Real example</p>
+        <h2 id="live-h" class="display-s mt-4">{c.heading}</h2>
+        <p class="muted mt-4">{c.body}</p>
+      </div>
+      <figure class="min-w-0">
+        <div class="space-y-4">
+          {c.images.map((i) => (
+            <div class="shot rounded-2xl bg-white border border-[var(--color-line-light)] p-3 sm:p-5" tabindex="0" role="group" aria-label="Screenshot, scrolls sideways on small screens">
+              <img src={i.src} width={i.width} height={i.height} alt={i.alt} loading="lazy" decoding="async" />
+            </div>
+          ))}
+        </div>
+        <figcaption class="mt-4 text-sm muted">Source: {c.source}</figcaption>
+      </figure>
+    </div>
+  </section>
+)}
+<style>
+  .shot { overflow-x: auto; }
+  .shot img { display: block; height: auto; max-width: 100%; }
+  @media (max-width: 640px) { .shot img { max-width: none; width: max(100%, 34rem); } }
+</style>

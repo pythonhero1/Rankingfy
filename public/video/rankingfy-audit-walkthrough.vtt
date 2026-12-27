@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.030
+This is how we build an SEO audit, using a fictional shop.
+
+00:00:05.300 --> 00:00:10.307
+First, we crawl every page we can reach. Here, that is 18,400.
+
+00:00:10.600 --> 00:00:14.999
+Then we sort them by status. 40% are filter duplicates.
+
+00:00:17.300 --> 00:00:22.480
+Every finding carries its evidence. The server logs tell the same story as the crawl.
+
+00:00:23.200 --> 00:00:28.386
+So we would keep the useful filters as clean pages, and point the rest to the main category.
+
+00:00:29.400 --> 00:00:32.495
+Next, we rank each finding by impact and effort.
+
+00:00:34.700 --> 00:00:39.840
+One old setting hides 1,700 products. It is quick to fix, so it goes first.
+
+00:00:40.900 --> 00:00:47.454
+The result is a 90-day roadmap. Quick fixes come first, then the bigger changes, and then we measure what moved.
+
+00:00:52.000 --> 00:00:55.266
+Evidence, priorities, and a plan your team can ship.
+

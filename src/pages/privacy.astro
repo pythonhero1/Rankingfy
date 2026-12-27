@@ -1,0 +1,50 @@
+---
+import Legal from '@/layouts/Legal.astro';
+import { COMPANY, WHO_WE_ARE } from '@/data/company';
+const reach = COMPANY.email ? `email ${COMPANY.email}` : 'use our contact form';
+const reachHref = COMPANY.email ? `mailto:${COMPANY.email}` : '/contact/';
+---
+<Legal title="Privacy notice" heading="Privacy notice" label="Privacy" href="/privacy/"
+  description="How Rankingfy collects, uses, shares and keeps personal data from website visitors and enquiries, and the rights you have over it."
+  intro="What we collect when you use this website or contact us, why we need it, and the choices you have.">
+  <h2>Who we are</h2>
+  <p>{WHO_WE_ARE} We are the controller of the personal data described here. For any privacy question, <a href={reachHref}>{reach}</a>.</p>
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Audit requests:</strong> your website, goal, market, name, email, company and any notes you add. If you ran the instant snapshot, a short summary of its results is included.</li>
+    <li><strong>Contact messages:</strong> your name, email, company if given, and message.</li>
+    <li><strong>Newsletter sign-ups:</strong> your email address.</li>
+    <li><strong>How you reached us:</strong> the first page you visited, the referring website and any campaign labels in the link, sent with a form when you submit it.</li>
+    <li><strong>Technical data:</strong> your IP address, used by our hosting provider to deliver the site and by our forms to limit abuse.</li>
+  </ul>
+  <h2>Why we use it and our lawful basis</h2>
+  <table>
+    <thead><tr><th>Purpose</th><th>Lawful basis</th></tr></thead>
+    <tbody>
+      <tr><td>Reply to your enquiry, review your site and prepare a proposal</td><td>Steps you ask us to take before a contract, and our legitimate interest in answering enquiries</td></tr>
+      <tr><td>Send the newsletter</td><td>Your consent, which you can withdraw at any time</td></tr>
+      <tr><td>Understand which campaigns lead to enquiries</td><td>Our legitimate interest in improving our marketing; your consent for optional storage on your device</td></tr>
+      <tr><td>Keep the website secure and prevent abuse</td><td>Our legitimate interest in running a safe service</td></tr>
+    </tbody>
+  </table>
+  <p>You don’t have to give us your details, but we can’t reply to a form without an email address.</p>
+  <h2>The instant website snapshot</h2>
+  <p>When you enter a website for a snapshot, our server fetches its public pages and sends the address to Google PageSpeed Insights for speed scores. Results may be held briefly in memory to avoid repeating the check. We keep a summary only if you then send an audit request.</p>
+  <h2>Who we share it with</h2>
+  <ul>
+    <li><strong>Cloudflare:</strong> website hosting and security.</li>
+    <li><strong>{COMPANY.leadService || 'Our form delivery service'}:</strong> passes form submissions to us.</li>
+    <li><strong>Google:</strong> receives the website address you enter for a snapshot, not your name or email.</li>
+    <li><strong>People who work on your enquiry,</strong> and advisers or authorities where the law requires it.</li>
+  </ul>
+  <p>We do not sell personal data.</p>
+  <h2>Transfers outside the UK</h2>
+  <p>We work remotely, so our suppliers and people working for us may handle your data outside the UK. Where they do, we rely on UK adequacy regulations or approved contractual safeguards. Email us for details of the safeguards used.</p>
+  <h2>How long we keep it</h2>
+  <p>We keep enquiries for up to {COMPANY.retentionMonths} months after our last contact, unless you become a client. We then keep records for as long as the contract, tax and legal rules require. Newsletter details are kept until you unsubscribe.</p>
+  <h2>Your rights</h2>
+  <p>You can ask for a copy of your data, or ask us to correct it, delete it, restrict its use or transfer it. You can object to our use of it, and withdraw consent at any time. We do not make decisions about you by automated means alone. To use any of these rights, <a href={reachHref}>{reach}</a>.</p>
+  <h2>Complaints</h2>
+  <p>Please contact us first so we can put things right. You can also complain to the Information Commissioner’s Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk/make-a-complaint</a>.</p>
+  <p>See also our <a href="/cookies/">cookie notice</a>.</p>
+</Legal>

@@ -8,6 +8,7 @@ import CtaBand from '@/components/sections/CtaBand.astro';
 import FaqList from '@/components/sections/FaqList.astro';
 import TechnicalPipeline from '@/components/graphics/TechnicalPipeline.astro';
 import LocalPathway from '@/components/graphics/LocalPathway.astro';
+import LiveSearchData from '@/components/graphics/LiveSearchData.astro';
 import FlowGraphic from '@/components/graphics/FlowGraphic.astro';
 import NumberedTiles from '@/components/sections/NumberedTiles.astro';
 import Stepper from '@/components/sections/Stepper.astro';
@@ -79,6 +80,8 @@ const schema = [{
       <Stepper steps={s.process} />
     </div>
   </section>
+
+  {service.id === 'seo-reporting' && <section class="section-tight" aria-labelledby="live-search-h"><div class="wrap"><LiveSearchData /></div></section>}
 
   <InDepthSections sections={s.sections} seed={service.id} />
 

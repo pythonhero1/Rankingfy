@@ -9,7 +9,7 @@ const isProduction = process.env.PUBLIC_SITE_ENV === 'production';
 
 // Routes that must never appear in the sitemap (campaign, utility, draft).
 const SITEMAP_EXCLUDE = [/\/campaigns\//, /\/thank-you\/$/, /\/404\/?$/, /\/api\//, /\/draft\//];
-const DRAFT_PATHS = ['privacy', 'cookies', 'terms', 'careers', 'podcasts', 'events', 'shopify-web-design',
+const DRAFT_PATHS = ['careers', 'podcasts', 'events', 'shopify-web-design',
   'ecommerce-email-marketing', 'paid-social', 'microsoft-ads', 'reddit-visibility', 'chatgpt-ads'];
 
 export default defineConfig({

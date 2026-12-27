@@ -1,6 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import ContactForm from '@/components/forms/ContactForm.astro';
+import { COMPANY } from '@/data/company';
 ---
 <Base title="Contact Rankingfy, a UK SEO agency" description="Contact Rankingfy about SEO, AI search, agency partnerships or press. For a review of your website, use the SEO audit request form instead." breadcrumbs={[{ label: 'Contact', href: '/contact/' }]}>
   <section class="surface-paper section relative" data-hero-fx>
@@ -24,7 +25,8 @@ import ContactForm from '@/components/forms/ContactForm.astro';
             </li>
           ))}
         </ol>
-        <p class="mt-6 text-sm muted">Service area: London, the UK and international markets.</p>
+        {COMPANY.email && <p class="mt-6">Prefer email? <a class="link font-semibold" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>}
+        <p class={`${COMPANY.email ? 'mt-2' : 'mt-6'} text-sm muted`}>Service area: London, the UK and international markets.</p>
       </div>
       <div class="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7"><ContactForm source="contact-page" /></div>
     </div>

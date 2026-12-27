@@ -101,9 +101,9 @@ path	template	status	primary_intent	primary_action
 /campaigns/local-visibility-review/	campaign	campaign	local visibility review	Submit audit request
 /thank-you/	utility	utility	thank you	Return to homepage
 /404/	utility	utility	404	Return to homepage
-/privacy/	draft	draft	privacy	Request an SEO audit
-/cookies/	draft	draft	cookies	Request an SEO audit
-/terms/	draft	draft	terms	Request an SEO audit
+/privacy/	legal	launch	privacy	Contact by email
+/cookies/	legal	launch	cookies	Contact by email
+/terms/	legal	launch	terms	Contact by email
 /careers/	draft	draft	careers	Request an SEO audit
 /podcasts/	draft	draft	podcasts	Request an SEO audit
 /events/	draft	draft	events	Request an SEO audit

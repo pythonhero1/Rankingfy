@@ -106,7 +106,7 @@ const f = (k: string) => `${id}-${k}`;
     <div class="field">
       <div class="flex gap-3 items-start">
         <input id={f('consent')} name="consent" value="yes" type="checkbox" required class="mt-1 size-5 shrink-0 accent-[var(--color-electric-ink)]" aria-describedby={f('consent-err')} />
-        <label for={f('consent')} class="!font-normal text-[0.92rem] !mb-0">Rankingfy may contact me about this request. My details are used only to respond and are never sent to analytics.</label>
+        <label for={f('consent')} class="!font-normal text-[0.92rem] !mb-0">Rankingfy may contact me about this request. My details are used only to respond and are never sent to analytics. See our <a class="link" href="/privacy/">privacy notice</a>.</label>
       </div>
       <p id={f('consent-err')} class="field-error" data-error-for="consent" hidden></p>
     </div>

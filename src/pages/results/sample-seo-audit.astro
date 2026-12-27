@@ -5,6 +5,7 @@ import PageNav from '@/components/sections/PageNav.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import SourcesBlock from '@/components/sections/SourcesBlock.astro';
 import FaqList from '@/components/sections/FaqList.astro';
+import VideoPlayer from '@/components/graphics/VideoPlayer.astro';
 import BarChart from '@/components/graphics/BarChart.astro';
 
 const findings = [
@@ -47,7 +48,19 @@ const roadmap = [
     </div>
   </section>
 
-  <PageNav items={[{ id: 'sum-h', label: 'Executive summary' }, { id: 'find-h', label: 'Findings' }, { id: 'road-h', label: '90-day roadmap' }, { id: 'meth-h', label: 'Methodology' }]} />
+  <PageNav items={[{ id: 'video-h', label: 'Video' }, { id: 'sum-h', label: 'Executive summary' }, { id: 'find-h', label: 'Findings' }, { id: 'road-h', label: '90-day roadmap' }, { id: 'meth-h', label: 'Methodology' }]} />
+  <section class="section-tight" aria-labelledby="video-h">
+    <div class="wrap">
+      <h2 id="video-h" class="display-s">Watch the full walkthrough</h2>
+      <div class="mt-8 max-w-4xl">
+        <VideoPlayer id="full-audit-video" title="The sample audit, finding by finding" length="2 minutes 9 seconds"
+          summary="Where the evidence comes from, all five findings with their fixes, how we rank them, the 90-day roadmap and what you keep."
+          src="/video/rankingfy-audit-walkthrough-full.mp4" poster="/video/rankingfy-audit-walkthrough-full.webp" captions="/video/rankingfy-audit-walkthrough-full.vtt"
+          chapters={['Sources', 'Crawl', 'Findings', 'Priority', 'Roadmap']} />
+      </div>
+    </div>
+  </section>
+
   <section class="surface-white section-tight" aria-labelledby="sum-h">
     <div class="wrap grid-12 gap-y-8">
       <div class="col-span-4 md:col-span-8 lg:col-span-5">

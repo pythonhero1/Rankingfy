@@ -1,0 +1,19 @@
+---
+import Base from '@/layouts/Base.astro';
+import { COMPANY } from '@/data/company';
+interface Props { title: string; heading: string; description: string; label: string; href: string; intro: string }
+const { title, heading, description, label, href, intro } = Astro.props;
+const reviewed = COMPANY.legalReviewed.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={title} description={description} breadcrumbs={[{ label, href }]}>
+  <section class="surface-paper section">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <h1 class="display-l">{heading}</h1>
+        <p class="lede mt-5">{intro}</p>
+        <p class="mt-4 text-sm muted">Last updated: {reviewed}</p>
+      </div>
+      <div class="prose-r mt-12"><slot /></div>
+    </div>
+  </section>
+</Base>

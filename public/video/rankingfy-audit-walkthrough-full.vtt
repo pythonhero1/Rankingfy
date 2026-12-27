@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.478
+Welcome to our full sample SEO audit. The shop is fictional.
+
+00:00:05.400 --> 00:00:14.786
+We start with five sources of evidence. A full crawl of the website, Search Console data, server logs, a content review, and answers from AI assistants.
+
+00:00:15.700 --> 00:00:18.344
+Each one shows us something the others can miss.
+
+00:00:19.300 --> 00:00:24.307
+First, we crawl every page we can reach. Here, that is 18,400.
+
+00:00:24.600 --> 00:00:28.999
+Then we sort them by status. 40% are filter duplicates.
+
+00:00:31.300 --> 00:00:37.406
+Finding 1. Filter duplicates fill 40% of the crawl, and the server logs show the same pattern.
+
+00:00:37.900 --> 00:00:43.086
+So we would keep the useful filters as clean pages, and point the rest to the main category.
+
+00:00:43.300 --> 00:00:49.024
+Finding 2. One old setting hides 1,700 products from Google, and some are still in stock.
+
+00:00:49.800 --> 00:00:53.995
+We would remove the tag, then ask Google to crawl those pages again.
+
+00:00:55.300 --> 00:01:01.533
+Finding 3. The main category pages average just 38 words, so they do not help people choose.
+
+00:01:01.900 --> 00:01:05.533
+We would add buying guidance, and answers to common questions.
+
+00:01:07.300 --> 00:01:11.531
+Finding 4. Two apps give Google different prices for the same product.
+
+00:01:13.200 --> 00:01:16.376
+We would switch one off, and keep a single, correct version.
+
+00:01:19.300 --> 00:01:25.055
+Finding 5. Across 30 questions to AI assistants, the brand was cited just once.
+
+00:01:25.200 --> 00:01:29.878
+We would publish a care and sizing guide that answers those questions directly.
+
+00:01:31.400 --> 00:01:34.495
+Next, we rank each finding by impact and effort.
+
+00:01:36.700 --> 00:01:41.840
+One old setting hides 1,700 products. It is quick to fix, so it goes first.
+
+00:01:42.900 --> 00:01:49.454
+The result is a 90-day roadmap. Quick fixes come first, then the bigger changes, and then we measure what moved.
+
+00:01:53.800 --> 00:01:59.903
+At the end, you keep a report with evidence, a 90-day roadmap, and a walk-through session to go over it all.
+
+00:02:02.900 --> 00:02:06.318
+Request an SEO audit, and we will start with your site.
+

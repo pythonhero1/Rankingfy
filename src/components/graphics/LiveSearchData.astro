@@ -1,0 +1,45 @@
+---
+/**
+ * Daily impressions from a live website. All words and numbers come from src/data/live-search.json,
+ * so replacing the data means editing that file only. Never merge two websites into one chart.
+ */
+import data from '@/data/live-search.json';
+interface Props { id?: string }
+const { id = 'live-search-h' } = Astro.props;
+const fmt = (n: number) => n.toLocaleString('en-GB');
+const day = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const first = data.days[0], last = data.days[data.days.length - 1];
+const peak = Math.max(...data.days.map((d) => d.impressions));
+const step = 10 ** Math.floor(Math.log10(peak));
+const top = Math.ceil(peak / step) * step;
+---
+<div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-10 items-center">
+  <div>
+    <p class="eyebrow">{data.label}</p>
+    <h2 id={id} class="display-m mt-5">{data.heading}</h2>
+    <p class="lede mt-4">{data.summary}</p>
+    <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+      {[['Impressions', fmt(data.totalImpressions)], ['Average position', fmt(data.averagePosition)], ['Days', fmt(data.days.length)]].map(([k, v]) => (
+        <div class="flex flex-col-reverse"><dt class="text-sm muted">{k}</dt><dd class="font-display text-3xl font-semibold text-[var(--color-electric-ink)] tabular-nums">{v}</dd></div>
+      ))}
+    </dl>
+  </div>
+  <figure class="rounded-[2rem] bg-white border border-[var(--color-line-light)] p-5 sm:p-8">
+    <p class="font-semibold">Impressions per day</p>
+    <div role="img" aria-label={`Bar chart of daily Google impressions, ${day(first.date)} to ${day(last.date)}, starting at ${fmt(first.impressions)} and ending at ${fmt(last.impressions)}.`}>
+      <div class="plot mt-6">
+        {[top, top / 2, 0].map((v) => <span class="tick" style={`bottom:${(v / top) * 100}%`}>{fmt(v)}</span>)}
+        <div class="bars">{data.days.map((d) => <span style={`height:${(d.impressions / top) * 100}%`} title={`${day(d.date)}: ${fmt(d.impressions)}`}></span>)}</div>
+      </div>
+      <p class="ends flex justify-between text-sm muted mt-2"><span>{day(first.date)}</span><span>{day(last.date)}</span></p>
+    </div>
+    <figcaption class="mt-5 text-sm muted">Source: {data.source}</figcaption>
+  </figure>
+</div>
+<style>
+  .plot { position: relative; height: 15rem; }
+  .tick { position: absolute; left: 0; right: 0; border-bottom: 1px solid var(--color-line-light); font-size: 0.8rem; line-height: 1.5; color: var(--color-ink-soft); font-variant-numeric: tabular-nums; }
+  .bars { position: absolute; inset: 0 0 0 3rem; display: flex; align-items: flex-end; gap: clamp(2px, 0.6vw, 6px); }
+  .bars span { flex: 1; min-height: 2px; border-radius: 3px 3px 0 0; background: var(--color-electric-ink); }
+  .ends { padding-left: 3rem; }
+</style>

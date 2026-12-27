@@ -36,16 +36,50 @@ test('markets tabs switch panels with mouse and keyboard', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'New markets, one at a time' })).toBeVisible();
 });
 
-test('video placeholder opens an honest dialog and restores focus', async ({ page }) => {
+test('legal pages are linked from the footer and forms', async ({ page }) => {
   await page.goto('/');
+  for (const name of ['Privacy', 'Cookies', 'Terms']) await expect(page.locator('#site-footer').getByRole('link', { name, exact: true })).toBeVisible();
+  await page.goto('/contact/');
+  await expect(page.locator('#contact-form').getByRole('link', { name: 'privacy notice' })).toHaveAttribute('href', '/privacy/');
+});
+
+test('homepage walkthrough video plays in a dialog, then restores focus', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Video placeholder')).toHaveCount(0);
   const open = page.getByRole('button', { name: /Play: Walkthrough/ });
   await open.click();
   const dialog = page.getByRole('dialog', { name: /Walkthrough/ });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByText('This walkthrough is being recorded')).toBeVisible();
+  await expect.poll(() => dialog.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(open).toBeFocused();
+});
+
+test('sample audit page has the full walkthrough video', async ({ page }) => {
+  await page.goto('/results/sample-seo-audit/');
+  await page.getByRole('button', { name: /Play: The sample audit/ }).click();
+  const video = page.getByRole('dialog', { name: /The sample audit/ }).locator('video');
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => { v.textTracks[0].mode = 'hidden'; return v.textTracks[0].cues?.length ?? 0; })).toBeGreaterThan(5);
+});
+
+test('real captures load with a source on the matching pages', async ({ page }) => {
+  for (const url of ['/ai-search/', '/topics/crawl-and-index/', '/topics/core-web-vitals/']) {
+    await page.goto(url);
+    const img = page.locator('.shot img').first();
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator('figcaption', { hasText: 'Source: Google' })).toBeVisible();
+  }
+});
+
+test('live search data appears on the homepage and SEO reporting page', async ({ page }) => {
+  for (const url of ['/', '/services/seo-reporting/']) {
+    await page.goto(url);
+    await expect(page.getByRole('img', { name: /Bar chart of daily Google impressions/ })).toBeVisible();
+  }
 });
 
 test('Lottie animations load and replace their static frames', async ({ page }) => {

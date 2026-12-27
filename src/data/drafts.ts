@@ -1,8 +1,5 @@
 /** Draft-only routes and the owner inputs each one needs before publication. */
 export const DRAFTS: Record<string, { title: string; needs: string[] }> = {
-  privacy: { title: 'Privacy notice', needs: ['Legal entity name, registration number and registered address', 'Data controller contact and any DPO', 'Lead form processors (CRM, email) and retention periods', 'Lawful bases and data subject rights process', 'International transfer safeguards'] },
-  cookies: { title: 'Cookie notice', needs: ['Final analytics vendor and cookies set', 'Consent categories and durations', 'Essential storage list (consent choice, form attribution in session storage)'] },
-  terms: { title: 'Website terms', needs: ['Legal entity details', 'Governing law', 'Liability and IP clauses reviewed by a solicitor'] },
   careers: { title: 'Careers', needs: ['Approved roles, salary ranges and hiring process', 'Equal opportunities statement'] },
   podcasts: { title: 'Podcasts', needs: ['Recorded and approved episodes, guest consent'] },
   events: { title: 'Events', needs: ['Confirmed events with dates, venues and registration'] },

@@ -1,0 +1,59 @@
+---
+/** Video with a poster and a modal player. The file loads only when the visitor opens it. */
+interface Props { title: string; summary: string; src: string; captions: string; poster: string; length: string; chapters?: string[]; id?: string }
+const { title, summary, src, captions, poster, length, chapters = [], id = 'video' } = Astro.props;
+---
+<div class="vp" data-vp>
+  <button type="button" class="vp-poster group relative block w-full rounded-[1.75rem] overflow-hidden text-left border border-[var(--color-line-light)]" data-vp-open aria-haspopup="dialog" aria-controls={`${id}-dialog`}>
+    <img src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" class="block w-full h-auto" />
+    <span class="absolute inset-0 grid place-items-center" aria-hidden="true">
+      <span class="vp-play relative grid place-items-center size-16 sm:size-24 rounded-full">
+        <span class="absolute inset-0 rounded-full vp-ring"></span>
+        <svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+      </span>
+    </span>
+    <span class="visually-hidden">Play: {title}, {length}</span>
+  </button>
+  <div class="mt-5">
+    <p class="font-display text-xl font-semibold">{title}</p>
+    <p class="muted mt-1.5 text-[0.95rem]">{summary}</p>
+    <p class="muted mt-1.5 text-sm">{length}, with voiceover, captions available</p>
+    {chapters.length > 0 && (
+      <ol class="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Chapters">
+        {chapters.map((c, i) => <li class="chip bg-white/70"><span class="kicker-num mr-1.5">{String(i + 1).padStart(2, '0')}</span>{c}</li>)}
+      </ol>
+    )}
+  </div>
+
+  <dialog id={`${id}-dialog`} class="vp-dialog" aria-label={title} data-vp-dialog>
+    <div class="rounded-[1.5rem] bg-[var(--color-midnight)] text-white overflow-hidden">
+      <div class="flex justify-end p-3"><button type="button" class="btn btn-ghost btn-sm" data-vp-close>Close <span aria-hidden="true">✕</span></button></div>
+      <video class="block w-full aspect-video bg-black" controls preload="none" playsinline poster={poster} data-vp-video><source src={src} type="video/mp4" /><track kind="captions" src={captions} srclang="en-GB" label="English" /></video>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .vp-poster { box-shadow: 0 40px 80px -40px rgb(25 37 58 / 0.6); }
+  .vp-poster img { transition: transform 0.8s var(--ease-out-soft); }
+  .vp-poster:hover img { transform: scale(1.02); }
+  .vp-play { color: #fff; background: linear-gradient(135deg, var(--color-electric-ink), var(--color-violet)); box-shadow: 0 20px 40px -12px rgb(37 86 204 / 0.55); transition: transform 0.3s var(--ease-out-soft); }
+  .vp-poster:hover .vp-play { transform: scale(1.08); }
+  .vp-ring { border: 2px solid rgb(86 138 255 / 0.55); animation: ping-soft 2.4s var(--ease-out-soft) infinite; }
+  .vp-dialog { width: min(100% - 2rem, 64rem); max-width: none; padding: 0; border: 0; background: transparent; margin: auto; }
+  .vp-dialog::backdrop { background: rgb(10 19 36 / 0.7); backdrop-filter: blur(6px); }
+  .vp-dialog[open] { animation: fade-up 0.3s var(--ease-out-soft); }
+  .vp-dark .muted { color: var(--color-mist); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vp]').forEach((root) => {
+    const open = root.querySelector<HTMLButtonElement>('[data-vp-open]')!;
+    const dialog = root.querySelector<HTMLDialogElement>('[data-vp-dialog]')!;
+    const video = root.querySelector<HTMLVideoElement>('[data-vp-video]');
+    open.addEventListener('click', () => { dialog.showModal(); root.querySelector<HTMLButtonElement>('[data-vp-close]')?.focus(); video?.play().catch(() => {}); });
+    root.querySelector('[data-vp-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { video?.pause(); open.focus(); });
+  });
+</script>

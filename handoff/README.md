@@ -275,3 +275,16 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 - Bug found and fixed: unquoted colons in `cities.yaml` meta descriptions (added in the previous push) broke YAML parsing. Astro only logged the error and kept stale cached data, so the live city pages still showed the old descriptions. The values are now quoted, and `npm run build` runs `scripts/check-data.mjs` first, which fails the build when a content data file doesn't parse. `yaml` is now a dev dependency.
 - In-depth sections render through `src/components/sections/InDepthSections.astro`. Each has a numbered "In depth" label, a heading and a lead paragraph on the left (sticky on desktop). On the right are a card with the supporting copy, icon tiles for the points, and generated art (beside the tiles, or inside the card when a section has no points).
 - Service pages accept an optional `reviewed` date (shown in the sources block). Set it when a page's content changes; pages without one use the sitewide `CONTENT_REVIEWED`.
+
+## Launch preparation (2026-12-27)
+
+- Added `/privacy/`, `/cookies/` and `/terms/` (launch routes), linked from the footer and every form. The text is a working draft: the owner should check it, ideally with a solicitor.
+- Business registration details (legal name, company number, registered address, VAT) are not published (owner decision, 2026-12-27). `src/data/company.json` now holds only an optional public email, the name of the form delivery service and the retention period. Empty values are left out of the page; with no email, the legal pages point to the contact form. A production build stops only if `SITE_URL` is not a real domain.
+- The owner confirmed the live search data and real captures can be used.
+- Replaced the video placeholder with a finished 57-second walkthrough (`VideoPlayer.astro`, files in `public/video/`).
+- Added a detailed walkthrough (2 minutes 9 seconds) to the sample audit page.
+- Both videos have a British English voiceover (computer generated) and captions (`.vtt` files beside them).
+- Added real, dated captures to the AI search, crawling and Core Web Vitals pages. Edit `src/data/live-captures.json` to replace them.
+- Added a live search data chart to the homepage and SEO reporting page. Edit `src/data/live-search.json` to replace the figures.
+- Shortened the consent banner and gave both choices equal weight.
+- To launch: optionally add a contact email and the form service name to `company.json`, set `LEAD_WEBHOOK_URL` (secret), `PAGESPEED_API_KEY` (secret), `PUBLIC_SITE_ENV=production` and `SITE_URL`, redeploy, then send a real test enquiry.

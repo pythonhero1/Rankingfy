@@ -12,3 +12,12 @@ for (const f of readdirSync(dir).filter((f) => /\.ya?ml$/.test(f))) {
 }
 if (failed) { console.error(`${failed} data file(s) failed to parse.`); process.exit(1); }
 console.log('Content data files parse cleanly.');
+
+// A production build must use the real domain, so canonicals and the sitemap never point at a placeholder.
+if (process.env.PUBLIC_SITE_ENV === 'production') {
+  const url = process.env.SITE_URL ?? '';
+  if (!/^https:\/\/[^/]+\.[^/]+$/.test(url) || /\.example$|\.pages\.dev$/.test(url)) {
+    console.error('Not ready for production. Set SITE_URL to your real domain (https, no trailing slash).');
+    process.exit(1);
+  }
+}
