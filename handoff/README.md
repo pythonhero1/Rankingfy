@@ -296,3 +296,8 @@ These are lab proxies, not field data. **Lighthouse was not run.** Downloading i
 - The light version (ink wordmark, brand blue) is used on paper surfaces. The dark version (white wordmark, lighter blue #568AFF) is used on the footer and Open Graph card.
 - The crowned R doubles as the first letter of "Rankingfy" (owner revision, same day). The header logo is 32px tall between 1280 and 1535px, so the full desktop menu and audit button still fit; 36px from 640px up elsewhere.
 - `scripts/og-image.mjs` now embeds the site's own font files, so the card looks the same on any machine.
+
+## Homepage "How a campaign runs" redesign (2026-12-29, branch design/process-tabs)
+
+- `src/components/home/ProcessTabs.astro` replaces the scroll-driven `ProcessScroll` and `ProcessScene`, which are now removed. It's a five-stage timeline built as WAI-ARIA tabs: click, or use the arrow keys and Home/End. A gradient progress line ends at the active stage, and there are previous/next buttons. Each panel shows the stage, its timing, a description, "What you receive" and an illustrative preview window of the deliverable: project brief, findings list, 90-day roadmap, changes log and monthly report. Timings and outputs match `/approach/`. Previews carry the "Illustrative" tag and contain no client names or result figures. Without JavaScript all five panels show in order.
+- Known pre-existing issue: the Playwright test "homepage walkthrough video plays in a dialog" fails intermittently. It fails on the live site too, so it isn't caused by this change. The video starts, but sometimes takes longer than the test's 5-second wait. The MP4s are already faststart. Possible fixes: give the poll a longer timeout, or use `preload="metadata"` on the homepage player.

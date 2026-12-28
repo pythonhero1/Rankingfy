@@ -1,0 +1,213 @@
+---
+/**
+ * "How a campaign runs": a five-stage timeline. Each tab opens a panel with what happens, what you
+ * receive and an illustrative preview of the actual deliverable. Without JavaScript every panel
+ * is shown in order. Timings and outputs match /approach/.
+ */
+const stages = [
+  { id: 'discover', stage: 'Discover', when: 'Weeks 1–2', detail: 'Goals, markets, competitors and data access. We record the baseline before changing anything, so every later result has something to compare against.', out: ['Agreed brief and KPIs', 'Baseline snapshot', 'Access checklist'], file: 'project-brief' },
+  { id: 'diagnose', stage: 'Diagnose', when: 'Weeks 2–4', detail: 'Technical, content, local and AI-answer analysis against real search demand. Every finding comes with evidence and the pages it affects.', out: ['Findings with evidence', 'Opportunity sizing', 'Risks and constraints'], file: 'findings' },
+  { id: 'plan', stage: 'Plan', when: 'Week 4', detail: 'Findings scored by impact and effort and sequenced into a plan your team can actually deliver, with dependencies made visible.', out: ['90-day roadmap', 'Ticket-ready requirements', 'Content briefs'], file: 'roadmap-90-days' },
+  { id: 'implement', stage: 'Implement', when: 'Ongoing', detail: 'We ship changes with you or for you: technical fixes, new and refreshed content, outreach and release QA.', out: ['Shipped changes log', 'Release QA notes', 'Published content'], file: 'changes-log' },
+  { id: 'measure', stage: 'Measure', when: 'Monthly', detail: 'Organic, local and sampled AI visibility reported against enquiries and pipeline, then reviewed together so the next month’s plan reflects what worked.', out: ['Monthly report', 'Review call', 'Quarterly strategy review'], file: 'monthly-report' },
+];
+const check = 'M2.5 6.2 5 8.5 9.5 3.8';
+---
+<div class="pt" data-pt>
+  <div class="pt-track relative" role="tablist" aria-label="Campaign stages">
+    <span class="pt-rail" aria-hidden="true"><span class="pt-fill" data-pt-fill></span></span>
+    {stages.map((s, i) => (
+      <button type="button" role="tab" id={`pt-tab-${s.id}`} aria-controls={`pt-panel-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+        class="pt-tab group relative flex flex-col items-start gap-3 text-left" data-pt-tab={i}>
+        <span class="pt-node grid place-items-center size-12 rounded-2xl font-display font-semibold">0{i + 1}</span>
+        <span>
+          <span class="block font-display font-semibold text-lg leading-tight">{s.stage}</span>
+          <span class="block text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-ink-soft)] mt-1">{s.when}</span>
+        </span>
+      </button>
+    ))}
+  </div>
+
+  <div class="pt-panels mt-10">
+    {stages.map((s, i) => (
+      <section id={`pt-panel-${s.id}`} role="tabpanel" aria-labelledby={`pt-tab-${s.id}`} tabindex="0" data-pt-panel={i}
+        class={`pt-panel grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-8 lg:gap-14 items-center ${i === 0 ? 'is-active' : ''}`}>
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-full bg-white border border-[var(--color-line-light)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-electric-ink)]">
+            <span class="kicker-num">Stage 0{i + 1} of 05</span><span aria-hidden="true">·</span>{s.when}
+          </p>
+          <h3 class="display-m mt-5">{s.stage}</h3>
+          <p class="mt-4 lede">{s.detail}</p>
+          <p class="mt-7 text-sm font-semibold">What you receive</p>
+          <ul class="mt-3 space-y-2.5">
+            {s.out.map((o) => (
+              <li class="flex items-center gap-3">
+                <span class="grid place-items-center size-6 shrink-0 rounded-full bg-[var(--color-mint-soft)] text-[var(--color-mint-ink)]" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d={check} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                <span>{o}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="pt-nav hidden mt-8 gap-2" data-pt-nav>
+            <button type="button" class="pt-arrow" data-pt-prev aria-label="Previous stage" disabled={i === 0}>←</button>
+            <button type="button" class="pt-arrow" data-pt-next aria-label="Next stage" disabled={i === stages.length - 1}>→</button>
+          </div>
+        </div>
+
+        <!-- Illustrative deliverable preview -->
+        <figure class="pt-window relative rounded-[1.6rem] bg-white overflow-hidden">
+          <div class="flex items-center gap-2 px-4 py-3 border-b border-[var(--color-line-light)] bg-[#f7f9fc]">
+            <span class="size-2.5 rounded-full bg-[#ff5f57]"></span><span class="size-2.5 rounded-full bg-[#febc2e]"></span><span class="size-2.5 rounded-full bg-[#28c840]"></span>
+            <span class="ml-3 flex-1 truncate rounded-md bg-white border border-[var(--color-line-light)] px-3 py-1 text-xs text-[var(--color-ink-soft)]">rankingfy · {s.file}</span>
+            <span class="tag-illustrative hidden sm:inline-flex">Illustrative</span>
+          </div>
+          <div class="p-5 sm:p-6 text-sm" aria-hidden="true">
+            {i === 0 && (
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="pt-card sm:col-span-2"><p class="pt-k">Goal</p><p class="font-semibold mt-1">More qualified enquiries from organic search</p></div>
+                <div class="pt-card"><p class="pt-k">Markets</p><div class="flex flex-wrap gap-1.5 mt-2"><span class="pt-chip">London</span><span class="pt-chip">UK-wide</span><span class="pt-chip">Ireland</span></div></div>
+                <div class="pt-card"><p class="pt-k">KPIs</p><ul class="mt-2 space-y-1.5"><li class="pt-li">Organic enquiries</li><li class="pt-li">Priority pages indexed</li><li class="pt-li">AI answer mentions</li></ul></div>
+                <div class="pt-card sm:col-span-2"><p class="pt-k">Access checklist</p>
+                  <div class="flex flex-wrap gap-2 mt-2"><span class="pt-ok">Search Console</span><span class="pt-ok">Analytics</span><span class="pt-ok">CMS</span><span class="pt-wait">Server logs</span></div>
+                  <p class="mt-3 text-xs text-[var(--color-mint-ink)] font-semibold">Baseline recorded before any change</p></div>
+              </div>
+            )}
+            {i === 1 && (
+              <div class="space-y-2.5">
+                {[['High', 'Filter URLs compete with category pages', 'Technical', 'pt-high'], ['High', 'Service pages miss the main search term', 'Content', 'pt-high'], ['Medium', 'Business Profile categories incomplete', 'Local', 'pt-med'], ['Medium', 'No direct answers for common questions', 'AI answers', 'pt-med'], ['Low', 'Duplicate title tags on blog archives', 'Technical', 'pt-low']].map(([p, t, a, c]) => (
+                  <div class="pt-row"><span class={`pt-pri ${c}`}>{p}</span><span class="flex-1 font-medium">{t}</span><span class="pt-chip hidden sm:inline-flex">{a}</span><span class="text-xs text-[var(--color-electric-ink)] font-semibold">Evidence</span></div>
+                ))}
+              </div>
+            )}
+            {i === 2 && (
+              <div>
+                <div class="grid grid-cols-[6.5rem_repeat(3,minmax(0,1fr))] gap-2 text-xs font-semibold text-[var(--color-ink-soft)] mb-3"><span></span><span>Month 1</span><span>Month 2</span><span>Month 3</span></div>
+                {[['Technical', 1, 2, 'pt-b1'], ['On-page', 1, 3, 'pt-b2'], ['Content', 2, 4, 'pt-b3'], ['Local', 1, 2, 'pt-b4'], ['Authority', 3, 4, 'pt-b5']].map(([n, a, b, c]) => (
+                  <div class="grid grid-cols-[6.5rem_repeat(3,minmax(0,1fr))] gap-2 items-center py-1.5">
+                    <span class="font-medium">{n}</span>
+                    <span class={`pt-bar ${c}`} style={`grid-column:${Number(a) + 1}/${Number(b) + 1}`}></span>
+                  </div>
+                ))}
+                <div class="mt-4 flex flex-wrap gap-2"><span class="pt-chip">Impact × effort scored</span><span class="pt-chip">Dependencies mapped</span><span class="pt-chip">Ticket-ready</span></div>
+              </div>
+            )}
+            {i === 3 && (
+              <ol class="space-y-2.5">
+                {[['Shipped', 'Redirected legacy URLs to their closest match', 'Technical'], ['Shipped', 'Rewrote titles and headings on priority pages', 'On-page'], ['Shipped', 'Published a new service page from a brief', 'Content'], ['In QA', 'FAQ markup on service pages', 'Structured data'], ['Planned', 'Outreach for the industry guide', 'Authority']].map(([st, t, a]) => (
+                  <li class="pt-row"><span class={`pt-pri ${st === 'Shipped' ? 'pt-done' : st === 'In QA' ? 'pt-med' : 'pt-low'}`}>{st}</span><span class="flex-1 font-medium">{t}</span><span class="pt-chip hidden sm:inline-flex">{a}</span></li>
+                ))}
+              </ol>
+            )}
+            {i === 4 && (
+              <div class="grid sm:grid-cols-3 gap-3">
+                {[['Organic enquiries', 'M0 30 L20 26 L40 27 L60 19 L80 16 L100 9'], ['Priority pages indexed', 'M0 28 L20 24 L40 18 L60 15 L80 12 L100 8'], ['AI answer mentions', 'M0 31 L20 31 L40 27 L60 24 L80 20 L100 17']].map(([k, d]) => (
+                  <div class="pt-card"><p class="pt-k">{k}</p>
+                    <svg viewBox="0 0 100 34" class="w-full h-12 mt-2" preserveAspectRatio="none"><path d={`${d} L100 34 L0 34 Z`} fill="url(#pt-g)" opacity="0.25"/><path d={d} fill="none" stroke="#2556cc" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+                    <p class="text-xs mt-1 text-[var(--color-mint-ink)] font-semibold">Trending up</p></div>
+                ))}
+                <div class="pt-card sm:col-span-3"><p class="pt-k">Next month</p><p class="mt-1 font-medium">Double down on the pages driving enquiries; refresh two guides losing clicks.</p></div>
+                <svg width="0" height="0" class="absolute"><defs><linearGradient id="pt-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2556cc"/><stop offset="1" stop-color="#2556cc" stop-opacity="0"/></linearGradient></defs></svg>
+              </div>
+            )}
+          </div>
+          <figcaption class="visually-hidden">Illustrative preview of the {s.stage.toLowerCase()} stage deliverable.</figcaption>
+        </figure>
+      </section>
+    ))}
+  </div>
+</div>
+
+<style>
+  .pt-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+  .pt-rail { position: absolute; left: 1.5rem; right: 1.5rem; top: 1.5rem; height: 2px; border-radius: 2px; background: var(--color-paper-2); overflow: hidden; }
+  .pt-fill { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #2556cc, #8a7bff, #0f7a5a); transition: width 0.6s var(--ease-out-soft); }
+  .pt-tab { padding: 0; background: none; border: 0; cursor: pointer; color: var(--color-ink-soft); }
+  .pt-tab:focus-visible { outline: none; }
+  .pt-tab:focus-visible .pt-node { outline: 2px solid var(--color-electric-ink); outline-offset: 3px; }
+  .pt-node { position: relative; z-index: 1; background: #fff; border: 1px solid rgb(25 37 58 / 0.12); color: var(--color-ink-soft); box-shadow: 0 0 0 6px var(--color-canvas); transition: all 0.35s var(--ease-out-soft); }
+  .pt-tab:hover .pt-node { border-color: rgb(37 86 204 / 0.4); color: var(--color-electric-ink); }
+  .pt-tab.is-done .pt-node { color: var(--color-electric-ink); border-color: rgb(37 86 204 / 0.35); }
+  .pt-tab[aria-selected="true"] { color: var(--color-ink); }
+  .pt-tab[aria-selected="true"] .pt-node { background: linear-gradient(135deg, #1d47c2, #4a3fd0); color: #fff; border-color: transparent; box-shadow: 0 0 0 6px var(--color-canvas), 0 14px 26px -12px rgb(37 86 204 / 0.9); transform: translateY(-2px); }
+  @media (max-width: 767px) {
+    .pt-track { display: flex; overflow-x: auto; gap: 1.25rem; padding-bottom: 0.5rem; scrollbar-width: none; }
+    .pt-tab { flex: 0 0 auto; }
+    .pt-rail { display: none; }
+  }
+  .pt-panel + .pt-panel { margin-top: 4rem; }
+  @media (min-width: 1024px) { :global(.js) .pt-panels { min-height: 30rem; } }
+  :global(.js) .pt-panel { display: none; margin-top: 0; }
+  :global(.js) .pt-panel.is-active { display: grid; animation: pt-in 0.5s var(--ease-out-soft); }
+  :global(.js) .pt-nav { display: flex; }
+  @keyframes pt-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .pt-panel.is-active { animation: none; } .pt-fill { transition: none; } }
+  .pt-arrow { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: #fff; border: 1px solid var(--color-line-light); font-weight: 600; transition: all 0.25s; }
+  .pt-arrow:hover:not(:disabled) { border-color: var(--color-electric-ink); color: var(--color-electric-ink); }
+  .pt-arrow:disabled { opacity: 0.35; cursor: default; }
+  .pt-window { border: 1px solid rgb(25 37 58 / 0.09); box-shadow: 0 2px 4px rgb(25 37 58 / 0.04), 0 40px 80px -48px rgb(25 37 58 / 0.55); }
+  .pt-window::after { content: ""; position: absolute; inset: auto -20% -40% auto; width: 60%; height: 60%; background: radial-gradient(circle, rgb(138 123 255 / 0.12), transparent 70%); pointer-events: none; }
+  .pt-card { border: 1px solid var(--color-line-light); border-radius: 1rem; padding: 0.9rem 1rem; background: #fbfcfe; }
+  .pt-k { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-ink-soft); }
+  .pt-chip { display: inline-flex; align-items: center; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.72rem; font-weight: 600; background: #eef3ff; color: var(--color-electric-ink); }
+  .pt-li { display: flex; gap: 0.5rem; align-items: center; }
+  .pt-li::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 99px; background: #8a7bff; }
+  .pt-ok, .pt-wait { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.2rem 0.65rem; font-size: 0.75rem; font-weight: 600; }
+  .pt-ok { background: var(--color-mint-soft); color: var(--color-mint-ink); }
+  .pt-ok::before { content: "✓"; }
+  .pt-wait { background: #fff6e5; color: #8a5a00; }
+  .pt-wait::before { content: "…"; }
+  .pt-row { display: flex; align-items: center; gap: 0.75rem; border: 1px solid var(--color-line-light); border-radius: 0.9rem; padding: 0.65rem 0.8rem; background: #fbfcfe; }
+  .pt-pri { display: inline-flex; justify-content: center; min-width: 4.4rem; border-radius: 999px; padding: 0.15rem 0.5rem; font-size: 0.7rem; font-weight: 700; }
+  .pt-high { background: #fde8e8; color: #a12828; }
+  .pt-med { background: #fff2d9; color: #8a5a00; }
+  .pt-low { background: #eef1f6; color: #4a5568; }
+  .pt-done { background: var(--color-mint-soft); color: var(--color-mint-ink); }
+  .pt-bar { height: 0.9rem; border-radius: 999px; }
+  @media (max-width: 639px) { .pt-row .pt-chip { display: none; } }
+  .pt-b1 { background: linear-gradient(90deg, #2556cc, #5b7fe0); }
+  .pt-b2 { background: linear-gradient(90deg, #4a3fd0, #8a7bff); }
+  .pt-b3 { background: linear-gradient(90deg, #8a7bff, #b9adff); }
+  .pt-b4 { background: linear-gradient(90deg, #0f7a5a, #46b38f); }
+  .pt-b5 { background: linear-gradient(90deg, #d4a017, #f0c75a); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pt]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pt-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-pt-panel]'));
+    const fill = root.querySelector<HTMLElement>('[data-pt-fill]');
+    const track = root.querySelector<HTMLElement>('[role="tablist"]');
+    let current = 0;
+    const set = (i: number, focus = false) => {
+      current = Math.max(0, Math.min(tabs.length - 1, i));
+      tabs.forEach((t, k) => {
+        const on = k === current;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        t.classList.toggle('is-done', k < current);
+      });
+      panels.forEach((p, k) => { p.classList.toggle('is-active', k === current); p.hidden = k !== current; });
+      const rail = fill?.parentElement;
+      if (fill && rail) {
+        const node = tabs[current].querySelector<HTMLElement>('.pt-node');
+        const r = rail.getBoundingClientRect(), n = node?.getBoundingClientRect();
+        fill.style.width = n && r.width ? `${Math.max(0, Math.min(r.width, n.left + n.width / 2 - r.left))}px` : '0px';
+      }
+      if (focus) tabs[current].focus();
+      if (track && track.scrollWidth > track.clientWidth) track.scrollTo({ left: tabs[current].offsetLeft - 16, behavior: 'smooth' });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => set(i));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); set(current + 1, true); }
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); set(current - 1, true); }
+        else if (k === 'Home') { e.preventDefault(); set(0, true); }
+        else if (k === 'End') { e.preventDefault(); set(tabs.length - 1, true); }
+      });
+    });
+    root.querySelectorAll('[data-pt-prev]').forEach((b) => b.addEventListener('click', () => set(current - 1)));
+    root.querySelectorAll('[data-pt-next]').forEach((b) => b.addEventListener('click', () => set(current + 1)));
+    set(0);
+    window.addEventListener('resize', () => set(current), { passive: true });
+  });
+</script>
