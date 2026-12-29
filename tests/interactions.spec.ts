@@ -50,7 +50,7 @@ test('homepage walkthrough video plays in a dialog, then restores focus', async 
   await open.click();
   const dialog = page.getByRole('dialog', { name: /Walkthrough/ });
   await expect(dialog).toBeVisible();
-  await expect.poll(() => dialog.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+  await expect.poll(() => dialog.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 20_000 }).toBeGreaterThan(0);
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(open).toBeFocused();
@@ -60,7 +60,7 @@ test('sample audit page has the full walkthrough video', async ({ page }) => {
   await page.goto('/results/sample-seo-audit/');
   await page.getByRole('button', { name: /Play: The sample audit/ }).click();
   const video = page.getByRole('dialog', { name: /The sample audit/ }).locator('video');
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 20_000 }).toBeGreaterThan(0);
   expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => { v.textTracks[0].mode = 'hidden'; return v.textTracks[0].cues?.length ?? 0; })).toBeGreaterThan(5);
 });

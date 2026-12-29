@@ -1,8 +1,10 @@
 ---
 /**
- * "How a campaign runs": a five-stage timeline. Each tab opens a panel with what happens, what you
- * receive and an illustrative preview of the actual deliverable. Without JavaScript every panel
- * is shown in order. Timings and outputs match /approach/.
+ * "How a campaign runs": a five-stage timeline joined to one stage card. Each stage shows what
+ * happens, what you receive and an illustrative preview of the actual deliverable. With JavaScript
+ * a short guided tour steps through the stages while the section is in view (pausable, and off for
+ * reduced motion); any click or key press hands control to the visitor. Without JavaScript every
+ * stage is shown in order. Timings and outputs match /approach/.
  */
 const stages = [
   { id: 'discover', stage: 'Discover', when: 'Weeks 1–2', detail: 'Goals, markets, competitors and data access. We record the baseline before changing anything, so every later result has something to compare against.', out: ['Agreed brief and KPIs', 'Baseline snapshot', 'Access checklist'], file: 'project-brief' },
@@ -12,6 +14,7 @@ const stages = [
   { id: 'measure', stage: 'Measure', when: 'Monthly', detail: 'Organic, local and sampled AI visibility reported against enquiries and pipeline, then reviewed together so the next month’s plan reflects what worked.', out: ['Monthly report', 'Review call', 'Quarterly strategy review'], file: 'monthly-report' },
 ];
 const check = 'M2.5 6.2 5 8.5 9.5 3.8';
+const d = (n: number) => `--d:${n * 70}ms`;
 ---
 <div class="pt" data-pt>
   <div class="pt-track relative" role="tablist" aria-label="Campaign stages">
@@ -19,135 +22,203 @@ const check = 'M2.5 6.2 5 8.5 9.5 3.8';
     {stages.map((s, i) => (
       <button type="button" role="tab" id={`pt-tab-${s.id}`} aria-controls={`pt-panel-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
         class="pt-tab group relative flex flex-col items-start gap-3 text-left" data-pt-tab={i}>
-        <span class="pt-node grid place-items-center size-12 rounded-2xl font-display font-semibold">0{i + 1}</span>
+        <span class="pt-node grid place-items-center size-12 rounded-2xl font-display font-semibold">
+          <span class="pt-num">0{i + 1}</span>
+          <svg class="pt-tick" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><path d={check} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
         <span>
-          <span class="block font-display font-semibold text-lg leading-tight">{s.stage}</span>
+          <span class="pt-name block font-display font-semibold text-lg leading-tight">{s.stage}</span>
           <span class="block text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-ink-soft)] mt-1">{s.when}</span>
         </span>
       </button>
     ))}
   </div>
 
-  <div class="pt-panels mt-10">
-    {stages.map((s, i) => (
-      <section id={`pt-panel-${s.id}`} role="tabpanel" aria-labelledby={`pt-tab-${s.id}`} tabindex="0" data-pt-panel={i}
-        class={`pt-panel grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-8 lg:gap-14 items-center ${i === 0 ? 'is-active' : ''}`}>
-        <div>
-          <p class="inline-flex items-center gap-2 rounded-full bg-white border border-[var(--color-line-light)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-electric-ink)]">
-            <span class="kicker-num">Stage 0{i + 1} of 05</span><span aria-hidden="true">·</span>{s.when}
-          </p>
-          <h3 class="display-m mt-5">{s.stage}</h3>
-          <p class="mt-4 lede">{s.detail}</p>
-          <p class="mt-7 text-sm font-semibold">What you receive</p>
-          <ul class="mt-3 space-y-2.5">
-            {s.out.map((o) => (
-              <li class="flex items-center gap-3">
-                <span class="grid place-items-center size-6 shrink-0 rounded-full bg-[var(--color-mint-soft)] text-[var(--color-mint-ink)]" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d={check} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-                <span>{o}</span>
-              </li>
-            ))}
-          </ul>
-          <div class="pt-nav hidden mt-8 gap-2" data-pt-nav>
-            <button type="button" class="pt-arrow" data-pt-prev aria-label="Previous stage" disabled={i === 0}>←</button>
-            <button type="button" class="pt-arrow" data-pt-next aria-label="Next stage" disabled={i === stages.length - 1}>→</button>
-          </div>
-        </div>
+  <div class="pt-stage relative mt-7" data-pt-stage>
+    <span class="pt-caret" aria-hidden="true"></span>
+    <span class="pt-timer" aria-hidden="true"><span data-pt-timer></span></span>
 
-        <!-- Illustrative deliverable preview -->
-        <figure class="pt-window relative rounded-[1.6rem] bg-white overflow-hidden">
-          <div class="flex items-center gap-2 px-4 py-3 border-b border-[var(--color-line-light)] bg-[#f7f9fc]">
-            <span class="size-2.5 rounded-full bg-[#ff5f57]"></span><span class="size-2.5 rounded-full bg-[#febc2e]"></span><span class="size-2.5 rounded-full bg-[#28c840]"></span>
-            <span class="ml-3 flex-1 truncate rounded-md bg-white border border-[var(--color-line-light)] px-3 py-1 text-xs text-[var(--color-ink-soft)]">rankingfy · {s.file}</span>
-            <span class="tag-illustrative hidden sm:inline-flex">Illustrative</span>
+    <div class="pt-panels">
+      {stages.map((s, i) => (
+        <section id={`pt-panel-${s.id}`} role="tabpanel" aria-labelledby={`pt-tab-${s.id}`} tabindex="0" data-pt-panel={i}
+          class={`pt-panel grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 lg:gap-12 items-start ${i === 0 ? 'is-active' : ''}`}>
+          <div class="lg:pt-2">
+            <p class="inline-flex items-center gap-2 rounded-full bg-[#eef3ff] px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-electric-ink)]">
+              <span class="kicker-num">Stage 0{i + 1} of 05</span><span aria-hidden="true">·</span>{s.when}
+            </p>
+            <h3 class="font-display font-semibold text-3xl sm:text-[2.4rem] leading-[1.05] tracking-tight mt-4">{s.stage}</h3>
+            <p class="mt-4 text-[1.05rem] leading-relaxed text-[var(--color-ink-soft)]">{s.detail}</p>
+            <p class="mt-7 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-ink-soft)]">What you receive</p>
+            <ul class="mt-2 pt-out">
+              {s.out.map((o) => (
+                <li class="flex items-center gap-3">
+                  <span class="grid place-items-center size-6 shrink-0 rounded-full bg-[var(--color-mint-soft)] text-[var(--color-mint-ink)]" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d={check} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                  <span class="font-medium">{o}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div class="p-5 sm:p-6 text-sm" aria-hidden="true">
-            {i === 0 && (
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div class="pt-card sm:col-span-2"><p class="pt-k">Goal</p><p class="font-semibold mt-1">More qualified enquiries from organic search</p></div>
-                <div class="pt-card"><p class="pt-k">Markets</p><div class="flex flex-wrap gap-1.5 mt-2"><span class="pt-chip">London</span><span class="pt-chip">UK-wide</span><span class="pt-chip">Ireland</span></div></div>
-                <div class="pt-card"><p class="pt-k">KPIs</p><ul class="mt-2 space-y-1.5"><li class="pt-li">Organic enquiries</li><li class="pt-li">Priority pages indexed</li><li class="pt-li">AI answer mentions</li></ul></div>
-                <div class="pt-card sm:col-span-2"><p class="pt-k">Access checklist</p>
-                  <div class="flex flex-wrap gap-2 mt-2"><span class="pt-ok">Search Console</span><span class="pt-ok">Analytics</span><span class="pt-ok">CMS</span><span class="pt-wait">Server logs</span></div>
-                  <p class="mt-3 text-xs text-[var(--color-mint-ink)] font-semibold">Baseline recorded before any change</p></div>
-              </div>
-            )}
-            {i === 1 && (
-              <div class="space-y-2.5">
-                {[['High', 'Filter URLs compete with category pages', 'Technical', 'pt-high'], ['High', 'Service pages miss the main search term', 'Content', 'pt-high'], ['Medium', 'Business Profile categories incomplete', 'Local', 'pt-med'], ['Medium', 'No direct answers for common questions', 'AI answers', 'pt-med'], ['Low', 'Duplicate title tags on blog archives', 'Technical', 'pt-low']].map(([p, t, a, c]) => (
-                  <div class="pt-row"><span class={`pt-pri ${c}`}>{p}</span><span class="flex-1 font-medium">{t}</span><span class="pt-chip hidden sm:inline-flex">{a}</span><span class="text-xs text-[var(--color-electric-ink)] font-semibold">Evidence</span></div>
-                ))}
-              </div>
-            )}
-            {i === 2 && (
-              <div>
-                <div class="grid grid-cols-[6.5rem_repeat(3,minmax(0,1fr))] gap-2 text-xs font-semibold text-[var(--color-ink-soft)] mb-3"><span></span><span>Month 1</span><span>Month 2</span><span>Month 3</span></div>
-                {[['Technical', 1, 2, 'pt-b1'], ['On-page', 1, 3, 'pt-b2'], ['Content', 2, 4, 'pt-b3'], ['Local', 1, 2, 'pt-b4'], ['Authority', 3, 4, 'pt-b5']].map(([n, a, b, c]) => (
-                  <div class="grid grid-cols-[6.5rem_repeat(3,minmax(0,1fr))] gap-2 items-center py-1.5">
-                    <span class="font-medium">{n}</span>
-                    <span class={`pt-bar ${c}`} style={`grid-column:${Number(a) + 1}/${Number(b) + 1}`}></span>
+
+          <!-- Illustrative deliverable preview -->
+          <figure class="pt-window relative rounded-[1.4rem] bg-white overflow-hidden">
+            <div class="flex items-center gap-2 px-4 py-3 border-b border-[var(--color-line-light)] bg-[#f7f9fc]">
+              <span class="size-2.5 rounded-full bg-[#ff5f57]"></span><span class="size-2.5 rounded-full bg-[#febc2e]"></span><span class="size-2.5 rounded-full bg-[#28c840]"></span>
+              <span class="ml-3 flex-1 truncate rounded-md bg-white border border-[var(--color-line-light)] px-3 py-1 text-xs text-[var(--color-ink-soft)]">rankingfy · {s.file}</span>
+              <span class="tag-illustrative hidden sm:inline-flex">Illustrative</span>
+            </div>
+            <div class="pt-body p-5 sm:p-6 text-sm" aria-hidden="true">
+              {i === 0 && (
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <div class="pt-card pt-s sm:col-span-2" style={d(0)}><p class="pt-k">Goal</p><p class="font-semibold mt-1">More qualified enquiries from organic search</p></div>
+                  <div class="pt-card pt-s" style={d(1)}><p class="pt-k">Markets</p><div class="flex flex-wrap gap-1.5 mt-2"><span class="pt-chip">London</span><span class="pt-chip">UK-wide</span><span class="pt-chip">Ireland</span></div></div>
+                  <div class="pt-card pt-s" style={d(2)}><p class="pt-k">KPIs</p><ul class="mt-2 space-y-1.5"><li class="pt-li">Organic enquiries</li><li class="pt-li">Priority pages indexed</li><li class="pt-li">AI answer mentions</li></ul></div>
+                  <div class="pt-card pt-s sm:col-span-2" style={d(3)}><p class="pt-k">Access checklist</p>
+                    <div class="flex flex-wrap gap-2 mt-2"><span class="pt-ok">Search Console</span><span class="pt-ok">Analytics</span><span class="pt-ok">CMS</span><span class="pt-wait">Server logs</span></div>
+                    <p class="mt-3 flex items-center gap-2 text-xs text-[var(--color-mint-ink)] font-semibold"><span class="pt-live"></span>Baseline recorded before any change</p></div>
+                </div>
+              )}
+              {i === 1 && (
+                <div>
+                  <div class="pt-s flex flex-wrap items-center gap-2 mb-3" style={d(0)}><span class="pt-tabchip is-on">All findings</span><span class="pt-tabchip">Technical</span><span class="pt-tabchip">Content</span><span class="pt-tabchip">Local</span><span class="pt-tabchip">AI answers</span></div>
+                  <div class="space-y-2">
+                    {[['High', 'Filter URLs compete with category pages', 'Technical', 'pt-high'], ['High', 'Service pages miss the main search term', 'Content', 'pt-high'], ['Medium', 'Business Profile categories incomplete', 'Local', 'pt-med'], ['Medium', 'No direct answers for common questions', 'AI answers', 'pt-med'], ['Low', 'Duplicate title tags on blog archives', 'Technical', 'pt-low']].map(([p, t, a, c], k) => (
+                      <div class="pt-row pt-s" style={d(k + 1)}><span class={`pt-pri ${c}`}>{p}</span><span class="flex-1 font-medium">{t}</span><span class="pt-chip">{a}</span><span class="pt-ev">Evidence ↗</span></div>
+                    ))}
                   </div>
-                ))}
-                <div class="mt-4 flex flex-wrap gap-2"><span class="pt-chip">Impact × effort scored</span><span class="pt-chip">Dependencies mapped</span><span class="pt-chip">Ticket-ready</span></div>
-              </div>
-            )}
-            {i === 3 && (
-              <ol class="space-y-2.5">
-                {[['Shipped', 'Redirected legacy URLs to their closest match', 'Technical'], ['Shipped', 'Rewrote titles and headings on priority pages', 'On-page'], ['Shipped', 'Published a new service page from a brief', 'Content'], ['In QA', 'FAQ markup on service pages', 'Structured data'], ['Planned', 'Outreach for the industry guide', 'Authority']].map(([st, t, a]) => (
-                  <li class="pt-row"><span class={`pt-pri ${st === 'Shipped' ? 'pt-done' : st === 'In QA' ? 'pt-med' : 'pt-low'}`}>{st}</span><span class="flex-1 font-medium">{t}</span><span class="pt-chip hidden sm:inline-flex">{a}</span></li>
-                ))}
-              </ol>
-            )}
-            {i === 4 && (
-              <div class="grid sm:grid-cols-3 gap-3">
-                {[['Organic enquiries', 'M0 30 L20 26 L40 27 L60 19 L80 16 L100 9'], ['Priority pages indexed', 'M0 28 L20 24 L40 18 L60 15 L80 12 L100 8'], ['AI answer mentions', 'M0 31 L20 31 L40 27 L60 24 L80 20 L100 17']].map(([k, d]) => (
-                  <div class="pt-card"><p class="pt-k">{k}</p>
-                    <svg viewBox="0 0 100 34" class="w-full h-12 mt-2" preserveAspectRatio="none"><path d={`${d} L100 34 L0 34 Z`} fill="url(#pt-g)" opacity="0.25"/><path d={d} fill="none" stroke="#2556cc" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-                    <p class="text-xs mt-1 text-[var(--color-mint-ink)] font-semibold">Trending up</p></div>
-                ))}
-                <div class="pt-card sm:col-span-3"><p class="pt-k">Next month</p><p class="mt-1 font-medium">Double down on the pages driving enquiries; refresh two guides losing clicks.</p></div>
-                <svg width="0" height="0" class="absolute"><defs><linearGradient id="pt-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2556cc"/><stop offset="1" stop-color="#2556cc" stop-opacity="0"/></linearGradient></defs></svg>
-              </div>
-            )}
-          </div>
-          <figcaption class="visually-hidden">Illustrative preview of the {s.stage.toLowerCase()} stage deliverable.</figcaption>
-        </figure>
-      </section>
-    ))}
+                </div>
+              )}
+              {i === 2 && (
+                <div>
+                  <div class="pt-gantt pt-s text-xs font-semibold text-[var(--color-ink-soft)] mb-2" style={d(0)}><span></span><span>Month 1</span><span>Month 2</span><span>Month 3</span></div>
+                  <div class="relative">
+                    <span class="pt-grid" aria-hidden="true"><i></i><i></i><i></i></span>
+                    {[['Technical', 1, 2, 'pt-b1', 'Fixes'], ['On-page', 1, 3, 'pt-b2', 'Priority pages'], ['Content', 2, 4, 'pt-b3', 'Briefs → publish'], ['Local', 1, 2, 'pt-b4', 'Profiles'], ['Authority', 3, 4, 'pt-b5', 'Outreach']].map(([n, a, b, c, l], k) => (
+                      <div class="pt-gantt items-center py-1.5 relative">
+                        <span class="font-medium">{n}</span>
+                        <span class={`pt-bar pt-grow ${c}`} style={`grid-column:${Number(a) + 1}/${Number(b) + 1};${d(k + 1)}`}><span class="pt-bar-l">{l}</span></span>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="pt-s mt-4 flex flex-wrap gap-2" style={d(6)}><span class="pt-chip">Impact × effort scored</span><span class="pt-chip">Dependencies mapped</span><span class="pt-chip">Ticket-ready</span></div>
+                </div>
+              )}
+              {i === 3 && (
+                <ol class="pt-log">
+                  {[['Shipped', 'Redirected legacy URLs to their closest match', 'Technical'], ['Shipped', 'Rewrote titles and headings on priority pages', 'On-page'], ['Shipped', 'Published a new service page from a brief', 'Content'], ['In QA', 'FAQ markup on service pages', 'Structured data'], ['Planned', 'Outreach for the industry guide', 'Authority']].map(([st, t, a], k) => (
+                    <li class={`pt-logrow pt-s ${st === 'Shipped' ? 'is-done' : st === 'In QA' ? 'is-qa' : ''}`} style={d(k)}>
+                      <span class="pt-dot"></span>
+                      <span class="flex-1 min-w-0"><span class="block font-medium">{t}</span><span class="block text-xs text-[var(--color-ink-soft)] mt-0.5">{a}</span></span>
+                      <span class={`pt-pri ${st === 'Shipped' ? 'pt-done' : st === 'In QA' ? 'pt-med' : 'pt-low'}`}>{st}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {i === 4 && (
+                <div class="space-y-3">
+                  <div class="pt-s flex flex-wrap items-center justify-between gap-2" style={d(0)}>
+                    <p class="font-display font-semibold text-base">Monthly report</p>
+                    <div class="flex flex-wrap gap-1.5"><span class="pt-chip">Organic</span><span class="pt-chip">Local</span><span class="pt-chip">AI answers</span></div>
+                  </div>
+                  <div class="grid sm:grid-cols-3 gap-3">
+                    <div class="pt-card pt-s" style={d(1)}><p class="pt-k">Organic enquiries</p>
+                      <svg viewBox="0 0 100 34" class="w-full h-12 mt-2" preserveAspectRatio="none"><path d="M0 30 L20 26 L40 27 L60 19 L80 16 L100 9 L100 34 L0 34 Z" fill="url(#pt-g)" opacity="0.25"/><path d="M0 30 L20 26 L40 27 L60 19 L80 16 L100 9" fill="none" stroke="#2556cc" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+                      <p class="pt-up">Up on last month</p></div>
+                    <div class="pt-card pt-s" style={d(2)}><p class="pt-k">Pages indexed</p>
+                      <div class="flex items-end gap-1.5 h-12 mt-2">{[38, 46, 52, 61, 70, 82].map((h, k) => <span class="pt-col pt-grow-y" style={`height:${h}%;${d(k + 2)}`}></span>)}</div>
+                      <p class="pt-up">More priority pages in</p></div>
+                    <div class="pt-card pt-s" style={d(3)}><p class="pt-k">AI answer mentions</p>
+                      <div class="grid grid-cols-8 gap-1 mt-2.5">{Array.from({ length: 16 }, (_, k) => <span class={`pt-pip ${[1, 3, 4, 6, 9, 10, 12, 15].includes(k) ? 'is-on' : ''}`}></span>)}</div>
+                      <p class="pt-up">Cited in more sampled prompts</p></div>
+                  </div>
+                  <div class="pt-card pt-s flex items-start gap-3" style={d(4)}>
+                    <span class="grid place-items-center size-8 shrink-0 rounded-xl bg-[#eef3ff] text-[var(--color-electric-ink)] font-semibold">→</span>
+                    <div><p class="pt-k">Next month, agreed on the review call</p><p class="mt-1 font-medium">Double down on the pages driving enquiries; refresh two guides losing clicks.</p></div>
+                  </div>
+                  <svg width="0" height="0" class="absolute"><defs><linearGradient id="pt-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2556cc"/><stop offset="1" stop-color="#2556cc" stop-opacity="0"/></linearGradient></defs></svg>
+                </div>
+              )}
+            </div>
+            <figcaption class="visually-hidden">Illustrative preview of the {s.stage.toLowerCase()} stage deliverable.</figcaption>
+          </figure>
+        </section>
+      ))}
+    </div>
+
+    <div class="pt-nav" data-pt-nav>
+      <div class="flex items-center gap-2">
+        <button type="button" class="pt-arrow" data-pt-prev aria-label="Previous stage">←</button>
+        <button type="button" class="pt-next" data-pt-next><span data-pt-next-label>Next: Diagnose</span> <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="kicker-num hidden sm:inline text-sm text-[var(--color-ink-soft)]" data-pt-count aria-hidden="true">01 / 05</span>
+        <button type="button" class="pt-toggle" data-pt-toggle aria-label="Pause the stage tour">
+          <svg class="pt-i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect x="8.4" y="2.5" width="2.6" height="9" rx="1" fill="currentColor"/></svg>
+          <svg class="pt-i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
   </div>
 </div>
 
 <style>
+  /* Timeline */
   .pt-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
-  .pt-rail { position: absolute; left: 1.5rem; right: 1.5rem; top: 1.5rem; height: 2px; border-radius: 2px; background: var(--color-paper-2); overflow: hidden; }
-  .pt-fill { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #2556cc, #8a7bff, #0f7a5a); transition: width 0.6s var(--ease-out-soft); }
+  .pt-rail { position: absolute; left: 1.5rem; right: 1.5rem; top: 1.5rem; height: 2px; border-radius: 2px; background: rgb(25 37 58 / 0.08); overflow: hidden; }
+  .pt-fill { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #2556cc, #6d5ce8); transition: width 0.6s var(--ease-out-soft); }
   .pt-tab { padding: 0; background: none; border: 0; cursor: pointer; color: var(--color-ink-soft); }
   .pt-tab:focus-visible { outline: none; }
   .pt-tab:focus-visible .pt-node { outline: 2px solid var(--color-electric-ink); outline-offset: 3px; }
-  .pt-node { position: relative; z-index: 1; background: #fff; border: 1px solid rgb(25 37 58 / 0.12); color: var(--color-ink-soft); box-shadow: 0 0 0 6px var(--color-canvas); transition: all 0.35s var(--ease-out-soft); }
+  .pt-node { position: relative; z-index: 1; background: #fff; border: 1px solid rgb(25 37 58 / 0.12); color: var(--color-ink-soft); box-shadow: 0 0 0 6px var(--color-canvas); transition: background 0.35s, color 0.35s, border-color 0.35s, box-shadow 0.35s; }
+  .pt-tick { display: none; }
   .pt-tab:hover .pt-node { border-color: rgb(37 86 204 / 0.4); color: var(--color-electric-ink); }
-  .pt-tab.is-done .pt-node { color: var(--color-electric-ink); border-color: rgb(37 86 204 / 0.35); }
+  .pt-tab.is-done .pt-node { background: #eef3ff; color: var(--color-electric-ink); border-color: rgb(37 86 204 / 0.25); }
+  .pt-tab.is-done .pt-num { display: none; }
+  .pt-tab.is-done .pt-tick { display: block; }
   .pt-tab[aria-selected="true"] { color: var(--color-ink); }
-  .pt-tab[aria-selected="true"] .pt-node { background: linear-gradient(135deg, #1d47c2, #4a3fd0); color: #fff; border-color: transparent; box-shadow: 0 0 0 6px var(--color-canvas), 0 14px 26px -12px rgb(37 86 204 / 0.9); transform: translateY(-2px); }
+  .pt-tab[aria-selected="true"] .pt-node { background: linear-gradient(135deg, #1d47c2, #4a3fd0); color: #fff; border-color: transparent; box-shadow: 0 0 0 6px var(--color-canvas), 0 0 0 7px rgb(37 86 204 / 0.25), 0 14px 26px -12px rgb(37 86 204 / 0.9); }
   @media (max-width: 767px) {
-    .pt-track { display: flex; overflow-x: auto; gap: 1.25rem; padding-bottom: 0.5rem; scrollbar-width: none; }
+    .pt-track { display: flex; overflow-x: auto; gap: 1.5rem; padding: 0.5rem 0.5rem 0.5rem; scrollbar-width: none; }
     .pt-tab { flex: 0 0 auto; }
     .pt-rail { display: none; }
   }
-  .pt-panel + .pt-panel { margin-top: 4rem; }
-  @media (min-width: 1024px) { :global(.js) .pt-panels { min-height: 30rem; } }
-  :global(.js) .pt-panel { display: none; margin-top: 0; }
-  :global(.js) .pt-panel.is-active { display: grid; animation: pt-in 0.5s var(--ease-out-soft); }
+
+  /* Stage card, joined to the active node by a caret */
+  .pt-stage { --caret: 1.5rem; border-radius: 2rem; background: #fff; border: 1px solid rgb(25 37 58 / 0.08); box-shadow: 0 1px 2px rgb(25 37 58 / 0.04), 0 30px 70px -50px rgb(25 37 58 / 0.45); padding: 1.25rem; }
+  @media (min-width: 640px) { .pt-stage { padding: 2rem; } }
+  @media (min-width: 1024px) { .pt-stage { padding: 2.5rem 2.75rem; } }
+  .pt-caret { position: absolute; top: -8px; left: var(--caret); width: 16px; height: 16px; margin-left: -8px; background: #fff; border-left: 1px solid rgb(25 37 58 / 0.08); border-top: 1px solid rgb(25 37 58 / 0.08); transform: rotate(45deg); border-radius: 3px 0 0 0; transition: left 0.5s var(--ease-out-soft); display: none; }
+  .pt-timer { position: absolute; left: 2rem; right: 2rem; top: 0; height: 2px; overflow: hidden; border-radius: 2px; display: none; }
+  .pt-timer > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2556cc, #8a7bff); }
+  :global(.js) .pt-caret { display: block; }
+  :global(.js) .pt-timer { display: block; }
+
+  :global(html:not(.js)) .pt-panel + .pt-panel { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--color-line-light); }
+  :global(.js) .pt-panel { display: none; }
+  :global(.js) .pt-panel.is-active { display: grid; animation: pt-in 0.45s var(--ease-out-soft); }
+  @media (min-width: 1024px) { :global(.js) .pt-panels { min-height: 25rem; } }
+  .pt-out > li { padding: 0.6rem 0; border-bottom: 1px dashed rgb(25 37 58 / 0.1); }
+  .pt-out > li:last-child { border-bottom: 0; }
+
+  /* Controls */
+  .pt-nav { display: none; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--color-line-light); }
   :global(.js) .pt-nav { display: flex; }
-  @keyframes pt-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { :global(.js) .pt-panel.is-active { animation: none; } .pt-fill { transition: none; } }
-  .pt-arrow { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: #fff; border: 1px solid var(--color-line-light); font-weight: 600; transition: all 0.25s; }
-  .pt-arrow:hover:not(:disabled) { border-color: var(--color-electric-ink); color: var(--color-electric-ink); }
+  .pt-arrow, .pt-toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: #fff; border: 1px solid var(--color-line-light); font-weight: 600; color: var(--color-ink); transition: border-color 0.25s, color 0.25s; }
+  .pt-next { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.15rem; border-radius: 999px; font-weight: 600; color: #fff; background: linear-gradient(135deg, #1d47c2, #4a3fd0); box-shadow: 0 12px 24px -14px rgb(37 86 204 / 0.9); transition: transform 0.25s var(--ease-out-soft); white-space: nowrap; }
+  .pt-next:hover { transform: translateY(-1px); }
+  .pt-arrow:hover:not(:disabled), .pt-toggle:hover { border-color: var(--color-electric-ink); color: var(--color-electric-ink); }
   .pt-arrow:disabled { opacity: 0.35; cursor: default; }
+  .pt-toggle .pt-i-play, .pt-toggle.is-paused .pt-i-pause { display: none; }
+  .pt-toggle.is-paused .pt-i-play { display: block; }
+  .pt-arrow:focus-visible, .pt-next:focus-visible, .pt-toggle:focus-visible { outline: 2px solid var(--color-electric-ink); outline-offset: 3px; }
+
+  /* Preview window */
   .pt-window { border: 1px solid rgb(25 37 58 / 0.09); box-shadow: 0 2px 4px rgb(25 37 58 / 0.04), 0 40px 80px -48px rgb(25 37 58 / 0.55); }
   .pt-window::after { content: ""; position: absolute; inset: auto -20% -40% auto; width: 60%; height: 60%; background: radial-gradient(circle, rgb(138 123 255 / 0.12), transparent 70%); pointer-events: none; }
   .pt-card { border: 1px solid var(--color-line-light); border-radius: 1rem; padding: 0.9rem 1rem; background: #fbfcfe; }
   .pt-k { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-ink-soft); }
-  .pt-chip { display: inline-flex; align-items: center; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.72rem; font-weight: 600; background: #eef3ff; color: var(--color-electric-ink); }
+  .pt-chip { display: inline-flex; align-items: center; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.72rem; font-weight: 600; background: #eef3ff; color: var(--color-electric-ink); white-space: nowrap; }
+  .pt-tabchip { border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.72rem; font-weight: 600; color: var(--color-ink-soft); border: 1px solid var(--color-line-light); }
+  .pt-tabchip.is-on { background: var(--color-ink); color: #fff; border-color: transparent; }
   .pt-li { display: flex; gap: 0.5rem; align-items: center; }
   .pt-li::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 99px; background: #8a7bff; }
   .pt-ok, .pt-wait { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.2rem 0.65rem; font-size: 0.75rem; font-weight: 600; }
@@ -155,30 +226,91 @@ const check = 'M2.5 6.2 5 8.5 9.5 3.8';
   .pt-ok::before { content: "✓"; }
   .pt-wait { background: #fff6e5; color: #8a5a00; }
   .pt-wait::before { content: "…"; }
-  .pt-row { display: flex; align-items: center; gap: 0.75rem; border: 1px solid var(--color-line-light); border-radius: 0.9rem; padding: 0.65rem 0.8rem; background: #fbfcfe; }
+  .pt-live { width: 0.5rem; height: 0.5rem; border-radius: 99px; background: currentColor; box-shadow: 0 0 0 3px rgb(15 122 90 / 0.15); }
+  .pt-row { display: flex; align-items: center; gap: 0.75rem; border: 1px solid var(--color-line-light); border-radius: 0.9rem; padding: 0.6rem 0.8rem; background: #fbfcfe; }
+  .pt-ev { font-size: 0.72rem; font-weight: 600; color: var(--color-electric-ink); white-space: nowrap; }
   .pt-pri { display: inline-flex; justify-content: center; min-width: 4.4rem; border-radius: 999px; padding: 0.15rem 0.5rem; font-size: 0.7rem; font-weight: 700; }
   .pt-high { background: #fde8e8; color: #a12828; }
   .pt-med { background: #fff2d9; color: #8a5a00; }
   .pt-low { background: #eef1f6; color: #4a5568; }
   .pt-done { background: var(--color-mint-soft); color: var(--color-mint-ink); }
-  .pt-bar { height: 0.9rem; border-radius: 999px; }
-  @media (max-width: 639px) { .pt-row .pt-chip { display: none; } }
-  .pt-b1 { background: linear-gradient(90deg, #2556cc, #5b7fe0); }
-  .pt-b2 { background: linear-gradient(90deg, #4a3fd0, #8a7bff); }
-  .pt-b3 { background: linear-gradient(90deg, #8a7bff, #b9adff); }
-  .pt-b4 { background: linear-gradient(90deg, #0f7a5a, #46b38f); }
-  .pt-b5 { background: linear-gradient(90deg, #d4a017, #f0c75a); }
+  @media (max-width: 639px) { .pt-row .pt-chip, .pt-row .pt-ev { display: none; } }
+
+  .pt-gantt { display: grid; grid-template-columns: 5.5rem repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .pt-grid { position: absolute; inset: 0 0 0 6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; pointer-events: none; }
+  .pt-grid i { border-left: 1px dashed rgb(25 37 58 / 0.1); }
+  .pt-bar { position: relative; height: 1.6rem; border-radius: 0.6rem; display: flex; align-items: center; padding: 0 0.6rem; overflow: hidden; min-width: 0; }
+  .pt-bar-l { font-size: 0.68rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pt-b1 { background: linear-gradient(90deg, #2556cc, #4a70d8); }
+  .pt-b2 { background: linear-gradient(90deg, #4a3fd0, #6a5ae6); }
+  .pt-b3 { background: linear-gradient(90deg, #5a49d8, #7b6be8); }
+  .pt-b4 { background: linear-gradient(90deg, #0f7a5a, #1f8c69); }
+  .pt-b5 { background: linear-gradient(90deg, #8a5a00, #a56f0a); }
+
+  .pt-log { position: relative; display: grid; gap: 0.5rem; }
+  .pt-log::before { content: ""; position: absolute; left: 1.15rem; top: 1rem; bottom: 1rem; width: 2px; background: var(--color-line-light); }
+  .pt-logrow { position: relative; display: flex; align-items: center; gap: 0.85rem; border: 1px solid var(--color-line-light); border-radius: 0.9rem; padding: 0.6rem 0.8rem 0.6rem 0.55rem; background: #fbfcfe; }
+  .pt-dot { position: relative; z-index: 1; width: 0.8rem; height: 0.8rem; margin-left: 0.2rem; flex-shrink: 0; border-radius: 99px; background: #fff; border: 2px solid #c3cad6; }
+  .pt-logrow.is-done .pt-dot { background: var(--color-mint-ink); border-color: var(--color-mint-ink); }
+  .pt-logrow.is-qa .pt-dot { border-color: #c28d12; }
+
+  .pt-up { margin-top: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--color-mint-ink); }
+  .pt-col { flex: 1; border-radius: 0.3rem 0.3rem 0.15rem 0.15rem; background: linear-gradient(180deg, #6d5ce8, #2556cc); opacity: 0.85; }
+  .pt-pip { aspect-ratio: 1; border-radius: 0.3rem; background: #e6eaf2; }
+  .pt-pip.is-on { background: linear-gradient(135deg, #2556cc, #8a7bff); }
+
+  /* Staggered entrance when a stage opens */
+  @keyframes pt-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes pt-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes pt-grow { from { transform: scaleX(0); } to { transform: none; } }
+  @keyframes pt-grow-y { from { transform: scaleY(0); } to { transform: none; } }
+  :global(.js) .pt-panel.is-active .pt-s { animation: pt-rise 0.5s var(--ease-out-soft) both; animation-delay: calc(var(--d, 0ms) + 120ms); }
+  :global(.js) .pt-panel.is-active .pt-grow { transform-origin: left; animation: pt-grow 0.7s var(--ease-out-soft) both; animation-delay: calc(var(--d, 0ms) + 150ms); }
+  :global(.js) .pt-panel.is-active .pt-grow-y { transform-origin: bottom; animation: pt-grow-y 0.6s var(--ease-out-soft) both; animation-delay: calc(var(--d, 0ms) + 150ms); }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .pt-panel.is-active, :global(.js) .pt-panel.is-active * { animation: none !important; }
+    .pt-fill, .pt-caret { transition: none; }
+  }
 </style>
 
 <script>
+  const STEP_MS = 7000;
   document.querySelectorAll<HTMLElement>('[data-pt]').forEach((root) => {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pt-tab]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-pt-panel]'));
     const fill = root.querySelector<HTMLElement>('[data-pt-fill]');
     const track = root.querySelector<HTMLElement>('[role="tablist"]');
+    const stage = root.querySelector<HTMLElement>('[data-pt-stage]')!;
+    const timer = root.querySelector<HTMLElement>('[data-pt-timer]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-pt-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-pt-next]')!;
+    const nextLabel = root.querySelector<HTMLElement>('[data-pt-next-label]')!;
+    const count = root.querySelector<HTMLElement>('[data-pt-count]');
+    const toggle = root.querySelector<HTMLButtonElement>('[data-pt-toggle]')!;
+    const names = tabs.map((t) => t.querySelector('.pt-name')?.textContent?.trim() ?? '');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let current = 0;
+    let playing = !reduce;
+    let visible = false;
+    let hover = false;
+    let elapsed = 0;
+    let last = 0;
+
+    const centre = (i: number, rel: DOMRect) => {
+      const n = tabs[i].querySelector<HTMLElement>('.pt-node')!.getBoundingClientRect();
+      return n.left + n.width / 2 - rel.left;
+    };
+    const layout = () => {
+      const rail = fill?.parentElement;
+      if (fill && rail && rail.offsetParent) {
+        const r = rail.getBoundingClientRect();
+        fill.style.width = `${Math.max(0, Math.min(r.width, centre(current, r)))}px`;
+      }
+      const s = stage.getBoundingClientRect();
+      stage.style.setProperty('--caret', `${Math.max(28, Math.min(s.width - 28, centre(current, s)))}px`);
+    };
     const set = (i: number, focus = false) => {
-      current = Math.max(0, Math.min(tabs.length - 1, i));
+      current = (i + tabs.length) % tabs.length;
       tabs.forEach((t, k) => {
         const on = k === current;
         t.setAttribute('aria-selected', String(on));
@@ -186,28 +318,57 @@ const check = 'M2.5 6.2 5 8.5 9.5 3.8';
         t.classList.toggle('is-done', k < current);
       });
       panels.forEach((p, k) => { p.classList.toggle('is-active', k === current); p.hidden = k !== current; });
-      const rail = fill?.parentElement;
-      if (fill && rail) {
-        const node = tabs[current].querySelector<HTMLElement>('.pt-node');
-        const r = rail.getBoundingClientRect(), n = node?.getBoundingClientRect();
-        fill.style.width = n && r.width ? `${Math.max(0, Math.min(r.width, n.left + n.width / 2 - r.left))}px` : '0px';
-      }
+      prev.disabled = current === 0;
+      nextLabel.textContent = current === tabs.length - 1 ? `Back to ${names[0]}` : `Next: ${names[current + 1]}`;
+      if (count) count.textContent = `0${current + 1} / 0${tabs.length}`;
+      elapsed = 0;
+      if (track && track.scrollWidth > track.clientWidth) track.scrollTo({ left: tabs[current].offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+      requestAnimationFrame(layout);
       if (focus) tabs[current].focus();
-      if (track && track.scrollWidth > track.clientWidth) track.scrollTo({ left: tabs[current].offsetLeft - 16, behavior: 'smooth' });
     };
+    const setPlaying = (on: boolean) => {
+      playing = on;
+      toggle.classList.toggle('is-paused', !on);
+      toggle.setAttribute('aria-label', on ? 'Pause the stage tour' : 'Play the stage tour');
+      if (!on && timer) timer.style.width = '0';
+    };
+    // Any deliberate interaction hands control to the visitor.
+    const user = (fn: () => void) => () => { setPlaying(false); fn(); };
+
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => set(i));
+      t.addEventListener('click', user(() => set(i)));
       t.addEventListener('keydown', (e) => {
-        const k = e.key;
-        if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); set(current + 1, true); }
-        else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); set(current - 1, true); }
-        else if (k === 'Home') { e.preventDefault(); set(0, true); }
-        else if (k === 'End') { e.preventDefault(); set(tabs.length - 1, true); }
+        const go = (n: number) => { e.preventDefault(); setPlaying(false); set(n, true); };
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(Math.min(tabs.length - 1, current + 1));
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(Math.max(0, current - 1));
+        else if (e.key === 'Home') go(0);
+        else if (e.key === 'End') go(tabs.length - 1);
       });
     });
-    root.querySelectorAll('[data-pt-prev]').forEach((b) => b.addEventListener('click', () => set(current - 1)));
-    root.querySelectorAll('[data-pt-next]').forEach((b) => b.addEventListener('click', () => set(current + 1)));
+    prev.addEventListener('click', user(() => set(current - 1)));
+    next.addEventListener('click', user(() => set(current + 1)));
+    toggle.addEventListener('click', () => { setPlaying(!playing); elapsed = 0; });
+    root.addEventListener('pointerenter', () => { hover = true; });
+    root.addEventListener('pointerleave', () => { hover = false; });
+    root.addEventListener('focusin', () => { hover = true; });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) hover = false; });
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.35 }).observe(root);
+    const tick = (now: number) => {
+      const dt = last ? now - last : 0;
+      last = now;
+      if (playing && visible && !hover && !document.hidden) {
+        elapsed += dt;
+        if (timer) timer.style.width = `${Math.min(100, (elapsed / STEP_MS) * 100)}%`;
+        if (elapsed >= STEP_MS) set(current + 1);
+      }
+      requestAnimationFrame(tick);
+    };
+
+    setPlaying(playing);
     set(0);
-    window.addEventListener('resize', () => set(current), { passive: true });
+    requestAnimationFrame(tick);
+    window.addEventListener('resize', layout, { passive: true });
+    track?.addEventListener('scroll', layout, { passive: true });
   });
 </script>

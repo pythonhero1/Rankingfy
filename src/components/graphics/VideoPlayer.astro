@@ -51,7 +51,12 @@ const { title, summary, src, captions, poster, length, chapters = [], id = 'vide
     const open = root.querySelector<HTMLButtonElement>('[data-vp-open]')!;
     const dialog = root.querySelector<HTMLDialogElement>('[data-vp-dialog]')!;
     const video = root.querySelector<HTMLVideoElement>('[data-vp-video]');
-    open.addEventListener('click', () => { dialog.showModal(); root.querySelector<HTMLButtonElement>('[data-vp-close]')?.focus(); video?.play().catch(() => {}); });
+    // Start fetching as soon as the visitor shows intent, so playback begins promptly on click.
+    const warm = () => { if (video && video.preload === 'none') { video.preload = 'auto'; video.load(); } };
+    open.addEventListener('pointerenter', warm, { once: true });
+    open.addEventListener('focus', warm, { once: true });
+    open.addEventListener('touchstart', warm, { once: true, passive: true });
+    open.addEventListener('click', () => { warm(); dialog.showModal(); root.querySelector<HTMLButtonElement>('[data-vp-close]')?.focus(); video?.play().catch(() => {}); });
     root.querySelector('[data-vp-close]')?.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => { video?.pause(); open.focus(); });
