@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 
 /**
  * Preview builds block crawling and publish no sitemap. Production allows crawling of launch pages.
- * AI crawler (search vs training) directives are an owner decision; see handoff/README.md.
+ * All crawlers, including AI search and answer crawlers, are allowed (SEO, AEO and GEO are the goal).
  */
 export const GET: APIRoute = ({ site }) => {
   const production = import.meta.env.PUBLIC_SITE_ENV === 'production';
@@ -12,9 +12,6 @@ export const GET: APIRoute = ({ site }) => {
         'Disallow: /api/',
         'Disallow: /thank-you/',
         'Disallow: /campaigns/',
-        '',
-        '# Owner decision pending: training-only crawlers (e.g. GPTBot, Google-Extended, CCBot).',
-        '# Add explicit rules here once the owner chooses. Search crawlers remain allowed.',
         '',
         `Sitemap: ${new URL('/sitemap-index.xml', site).href}`,
       ].join('\n')
