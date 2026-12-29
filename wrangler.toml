@@ -5,6 +5,19 @@ name = "rankingfy"
 pages_build_output_dir = "./dist/client"
 compatibility_date = "2026-12-01"
 
+# Because this file exists, Cloudflare Pages takes environment variables from it and ignores
+# variables added in the dashboard. Secrets (LEAD_WEBHOOK_URL, LEAD_WEBHOOK_TOKEN, PAGESPEED_API_KEY)
+# stay as encrypted secrets in the dashboard; never put them here.
+# Production (main branch, rankingfy.com): indexable build with canonicals on the real domain.
+[vars]
+PUBLIC_SITE_ENV = "production"
+SITE_URL = "https://rankingfy.com"
+
+# Branch previews (*.rankingfy.pages.dev) stay noindex and block crawling.
+[env.preview.vars]
+PUBLIC_SITE_ENV = "preview"
+SITE_URL = "https://rankingfy.com"
+
 # Lead storage for previews. Create a KV namespace in the Cloudflare dashboard
 # (Workers & Pages → KV), then uncomment and paste its id:
 # [[kv_namespaces]]
