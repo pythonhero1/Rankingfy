@@ -52,12 +52,9 @@ const schema = [{
           <Toc headings={headings} minutes={d.readingMinutes} />
         </aside>
         <div class="min-w-0 max-w-[46rem]" data-article-body>
-          <section aria-label="Short answer" class="answer relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8">
-            <div class="flex items-center gap-3">
-              <span class="grid place-items-center size-9 rounded-xl bg-white text-[var(--color-electric-ink)] shadow-sm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.2 4.4.6-3.3 3 .9 4.4L8 11.4 4.4 13.7l.9-4.4-3.3-3 4.4-.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-              <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-electric-ink)]">Short answer</p>
-            </div>
-            <p class="mt-4 text-[length:var(--text-step-1)] leading-relaxed">{d.answer}</p>
+          <section aria-label="Summary" class="answer relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 flex items-start gap-4">
+            <span class="grid place-items-center size-10 shrink-0 rounded-xl bg-white text-[var(--color-electric-ink)] shadow-sm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.2 4.4.6-3.3 3 .9 4.4L8 11.4 4.4 13.7l.9-4.4-3.3-3 4.4-.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+            <p class="text-[length:var(--text-step-1)] leading-relaxed font-medium">{d.answer}</p>
           </section>
           <div class="prose-r mt-12"><Content /></div>
           <div class="mt-14"><TopicChips insight={entry.id} heading="Topics in this guide" tone="canvas" /></div>

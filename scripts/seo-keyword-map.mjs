@@ -55,7 +55,7 @@ for (const r of rows) {
   if (!depthOk) notes.push(n('words') < 540 ? 'thin' : 'few inlinks');
   const seo = metaOk && kwOk && depthOk;
   // AEO: direct answer near the top + FAQ (or question H2s)
-  const hasAnswer = /Short answer/.test(page) || n('question_h2s') >= 1 || p === '/faq/';
+  const hasAnswer = /answer-sec|aria-label="Summary"/.test(page) || n('question_h2s') >= 1 || p === '/faq/';
   const aeo = n('faq_items') >= 3 && hasAnswer;
   if (!aeo && !['/contact/', '/seo-audit/', '/insights/newsletter/', '/insights/', '/topics/'].includes(p)) notes.push(n('faq_items') < 3 ? 'needs FAQ' : 'needs direct answer');
   // GEO: sources + visible review date + editorial authorship

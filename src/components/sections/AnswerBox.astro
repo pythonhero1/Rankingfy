@@ -1,18 +1,58 @@
 ---
-/** "Short answer" panel: the page's main question answered in one or two sentences (AEO). */
-interface Props { question?: string; answer: string; label?: string }
-const { question, answer, label = 'Short answer' } = Astro.props;
+/**
+ * The page's main question answered in one or two sentences (AEO), beside a panel of working
+ * principles and the next step. The principles are standing business commitments already stated
+ * across the site (method first, baseline recorded, no ranking promises); pass `points` to tailor.
+ */
+import { PRIMARY_CTA } from '@/data/site';
+interface Props { question?: string; answer: string; points?: string[]; cta?: { label: string; href: string } }
+const {
+  question,
+  answer,
+  points = ['Method and measurement explained before pricing', 'Baseline recorded before anything changes', 'No promised rankings, only work you can check'],
+  cta = PRIMARY_CTA,
+} = Astro.props;
+const id = `ab-${Math.abs([...(question ?? answer)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36)}`;
+const check = 'M2.5 6.2 5 8.5 9.5 3.8';
 ---
-<section aria-label={label} class="answer-sec section-tight pb-0">
+<section aria-labelledby={question ? id : undefined} aria-label={question ? undefined : 'Summary'} class="answer-sec section-tight pb-0">
   <div class="wrap">
-    <div class="answer-box relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 max-w-4xl">
-      <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-electric-ink)]">{label}</p>
-      {question && <h2 class="text-xl sm:text-2xl mt-3">{question}</h2>}
-      <p class="mt-3 text-[length:var(--text-step-1)] leading-relaxed">{answer}</p>
+    <div class="ab relative overflow-hidden rounded-[2rem] grid lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+      <div class="ab-main relative p-6 sm:p-9 lg:p-11">
+        <span class="ab-q" aria-hidden="true">
+          <svg width="20" height="20" viewBox="4.5 4 11 12.5"><path d="M7.5 7.4a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1" fill="currentColor"/></svg>
+        </span>
+        {question && <h2 id={id} class="font-display font-semibold text-2xl sm:text-[1.9rem] leading-tight tracking-tight mt-5">{question}</h2>}
+        <p class="mt-4 text-[length:var(--text-step-1)] leading-relaxed text-[var(--color-ink)]">{answer}</p>
+      </div>
+      <aside class="ab-side relative overflow-hidden p-6 sm:p-9 lg:p-10 flex flex-col justify-center" aria-label="How we work">
+        <ul class="space-y-3.5">
+          {points.map((p) => (
+            <li class="flex items-start gap-3">
+              <span class="grid place-items-center size-6 shrink-0 rounded-full bg-[var(--color-mint-soft)] text-[var(--color-mint-ink)] mt-0.5" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d={check} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="font-medium leading-snug">{p}</span>
+            </li>
+          ))}
+        </ul>
+        <a href={cta.href} class="ab-cta group relative mt-7">
+          <span>{cta.label}</span>
+          <span class="ab-arrow" aria-hidden="true">→</span>
+        </a>
+      </aside>
     </div>
   </div>
 </section>
 <style>
-  .answer-box { background: linear-gradient(135deg, #e9f0ff, #f1edff 55%, #e8f8f1); border: 1px solid rgb(37 86 204 / 0.14); }
-  .answer-box::after { content: ""; position: absolute; right: -3rem; top: -3rem; width: 10rem; height: 10rem; border-radius: 99px; border: 1px dashed rgb(37 86 204 / 0.25); }
+  .ab { background: #fff; border: 1px solid rgb(37 86 204 / 0.12); box-shadow: 0 1px 2px rgb(25 37 58 / 0.04), 0 30px 60px -48px rgb(25 37 58 / 0.4); }
+  .ab-main { background: linear-gradient(135deg, #e9f0ff, #f1edff 60%, #eef8f3); }
+  .ab-side::after { content: ""; position: absolute; right: -4rem; top: -4rem; width: 10rem; height: 10rem; border-radius: 99px; border: 1px dashed rgb(37 86 204 / 0.2); pointer-events: none; }
+  .ab-q { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.9rem; background: #fff; color: var(--color-electric-ink); box-shadow: 0 6px 16px -8px rgb(37 86 204 / 0.5); }
+  .ab-side { border-top: 1px solid rgb(37 86 204 / 0.1); }
+  @media (min-width: 1024px) { .ab-side { border-top: 0; border-left: 1px solid rgb(37 86 204 / 0.1); } }
+  .ab-cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1rem 0.9rem 1.15rem; border-radius: 1rem; font-weight: 600; color: #fff; background: linear-gradient(135deg, #1d47c2, #4a3fd0); box-shadow: 0 14px 28px -16px rgb(37 86 204 / 0.9); transition: transform 0.25s var(--ease-out-soft); }
+  .ab-cta:hover { transform: translateY(-1px); }
+  .ab-cta:focus-visible { outline: 2px solid var(--color-electric-ink); outline-offset: 3px; }
+  .ab-arrow { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.7rem; background: rgb(255 255 255 / 0.16); transition: transform 0.25s var(--ease-out-soft); }
+  .ab-cta:hover .ab-arrow { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { .ab-cta, .ab-arrow { transition: none; } }
 </style>
