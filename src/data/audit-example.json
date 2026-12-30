@@ -1,0 +1,339 @@
+{
+  "site": "oderindestephen.com",
+  "reviewed": "2026-12-30",
+  "answer": "An SEO audit example shows what a finished audit report contains: a short summary, the starting figures, a list of findings with evidence, a priority for each fix and a dated plan. The example below uses a real website, oderindestephen.com, with 7 findings from 294 pages and 20 days of Google data.",
+  "facts": [
+    [
+      "Website",
+      "oderindestephen.com, a web design services site"
+    ],
+    [
+      "Pages checked",
+      "294"
+    ],
+    [
+      "Search data",
+      "10 to 29 December 2026"
+    ],
+    [
+      "Findings",
+      "7, ranked by impact and effort"
+    ]
+  ],
+  "summary": [
+    "The technical base is strong. All 294 pages are in the sitemap, none has a broken internal link, and the homepage scored 100 in all four mobile PageSpeed categories.",
+    "The problem is position. 73% of impressions came from pages ranking below position 50 on average, and those pages earned 1 click. The site is new to Google and growing: weekly impressions rose from 2,126 to 7,164.",
+    "The first job is to link to the guides people already see in search. The four busiest guides had 3,744 impressions and no clicks, and each is linked from only 3 to 5 pages."
+  ],
+  "baseline": [
+    [
+      "Google impressions",
+      "10,912",
+      "Search Console, 10 to 29 December"
+    ],
+    [
+      "Google clicks",
+      "80",
+      "Search Console, 10 to 29 December"
+    ],
+    [
+      "Average position",
+      "About 57",
+      "Search Console, 10 to 29 December"
+    ],
+    [
+      "Weekly impressions",
+      "2,126, then 7,164",
+      "Search Console, 15 to 21 and 22 to 28 December"
+    ],
+    [
+      "Impressions from the UK",
+      "1,849, with 4 clicks",
+      "Search Console, 10 to 29 December"
+    ],
+    [
+      "Impressions from the US",
+      "4,999, with 1 click",
+      "Search Console, 10 to 29 December"
+    ],
+    [
+      "Google AI features",
+      "197 impressions, 1 click",
+      "Search Console generative AI report, 10 to 29 December"
+    ],
+    [
+      "Pages indexed",
+      "297 indexed, 59 not indexed",
+      "Page indexing report, 25 December"
+    ],
+    [
+      "Mobile PageSpeed, homepage",
+      "100 in all four categories",
+      "PageSpeed Insights lab test, 27 December"
+    ],
+    [
+      "Broken internal links",
+      "0",
+      "Site crawl, 30 December"
+    ]
+  ],
+  "bands": [
+    [
+      "Positions 1 to 10",
+      346,
+      "49 pages, 3 clicks"
+    ],
+    [
+      "Positions 10 to 20",
+      1217,
+      "27 pages, 73 clicks"
+    ],
+    [
+      "Positions 20 to 50",
+      1519,
+      "83 pages, 3 clicks"
+    ],
+    [
+      "Below position 50",
+      8189,
+      "76 pages, 1 click"
+    ]
+  ],
+  "findings": [
+    {
+      "id": "01",
+      "area": "Internal links",
+      "impact": "High",
+      "effort": "Low",
+      "title": "The four busiest guides have few links pointing to them",
+      "evidence": "These guides had 3,744 impressions, 33% of the page total, and no clicks. Each is linked from 3 to 5 pages. The typical page on the site is linked from 9.",
+      "why": "Links help Google find a page and judge how it relates to the rest of the site.",
+      "fix": "Link to each guide from at least five related service pages and articles, using words that describe the guide.",
+      "check": "Recount the links, then compare average position after four and eight weeks."
+    },
+    {
+      "id": "02",
+      "area": "Search intent",
+      "impact": "High",
+      "effort": "Medium",
+      "title": "The busiest page answers with an article when some people want a tool",
+      "evidence": "77 searches containing “cms” had 2,300 impressions and no clicks. Some ask for a check, such as “check cms” and “cms check”. The matching guide averages position 69. The free checker is on a separate page.",
+      "why": "A page is more useful when it lets people do the thing they searched for.",
+      "fix": "Put the free checker at the top of the guide, followed by the manual steps.",
+      "check": "Compare impressions, position and clicks for the “cms” searches after eight weeks."
+    },
+    {
+      "id": "03",
+      "area": "Audience",
+      "impact": "High",
+      "effort": "High",
+      "title": "Most clicks don’t come from likely clients",
+      "evidence": "69 of 80 clicks went to one software download page. The UK and US together had 6,848 impressions and 5 clicks.",
+      "why": "Clicks only help the business if they come from people who may need its services.",
+      "fix": "Report service page clicks separately. Build supporting content and earn relevant links for the main services in the UK and US.",
+      "check": "Track monthly clicks to service pages from the UK and US."
+    },
+    {
+      "id": "04",
+      "area": "Indexing",
+      "impact": "Medium",
+      "effort": "Low",
+      "title": "59 known pages are not indexed, and 32 need a closer look",
+      "evidence": "17 were crawled but not indexed, and 15 return “not found”. The other 27 are redirects, blocked, excluded, alternates or waiting, which can be normal.",
+      "why": "Missing pages waste visits, and unindexed pages can’t appear in Google.",
+      "fix": "Redirect missing addresses that have a real replacement. Improve, merge or remove the 17 crawled pages.",
+      "check": "Review the page indexing report after each recrawl."
+    },
+    {
+      "id": "05",
+      "area": "On-page SEO",
+      "impact": "Medium",
+      "effort": "Low",
+      "title": "Thirteen pages are close to the first page of Google",
+      "evidence": "Thirteen pages, not counting the download page, average between positions 8 and 25 with at least 15 impressions each. One page of Squarespace website examples had 281 impressions at position 13.8.",
+      "why": "Pages that already rank nearby often need less work than starting again.",
+      "fix": "Improve the opening answer, headings and links on these pages, starting with the one that has the most impressions.",
+      "check": "Compare position and clicks for each page after four weeks."
+    },
+    {
+      "id": "06",
+      "area": "AI search",
+      "impact": "Medium",
+      "effort": "Medium",
+      "title": "Google’s AI features show the site, but sent only 1 click",
+      "evidence": "65 pages appeared in Google’s AI features, with 197 impressions and 1 click. The site also ranks for long questions: 32 of 73 searches with eight or more words averaged position 10 or better.",
+      "why": "AI features can answer people without a click, so being shown and being visited need separate targets.",
+      "fix": "Add a short, direct answer under a matching heading on the pages that appear, then give a clear reason to read more.",
+      "check": "Compare the generative AI report each month. It covers Google only, so test other AI assistants separately."
+    },
+    {
+      "id": "07",
+      "area": "Search snippets",
+      "impact": "Low",
+      "effort": "Low",
+      "title": "88 meta descriptions are longer than 160 characters",
+      "evidence": "88 of 294 pages are affected. The longest, at 209 characters, is on the page with the most impressions.",
+      "why": "Google may shorten long descriptions or choose its own text, so the main point should come early.",
+      "fix": "Rewrite the ten with the most impressions first, with the main benefit at the start.",
+      "check": "Recheck lengths after publishing. Don’t expect ranking changes from this alone."
+    }
+  ],
+  "good": [
+    "All 294 pages are in the sitemap and point to themselves as the main version.",
+    "No two pages share a title or a meta description.",
+    "Every page has one main heading, and every image has alternative text or is marked as decorative.",
+    "There are no broken internal links.",
+    "174 pages have FAQ markup. Google no longer shows FAQ rich results, so adding more isn’t a priority."
+  ],
+  "roadmap": [
+    [
+      "Weeks 1 to 2",
+      [
+        "Add links to the four busiest guides (01)",
+        "Fix missing addresses and review 17 pages (04)"
+      ]
+    ],
+    [
+      "Weeks 3 to 4",
+      [
+        "Improve thirteen pages near page one (05)",
+        "Rewrite ten meta descriptions (07)"
+      ]
+    ],
+    [
+      "Weeks 5 to 8",
+      [
+        "Add the checker to the CMS guide (02)",
+        "Add direct answers to pages shown in AI features (06)"
+      ]
+    ],
+    [
+      "Weeks 5 to 12",
+      [
+        "Build support for UK and US service pages (03)",
+        "Measure everything again with the same reports"
+      ]
+    ]
+  ],
+  "sections": [
+    [
+      "Executive summary",
+      "The main problem and what to do first",
+      "Weak positions, starting with internal links"
+    ],
+    [
+      "Baseline",
+      "The figures before any work starts",
+      "10,912 impressions, 80 clicks"
+    ],
+    [
+      "Findings",
+      "What is wrong, with proof",
+      "7 findings with evidence"
+    ],
+    [
+      "Priorities",
+      "Which fixes matter most",
+      "Impact and effort for each finding"
+    ],
+    [
+      "Roadmap",
+      "Who does what, and when",
+      "A 90-day plan"
+    ],
+    [
+      "Method and limits",
+      "Where the data came from",
+      "Five sources, with dates"
+    ]
+  ],
+  "types": [
+    [
+      "Technical SEO audit",
+      "Crawling, indexing, speed, structured data",
+      "59 pages not indexed, 0 broken links"
+    ],
+    [
+      "On-page SEO audit",
+      "Titles, headings, descriptions, internal links",
+      "88 long descriptions, thirteen pages near page one"
+    ],
+    [
+      "SEO content audit",
+      "Whether pages match what people want",
+      "A guide shown where some people want a tool"
+    ],
+    [
+      "AI search audit",
+      "Direct answers and citations",
+      "197 AI feature impressions, 1 click"
+    ]
+  ],
+  "objectives": [
+    [
+      "Business goal",
+      "Win more website projects from UK businesses"
+    ],
+    [
+      "Marketing objective",
+      "Get ten service pages into Google’s top ten for UK searches by 31 March 2027"
+    ],
+    [
+      "Audit question",
+      "What is stopping those service pages from ranking?"
+    ],
+    [
+      "Measure",
+      "Average position and clicks for those pages in Search Console, UK only"
+    ]
+  ],
+  "method": [
+    [
+      "Site crawl",
+      "294 pages of the website’s built version, checked on 30 December 2026 for titles, headings, links, images and markup."
+    ],
+    [
+      "Search data",
+      "Search Console web search, 10 to 29 December 2026. Page figures total 11,271 impressions because Google counts pages and the whole site differently."
+    ],
+    [
+      "AI features",
+      "Search Console generative AI report, 10 to 29 December 2026. This report is in beta."
+    ],
+    [
+      "Indexing",
+      "Page indexing report, last updated 25 December 2026."
+    ],
+    [
+      "Speed",
+      "PageSpeed Insights mobile lab test of the homepage, 27 December 2026."
+    ],
+    [
+      "Priorities",
+      "Impact is the likely effect on useful visits. Effort is the time and skill needed. Both are our judgement."
+    ]
+  ],
+  "limits": "This covers 20 days on a website new to Google, so treat the figures as a starting point. Google was still counting 29 December when we checked. The audit did not include server logs, a backlink review or tests in other AI assistants.",
+  "faqs": [
+    [
+      "What does an SEO audit include?",
+      "An SEO audit includes a technical check, a review of content and search data, and a look at how other websites link to the site. The report should show evidence for each finding, rank the fixes and set out a plan."
+    ],
+    [
+      "Is this a real SEO audit example?",
+      "Yes. The main example uses real data from oderindestephen.com, collected in December 2026. It is not a client project or a claim about results we delivered. The online shop example lower down is fictional."
+    ],
+    [
+      "Can I download an SEO audit example as a PDF?",
+      "Yes. You can download this SEO audit report example as a PDF, and a blank SEO audit report template as a Word document. Both are free, and you don’t need to give an email address."
+    ],
+    [
+      "How long should an SEO audit report be?",
+      "Long enough to explain the findings that matter, and no longer. Put a one-page summary first and keep full lists of pages in a separate file."
+    ],
+    [
+      "How long does an SEO audit take?",
+      "It depends on the size and complexity of the site. We agree the scope and timing before starting."
+    ]
+  ]
+}

@@ -15,7 +15,7 @@ sources:
   - label: Google Search Central, JavaScript SEO basics
     url: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
 nextAction:
-  label: See a sample audit
+  label: See an SEO audit example
   href: /results/sample-seo-audit/
 faqs:
   - q: "How long does a technical SEO audit take?"

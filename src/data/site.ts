@@ -131,7 +131,7 @@ export const NAV: NavItem[] = [
     groups: [
       { heading: 'Proof of process', links: [
         { label: 'Results overview', href: '/results/' },
-        { label: 'Sample SEO audit', href: '/results/sample-seo-audit/', note: 'Illustrative deliverable with methodology' },
+        { label: 'SEO audit example', href: '/results/sample-seo-audit/', note: 'A real report, with PDF and template' },
       ] },
       { heading: 'Working together', links: [
         { label: 'Our approach', href: '/approach/' },

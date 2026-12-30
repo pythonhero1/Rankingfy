@@ -22,7 +22,7 @@ export const RESOURCE_TITLES: Record<string, string> = {
   '/services/small-business-seo/': 'SEO for small businesses',
   '/tools/seo-roi-calculator/': 'SEO ROI scenario calculator',
   '/tools/ai-visibility-checklist/': 'AI visibility checklist',
-  '/results/sample-seo-audit/': 'Sample SEO audit (illustrative)',
+  '/results/sample-seo-audit/': 'SEO audit example: a real report',
   '/locations/london/': 'SEO for London businesses',
   '/locations/uk/': 'UK-wide SEO',
   '/approach/': 'Our approach',

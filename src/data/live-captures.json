@@ -1,16 +1,16 @@
 {
   "crawl-and-index": {
     "heading": "What this looks like in Search Console",
-    "body": "On this newly indexed website, 272 pages were indexed and 48 were not. Search Console lists the reason for each group, which shows where to look first. Some reasons, such as redirects, are often expected.",
+    "body": "On this newly indexed website, 297 pages were indexed and 59 were not. Search Console lists the reason for each group, which shows where to look first. Some reasons, such as redirects, are often expected.",
     "images": [
       {
         "src": "/images/live/page-indexing-reasons.webp",
-        "width": 908,
-        "height": 451,
-        "alt": "Search Console table of eight reasons pages are not indexed. The largest groups are not found (404) with 15 pages, crawled but not indexed with 14 and blocked by robots.txt with 10."
+        "width": 1485,
+        "height": 812,
+        "alt": "Search Console table of nine reasons pages are not indexed. The largest groups are crawled but not indexed with 17 pages, not found (404) with 15 and blocked by robots.txt with 10."
       }
     ],
-    "source": "Google Search Console, page indexing report for a live website, last updated 20 December 2026."
+    "source": "Google Search Console, page indexing report for a live website, last updated 25 December 2026."
   },
   "core-web-vitals": {
     "heading": "What a fast page looks like in a test",

@@ -56,10 +56,20 @@ test('homepage walkthrough video plays in a dialog, then restores focus', async 
   await expect(open).toBeFocused();
 });
 
-test('sample audit page has the full walkthrough video', async ({ page }) => {
+test('audit example offers a PDF and Word template, and names its data source', async ({ page, request }) => {
   await page.goto('/results/sample-seo-audit/');
-  await page.getByRole('button', { name: /Play: The sample audit/ }).click();
-  const video = page.getByRole('dialog', { name: /The sample audit/ }).locator('video');
+  for (const f of ['/downloads/seo-audit-example.pdf', '/downloads/seo-audit-report-template.docx']) {
+    await expect(page.locator(`a[href="${f}"]`).first()).toBeVisible();
+    expect((await request.get(f)).status()).toBe(200);
+  }
+  await expect(page.getByText('This is not a client project.')).toBeVisible();
+  await expect(page.locator('#find-h ~ ol > li')).toHaveCount(7);
+});
+
+test('audit example page has the full walkthrough video', async ({ page }) => {
+  await page.goto('/results/sample-seo-audit/');
+  await page.getByRole('button', { name: /Play: The online shop audit/ }).click();
+  const video = page.getByRole('dialog', { name: /The online shop audit/ }).locator('video');
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 20_000 }).toBeGreaterThan(0);
   expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => { v.textTracks[0].mode = 'hidden'; return v.textTracks[0].cues?.length ?? 0; })).toBeGreaterThan(5);

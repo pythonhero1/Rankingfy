@@ -1,9 +1,9 @@
 {
   "label": "Live website example",
   "heading": "What early search growth looks like",
-  "summary": "Weekly Google impressions rose from 1,627 to 3,746 on a newly indexed website. The average position is still 57, so the next job is improving rankings.",
-  "source": "Google Search Console, web search data for a newly indexed live website, 10 to 25 December 2026. Weeks compared: 11 to 17 and 18 to 24 December.",
-  "totalImpressions": 6359,
+  "summary": "Weekly Google impressions rose from 2,126 to 7,164 on a newly indexed website. The average position is still 57, so the next job is improving rankings.",
+  "source": "Google Search Console, web search data for a newly indexed live website, 10 to 29 December 2026. Weeks compared: 15 to 21 and 22 to 28 December. The last day may still rise.",
+  "totalImpressions": 10912,
   "averagePosition": 57,
   "days": [
     { "date": "2026-12-10", "impressions": 13 },
@@ -21,6 +21,10 @@
     { "date": "2026-12-22", "impressions": 736 },
     { "date": "2026-12-23", "impressions": 891 },
     { "date": "2026-12-24", "impressions": 913 },
-    { "date": "2026-12-25", "impressions": 973 }
+    { "date": "2026-12-25", "impressions": 973 },
+    { "date": "2026-12-26", "impressions": 1116 },
+    { "date": "2026-12-27", "impressions": 1349 },
+    { "date": "2026-12-28", "impressions": 1186 },
+    { "date": "2026-12-29", "impressions": 902 }
   ]
 }

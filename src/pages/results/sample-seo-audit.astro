@@ -1,139 +1,207 @@
 ---
+/** Real audit example. All wording and figures for the main example live in src/data/audit-example.json. */
 import Base from '@/layouts/Base.astro';
-import HeroScene from '@/components/graphics/HeroScene.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
 import PageNav from '@/components/sections/PageNav.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import SourcesBlock from '@/components/sections/SourcesBlock.astro';
 import FaqList from '@/components/sections/FaqList.astro';
 import VideoPlayer from '@/components/graphics/VideoPlayer.astro';
 import BarChart from '@/components/graphics/BarChart.astro';
+import a from '@/data/audit-example.json';
+import captures from '@/data/live-captures.json';
 
-const findings = [
-  { id: '01', area: 'Crawl efficiency', title: 'Filter parameters create 40% of crawlable URLs', impact: 'High', effort: 'Medium',
-    evidence: '7,300 of 18,400 crawled URLs were parameter variations of category pages. Server logs (14 days) showed a similar share of crawler requests going to parameter URLs.',
-    action: 'Keep useful filters (colour, material) as clean, linked category paths. Remove links to other combinations and canonicalise them to the parent category.' },
-  { id: '02', area: 'Indexing', title: '1,700 product pages carry a leftover noindex', impact: 'High', effort: 'Low',
-    evidence: 'A theme setting applied noindex to products in a hidden collection used for a past promotion. 312 of those products are still in stock.',
-    action: 'Remove the directive from in-stock products and request recrawl via an updated sitemap.' },
-  { id: '03', area: 'Content', title: 'Category pages have no buying guidance', impact: 'Medium', effort: 'Medium',
-    evidence: 'Top 20 categories average 38 words of copy. Competing category pages answer sizing, material and care questions.',
-    action: 'Add 150–300 words of genuinely useful guidance and an FAQ to the 20 highest-revenue categories.' },
-  { id: '04', area: 'Structured data', title: 'Two apps output conflicting product markup', impact: 'Medium', effort: 'Low',
-    evidence: 'Product pages contain two Product entities with different prices for 9% of sampled pages.',
-    action: 'Disable markup in the review app and keep the theme’s product markup, extended with review data.' },
-  { id: '05', area: 'AI answers', title: 'Brand absent from sampled care and sizing answers', impact: 'Low', effort: 'Medium',
-    evidence: 'In 30 sampled prompts about rug care and sizing, the brand was cited once. Cited sources were guides with direct answers.',
-    action: 'Publish an HTML care and sizing guide with direct answers, linked from relevant categories.' },
-];
-const roadmap = [
-  { w: 'Weeks 1–2', items: ['Remove leftover noindex (F02)', 'Fix duplicate product markup (F04)'] },
-  { w: 'Weeks 3–6', items: ['Faceted navigation rules (F01)', 'Sitemap clean-up'] },
-  { w: 'Weeks 5–10', items: ['Category guidance for top 20 (F03)', 'Care and sizing guide (F05)'] },
-  { w: 'Weeks 8–12', items: ['Measure index coverage and category clicks', 'Second AI answer sample'] },
-];
+const url = new URL('/results/sample-seo-audit/', Astro.site).href;
+const org = { '@id': `${Astro.site!.origin}/#organization` };
+const description = 'See a real SEO audit example: 7 findings with evidence, priorities and a 90-day plan. Download the report as a PDF, plus a free Word template.';
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: 'SEO audit example: a real report, explained', description,
+  dateModified: a.reviewed, inLanguage: 'en-GB', mainEntityOfPage: url, image: new URL('/images/live/page-indexing-reasons.webp', Astro.site).href,
+  author: org, publisher: org, about: { '@type': 'Thing', name: 'SEO audit' },
+}];
+const shot = captures['crawl-and-index'];
+const speed = captures['core-web-vitals'];
+const pdf = '/downloads/seo-audit-example.pdf';
+const doc = '/downloads/seo-audit-report-template.docx';
 ---
-<Base title="SEO audit example: sample report" description="An illustrative Rankingfy SEO audit of a fictional homewares retailer, showing findings, evidence, prioritisation, methodology and a 90-day roadmap."
-  breadcrumbs={[{ label: 'Results', href: '/results/' }, { label: 'Sample SEO audit', href: '/results/sample-seo-audit/' }]}>
+<Base title="SEO audit example: real report, PDF and template" description={description} ogType="article" schema={schema}
+  breadcrumbs={[{ label: 'Results', href: '/results/' }, { label: 'SEO audit example', href: '/results/sample-seo-audit/' }]}>
   <section class="relative section-tight">
     <div class="wrap grid-12 gap-y-10 items-center">
-      <div class="col-span-4 md:col-span-8 lg:col-span-6">
-      <span class="tag-illustrative">Illustrative sample · fictional company</span>
-      <h1 class="display-l mt-5">Sample SEO audit: a fictional homewares retailer</h1>
-      <p class="lede mt-5">This sample shows the structure, evidence and prioritisation of a Rankingfy audit. The company and all figures are invented for illustration. It is not a client result.</p>
-      <dl class="mt-8 grid grid-cols-2 gap-3 text-sm">
-        {[['Site', 'Fictional UK homewares store'], ['Platform', 'Hosted e-commerce'], ['Scope', 'Technical, content, AI answers'], ['Data window', '12 months (fictional)']].map(([k, v]) => <div class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-4"><dt class="text-[var(--color-ink-soft)]">{k}</dt><dd class="font-semibold mt-1">{v}</dd></div>)}
-      </dl>
+      <div class="col-span-4 md:col-span-8 lg:col-span-7">
+        <p class="eyebrow">Real website, real data</p>
+        <h1 class="display-l mt-5">SEO audit example: a real report, explained</h1>
+        <p class="lede mt-5">See what we found on oderindestephen.com, the proof behind each finding and what to fix first. This is not a client project.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={pdf} class="btn btn-primary" download>Download the PDF</a>
+          <a href={doc} class="btn btn-ghost" download>Get the Word template</a>
+        </div>
+        <dl class="mt-8 grid sm:grid-cols-2 gap-3 text-sm">
+          {a.facts.map(([k, v]) => <div class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-4"><dt class="text-[var(--color-ink-soft)]">{k}</dt><dd class="font-semibold mt-1 break-words">{v}</dd></div>)}
+        </dl>
       </div>
-      <div class="hidden md:block col-span-4 md:col-span-8 lg:col-span-6 lg:pl-8"><HeroScene variant="audit" /></div>
+      <figure class="hidden lg:block lg:col-span-5 lg:pl-6">
+        <div class="card p-6 space-y-5">
+          <p class="font-semibold">Homepage speed test, mobile</p>
+          {speed.images.map((i) => <img src={i.src} width={i.width} height={i.height} alt={i.alt} decoding="async" class="block w-full h-auto" />)}
+        </div>
+        <figcaption class="mt-3 text-sm muted">PageSpeed Insights lab test of oderindestephen.com, 27 December 2026.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <PageNav items={[{ id: 'video-h', label: 'Video' }, { id: 'sum-h', label: 'Executive summary' }, { id: 'find-h', label: 'Findings' }, { id: 'road-h', label: '90-day roadmap' }, { id: 'meth-h', label: 'Methodology' }]} />
-  <section class="section-tight" aria-labelledby="video-h">
+  <AnswerBox question="What does an SEO audit example look like?" answer={a.answer} />
+
+  <div class="mt-10"><PageNav items={[{ id: 'sum-h', label: 'Summary' }, { id: 'find-h', label: 'Findings' }, { id: 'road-h', label: '90-day plan' }, { id: 'inc-h', label: 'What to include' }, { id: 'types-h', label: 'Audit types' }, { id: 'shop-h', label: 'Shop example' }, { id: 'dl-h', label: 'PDF and template' }, { id: 'faq-h', label: 'Questions' }]} /></div>
+
+  <section class="surface-white section" aria-labelledby="sum-h">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-8 lg:col-span-5">
+        <h2 id="sum-h" class="display-m">Executive summary</h2>
+        {a.summary.map((p) => <p class="mt-4 muted">{p}</p>)}
+      </div>
+      <div class="col-span-4 md:col-span-8 lg:col-span-7 card p-6 sm:p-8">
+        <BarChart title="Impressions by average page position" rows={a.bands.map(([label, value], i) => ({ label: label as string, value: value as number, highlight: i === 3 }))}
+          caption="Search Console page data, 10 to 29 December 2026. Pages below position 50 had 8,189 of 11,271 impressions and 1 click." />
+      </div>
+    </div>
+    <div class="wrap mt-12 prose-r wide">
+      <h3 id="base-h">Where the website started</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="base-h"><table>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Source</th></tr></thead>
+        <tbody>{a.baseline.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="surface-paper section" aria-labelledby="find-h">
     <div class="wrap">
-      <h2 id="video-h" class="display-s">Watch the full walkthrough</h2>
-      <div class="mt-8 max-w-4xl">
-        <VideoPlayer id="full-audit-video" title="The sample audit, finding by finding" length="2 minutes 9 seconds"
-          summary="Where the evidence comes from, all five findings with their fixes, how we rank them, the 90-day roadmap and what you keep."
+      <h2 id="find-h" class="display-m">Findings: what the SEO audit report shows</h2>
+      <p class="lede mt-4 max-w-3xl">Each finding has the evidence, the reason it matters, the fix and a way to check it worked.</p>
+      <ol class="mt-10 space-y-5">
+        {a.findings.map((f) => (
+          <li class="card p-6 sm:p-8 grid lg:grid-cols-[14rem_1fr] gap-6">
+            <div>
+              <span class="font-display text-4xl text-[var(--color-electric-ink)]">{f.id}</span>
+              <p class="text-sm font-semibold mt-2">{f.area}</p>
+              <ul class="mt-3 flex flex-wrap gap-2 text-xs"><li class="chip">Impact:&nbsp;<strong>{f.impact}</strong></li><li class="chip">Effort:&nbsp;<strong>{f.effort}</strong></li></ul>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-2xl">{f.title}</h3>
+              {[['Evidence', f.evidence], ['Why it matters', f.why], ['Fix', f.fix], ['How to check', f.check]].map(([k, v]) => <p class="mt-3"><strong>{k}:</strong> <span class="muted">{v}</span></p>)}
+              {f.id === '06' && (
+                <figure class="mt-5">
+                  <div class="overflow-x-auto rounded-2xl border border-[var(--color-line-light)] bg-white p-3" tabindex="0" role="group" aria-label="Chart, scrolls sideways on small screens">
+                    <img src="/images/live/google-ai-features-report.webp" width="1568" height="531" alt="Search Console generative AI chart for 10 to 29 December 2026: 197 impressions and 1 click, with a peak of 27 impressions on 15 December." loading="lazy" decoding="async" class="block h-auto min-w-[34rem] w-full" />
+                  </div>
+                  <figcaption class="mt-3 text-sm muted">Search Console generative AI report for oderindestephen.com, 10 to 29 December 2026.</figcaption>
+                </figure>
+              )}
+              {f.id === '04' && (
+                <figure class="mt-5">
+                  <div class="overflow-x-auto rounded-2xl border border-[var(--color-line-light)] bg-white p-3" tabindex="0" role="group" aria-label="Screenshot, scrolls sideways on small screens">
+                    <img src={shot.images[0].src} width={shot.images[0].width} height={shot.images[0].height} alt={shot.images[0].alt} loading="lazy" decoding="async" class="block h-auto min-w-[34rem] w-full" />
+                  </div>
+                  <figcaption class="mt-3 text-sm muted">Search Console page indexing report for oderindestephen.com, last updated 25 December 2026.</figcaption>
+                </figure>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="card p-6 sm:p-8 mt-5">
+        <h3 class="text-2xl">What’s already working</h3>
+        <ul class="mt-4 space-y-2.5">{a.good.map((g) => <li class="flex gap-3"><span class="text-[var(--color-mint-ink)] font-bold" aria-hidden="true">✓</span><span>{g}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-tint section" aria-labelledby="road-h">
+    <div class="wrap">
+      <h2 id="road-h" class="display-m">The 90-day plan</h2>
+      <p class="lede mt-4 max-w-3xl">Quick, useful fixes come first. The number after each task is its finding.</p>
+      <ol class="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {a.roadmap.map(([w, items]) => <li class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-5"><p class="text-[var(--color-mint-ink)] font-semibold">{w}</p><ul class="mt-3 space-y-1.5 text-[var(--color-ink-soft)] text-[0.95rem]">{(items as string[]).map((i) => <li>{i}</li>)}</ul></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="surface-white section" aria-label="How to use this example">
+    <div class="wrap prose-r wide">
+      <h2 id="inc-h">What should an SEO audit report include?</h2>
+      <p>An SEO audit report should include six parts: a summary, the starting figures, findings with evidence, priorities, a dated plan, and the method used.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="inc-h"><table>
+        <thead><tr><th scope="col">Section</th><th scope="col">What it tells you</th><th scope="col">In this example</th></tr></thead>
+        <tbody>{a.sections.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table></div>
+
+      <h2 id="types-h">SEO audit examples by type</h2>
+      <p>A full website audit joins several smaller audits. Here is what each type checks, with an example from this report.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="types-h"><table>
+        <thead><tr><th scope="col">Type</th><th scope="col">What it checks</th><th scope="col">Example finding</th></tr></thead>
+        <tbody>{a.types.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table></div>
+      <p>To run your own, use our <a href="/insights/technical-seo-audit-checklist/">technical SEO audit checklist</a> and <a href="/insights/seo-content-audit-checklist/">SEO content audit checklist</a>.</p>
+
+      <h2 id="obj-h">Example of a marketing objective for an SEO audit</h2>
+      <p>A good marketing objective for an SEO audit names the pages, the audience, the result and the date. For example: “Get ten service pages into Google’s top ten for UK searches by 31 March 2027.”</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="obj-h"><table>
+        <thead><tr><th scope="col">Part</th><th scope="col">Example</th></tr></thead>
+        <tbody>{a.objectives.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table></div>
+      <p>This shows how to write an objective. It is not a forecast for this website.</p>
+    </div>
+  </section>
+
+  <section class="surface-paper section" aria-labelledby="shop-h">
+    <div class="wrap grid-12 gap-y-8 items-start">
+      <div class="col-span-4 md:col-span-8 lg:col-span-5">
+        <span class="tag-illustrative">Fictional example</span>
+        <h2 id="shop-h" class="display-m mt-4">SEO website audit example for an online shop</h2>
+        <p class="mt-4 muted">Online shops often have different problems. This video uses an invented homewares shop with 18,400 crawled addresses to show five common ones:</p>
+        <ol class="mt-5 space-y-2.5">
+          {['Filter pages create 40% of the addresses', 'An old setting hides 1,700 products from Google', 'Category pages give shoppers little buying help', 'Two apps send Google different prices', 'AI answers rarely mention the shop'].map((t, i) => <li class="flex gap-3"><span class="kicker-num pt-0.5" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span>{t}</span></li>)}
+        </ol>
+      </div>
+      <div class="col-span-4 md:col-span-8 lg:col-span-7">
+        <VideoPlayer id="full-audit-video" title="The online shop audit, finding by finding" length="2 minutes 9 seconds"
+          summary="Where the evidence comes from, all five findings with their fixes, how we rank them and the 90-day plan."
           src="/video/rankingfy-audit-walkthrough-full.mp4" poster="/video/rankingfy-audit-walkthrough-full.webp" captions="/video/rankingfy-audit-walkthrough-full.vtt"
           chapters={['Sources', 'Crawl', 'Findings', 'Priority', 'Roadmap']} />
       </div>
     </div>
   </section>
 
-  <section class="surface-white section-tight" aria-labelledby="sum-h">
-    <div class="wrap grid-12 gap-y-8">
-      <div class="col-span-4 md:col-span-8 lg:col-span-5">
-        <h2 id="sum-h" class="display-s">Executive summary</h2>
-        <p class="mt-4 muted">The site has a healthy core but wastes crawl attention on filter URLs and accidentally hides 1,700 products. Fixing two low-effort issues first should restore products to the index quickly; the bigger gains come from category content and filter rules over the following quarter.</p>
-      </div>
-      <div class="col-span-4 md:col-span-8 lg:col-span-7 card p-6 sm:p-8">
-        <BarChart title="Crawled URLs by status" rows={[
-          { label: 'Parameter duplicates', value: 7300, highlight: true },
-          { label: 'Indexable canonical', value: 6100 },
-          { label: 'Redirected', value: 2100 },
-          { label: 'Noindexed', value: 1700 },
-          { label: 'Errors (4xx/5xx)', value: 1200 },
-        ]} caption="Fictional crawl of 18,400 URLs." />
+  <section class="surface-white section" aria-labelledby="dl-h">
+    <div class="wrap">
+      <h2 id="dl-h" class="display-m">Download the SEO audit example PDF and Word template</h2>
+      <p class="lede mt-4 max-w-3xl">Both are free. You don’t need to give us your email address.</p>
+      <div class="mt-8 grid md:grid-cols-2 gap-4">
+        <div class="card p-6 sm:p-8"><h3 class="text-2xl">SEO audit report example (PDF)</h3><p class="mt-3 muted">The full report for oderindestephen.com, ready to read or share.</p><a href={pdf} class="btn btn-primary mt-6" download>Download the PDF</a></div>
+        <div class="card p-6 sm:p-8"><h3 class="text-2xl">SEO audit report template (Word)</h3><p class="mt-3 muted">A blank version with the same sections and notes on what to write.</p><a href={doc} class="btn btn-ghost mt-6" download>Download the template</a></div>
       </div>
     </div>
   </section>
 
-  <section class="surface-paper section" aria-labelledby="find-h">
-    <div class="wrap">
-      <h2 id="find-h" class="display-m">Findings</h2>
-      <ol class="mt-10 space-y-5">
-        {findings.map((f) => (
-          <li class="card p-6 sm:p-8 grid lg:grid-cols-[14rem_1fr] gap-6">
-            <div>
-              <span class="font-display text-4xl text-[var(--color-electric-ink)]">{f.id}</span>
-              <p class="text-sm font-semibold mt-2">{f.area}</p>
-              <dl class="mt-3 flex gap-2 text-xs">
-                <div class="chip"><dt class="sr-only">Impact</dt><dd>Impact: <strong>{f.impact}</strong></dd></div>
-                <div class="chip"><dt class="sr-only">Effort</dt><dd>Effort: <strong>{f.effort}</strong></dd></div>
-              </dl>
-            </div>
-            <div>
-              <h3 class="text-2xl">{f.title}</h3>
-              <p class="mt-3"><strong>Evidence:</strong> <span class="muted">{f.evidence}</span></p>
-              <p class="mt-2"><strong>Recommendation:</strong> <span class="muted">{f.action}</span></p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="surface-tint section" aria-labelledby="road-h">
-    <div class="wrap">
-      <h2 id="road-h" class="display-m">90-day roadmap</h2>
-      <ol class="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {roadmap.map((r) => <li class="rounded-2xl border border-[var(--color-line-light)] bg-white/80 p-5"><p class="text-[var(--color-mint-ink)] font-semibold">{r.w}</p><ul class="mt-3 space-y-1.5 text-[var(--color-ink-soft)] text-[0.95rem]">{r.items.map((i) => <li>{i}</li>)}</ul></li>)}
-      </ol>
-    </div>
-  </section>
-
-  <section class="surface-white section-tight" aria-labelledby="meth-h">
+  <section class="surface-tint section-tight" aria-labelledby="meth-h">
     <div class="wrap grid-12 gap-y-6">
-      <h2 id="meth-h" class="col-span-4 md:col-span-8 lg:col-span-4 display-s">Methodology</h2>
+      <h2 id="meth-h" class="col-span-4 md:col-span-8 lg:col-span-4 display-s">Method and limits</h2>
       <div class="col-span-4 md:col-span-8 lg:col-span-8 prose-r">
-        <ul>
-          <li><strong>Crawl:</strong> full crawl with JavaScript rendering plus a non-rendered comparison crawl.</li>
-          <li><strong>Search data:</strong> Search Console performance and page indexing reports, 12 months.</li>
-          <li><strong>Logs:</strong> 14 days of server logs filtered to verified search engine crawlers.</li>
-          <li><strong>Content:</strong> manual review of the top 20 categories by revenue against competing pages.</li>
-          <li><strong>AI answers:</strong> 30 prompts on two assistants, UK English, one week, results recorded as cited, mentioned or absent.</li>
-          <li><strong>Prioritisation:</strong> impact (revenue of affected pages × severity) against effort (developer days and dependencies).</li>
-        </ul>
-        <p class="text-sm muted">Sample prepared December 2026. All company details and figures are fictional.</p>
+        <ul>{a.method.map(([k, v]) => <li><strong>{k}:</strong> {v}</li>)}</ul>
+        <p>{a.limits}</p>
       </div>
     </div>
   </section>
-  <FaqList faqs={[
-    { q: 'What does an SEO audit include?', a: 'A good SEO audit covers technical health, content and authority, with each finding backed by evidence, ranked by impact and effort, and turned into a prioritised roadmap.' },
-    { q: 'Is this a real client audit?', a: 'No. It is an illustrative example built on a fictional homewares retailer to show the format, method and level of detail.' },
-    { q: 'How long does an SEO audit take?', a: 'It depends on the size and complexity of the site. We agree the scope and timing before starting.' },
-  ]} heading='SEO audit questions' />
-  <SourcesBlock sources={[{ label: 'Google Search Central: SEO Starter Guide', url: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide' }, { label: 'Google Search Central: Get started with Search Console', url: 'https://developers.google.com/search/docs/monitor-debug/search-console-start' }]} note="This audit is illustrative: the retailer and all figures are fictional, created to show the format and method of a Rankingfy audit." />
-  <CtaBand heading="Want this for your site?" body="Send us your website and goal. We’ll reply with an initial view and the scope we’d suggest for a full audit." />
+
+  <FaqList faqs={a.faqs.map(([q, ans]) => ({ q, a: ans }))} heading="SEO audit example: common questions" />
+  <SourcesBlock reviewed={new Date(a.reviewed)} sources={[
+    { label: 'Google Search Central: SEO Starter Guide', url: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide' },
+    { label: 'Google Search Central: optimising for generative AI features', url: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide' },
+    { label: 'Google Search Central: Get started with Search Console', url: 'https://developers.google.com/search/docs/monitor-debug/search-console-start' },
+  ]} note="The main example uses real data from oderindestephen.com. The online shop is fictional. Neither is a client result." />
+  <CtaBand heading="Want an audit like this for your website?" body="Send us your website and goal. We’ll reply with an initial view and the scope we’d suggest." />
 </Base>
+<style>
+  .wide { max-width: 78rem; }
+  .wide > p { max-width: 46rem; }
+</style>

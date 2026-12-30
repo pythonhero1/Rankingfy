@@ -1,0 +1,3 @@
+# The PDF repeats the web page, so point search engines to the page.
+/downloads/seo-audit-example.pdf
+  Link: <https://rankingfy.com/results/sample-seo-audit/>; rel="canonical"
